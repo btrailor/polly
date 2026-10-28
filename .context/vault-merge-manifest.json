@@ -1,0 +1,538 @@
+[
+  {
+    "agent_file": "architecture/mission-control-dashboard.md",
+    "agent_title": "Mission Control Dashboard Surfaces Workboard State and Infrastructure Health for Single-User Phone-First Access",
+    "matched_inventory_path": "05-Grids/Mission Control Dashboard.md",
+    "matched_inventory_title": "Mission Control Dashboard",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/openclaw-routing-source-of-truth.md",
+    "agent_title": "OpenClaw Routing Requires a Source-of-Truth Document Before Further Integration Work Proceeds",
+    "matched_inventory_path": "05-Grids/OpenClaw Routing Needs a Source-of-Truth Document Before Further Integration.md",
+    "matched_inventory_title": "OpenClaw Routing Needs a Source-of-Truth Document Before Further Integration",
+    "status": "PARTIAL",
+    "match_score": 0.8757396449704142
+  },
+  {
+    "agent_file": "architecture/polly-agent-environmental-awareness.md",
+    "agent_title": "Polly Agent Environmental Awareness Establishes Opt-In Convention for Context Injection",
+    "matched_inventory_path": "01-Sigils/polly-agent-environmental-awareness.md",
+    "matched_inventory_title": "Polly Agent Environmental Awareness",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-memory-architecture.md",
+    "agent_title": "Hierarchical Memory Architecture Enables Tiered Retrieval Beyond Simple Vector Search",
+    "matched_inventory_path": "01-Sigils/Polly Memory Architecture \u2014 Hierarchical Retrieval Beyond Simple Vector Search.md",
+    "matched_inventory_title": "Polly Memory Architecture \u2014 Hierarchical Retrieval Beyond Simple Vector Search",
+    "status": "PARTIAL",
+    "match_score": 0.782608695652174
+  },
+  {
+    "agent_file": "architecture/polly-openclaw-guide.md",
+    "agent_title": "Polly-OpenClaw Integration Guide \u2014 Provider Strategy, Routing, and Knowledge Architecture",
+    "matched_inventory_path": "01-Sigils/polly-openclaw-guide.md",
+    "matched_inventory_title": "polly-openclaw-guide",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-orientation-v3.md",
+    "agent_title": "Polly Is a Mod-Pack of Three Axes \u2014 Second Brain, Cowork, and Operator \u2014 Unified by Constitutional Epistemology",
+    "matched_inventory_path": "05-Grids/Polly Orientation v3 \u2014 What You're Actually Building.md",
+    "matched_inventory_title": "Polly Personas Are Skill Orchestrators That Invoke SKILL Framework Files Constitutionally",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-per-agent-prompt-scoping.md",
+    "agent_title": "Polly Per-Agent Prompt Scoping Defines Transitional Agent Classes for Pre-Contract-Translation Routing",
+    "matched_inventory_path": "01-Sigils/polly-per-agent-prompt-scoping.md",
+    "matched_inventory_title": "Polly Per-Agent Prompt Scoping",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-personas-skill-orchestrators.md",
+    "agent_title": "Personas as Skill Orchestrators Invoke SKILL Framework Files Constitutionally",
+    "matched_inventory_path": "01-Sigils/Polly Personas Are Skill Orchestrators That Invoke SKILL Framework Files Constitutionally.md",
+    "matched_inventory_title": "Polly Personas Are Skill Orchestrators That Invoke SKILL Framework Files Constitutionally",
+    "status": "PARTIAL",
+    "match_score": 0.9156626506024096
+  },
+  {
+    "agent_file": "architecture/polly-router-boundary-redesign-design.md",
+    "agent_title": "Polly-Route Boundary Redesign Defines Contract Translation Invariants for Local Model Routing",
+    "matched_inventory_path": "01-Sigils/polly-route-boundary-redesign-design.md",
+    "matched_inventory_title": "Polly Router \u2014 Agent-Aware Contract Translation",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-boundary-redesign-lessons.md",
+    "agent_title": "Polly-Route Boundary Redesign Lessons Capture Nine Iterations of Architectural Discovery",
+    "matched_inventory_path": "01-Sigils/polly-route-boundary-redesign-lessons.md",
+    "matched_inventory_title": "Polly-Route Boundary Redesign \u2014 Design",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-boundary-redesign-proposal.md",
+    "agent_title": "Polly-Route Boundary Redesign Proposal Defines Router as Contract-Translating Routing Layer for All Agents",
+    "matched_inventory_path": "01-Sigils/polly-route-boundary-redesign-proposal.md",
+    "matched_inventory_title": "Polly-Route Boundary Redesign \u2014 Proposal",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-boundary-redesign-tasks.md",
+    "agent_title": "Polly-Route Boundary Redesign Task Phases Encode Architectural Decisions and Validation Milestones",
+    "matched_inventory_path": "01-Sigils/polly-route-boundary-redesign-tasks.md",
+    "matched_inventory_title": "Polly-Route Boundary Redesign \u2014 Tasks",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-build-log.md",
+    "agent_title": "Polly Router Build Log and Post-Mortem",
+    "matched_inventory_path": "01-Sigils/polly-router-build-log-2026-05-07.md",
+    "matched_inventory_title": "Polly-Router \u2014 Build Log & Decisions (2026-05-07)",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-coach-failure-fix.md",
+    "agent_title": "Router Coach Failure Fix \u2014 Triage Diagnosis for Local Model Routing of High-Tool Agents",
+    "matched_inventory_path": "01-Sigils/polly-route-coach-failure-fix.md",
+    "matched_inventory_title": "Polly-Route Coach Failure Fix \u2014 Triage",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-contract-translation.md",
+    "agent_title": "Polly Router Translates Agent Tool Contracts for Local Model Compatibility",
+    "matched_inventory_path": "01-Sigils/Polly Router \u2014 Agent-Aware Contract Translation.md",
+    "matched_inventory_title": "Polly Router \u2014 Agent-Aware Contract Translation",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-intelligent-routing-spec.md",
+    "agent_title": "Polly Router Intelligent Routing Proxy Specification",
+    "matched_inventory_path": "01-Sigils/polly-route-intelligent-routing-proxy-spec.md",
+    "matched_inventory_title": "Polly-Route \u2014 Intelligent Routing Proxy Spec",
+    "status": "PARTIAL",
+    "match_score": 0.8936170212765957
+  },
+  {
+    "agent_file": "architecture/polly-router-protocol-bridge.md",
+    "agent_title": "Polly Router Cannot Serve Two Masters Without a Protocol Bridge Between Anthropic and OpenAI Formats",
+    "matched_inventory_path": "05-Grids/The Polly Router Cannot Serve Two Masters Without a Protocol Bridge.md",
+    "matched_inventory_title": "The Polly Router Cannot Serve Two Masters Without a Protocol Bridge",
+    "status": "PARTIAL",
+    "match_score": 0.7544910179640718
+  },
+  {
+    "agent_file": "architecture/polly-router-score-gap-routing.md",
+    "agent_title": "Polly Router Routes by Vault Score Gap to Distinguish Answers from Hints",
+    "matched_inventory_path": "01-Sigils/Polly-Route Score-Gap Routing Option B.md",
+    "matched_inventory_title": "Polly-Route Score-Gap Routing \u2014 Option B Implementation",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-strategic-intentions.md",
+    "agent_title": "Polly Router Strategic Intentions Guide Evolution from RAG-Only to Task-Aware Routing",
+    "matched_inventory_path": "01-Sigils/Polly Router Strategic Intentions.md",
+    "matched_inventory_title": "Polly Router \u2014 Strategic Intentions Log",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "architecture/polly-router-test-queries.md",
+    "agent_title": "Polly Router Agent Test Queries",
+    "matched_inventory_path": "01-Sigils/polly-router-agent-test-queries.md",
+    "matched_inventory_title": "Polly-Router Agent Test Queries",
+    "status": "PARTIAL",
+    "match_score": 1.0
+  },
+  {
+    "agent_file": "architecture/polly-vision-five-workstreams.md",
+    "agent_title": "Five Parallel Workstreams Move Polly Vision From Aspirational to Operational",
+    "matched_inventory_path": "05-Grids/Polly Vision Requires Five Parallel Workstreams to Move From Aspirational to Operational.md",
+    "matched_inventory_title": "Polly Vision Requires Five Parallel Workstreams to Move From Aspirational to Operational",
+    "status": "PARTIAL",
+    "match_score": 0.7682926829268293
+  },
+  {
+    "agent_file": "architecture/subagent-port-collision-postmortem.md",
+    "agent_title": "Sub-Agent Tool-Surface and Port Collision Post-Mortem",
+    "matched_inventory_path": "01-Sigils/SubAgent_PortCollision_PostMortem.md",
+    "matched_inventory_title": "Sub-Agent Tool-Surface & Port Collision Post-Mortem",
+    "status": "UNIQUE",
+    "match_score": 0.9607843137254902
+  },
+  {
+    "agent_file": "architecture/subagent-task-injection-finding.md",
+    "agent_title": "Subagent Task Injection Root Cause Finding",
+    "matched_inventory_path": "01-Sigils/subagent-task-injection-finding.md",
+    "matched_inventory_title": "Subagent Task Injection \u2014 Root Cause Finding",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "hardware/aleph-bees-1.0.md",
+    "agent_title": "Aleph BEES Provides a Graph-Based DSP Environment for the Monome Aleph Hardware",
+    "matched_inventory_path": "02-Signals/Aleph BEES 1.0.md",
+    "matched_inventory_title": "BEES Mixer App for Aleph Grid 128",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "hardware/aleph-codebase-guide.md",
+    "agent_title": "The Monome Aleph Codebase Splits Control and DSP Across Two Processors Communicating Over SPI",
+    "matched_inventory_path": "01-Sigils/Understanding the Monome Aleph Codebase--A Granular Guide.md",
+    "matched_inventory_title": "Understanding the Monome Aleph Codebase--A Granular Guide",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "hardware/bees-mixer-app-aleph-grid-128.md",
+    "agent_title": "BEES Mixer App Turns the Aleph into a Grid-Controlled 4-Channel Performance Mixer",
+    "matched_inventory_path": "02-Signals/BEES Mixer App for Aleph Grid 128.md",
+    "matched_inventory_title": "BEES Mixer App for Aleph Grid 128",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "hardware/ciat-lonbarde-component-reference.md",
+    "agent_title": "Ciat-Lonbarde Circuits Rely on CD4000 CMOS Logic as Their Component Backbone",
+    "matched_inventory_path": "02-Signals/Ciat-Lonbarde Essential IC and Component Reference for Eurorack Builds.md",
+    "matched_inventory_title": "Ciat-Lonbarde Essential IC and Component Reference for Eurorack Builds",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "hardware/double-knot-ciat-lonbarde.md",
+    "agent_title": "Double Knot Emulates the Lorre Mill Dual Shift-Register Instrument on Norns with Grid 128",
+    "matched_inventory_path": "02-Signals/Double Knot.md",
+    "matched_inventory_title": "How to Set Up Ollama Local LLM on UGREEN NAS with 7.5GB RAM",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "hardware/norns-script-catalogue.md",
+    "agent_title": "Monome Norns Script Catalogue",
+    "matched_inventory_path": "02-Signals/Monome Norns Script Catalogue.md",
+    "matched_inventory_title": "Monome Norns Script Catalogue",
+    "status": "PARTIAL",
+    "match_score": 1.0
+  },
+  {
+    "agent_file": "principles/audio-visual-creative-coding.md",
+    "agent_title": "Creative Coding Foundations Build from Terminal Fluency to Audio-Visual Synthesis",
+    "matched_inventory_path": "01-Sigils/Audio Visual Creative Coding.md",
+    "matched_inventory_title": "Audio Visual Creative Coding",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "principles/deterministic-vs-probabilistic-layers.md",
+    "agent_title": "Deterministic Infrastructure and Probabilistic LLM Reasoning Must Remain Separate Layers",
+    "matched_inventory_path": "05-Grids/Deterministic Infrastructure and Probabilistic LLM Reasoning Are Separate Layers.md",
+    "matched_inventory_title": "Deterministic Infrastructure and Probabilistic LLM Reasoning Are Separate Layers That Must Not Be Conflated",
+    "status": "PARTIAL",
+    "match_score": 0.8102564102564103
+  },
+  {
+    "agent_file": "principles/development-knowledge.md",
+    "agent_title": "Development Knowledge Maps Skills and Reusable Patterns to Concrete Domains",
+    "matched_inventory_path": "01-Sigils/Development Knowledge.md",
+    "matched_inventory_title": "Development Knowledge",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "principles/git-terminal-mastery.md",
+    "agent_title": "Git and Terminal Fluency Is the Foundation Everything Else Runs On",
+    "matched_inventory_path": "01-Sigils/Git & Terminal Mastery.md",
+    "matched_inventory_title": "Git & Terminal Mastery",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "principles/programming-wisdom.md",
+    "agent_title": "Programming Wisdom: Build Systems, Not Goals, and Let Names Do the Work",
+    "matched_inventory_path": "01-Sigils/Programming Wisdom.md",
+    "matched_inventory_title": "Programming Wisdom",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "principles/spec-as-code.md",
+    "agent_title": "Treat Specs as Code: The Primary Artifact That Code Derives From",
+    "matched_inventory_path": "05-Grids/Spec As Code.md",
+    "matched_inventory_title": "Spec As Code",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "principles/spec-driven-llm-development.md",
+    "agent_title": "Spec-Driven LLM Development Makes the Specification the Primary Artifact",
+    "matched_inventory_path": "01-Sigils/Spec-Driven LLM Development Makes the Specification the Primary Artifact Code Derives From.md",
+    "matched_inventory_title": "Spec-Driven LLM Development Makes the Specification the Primary Artifact Code Derives From",
+    "status": "ALREADY_CONVERTED",
+    "match_score": 0.8888888888888888
+  },
+  {
+    "agent_file": "principles/syntaxis-lexicon-frontier-patterns.md",
+    "agent_title": "The Syntaxis Lexicon Extracts Frontier Model Patterns for Local Model Reuse",
+    "matched_inventory_path": "01-Sigils/Syntaxis Lexicon Extracts Frontier Model Patterns for Local Model Reuse.md",
+    "matched_inventory_title": "Syntaxis Lexicon Extracts Frontier Model Patterns for Local Model Reuse",
+    "status": "PARTIAL",
+    "match_score": 0.9726027397260274
+  },
+  {
+    "agent_file": "reference/home-network-infrastructure-map.md",
+    "agent_title": "Home Network Infrastructure Runs on UGREEN NAS, Mac mini, and Tailscale",
+    "matched_inventory_path": "05-Grids/Home Network Infrastructure Map.md",
+    "matched_inventory_title": "Home Network Infrastructure Map",
+    "status": "ALREADY_CONVERTED",
+    "match_score": 999
+  },
+  {
+    "agent_file": "reference/infrastructure-hub.md",
+    "agent_title": "Infrastructure Hub: Canonical Source of Truth for All Personal Infrastructure",
+    "matched_inventory_path": "05-Grids/Infrastructure Hub.md",
+    "matched_inventory_title": "Infrastructure Hub",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "reference/obsidian-vault-setup-guide.md",
+    "agent_title": "Obsidian Vault Setup Guide: Configuration, Plugins, and Daily Practice",
+    "matched_inventory_path": "00-System/SETUP-GUIDE For Obsidian Vault.md",
+    "matched_inventory_title": "How to Set Up Ollama Local LLM on UGREEN NAS with 7.5GB RAM",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "reference/polly-infrastructure-aware-assistant.md",
+    "agent_title": "Polly Is an Infrastructure-Aware Assistant That Maintains Organization So Brett Can Focus on Creative Pursuits",
+    "matched_inventory_path": "05-Grids/Polly Is an Infrastructure-Aware Assistant That Maintains Organization So Brett Can Focus on Creative Pursuits.md",
+    "matched_inventory_title": "Polly Is an Infrastructure-Aware Assistant That Maintains Organization So Brett Can Focus on Creative Pursuits",
+    "status": "PARTIAL",
+    "match_score": 1.0
+  },
+  {
+    "agent_file": "reference/retire-qmd-decision.md",
+    "agent_title": "Decision: Retire QMD in Favor of the Polly Knowledge Skill (2026-07-04)",
+    "matched_inventory_path": "00-System/decisions/2026-07-04_retire-qmd.md",
+    "matched_inventory_title": "Pocket.ai Device Is a Voice Capture Tool for Commute-Based Knowledge Processing",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "reference/state-of-play-2025.md",
+    "agent_title": "State of Play: December 2025 Project Snapshot",
+    "matched_inventory_path": "00-System/state-of-play.md",
+    "matched_inventory_title": "state-of-play",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/alfred-workflows.md",
+    "agent_title": "Alfred Workflows Drive Keyboard-Launched Project Switching Vault Access and Quick Capture on macOS",
+    "matched_inventory_path": "05-Grids/Alfred Workflows.md",
+    "matched_inventory_title": "Alfred Workflows",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/bluebubbles-mac-mini-setup.md",
+    "agent_title": "BlueBubbles on Mac Mini Provides iMessage Bridge for OpenClaw Cron Job Delivery",
+    "matched_inventory_path": "01-Sigils/BlueBubbles Mac Mini Setup Guide.md",
+    "matched_inventory_title": "BlueBubbles Mac Mini Setup Guide",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/debrid-migration.md",
+    "agent_title": "Debrid Service Migration Between RealDebrid, AllDebrid, and TorBox in Riven + Plex",
+    "matched_inventory_path": "05-Grids/Debrid_Migration_Runbook.md",
+    "matched_inventory_title": "Debrid Migration Runbook",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/download-norns-studies.md",
+    "agent_title": "Download Monome Norns Studies as Clean Markdown from GitHub Raw URLs",
+    "matched_inventory_path": "05-Grids/How to Download Monome Norns Studies as Markdown from GitHub.md",
+    "matched_inventory_title": "How to Download Monome Norns Studies as Markdown from GitHub",
+    "status": "UNIQUE",
+    "match_score": 0.828125
+  },
+  {
+    "agent_file": "runbooks/hazel-automation.md",
+    "agent_title": "Hazel Rules Route Files Automatically by Metadata Patterns",
+    "matched_inventory_path": "05-Grids/Hazel Automation.md",
+    "matched_inventory_title": "Hazel Automation",
+    "status": "ALREADY_CONVERTED",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/immich-docker-port-fix.md",
+    "agent_title": "Immich Docker Port Mapping Requires Host Network Binding on UGREEN NAS",
+    "matched_inventory_path": "05-Grids/How to Fix Immich Docker Port Mapping on UGREEN NAS.md",
+    "matched_inventory_title": "How to Fix Immich Docker Port Mapping on UGREEN NAS",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/infrastructure-recovery.md",
+    "agent_title": "Infrastructure Recovery Restores Sub-Agent Tool Pipeline and Network Resolution After Total Failure",
+    "matched_inventory_path": "05-Grids/Infrastructure Recovery v2.md",
+    "matched_inventory_title": "Polly Is an Infrastructure-Aware Assistant That Maintains Organization So Brett Can Focus on Creative Pursuits",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/iphone-shortcuts-voice-capture.md",
+    "agent_title": "Build iPhone Shortcuts for Voice-to-Domain Capture and Daily Briefing into Obsidian",
+    "matched_inventory_path": "05-Grids/How to Build iPhone Shortcuts for Voice-to-Domain Capture and Daily Briefing.md",
+    "matched_inventory_title": "How to Build iPhone Shortcuts for Voice-to-Domain Capture and Daily Briefing",
+    "status": "PARTIAL",
+    "match_score": 0.8679245283018868
+  },
+  {
+    "agent_file": "runbooks/nas-media-server-terrain.md",
+    "agent_title": "NAS Media Server Infrastructure Maps Containers Mounts Ports and Data Flows for Fast Troubleshooting",
+    "matched_inventory_path": "05-Grids/NAS_Media_Server_Terrain_Map.md",
+    "matched_inventory_title": "Polly Is an Infrastructure-Aware Assistant That Maintains Organization So Brett Can Focus on Creative Pursuits",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/obsidian-webdav-separation.md",
+    "agent_title": "Separate Obsidian Vault from WebDAV Supernote Folder to Avoid Sync Conflicts and Performance Degradation",
+    "matched_inventory_path": "05-Grids/Separate Obsidian Vault from WebDAV Supernote Folder \u2014 They Serve Different Purposes.md",
+    "matched_inventory_title": "Separate Obsidian Vault from WebDAV Supernote Folder \u2014 They Serve Different Purposes",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/ollama-on-ugreen-nas.md",
+    "agent_title": "Ollama Local LLM Runs on UGREEN NAS with 7.5GB RAM Using Quantized 7B Models",
+    "matched_inventory_path": "05-Grids/How to Set Up Ollama Local LLM on UGREEN NAS with 7.5GB RAM.md",
+    "matched_inventory_title": "How to Set Up Ollama Local LLM on UGREEN NAS with 7.5GB RAM",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/plex-dmb-on-mac-mini.md",
+    "agent_title": "Plex Media Server and Debrid Media Bridge Run on Mac Mini Not NAS for CPU Compatibility and Path Alignment",
+    "matched_inventory_path": "05-Grids/Run Plex Server and Debrid Media Bridge on Mac Mini Not UGREEN NAS.md",
+    "matched_inventory_title": "Run Plex Server and Debrid Media Bridge on Mac Mini Not UGREEN NAS",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/supernote-template-fix.md",
+    "agent_title": "Supernote Templates Require Exact Resolution and Grayscale PNG to Appear in MyStyle",
+    "matched_inventory_path": "05-Grids/How to Fix a Supernote Template That Won't Appear in MyStyle.md",
+    "matched_inventory_title": "How to Fix a Supernote Template That Won't Appear in MyStyle",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/syncthing-obsidian-ios-sync.md",
+    "agent_title": "Obsidian Vault Syncs to iOS via Syncthing and Mobius Sync Without WebDAV",
+    "matched_inventory_path": "05-Grids/How to Sync Obsidian Vault to iOS via Syncthing.md",
+    "matched_inventory_title": "How to Sync Obsidian Vault to iOS via Syncthing",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "runbooks/ugreen-nas-home-server.md",
+    "agent_title": "UGREEN NASync Home Server Handles Media Storage, Docker Services, and Self-Hosted Infrastructure",
+    "matched_inventory_path": "05-Grids/UGREEN NAS Home Server.md",
+    "matched_inventory_title": "UGREEN NASync Home Server",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "workflows/commute-voice-capture-workflow.md",
+    "agent_title": "Commute-Based Voice Capture Workflow Bridges Pocket, Supernote, and Obsidian",
+    "matched_inventory_path": "05-Grids/Commute-Based Voice Capture Workflow Bridges Pocket Supernote and Obsidian.md",
+    "matched_inventory_title": "Commute-Based Voice Capture Workflow Bridges Pocket Supernote and Obsidian",
+    "status": "UNIQUE",
+    "match_score": 1.0
+  },
+  {
+    "agent_file": "workflows/custom-cursor-alternative.md",
+    "agent_title": "Building a Custom Cursor Alternative",
+    "matched_inventory_path": "05-Grids/Building a Custom Cursor Alternative.md",
+    "matched_inventory_title": "Building a Custom Cursor Alternative",
+    "status": "UNIQUE",
+    "match_score": 1.0
+  },
+  {
+    "agent_file": "workflows/custom-llm-builds.md",
+    "agent_title": "Specialized LLMs on Home Infrastructure Provide Domain-Specific Reasoning Environments",
+    "matched_inventory_path": "05-Grids/CUSTOM LLMs.md",
+    "matched_inventory_title": "Polly Is an Infrastructure-Aware Assistant That Maintains Organization So Brett Can Focus on Creative Pursuits",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "workflows/forking-continue-rag-integration.md",
+    "agent_title": "Forking Continue for Custom RAG Integration",
+    "matched_inventory_path": "05-Grids/Forking Continue\u2014Custom RAG Integration Guide.md",
+    "matched_inventory_title": "Forking Continue\u2014Custom RAG Integration Guide",
+    "status": "UNIQUE",
+    "match_score": 0.8735632183908046
+  },
+  {
+    "agent_file": "workflows/pocket-ai-voice-capture.md",
+    "agent_title": "The Pocket.ai Wearable Device Captures Voice Notes for Vault-Based Knowledge Processing",
+    "matched_inventory_path": "05-Grids/Pocket.ai Device Is a Voice Capture Tool for Commute-Based Knowledge Processing.md",
+    "matched_inventory_title": "Pocket.ai Device Is a Voice Capture Tool for Commute-Based Knowledge Processing",
+    "status": "UNIQUE",
+    "match_score": 0.7317073170731707
+  },
+  {
+    "agent_file": "workflows/pocket-bloom-pipeline.md",
+    "agent_title": "The Pocket Bloom Pipeline Automates Filing of Pocket.ai Voice Exports into Vault Notes",
+    "matched_inventory_path": "00-System/Pocket Bloom Pipeline.md",
+    "matched_inventory_title": "Pocket Bloom Pipeline",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "workflows/pose-publish-system.md",
+    "agent_title": "POSE (Publish Once Syndicate Everywhere) Automates Cross-Platform Content Distribution from Ghost CMS",
+    "matched_inventory_path": "05-Grids/POSE System.md",
+    "matched_inventory_title": "Use Aleph as Performance Mixer Core with Octatrack or Digitakt as Submixer",
+    "status": "UNIQUE",
+    "match_score": 999
+  },
+  {
+    "agent_file": "workflows/sensibility-slash-commands.md",
+    "agent_title": "Sensibility Slash Commands Apply Named Aesthetic Frameworks to Creative Generation",
+    "matched_inventory_path": "05-Grids/Sensibility Slash Commands.md",
+    "matched_inventory_title": "Sensibility Slash Commands",
+    "status": "PARTIAL",
+    "match_score": 999
+  },
+  {
+    "agent_file": "workflows/website-architecture-pose.md",
+    "agent_title": "btrailor.github.io Runs on Hugo with Ghost CMS Feeding the Scrolls Section via Hourly Sync",
+    "matched_inventory_path": "03-Scrolls/btrailor.github.io Website Architecture.md",
+    "matched_inventory_title": "btrailor.github.io Website Architecture",
+    "status": "UNIQUE",
+    "match_score": 999
+  }
+]

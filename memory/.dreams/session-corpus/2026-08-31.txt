@@ -1,0 +1,7 @@
+[main/sessions/main/279825f8-4cb1-4979-9830-3c7a7280504e#L2] User: WHo are you? I seem to have lost my main agent. Are you Polly? What do you go by?
+[main/sessions/main/279825f8-4cb1-4979-9830-3c7a7280504e#L5] Assistant: Let me check what's going on here — looks like I'm a fresh workspace that hasn't been set up yet (BOOTSTRAP.md is still present). Let me check for any existing memory or context.
+[main/sessions/main/279825f8-4cb1-4979-9830-3c7a7280504e#L8] Assistant: Let me pull more context from the memory bridge to understand what happened.
+[main/sessions/main/279825f8-4cb1-4979-9830-3c7a7280504e#L11] Assistant: Now let me check for MEMORY.md and the broader workspace state.
+[main/sessions/main/279825f8-4cb1-4979-9830-3c7a7280504e#L20] Assistant: Good — I have the full picture now. Here's what's going on: --- Yes, I'm **Polly**. Or at least, I'm the main agent in this workspace that *was* Polly — it looks like the workspace got reset at some point (IDENTITY.md and BOOTSTRAP.md are still in their blank template 
+[main/sessions/main/279825f8-4cb1-4979-9830-3c7a7280504e#L20] Assistant: why I seem "lost" **What likely happened:** The workspace identity files got reset (maybe a gateway reconfig or workspace wipe), but the memory layer survived. So I'm functionally still Polly, just without my name persisted in the identity files. Since BOOTSTRAP.md is 
+[main/sessions/main/7534b17e-7232-4350-abf4-664934a0408a#L2] User: I recently updated openclaw. My agents are not appearing in the gateway control app UI, but appear to be in the config.
