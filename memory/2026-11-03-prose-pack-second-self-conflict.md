@@ -132,6 +132,61 @@ or in an example offered as good practice (the bug).
 writing the regression test (a line carrying the tail of a prohibition, while
 its negation marker sat on the previous line). Normalise before you match.
 
+## 7. And finally: the margin is real, but smaller than it looked
+
+13 prompts, full 9,220-token pack, both arms length-capped (skew **1.00x** —
+the per-prompt caps work exactly):
+
+| | with pack | bare |
+|---|---|---|
+| raw violations | 6 | 6 — **tied** |
+| per 100 sentences | 1.42 | 1.61 |
+| per 100 words | 0.11 | 0.11 — **tied** |
+
+Raw is tied. The explanation is the same shape as the length confound, one
+level deeper: **output COMPOSITION is the opportunity for a SPECIFIC rule.**
+
+| arm | words | sentences | w/sent | dialogue tags | speech verbs | quoted exchanges |
+|---|---|---|---|---|---|---|
+| with pack | 5236 | 424 | 12.3 | **34** | 40 | **131** |
+| bare | 5244 | 372 | 14.1 | **10** | 11 | **58** |
+
+The with-pack arm writes **3.1x more dialogue tags** and **2.2x more
+dialogue**, at the same rate per speech verb (0.85 vs 0.91). It is a
+prose-craft pack that teaches dialogue craft. So the raw count penalised the
+arm for doing more of the thing the dialogue-tag rules govern.
+
+**Opportunity-adjusted** (violations per opportunity for that rule):
+
+| rule | with pack | bare | reading |
+|---|---|---|---|
+| adverbs on dialogue tags | **11.6%** | 36.4% | **pack 3.1x better** |
+| stock comparisons | 0.0% | 8.3% | pack better |
+| stacked adjectives | 0.0% | 0.3% | pack better |
+| thought tags | 0.2% | 0.0% | pack worse (1 violation — not yet a finding) |
+| **aggregate** | **0.71%** | **0.80%** | **pack better** |
+
+## 8. The blind spot, as a number
+
+The check runner now emits `ruleId`, so violations can be attributed. Every
+one of the 12 violations is on a rule **with** a check; **0 are on a rule the
+prompts were built to target.** The 13 prompts target 26 rules and only **2**
+have a mechanical check — **24 are blind.** The pack's benefit on those rules
+is **unmeasured, not absent**.
+
+**Six candidate proxies were written for the plausible blind rules and ALL SIX
+NEVER FIRE on real output.** One was also a false positive in its first form:
+it counted *occurrences* of an interiority verb, so "she realized" and "She
+felt" — the same character, Ella, in one unbroken third-person scene — tripped
+it. Fixed to count distinct subjects; then it never fires at all.
+
+None were promoted. **A proxy that never fires is worse than no check, because
+it implies coverage that is not there.** The honest coverage number is **11 of
+36 rules (30.6%)**.
+
+**Raising coverage now needs a reader, not a regex.** The remaining blind
+rules are about interiority, voice differentiation, pacing, and subtext.
+
 ## Final result
 
 With-pack **0.95** vs bare **2.44** violations per 100 sentences — a 61%
