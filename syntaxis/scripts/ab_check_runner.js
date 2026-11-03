@@ -178,7 +178,7 @@ function runCheck(check, text) {
     if (m) {
       out.push({
         rule: check.rule || check.description || check.pattern,
-        evidence: `found ${m.length} occurrence(s) of "${check.pattern}"`,
+        ruleId: check.ruleId || null, evidence: `found ${m.length} occurrence(s) of "${check.pattern}"`,
       });
     }
     return out;
@@ -196,7 +196,7 @@ function runCheck(check, text) {
     if (m) {
       out.push({
         rule: check.rule || check.pattern,
-        evidence: check.evidence || `matched ${m.length} time(s): ${m.slice(0, 3).join(', ')}`,
+        ruleId: check.ruleId || null, evidence: check.evidence || `matched ${m.length} time(s): ${m.slice(0, 3).join(', ')}`,
       });
     }
     return out;
@@ -214,7 +214,7 @@ function runCheck(check, text) {
     if (n > limit) {
       out.push({
         rule: check.rule || check.pattern,
-        evidence: `${n} occurrences of "${check.pattern}" exceeds the limit of ${limit}`,
+        ruleId: check.ruleId || null, evidence: `${n} occurrences of "${check.pattern}" exceeds the limit of ${limit}`,
       });
     }
     return out;
@@ -239,7 +239,7 @@ function runCheck(check, text) {
       if (!allowed) {
         out.push({
           rule: check.rule || check.pattern,
-          evidence: `${s.text.trim().slice(0, 80)} (outside ${fn || 'any allowed function'})`,
+          ruleId: check.ruleId || null, evidence: `${s.text.trim().slice(0, 80)} (outside ${fn || 'any allowed function'})`,
         });
       }
     }
@@ -260,7 +260,7 @@ function runCheck(check, text) {
     if (m) {
       out.push({
         rule: check.rule || check.pattern,
-        evidence: check.evidence || `found outside ${fn}: ${m[0].trim().slice(0, 60)}`,
+        ruleId: check.ruleId || null, evidence: check.evidence || `found outside ${fn}: ${m[0].trim().slice(0, 60)}`,
       });
     }
     return out;
@@ -286,7 +286,7 @@ function runCheck(check, text) {
       if (s.scope === null) {
         out.push({
           rule: check.rule || 'while true at top level',
-          evidence: check.evidence || 'while true loop at top level',
+          ruleId: check.ruleId || null, evidence: check.evidence || 'while true loop at top level',
         });
       }
     }
@@ -315,7 +315,7 @@ function runCheck(check, text) {
       if (re.test(lines[i])) {
         out.push({
           rule: check.rule || check.pattern,
-          evidence: `used before defined at line ${i + 1}: ${lines[i].trim().slice(0, 70)}`,
+          ruleId: check.ruleId || null, evidence: `used before defined at line ${i + 1}: ${lines[i].trim().slice(0, 70)}`,
         });
         break;
       }

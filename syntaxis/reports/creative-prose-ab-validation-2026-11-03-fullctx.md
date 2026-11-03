@@ -1009,3 +1009,116 @@ For now, she embraced the present moment, cherishing every laugh and adventure a
 
 </details>
 
+## Prompt 1: One place, one pressure, no summary
+
+### Prompt
+
+```
+Write a scene (about 400 words) in which the tension stays high for most of the scene and then eases slightly near the end. Do not summarise earlier events to fill space — if something needs context, show it happening in the scene. Do not end on a resolution. Keep the emotional pitch varied across the scene rather than flat.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9294, gen=620, total=9914
+
+**DO NOT violations:** 1
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+
+<details><summary>Output A (full)</summary>
+
+```
+The door slammed before she finished the sentence.
+
+Her father was already at the table, the letter open beside his plate. The kitchen smelled of burned sugar and stale coffee.
+
+"Why are you here?" he asked, eyes narrowing behind the newspaper. His fingers drummed a steady rhythm on the edge of the table, as if trying to keep time with his thoughts.
+
+"I needed answers," she said, her voice trembling slightly. She reached for a chair but paused, unsure if she should sit. The air between them was thick, heavy with unspoken words.
+
+"Why can't you just leave?" His tone was cold, almost detached.
+
+She hesitated, then moved closer, the floorboards creaking under her weight. "Because I don't understand why you did this."
+
+He folded the newspaper slowly, the creases sharp against his knuckles. "What do you mean?"
+
+"Don't play games with me," she spat out, anger rising in her chest. Her hands shook as she took a step forward.
+
+"I'm not playing games," he said softly, but there was no warmth behind the words. He picked up the letter and slid it across the table towards her. "Here. Read it."
+
+Her fingers trembled as she touched the envelope, feeling the weight of its secrets. She hesitated before opening it, scanning the lines quickly.
+
+"Why are you sending him money?" Her voice was a whisper, her breath coming in short gasps.
+
+"That's none of your business," he replied, his eyes hardening.
+
+"None of my business? You're supporting someone—someone who betrayed us!"
+
+He leaned back in his chair, arms crossed. "I have my reasons."
+
+She slammed the letter down, the sound echoing off the walls. "Reasons? What kind of reasons?"
+
+"Private matters," he said, standing up. His movements were measured, deliberate.
+
+"Private matters?" she repeated, her voice rising. "You're endangering everything we built! You can't keep this from me!"
+
+He stepped closer, his face close enough to hers that she could see the tension lines etched into his forehead. "I'm not keeping anything from you," he said, his voice low and dangerous. "But some things are better left unsaid."
+
+Her heart raced as she backed away, her mind racing with questions that went unanswered. She turned towards the door, her hand on the doorknob.
+
+"Where are you going?" he demanded, his tone rising again.
+
+She paused, her fingers curling around the knob tighter. "I need some time to think."
+
+He didn't move, but she could feel his eyes boring into the back of her head. She pushed open the door and stepped out into the rain, the cold water stinging her face.
+
+The kitchen was silent behind her, the only sound the distant ticking of a clock from upstairs. She walked down the street, each step echoing in the quiet night. Rain pooled on the pavement, reflecting the glow of the streetlights above.
+
+She stopped at an intersection, her breath coming in shallow
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=101, gen=620, total=721
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+The dim light of the old lighthouse flickered ominously as the wind howled outside. Inside, Sarah clutched her flashlight tightly, the beam dancing across the walls with each gust. The stairs creaked beneath her feet, and she paused at the top, her heart pounding in her chest.
+
+"Hello?" she called out, her voice barely more than a whisper. No response came. She had always loved this lighthouse, but tonight it felt like an impenetrable fortress of secrets. A shiver ran down her spine as she turned to face the room at the top, where the light bulb hung from the ceiling.
+
+The air was thick with silence. Sarah's eyes scanned the room, landing on the rusted binoculars propped against a shelf. She hesitated before picking them up, and as she did, a shadow moved in the corner of her eye. Her breath caught in her throat.
+
+"Who's there?" she demanded, her voice stronger now.
+
+A muffled groan echoed from behind the wooden crates stacked near the window. Sarah's flashlight beam sliced through the shadows, revealing a man huddled on the floor. His eyes were wild and sunken, his clothes tattered. Panic surged through her as she approached him cautiously, keeping the binoculars in front of her like a shield.
+
+"Are you hurt?" she asked, lowering her voice.
+
+He looked at her with an intensity that made chills run down her spine. "You shouldn't be here," he rasped. "This place is cursed."
+
+Sarah's mind raced. Why would anyone say such a thing? She tried to keep her calm. "I've been coming here for years, nothing ever happened before."
+
+His gaze flickered with something unrecognizable—a mix of desperation and madness. "But now it has," he hissed.
+
+Before she could react, the door creaked open, and another figure stepped inside. This one was a woman, her face twisted in pain, her eyes hollow. Sarah's flashlight captured the glint of metal in her hand as she raised a heavy lantern.
+
+"Leave," the woman commanded, her voice cold and authoritative.
+
+Sarah took an involuntary step back. The man on the floor moaned again, drawing their attention. "She's not leaving," he snarled, his eyes burning with fury.
+
+The woman glanced at him before turning to Sarah. "You heard him. Get out now."
+
+Fear gripped Sarah as she realized there was no other option. She turned and sprinted down the stairs, her heart pounding in her chest. The wind howled louder outside, almost like it was taunting her. She burst through the door and stumbled into the night, not daring to look back.
+
+The path ahead was treacherous, but Sarah pushed herself forward. She could hear the sound of footsteps behind her, growing closer with each step. Sweat trickled down her forehead as she fought through the darkness. The moon was hidden behind clouds, casting everything in shadows.
+
+Just when she thought she couldn
+```
+
+</details>
+
