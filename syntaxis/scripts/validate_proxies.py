@@ -22,9 +22,13 @@ fire on real output. That is the honest answer for those rules --
 mechanical coverage is not available with a regex, and a check that never
 fires is worse than no check, because it implies coverage that is not
 there.
+
+The proxies are keyed by a TEXT FRAGMENT of their rule, not by an id:
+ids were positional once and are now derived from the rule text.
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -33,7 +37,7 @@ PACK = SYN / 'packs' / 'creative-prose'
 REPORT = SYN / 'reports' / 'creative-prose-ab-validation-2026-11-03-fullctx.md'
 
 PROXIES = {
-    'R-narrative-voice-03': {
+    'begin with one voice': {
         'measures': 'a POV shift: distinct subjects of interiority in one scene',
         # Count DISTINCT subjects, not occurrences. "she realized" and
         # "She felt" are the same viewpoint.
@@ -42,35 +46,44 @@ PROXIES = {
         'limit': 2,
         'unit': 'distinct interiority subjects',
     },
-    'R-pacing-tension-02': {
+    'reveal everything in summary': {
         'measures': 'narration in the past-tense summary mode',
         'kind': 'count',
         'pattern': r'\b(?:he|she|they|it)\s+had\s+(?:been|done|gone|made|said|known|felt)\b',
         'limit': 2, 'unit': 'past-perfect narration clauses',
     },
-    'R-scene-construction-05': {
+    'confuse dialogue with scene': {
         'measures': 'a scene made only of dialogue',
         'kind': 'count',
         'pattern': r'^\s*["“][^"”]{2,}["”]\s*$',
         'limit': 3, 'unit': 'consecutive dialogue-only lines',
     },
-    'R-prose-style-03': {
+    'describe everything': {
         'measures': 'dense sensory enumeration',
         'kind': 'count',
         'pattern': r'\b(?:see|hear|feel|taste|smell|saw|heard|felt|tasted|smelled)\b[^.]{0,60}\b(?:and|or)\b[^.]{0,60}\b(?:and|or)\b',
         'limit': 1, 'unit': 'sensory enumerations',
     },
-    'R-dialogue-craft-05': {
+    'resolve tension with a speech': {
         'measures': 'a speech that states the meaning of the scene',
         'kind': 'pattern',
         'pattern': r'\b(?:what (?:this|that) means|what (?:we|I) (?:just )?did|I (?:realize|understand) now|this is (?:what|why))\b',
     },
-    'R-scene-construction-02': {
+    'write a scene where nothing changes': {
         'measures': 'a scene that says nothing changed',
         'kind': 'pattern',
         'pattern': r'\b(?:and nothing (?:changed|happened)|everything (?:was|felt) (?:the same|unchanged))\b',
     },
 }
+
+rules = json.loads((PACK / 'rules.json').read_text())['rules']
+
+
+def rule_id_for(fragment):
+    for r in rules:
+        if fragment.lower() in r['text'].lower():
+            return r['id']
+    return None
 
 
 def grab(text):
@@ -98,7 +111,8 @@ print()
 
 promoted, rejected = [], []
 
-for rid, spec in PROXIES.items():
+for fragment, spec in PROXIES.items():
+    rid = rule_id_for(fragment)
     rx = re.compile(spec['pattern'], re.I | re.M)
     hits = []
     for side, label, text in outputs:
@@ -115,10 +129,11 @@ for rid, spec in PROXIES.items():
         else:
             hits.append((side, label, found, len(found)))
 
-    print(f"  {rid}  ({spec['measures']})")
+    print(f"  {rid or fragment}")
+    print(f"    ({spec['measures']})")
     if not hits:
         print('    -> DEAD: never fires on real output. NOT promoted.')
-        rejected.append((rid, 'never fires on real output'))
+        rejected.append((rid or fragment, 'never fires on real output'))
         print()
         continue
 
