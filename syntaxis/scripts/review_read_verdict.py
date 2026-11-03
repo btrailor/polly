@@ -18,7 +18,7 @@ from pathlib import Path
 
 def parse_report(path: Path):
     text = path.read_text()
-    out = {'report': str(path)}
+    out = {'report': str(path), 'perPrompt': []}
 
     def grab_row(label):
         # "| **Violations per 100 sentences** | **0.95** | **2.44** |"
@@ -68,7 +68,9 @@ def parse_report(path: Path):
     m = re.search(r'\*\*INCOMPLETE RUN[^\n]*', text)
     out['incompleteNote'] = m.group(0).strip('*') if m else None
 
-    # The verdict line.
+    # The verdict line. Two formats: the runner's ("**PASS** — ...") and
+    # the re-derived summary's ("**PASS** — violations per 100 sentences:
+    # ...").
     m = re.search(r'\*\*(PASS|FAIL|INCONCLUSIVE)\*\*\s*[—-]+\s*(.+)', text)
     if m:
         out['verdict'] = m.group(1)
@@ -83,7 +85,6 @@ def parse_report(path: Path):
     # The per-prompt numbers. Scope the search to the per-prompt table so
     # the summary table's rows ("| Total DO NOT violations | 1 | 2 |") are
     # not counted as prompts.
-    out['perPrompt'] = []
     m = re.search(r'###\s*Per-prompt comparison(.*?)(?=\n###|\n##|\Z)', text, re.S)
     if m:
         table = m.group(1)
@@ -97,6 +98,31 @@ def parse_report(path: Path):
     out['measuredPrompts'] = len(out['perPrompt'])
     if out['sampleSize'] is None:
         out['sampleSize'] = out['measuredPrompts']
+
+    # A re-derived summary has no "## Summary" heading and no
+    # "### Per-prompt comparison" table in the runner's shape. Detect it
+    # and parse its shape -- but ONLY if the runner's table was not
+    # found, or both branches append and the prompt count doubles.
+    if not out.get('perPrompt'):
+        m = re.search(r'\*\*Prompts measured:\*\*\s*(\d+)(?:\s*of\s*(\d+))?', text)
+        if m:
+            out['measuredPrompts'] = int(m.group(1))
+            if m.group(2):
+                out['expectedPrompts'] = int(m.group(2))
+        out['incomplete'] = 'INCOMPLETE RUN' in text
+        m = re.search(r'\|\s*Prompt\s*\|\s*Violations A\s*\|\s*Violations B\s*\|', text)
+        if m:
+            table = text[m.start():]
+            for r in re.findall(r'^\|\s*(?!Prompt\s*\|)(?!-)([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|',
+                                table, re.M):
+                out['perPrompt'].append({
+                    'label': r[0].strip(),
+                    'withPack': int(r[1]),
+                    'bare': int(r[2]),
+                })
+        out['measuredPrompts'] = len(out['perPrompt']) or out.get('measuredPrompts', 0)
+        if out.get('sampleSize') is None:
+            out['sampleSize'] = out['measuredPrompts']
 
     return out
 
