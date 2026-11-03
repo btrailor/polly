@@ -38,7 +38,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Diagonal Stripes (`C-202644-003`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02 by eye against the 15 live entries at the same canvas. Clear three-part stack; every shape stays legible. Measured overlap 1.11 against a rejected-set average of 1.35.
 - **Score:** 0.897
 - **Parents:** layered-overlay + asymmetric-balance
 - **Technique IDs:** 003, 007, 016
@@ -92,7 +93,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Stacked Composition (`C-202644-011`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Highest overlap in the batch (1.57) but the structure holds: one dominant overlay mass with satellites distributed around it. Overlap is the technique’s point.
 - **Score:** 0.803
 - **Parents:** layered-overlay + radial-expansion
 - **Technique IDs:** 006, 007, 016
@@ -110,7 +112,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Layered Study (`C-202644-013`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Tension-rule field with a convergent stream entering from the upper right and a focal element lower left. Clear directional read and a real focal point.
 - **Score:** 0.851
 - **Parents:** convergent-stream + tension-line
 - **Technique IDs:** 003, 027, 028
@@ -182,7 +185,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Asymmetric Study (`C-202644-021`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Eleven distinct vertical columns at even rhythm, overlap 0.38. Ordered repetition rather than clutter.
 - **Score:** 0.825
 - **Parents:** columnar-division + rhythmic-stripes
 - **Technique IDs:** 002, 023, 027
@@ -245,7 +249,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Layered Lattice (`C-202644-028`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Most legible candidate in the batch: one dominant cell, an inset overlapping its lower left, a bleed-rule element pushed off the right edge. Unambiguous figure/ground.
 - **Score:** 0.883
 - **Parents:** dominant-void + margin-breakout
 - **Technique IDs:** 007, 012, 034, 035
