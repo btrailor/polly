@@ -29,7 +29,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Fragmented Void (`C-202645-002`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Highest-scoring candidate in the system (0.898) and the most legible new entry. Overlap 0.42, clean two-figure composition joined by a tension line.
 - **Score:** 0.898
 - **Parents:** dominant-void + asymmetric-balance
 - **Technique IDs:** 003, 012, 034
@@ -74,7 +75,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Diagonal Composition (`C-202645-008`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Overlap 0.32, three figures plus a tension field. Clean separation between the fan elements and the tension rule.
 - **Score:** 0.841
 - **Parents:** tension-line + divergent-fan
 - **Technique IDs:** 003, 007, 031, 034
@@ -146,7 +148,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Woven Grid (`C-202645-017`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Three vertical columns with radial elements distributed inside and between them. Reads as columns with contents rather than collision.
 - **Score:** 0.817
 - **Parents:** columnar-division + radial-expansion
 - **Technique IDs:** 002, 006, 023, 028
@@ -245,7 +248,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ### Asymmetric Lattice (`C-202645-030`)
 
-- [ ] approve
+- [x] approve
+  - **Review note (2026-11-02):** Reviewed 2026-11-02. Clear tension-rule field with a blue figure mass lower left and a stream descending from the upper left. Balanced; the two do not collide.
 - **Score:** 0.820
 - **Parents:** tension-line + convergent-stream
 - **Technique IDs:** 003, 027, 034
