@@ -383,3 +383,93 @@ and the result is that the pack's benefit on those rules is currently
 4. **A pack edit is not done until it has been re-measured.** The creative-prose
    pack changed its own verdict three times today: after the guidance fix,
    after the check fixes, and after the context fix.
+
+---
+
+## 10. Reconciling the coverage number — and a quiet failure it hid
+
+Reconciling the plan at the end of the session turned up two defects in
+the coverage machinery itself, both of which had been quietly corrupting
+the numbers.
+
+### The sidecar was missing 2 of the 38 rules
+
+The A/B runner extracted **38** DO NOT rules from the injected text; the
+sidecar listed **36**. The two it missed were neither list items nor did
+they open with "DO NOT":
+
+- a plain **paragraph** — *"Do not repeat the same closing image pattern
+  (e.g., silence, watching, waiting) across consecutive scenes. Each scene
+  should end on a different note."*
+- a prohibition in the **second sentence** — *"Vary your opening technique
+  across scenes. Do not default to the same sensory mode (smell, sight,
+  sound) in consecutive scenes."*
+
+**A coverage number over a subset is not a coverage number.** The two
+extractors now agree at 38, and that agreement is a test.
+
+Both of those rules are **cross-scene**: they compare consecutive scenes,
+and the A/B measures one scene per prompt. There is nothing to compare, so
+the check cannot exist for this measurement whatever the regex. Each now
+carries an explicit `notCheckable` reason rather than silently counting as
+a gap.
+
+### The ids were positional, and the shift mis-pointed a check
+
+Rule ids were assigned by **position** — `R-<file>-<NN>` — which makes an
+id a function of extraction order rather than of the rule.
+
+Fixing the extractor shifted every id after the two new rules. And the
+check for *"DO NOT open a scene with exposition"* silently came to point at
+the **cross-scene opening rule** instead.
+
+**The reference was not broken.** The id still existed. It just named a
+different rule, and the measurement quietly meant something else. That is
+the worst kind of failure: no error, no gap in the output, just a wrong
+answer wearing a right-looking shape.
+
+Ids are now derived from the rule's own opening clause, so adding a rule
+does not renumber the others.
+
+### What that exposed downstream
+
+Every reference to an old id had to be fixed — and the same quiet-failure
+mode was live in eight analysis scripts that looked rules up by id. They
+now resolve by a **fragment of the rule's text**, so an id change cannot
+break them again. A test enforces it: no executable line may hardcode a
+positional rule id or compare one as a string literal.
+
+The three **original** prompts also never had `exercises` fields — the
+field postdates them — so the coverage analysis was counting against a
+smaller denominator than the real one. All 13 prompts now declare their
+targets.
+
+### The corrected numbers
+
+| | before | after |
+|---|---|---|
+| rules in the pack | 36 | **38** |
+| rules with a mechanical check | 11 | 11 |
+| **COVERAGE** | 30.6% | **28.9%** |
+| rules exercised by some prompt | 26 | **32** |
+| of those, with a check | 2 | **8** |
+| **blind spot** | 24 | **24** |
+
+The coverage percentage went **down** — from 30.6% to 28.9% — because the
+denominator was wrong before. The blind spot is unchanged at 24 rules, but
+now it is measured against the right denominator and every prompt declares
+what it targets.
+
+And the violations now attribute correctly: **3 of the 12** violations are
+on a rule the prompt was designed to target (previously 0, because the
+prompt references were stale).
+
+### The lesson, stated once more
+
+**A reference that resolves to the wrong thing is worse than a reference
+that fails.** The phantom check (a rule the pack never states) was
+loud. The shifted id was silent. Both corrupt a measurement, and only one
+of them announces itself.
+
+The defences are now the same in both cases: *name the thing you mean,
+and check that what you named is what you got.*
