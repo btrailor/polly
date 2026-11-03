@@ -12,8 +12,8 @@ PACK = SYN / 'packs' / 'creative-prose'
 RUNNER = SYN / 'scripts' / 'ab_check_runner.js'
 
 cfg = json.loads((PACK / 'validation.json').read_text())
-ADVERB_CHECK = next(c for c in cfg['checks'] if c.get('ruleId') == 'R-prose-style-02')
-STOCK_CHECK = next(c for c in cfg['checks'] if c.get('ruleId') == 'R-prose-style-04')
+ADVERB_CHECK = next(c for c in cfg['checks'] if 'adverb' in c.get('rule', '').lower() and c.get('kind') == 'pattern')
+STOCK_CHECK = next(c for c in cfg['checks'] if 'stock comparison' in c.get('rule', '').lower())
 
 def _flags(c):
     f = c.get('flags', 'gi') or 'gi'
