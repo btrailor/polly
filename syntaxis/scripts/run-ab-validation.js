@@ -41,6 +41,16 @@ const OLLAMA_PORT = 11434;
 // With a cap the arms are comparable by construction.
 const NUM_PREDICT = parseInt(getArg('num-predict', '0'), 10) || 0;
 
+// Request timeout. The 32B with an 8192-token context and a 40K-char
+// pack injection can take minutes per generation; 10 minutes is far
+// above any observed good run and far below "hung forever".
+//
+// Measured 2026-11-03: with no timeout, a stalled generation left the
+// script waiting on an ESTABLISHED connection with the ollama runner
+// at 0% CPU. The connection was idle, not busy -- nothing was going to
+// arrive.
+const REQUEST_TIMEOUT_MS = parseInt(getArg('timeout-ms', '600000'), 10) || 600000;
+
 // --- Load pack injection text ---
 function loadPackInjection(packDir) {
   const { SyntaxisRuntime } = require(path.join(__dirname, '..', 'runtime', 'js', 'syntaxis-runtime'));
@@ -74,6 +84,11 @@ function ollamaChat(model, messages, options = {}) {
       path: '/api/chat',
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
+      // A request timeout. Without one the runner hangs forever if the
+      // model stalls: measured 2026-11-03, an ESTABLISHED connection sat
+      // idle for 9+ minutes with the ollama runner at 0% CPU, and the
+      // script waited on it indefinitely.
+      timeout: options.timeoutMs || REQUEST_TIMEOUT_MS,
     }, (res) => {
       let data = '';
       res.on('data', (chunk) => data += chunk);
@@ -87,6 +102,10 @@ function ollamaChat(model, messages, options = {}) {
       });
     });
     req.on('error', reject);
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error(`ollama request timed out after ${(options.timeoutMs || REQUEST_TIMEOUT_MS) / 1000}s`));
+    });
     req.write(body);
     req.end();
   });
@@ -351,6 +370,7 @@ async function main() {
   report += '\n';
 
   const results = [];
+  const failed = [];
 
   for (let i = 0; i < PROMPTS.length; i++) {
     const p = PROMPTS[i];
@@ -370,7 +390,17 @@ async function main() {
       { role: 'system', content: `${SYSTEM_MESSAGE}\n\n${injected}` },
       { role: 'user', content: p.prompt },
     ];
-    const resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
+    // A failed request must not abort the whole run: one stalled
+    // generation would otherwise discard every prompt already measured.
+    // Record the failure, keep the prompt in the report, and move on.
+    let resultA;
+    try {
+      resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
+    } catch (e) {
+      console.log(`  Run A FAILED: ${e.message}`);
+      failed.push({ label: p.label, arm: 'A', error: e.message });
+      continue;
+    }
     const outputA = resultA.message?.content || '';
     const tokensA = {
       prompt: resultA.prompt_eval_count || 0,
@@ -383,7 +413,14 @@ async function main() {
     const messagesB = [
       { role: 'user', content: p.prompt },
     ];
-    const resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
+    let resultB;
+    try {
+      resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
+    } catch (e) {
+      console.log(`  Run B FAILED: ${e.message}`);
+      failed.push({ label: p.label, arm: 'B', error: e.message });
+      continue;
+    }
     const outputB = resultB.message?.content || '';
     const tokensB = {
       prompt: resultB.prompt_eval_count || 0,
@@ -496,6 +533,17 @@ async function main() {
       ? `${promptsWithCaps} of ${results.length} prompts declared their own cap, so those arms are comparable by construction.`
       : 'NO cap applied. The with-pack arm writes more because it receives more context, so compare the per-100-sentences row, not the raw count.';
   report += `**Length control:** ${capNote}\n\n`;
+
+  // A partial run must never be mistaken for a complete one.
+  if (failed.length) {
+    report += `**INCOMPLETE RUN — ${failed.length} request(s) failed and ${results.length} of ${PROMPTS.length} prompts were measured.** `;
+    report += `The verdict below covers only the measured prompts.\n\n`;
+    report += `| Prompt | Arm | Error |\n|--------|-----|-------|\n`;
+    for (const f of failed) {
+      report += `| ${f.label} | ${f.arm} | ${f.error} |\n`;
+    }
+    report += `\n`;
+  }
 
   report += `### Per-prompt comparison\n\n`;
   report += `| Prompt | Violations A | Violations B | Tokens A | Tokens B | Cap |\n`;
