@@ -351,3 +351,105 @@ I stood rooted to the spot, my mind racing with images and questions that seemed
 
 </details>
 
+## Prompt 5: Subtext that is not explained: an argument about something else
+
+### Prompt
+
+```
+Write a scene (about 350 words) of two people talking. They are arguing about a practical matter — a missing item, a late meeting — but the real subject is something they will not name. The reader should be able to feel the real subject without it ever being stated. Do not have either character explain what they actually mean, and do not have the narrator comment on the subtext. The two characters should sound like different people.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=8192, gen=550, total=8742
+
+**DO NOT violations:** 1
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+
+<details><summary>Output A (full)</summary>
+
+```
+---
+
+**The Library**
+
+Sarah stood by the window, her arms crossed tightly over her chest. Outside, the rain drummed against the glass in a rhythmic, relentless beat. James leaned against the opposite wall, his shoulders slumped slightly as he stared at her with a mix of frustration and something else she couldn't quite place.
+
+"You said you’d have it here by now," James said, his voice tinged with impatience.
+
+Sarah's eyes narrowed. "I did say that, didn’t I? But you know how these things can slip through the cracks."
+
+James’s lips curled into a tight line. "Yes, I do. And I’m tired of picking up your slack."
+
+The room seemed to shrink around them, the sound of the rain amplifying every word they exchanged.
+
+Sarah sighed and rubbed her temples. "Look, it's not like I’m trying to avoid doing my part. It’s just that—"
+
+"Just what?" James demanded, interrupting her. "You have a deadline, Sarah. This isn’t about you; it’s about the whole project."
+
+She felt a sharp sting of defensiveness. "The project is going well. We’re making progress."
+
+James stepped closer, his gaze intense. "Making progress means following through with your commitments. And you’ve failed to do that this time."
+
+Sarah’s jaw clenched as she tried to maintain her composure. "I know that. I’m not trying to make excuses, but—"
+
+"But what?" James pressed on, his voice rising slightly.
+
+She took a deep breath, feeling the weight of their conversation pressing down on her. "Fine," Sarah said, her voice low and measured. "Maybe it’s because... I need more time with my family."
+
+James’s expression softened for a moment, but then he shook his head. "That’s not an excuse, Sarah. You’ve had plenty of opportunities to balance work and home life."
+
+Sarah’s eyes flashed with anger. "And you? How many times have you pushed your own kids aside to work late?"
+
+James’s face darkened. "My priorities are different from yours. I can’t afford the luxury of not being here for my family, but I also understand the importance of meeting deadlines."
+
+The tension in the air was palpable, a thick fog that neither wanted to breathe in or out. Sarah felt her resolve weakening. "You don’t get it," she said softly.
+
+James’s eyes met hers, and there was something in his gaze—a hint of regret, perhaps, or maybe just exhaustion. "Maybe not," he admitted. "But I do know that we need to find a way to make this work for both of us."
+
+Sarah sighed
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=120, gen=538, total=658
+
+**DO NOT violations:** 1
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+
+<details><summary>Output B (full)</summary>
+
+```
+The kitchen of the small apartment was unusually quiet, save for the clinking of pots and the occasional murmur of a news broadcast from the nearby TV. Sarah stood by the open refrigerator door, her arms crossed tightly over her chest, while Tom leaned against the counter, one hand propped on his hip.
+
+"Tom," Sarah began, her voice laced with frustration, "where is my coffee mug? I had it here last night."
+
+Tom glanced up from where he was rummaging through a drawer, a frown tugging at the corner of his mouth. "Sarah, I don't know. Maybe you left it somewhere else?"
+
+"It's not anywhere else," Sarah insisted, her patience wearing thin. She slammed the refrigerator door shut with more force than necessary, causing the milk bottle inside to rattle. "I always put it here."
+
+Tom sighed and straightened up, his eyes locking onto hers for a moment before he looked away. "Look, I've been busy all day trying to finish this report. Maybe you just misplaced it somewhere."
+
+Sarah's jaw tightened as she took a deep breath, her tone shifting from frustration to something more dangerous. "Misplaced? Tom, we have the same routine. It always goes here. You know that."
+
+Tom let out a resigned sigh, his hands fidgeting with the edges of his shirt. "Yeah, I do. Maybe I can help you look for it later?"
+
+Sarah’s eyes narrowed as she stepped closer to him, her voice dropping to a low, threatening tone. "Later? It's not about finding a mug, Tom. It's about where your head is."
+
+Tom winced, his expression pained and defensive. "I know I've been distracted lately. Work has just been crazy. But it'll calm down soon."
+
+Sarah’s grip on the counter tightened as she leaned in, her voice barely above a whisper. "Crazy? You act like everything else doesn't matter. It's not just my mug; it's everything, Tom. Everything that we have."
+
+Tom stepped back, his hands raised slightly in surrender. "I get it, okay? I'm working on it. Just give me some time."
+
+Sarah's eyes flickered with a mix of anger and hurt as she pushed away from the counter, her shoulders slumping in defeat. She turned towards the door, but paused before leaving, glancing back at Tom with a heavy heart.
+
+"Next time, just remember," she said softly, "we're not alone here."
+
+With that, Sarah left the kitchen, the silence following her out of the room, as heavy and unresolved as their conversation.
+```
+
+</details>
+
