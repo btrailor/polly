@@ -1,0 +1,26 @@
+{
+  "id": "C-202645071749-015",
+  "name": "Shifted Mass",
+  "description": "Blended: Tension Line + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "nested-inset"
+    ],
+    "seed": 4191804743,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "nested-inset"
+  ],
+  "score": 0.7767325419788706,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}

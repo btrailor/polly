@@ -1,0 +1,27 @@
+{
+  "id": "C-202645071749-021",
+  "name": "Tension Division",
+  "description": "Blended: Dominant Void + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "modular-grid"
+    ],
+    "seed": 1818768797,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "modular-grid"
+  ],
+  "score": 0.852094031924471,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}

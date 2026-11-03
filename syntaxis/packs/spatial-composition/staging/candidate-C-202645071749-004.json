@@ -1,0 +1,27 @@
+{
+  "id": "C-202645071749-004",
+  "name": "Nested Inset",
+  "description": "Blended: Columnar Division + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "dominant-void"
+    ],
+    "seed": 764884680,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "035"
+  ],
+  "parents": [
+    "columnar-division",
+    "dominant-void"
+  ],
+  "score": 0.8042416601905048,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.060Z"
+}

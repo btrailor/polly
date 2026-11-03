@@ -1,0 +1,26 @@
+{
+  "id": "C-202645071749-023",
+  "name": "Orbital Breakout",
+  "description": "Blended: Rhythmic Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "convergent-stream"
+    ],
+    "seed": 4012721992,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "convergent-stream"
+  ],
+  "score": 0.787466474189528,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}

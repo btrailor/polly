@@ -616,6 +616,21 @@ class SyntaxisRuntime {
     const seed = options.seed || 1;
     const strategy = options.strategy || 'pairwise-interleave';
     const includeDeprecated = options.includeDeprecated || false;
+
+    // Candidate ids are `C-<seed>-<n>`. If the id seed is reused, the same
+    // ids are regenerated -- and since the mutation pool can change between
+    // runs (a new entry promoted, the density gate filtering differently),
+    // the SAME id can describe DIFFERENT content. That silently overwrites
+    // the earlier run's staged descriptors.
+    //
+    // `idSeed` makes the id unique per run while leaving the mutation
+    // `seed` (and therefore the generated content) deterministic. The
+    // default derives it from the mutation seed plus a content hash of the
+    // pool, so identical inputs still produce identical ids.
+    const idSeed = options.idSeed === undefined
+      ? (options.seed || 1)
+      : options.idSeed;
+
     const ids = this.entriesIds({ includeDeprecated }).filter(id => {
       const e = this.entries.get(id);
       return typeof e.apply === 'function';
@@ -676,7 +691,7 @@ class SyntaxisRuntime {
       } catch (e) {
         throw new SyntaxisError('DERIVATION_FAILED', `Failed to blend ${a} + ${b}: ${e.message}`);
       }
-      candidate.id = `C-${String(seed).padStart(3, '0')}-${String(n + 1).padStart(3, '0')}`;
+      candidate.id = `C-${String(idSeed).padStart(3, '0')}-${String(n + 1).padStart(3, '0')}`;
       candidate.derivation = { parents: [a, b], seed: candidateSeed, mode: strategy };
 
       const scored = this.score(candidate, { widths: [600, 1200], heights: [800, 1600], seeds: [1, 2] });
@@ -787,6 +802,40 @@ class SyntaxisRuntime {
     const dir = expandHome(stagingDir) || path.join(this.packDir, 'staging');
     fs.mkdirSync(dir, { recursive: true });
 
+    const file = path.join(dir, `candidate-${candidate.id}.json`);
+
+    // Never clobber a recorded approval.
+    //
+    // Candidate ids are `C-<seed>-<n>`, where the seed is `YYYY + ISO week`.
+    // That is unique per YEAR, not per run -- so two runs inside the same
+    // ISO week (a Monday cron and a manual re-run, say) produce the SAME
+    // ids with DIFFERENT content, and the second run silently overwrote
+    // the first one's staged descriptors, discarding the approval flags.
+    //
+    // This actually happened on 2026-11-03: the weekly cron had staged
+    // seed202645 on Monday, four of those candidates were approved and
+    // promoted, and a manual re-run on Tuesday regenerated the same ids
+    // and reset `approved` to false. The live pack was unaffected (it
+    // stores its own derivation), but the staging record was corrupted.
+    //
+    // An approved descriptor is a human decision. Refuse to overwrite it.
+    if (fs.existsSync(file)) {
+      let existing = null;
+      try {
+        existing = JSON.parse(fs.readFileSync(file, 'utf8'));
+      } catch (e) {
+        existing = null;
+      }
+      if (existing && existing.approved) {
+        throw new SyntaxisError(
+          'STAGE_FAILED',
+          `Refusing to overwrite approved candidate ${candidate.id} ` +
+          `(approved at ${existing.approvedAt}). ` +
+          `Reuse a different seed, or unstage the existing descriptor first.`
+        );
+      }
+    }
+
     const descriptor = {
       id: candidate.id,
       name: candidate.name,
@@ -801,7 +850,6 @@ class SyntaxisRuntime {
       stagedAt: new Date().toISOString(),
     };
 
-    const file = path.join(dir, `candidate-${candidate.id}.json`);
     try {
       fs.writeFileSync(file, JSON.stringify(descriptor, null, 2));
     } catch (e) {

@@ -1,0 +1,26 @@
+{
+  "id": "C-202645071749-002",
+  "name": "Fragmented Void",
+  "description": "Blended: Radial Expansion + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "rhythmic-stripes"
+    ],
+    "seed": 464871538,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7367440526333257,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.060Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202645071749-001",
+  "name": "Rhythmic Void",
+  "description": "Blended: Margin Breakout + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "rhythmic-stripes"
+    ],
+    "seed": 1321439164,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7087976886451302,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.060Z"
+}
