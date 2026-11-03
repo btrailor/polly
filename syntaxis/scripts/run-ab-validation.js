@@ -51,6 +51,19 @@ const NUM_PREDICT = parseInt(getArg('num-predict', '0'), 10) || 0;
 // arrive.
 const REQUEST_TIMEOUT_MS = parseInt(getArg('timeout-ms', '600000'), 10) || 600000;
 
+// Context window.
+//
+// Measured 2026-11-03: this was hardcoded at 8192, but the
+// creative-prose pack injects 41,425 chars (~10,356 tokens). A request
+// larger than the context is TRUNCATED by ollama -- from the FRONT,
+// which is where the pack sits. So the model was not always seeing the
+// whole pack, and the A/B was measuring a truncated pack without
+// saying so.
+//
+// The model supports 32768 (qwen2.context_length), so the runner was
+// asking for a quarter of what it could have had.
+const NUM_CTX = parseInt(getArg('num-ctx', '32768'), 10) || 32768;
+
 // --- Load pack injection text ---
 function loadPackInjection(packDir) {
   const { SyntaxisRuntime } = require(path.join(__dirname, '..', 'runtime', 'js', 'syntaxis-runtime'));
@@ -68,7 +81,7 @@ function ollamaChat(model, messages, options = {}) {
       stream: false,
       options: {
         temperature: options.temperature || 0.7,
-        num_ctx: options.num_ctx || 8192,
+        num_ctx: options.num_ctx || NUM_CTX,
         seed: options.seed || 42,
         // Length control. The pack adds ~40K chars of context, so the
         // with-pack arm writes ~1.4x more words than the bare arm --
@@ -347,6 +360,30 @@ async function main() {
   const doNots = extractDoNots(injected);
   console.log(`Extracted ${doNots.length} DO NOT rules from pack`);
 
+    // GUARD: the pack must fit in the context, with room for the prompt
+    // and the response. Otherwise ollama truncates from the front --
+    // which is where the pack is -- and the run measures a truncated
+    // pack without saying so. A silent truncation is worse than a
+    // failure, because it produces a number that looks like a
+    // measurement and is not.
+    {
+      const packTokens = Math.ceil(packChars / 4);
+      const longestPrompt = PROMPTS.reduce((m, p) => Math.max(m, (p.prompt || '').length), 0);
+      const promptTokens = Math.ceil(longestPrompt / 4);
+      const maxCap = PROMPTS.reduce((m, p) => Math.max(m, p.numPredict || NUM_PREDICT || 0), 0);
+      const needed = packTokens + promptTokens + maxCap + 64; // 64 = chat overhead
+      console.log(`Context: ${NUM_CTX} tokens (pack ~${packTokens} + prompt ~${promptTokens} + response ~${maxCap})`);
+      if (needed > NUM_CTX) {
+        console.error('');
+        console.error(`  ERROR: the pack does not fit the context.`);
+        console.error(`    need ~${needed} tokens, have ${NUM_CTX}.`);
+        console.error(`    Raise --num-ctx (the model supports up to 32768) or shorten the pack.`);
+        console.error('    Running anyway would TRUNCATE THE PACK FROM THE FRONT and');
+        console.error('    silently measure a partial pack.');
+        process.exit(2);
+      }
+    }
+
   console.log(`Model: ${MODEL}`);
   console.log(`Report: ${REPORT_PATH}`);
   console.log('---');
@@ -359,7 +396,7 @@ async function main() {
 **Date:** 2026-08-10
 **Model:** ${MODEL} (local Ollama, localhost:11434)
 **Pack:** ${PACK_LABEL} ${runtime.manifest.version || ''} (${packChars} chars, ${runtime.list().length} entries)
-**Method:** Direct API calls to /api/chat, identical seed (42), temperature (0.7), num_ctx (8192). Run A injects pack text as system message; Run B has no system message.
+**Method:** Direct API calls to /api/chat, identical seed (42), temperature (0.7), num_ctx (${NUM_CTX}). Run A injects pack text as system message; Run B has no system message.
 
 ## DO NOT rules in pack
 
@@ -395,7 +432,7 @@ async function main() {
     // Record the failure, keep the prompt in the report, and move on.
     let resultA;
     try {
-      resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
+      resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: NUM_CTX, seed: 42, numPredict: cap });
     } catch (e) {
       console.log(`  Run A FAILED: ${e.message}`);
       failed.push({ label: p.label, arm: 'A', error: e.message });
@@ -415,7 +452,7 @@ async function main() {
     ];
     let resultB;
     try {
-      resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
+      resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: NUM_CTX, seed: 42, numPredict: cap });
     } catch (e) {
       console.log(`  Run B FAILED: ${e.message}`);
       failed.push({ label: p.label, arm: 'B', error: e.message });
