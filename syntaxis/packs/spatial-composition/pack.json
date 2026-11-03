@@ -226,6 +226,250 @@
         "margin-breakout"
       ],
       "deprecated": false
+    },
+    {
+      "id": "C-033-002",
+      "name": "Asymmetric Stripes",
+      "description": "Blended: Convergent Stream + Asymmetric Balance.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "convergent-stream",
+          "asymmetric-balance"
+        ],
+        "seed": 2780769899,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "027",
+        "028",
+        "034"
+      ],
+      "parents": [
+        "convergent-stream",
+        "asymmetric-balance"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202644-003",
+      "name": "Diagonal Stripes",
+      "description": "Blended: Layered Overlay + Asymmetric Balance.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "layered-overlay",
+          "asymmetric-balance"
+        ],
+        "seed": 1724202562,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "007",
+        "016"
+      ],
+      "parents": [
+        "layered-overlay",
+        "asymmetric-balance"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202644-011",
+      "name": "Stacked Composition",
+      "description": "Blended: Layered Overlay + Radial Expansion.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "layered-overlay",
+          "radial-expansion"
+        ],
+        "seed": 4262036232,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "006",
+        "007",
+        "016"
+      ],
+      "parents": [
+        "layered-overlay",
+        "radial-expansion"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202644-013",
+      "name": "Layered Study",
+      "description": "Blended: Convergent Stream + Tension Line.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "convergent-stream",
+          "tension-line"
+        ],
+        "seed": 777403267,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "027",
+        "028"
+      ],
+      "parents": [
+        "convergent-stream",
+        "tension-line"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202644-021",
+      "name": "Asymmetric Study",
+      "description": "Blended: Columnar Division + Rhythmic Stripes.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "columnar-division",
+          "rhythmic-stripes"
+        ],
+        "seed": 507713114,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "002",
+        "023",
+        "027"
+      ],
+      "parents": [
+        "columnar-division",
+        "rhythmic-stripes"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202644-028",
+      "name": "Layered Lattice",
+      "description": "Blended: Dominant Void + Margin Breakout.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "dominant-void",
+          "margin-breakout"
+        ],
+        "seed": 1477987306,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "007",
+        "012",
+        "034",
+        "035"
+      ],
+      "parents": [
+        "dominant-void",
+        "margin-breakout"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202645-002",
+      "name": "Fragmented Void",
+      "description": "Blended: Dominant Void + Asymmetric Balance.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "dominant-void",
+          "asymmetric-balance"
+        ],
+        "seed": 1450044984,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "012",
+        "034"
+      ],
+      "parents": [
+        "dominant-void",
+        "asymmetric-balance"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202645-008",
+      "name": "Diagonal Composition",
+      "description": "Blended: Tension Line + Divergent Fan.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "tension-line",
+          "divergent-fan"
+        ],
+        "seed": 1161763783,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "007",
+        "031",
+        "034"
+      ],
+      "parents": [
+        "tension-line",
+        "divergent-fan"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202645-017",
+      "name": "Woven Grid",
+      "description": "Blended: Columnar Division + Radial Expansion.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "columnar-division",
+          "radial-expansion"
+        ],
+        "seed": 902434015,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "002",
+        "006",
+        "023",
+        "028"
+      ],
+      "parents": [
+        "columnar-division",
+        "radial-expansion"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-202645-030",
+      "name": "Asymmetric Lattice",
+      "description": "Blended: Tension Line + Convergent Stream.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "tension-line",
+          "convergent-stream"
+        ],
+        "seed": 2953138381,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "027",
+        "034"
+      ],
+      "parents": [
+        "tension-line",
+        "convergent-stream"
+      ],
+      "deprecated": false
     }
   ]
 }

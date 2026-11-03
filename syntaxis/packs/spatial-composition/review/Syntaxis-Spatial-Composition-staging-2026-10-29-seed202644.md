@@ -277,3 +277,8 @@ node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/
 
 ---
 *End of review. Promote approved candidates with the script above.*
+
+
+## Promotion record
+
+Promoted 5 candidate(s) at 2026-11-03T03:55:45.280Z: `C-202644-003`, `C-202644-011`, `C-202644-013`, `C-202644-021`, `C-202644-028`
