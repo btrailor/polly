@@ -406,7 +406,7 @@ async function main() {
         report += `- ${v.rule} — ${v.evidence}\n`;
       }
     }
-    report += `\n<details><summary>Output A (full)</summary>\n\n\`\`\`lua\n${outputA}\n\`\`\`\n\n</details>\n\n`;
+    report += `\n<details><summary>Output A (full)</summary>\n\n\`\`\`${CODE_FENCE_LABEL}\n${outputA}\n\`\`\`\n\n</details>\n\n`;
     report += `### Run B (bare)\n\n`;
     report += `**Tokens:** prompt=${tokensB.prompt}, gen=${tokensB.gen}, total=${tokensB.total}\n\n`;
     report += `**DO NOT violations:** ${violationsB.length}\n`;
@@ -415,7 +415,7 @@ async function main() {
         report += `- ${v.rule} — ${v.evidence}\n`;
       }
     }
-    report += `\n<details><summary>Output B (full)</summary>\n\n\`\`\`lua\n${outputB}\n\`\`\`\n\n</details>\n\n`;
+    report += `\n<details><summary>Output B (full)</summary>\n\n\`\`\`${CODE_FENCE_LABEL}\n${outputB}\n\`\`\`\n\n</details>\n\n`;
 
     // Write incrementally
     fs.writeFileSync(REPORT_PATH, report);
