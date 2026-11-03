@@ -377,10 +377,10 @@ async function main() {
     //
     // The declared checks in the pack's validation.json reproduce the
     // manual audit's verdict unattended: Run A = 0, Run B = 1.
-    const violationsA = declaredChecks.length
+    const violationsA = DECLARED_CHECKS.length
       ? runDeclaredChecks(outputA)
       : checkViolations(outputA, doNots);
-    const violationsB = declaredChecks.length
+    const violationsB = DECLARED_CHECKS.length
       ? runDeclaredChecks(outputB)
       : checkViolations(outputB, doNots);
 
