@@ -453,3 +453,92 @@ With that, Sarah left the kitchen, the silence following her out of the room, as
 
 </details>
 
+## Prompt 6: A scene that changes: something is settled and then is not
+
+### Prompt
+
+```
+Write a scene (about 350 words) in which an agreement is reached between two people and then, for a reason that emerges rather than being forced, that agreement does not hold. The change must come out of what the characters do, not out of a twist. End the scene without a moral and without anyone explaining what it meant.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=8192, gen=550, total=8742
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+She sat across from him at the small kitchen table, the morning light filtering through the curtains casting long shadows. They'd been here before, hashing over the same things, but today felt different—more hopeful.
+
+"I can do it," she said, her voice steady despite the tremor in her hands. "I'll take on more shifts at the clinic. I promise."
+
+He looked up from his coffee cup, meeting her gaze. The tension that had been a constant presence between them seemed to ease. "Really? You're sure?"
+
+"Yes, really." She nodded, feeling a mix of determination and fear. "It's not easy, but I can manage it."
+
+He leaned forward, placing his hands on the table. "Alright then. No more arguing about this. We'll figure it out together."
+
+She smiled, relief washing over her. The weight of their disagreement lifted, replaced by a sense of unity.
+
+Later that afternoon, she arrived at the clinic early, ready to start her first extended shift. The air was buzzing with activity—nurses rushing between rooms, patients waiting in the lobby. She took a deep breath and walked towards her station, determined to prove herself.
+
+As she began her tasks, her mind wandered to their conversation that morning. He had seemed so convinced, so willing to trust her. Maybe they really could figure it out together.
+
+Midway through the shift, an emergency call came in—a young woman with severe bleeding needed immediate attention. She sprang into action, assessing the patient and preparing for surgery. The adrenaline rush was familiar yet exhilarating.
+
+Just as she was making final preparations, another nurse approached her urgently. "The doctor's on the phone for you," she whispered.
+
+Her heart sank. They had agreed to handle everything together, but this wasn't something she could manage alone. She hesitated, torn between duty and need.
+
+The phone rang insistently. She picked it up, her voice shaky. "Yes?"
+
+"Are you there? We need more hands in the ER," came his voice through the line. Panic surged as she realized he was at the clinic too.
+
+"We're swamped here," she said, trying to sound calm. "I'm doing everything I can."
+
+"I know," he replied, his tone urgent. "But we need you there. Now."
+
+She looked around, assessing her options. The emergency room was a chaotic scene of life and death. She knew she couldn't just leave—her patients needed her.
+
+The decision came in a flash—a moment of clarity amidst the chaos. She turned to the nurse. "I'll be right back," she said, then sprinted towards the ER.
+
+When she arrived, he saw her face and understood.
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=99, gen=482, total=581
+
+**DO NOT violations:** 1
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+
+<details><summary>Output B (full)</summary>
+
+```
+The dim light from the streetlamp cast long shadows across the narrow alleyway as Sarah and Mark stood face to face, their breaths mingling in the cold night air. They had been arguing for hours about the future of their business, a small bakery they had started together years ago.
+
+"Sarah," Mark began, his voice steady but tinged with weariness, "we need to sell this place. The rent is too high, and we can't afford it anymore."
+
+Sarah's eyes flashed, but she nodded. "Fine. But you have to promise me one thing: whoever gets the bakery will keep everything as it is. The recipes, the decorations, even the old wooden counter in the front—nothing changes."
+
+Mark sighed, running a hand through his hair. "I promise," he said, and they shook hands on it.
+
+The agreement was made, sealed with a handshake under the watchful eye of the streetlight. A few days later, Mark sold the bakery to a local investor who had promised to preserve its character. The transfer went smoothly, and everything seemed to be going according to plan.
+
+Months passed, and Sarah would occasionally visit the bakery on her way home from work, watching as it slowly transformed under new ownership. The owner was meticulous about keeping everything true to Mark's vision. Until one day, she walked in and spotted a new display case filled with gourmet pastries that looked nothing like what they had offered before.
+
+Curious, Sarah approached the counter where the new manager stood, flipping through recipes. "Excuse me," she said politely, "these are lovely, but why aren't you using our old recipes?"
+
+The manager smiled, turning to face her. "Oh, Ms. Johnson? We've received some fantastic feedback on these new items. They're a bit more upscale, perfect for the neighborhood now."
+
+Sarah's heart tightened. She had always prided herself on their unique flavors and handcrafted approach. The bakery was no longer hers in name, but it wasn't hers in spirit either.
+
+She turned to leave, feeling a mix of sadness and resignation wash over her. As she stepped out into the alleyway once more, the streetlight flickered, casting an unsettling glow across the ground. Sarah walked away, unsure what the future held for a place that had been a cornerstone of their dreams but now felt like a stranger's territory.
+```
+
+</details>
+
