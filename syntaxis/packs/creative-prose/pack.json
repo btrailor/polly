@@ -25,7 +25,7 @@
   },
   "entries": [
     {
-      "id": "narrative-voice",
+      "id": "prose-narrative-voice",
       "name": "Narrative Voice",
       "type": "pattern",
       "techniqueIds": [
@@ -36,7 +36,7 @@
       "deprecated": false
     },
     {
-      "id": "scene-construction",
+      "id": "prose-scene-construction",
       "name": "Scene Construction",
       "type": "pattern",
       "techniqueIds": [
@@ -60,7 +60,7 @@
       "deprecated": false
     },
     {
-      "id": "dialogue-craft",
+      "id": "prose-dialogue-craft",
       "name": "Dialogue Craft",
       "type": "pattern",
       "techniqueIds": [
@@ -74,7 +74,7 @@
       "deprecated": false
     },
     {
-      "id": "pacing-tension",
+      "id": "prose-pacing-tension",
       "name": "Pacing and Tension",
       "type": "pattern",
       "techniqueIds": [
@@ -87,7 +87,7 @@
       "deprecated": false
     },
     {
-      "id": "thematic-resonance",
+      "id": "prose-thematic-resonance",
       "name": "Thematic Resonance",
       "type": "pattern",
       "techniqueIds": [
@@ -100,7 +100,7 @@
       "deprecated": false
     },
     {
-      "id": "character-interiority",
+      "id": "prose-character-interiority",
       "name": "Character Interiority",
       "type": "pattern",
       "techniqueIds": [

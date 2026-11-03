@@ -102,8 +102,10 @@ def entry_body(pack_dir: Path, entry: dict):
     return None, 'entry has neither file nor body'
 
 
-def build_frontmatter(entry: dict, pattern: dict) -> str:
-    name = entry['id']
+def build_frontmatter(entry: dict, pattern: dict, skill_name: str = None) -> str:
+    # The frontmatter name must match the installed skill's directory
+    # name, or the skill will not resolve.
+    name = skill_name or entry['id']
     desc = pattern.get('description') or entry.get('description') or name
     requires = entry.get('requires') or pattern.get('requires') or []
     lines = ['---', f'name: {name}', f'description: {desc}']
@@ -214,6 +216,11 @@ def main():
     ap.add_argument('--pack', required=True)
     ap.add_argument('--skills-dir', default=str(Path.home() / '.openclaw' / 'workspace' / 'skills'))
     ap.add_argument('--mode', choices=['check', 'replace', 'preserve', 'merge'], default='check')
+    ap.add_argument('--skill-prefix', default=None,
+                    help='prefix installed skill dirs with this, e.g. "prose" makes '
+                         'entry "prose-style" install as "prose-prose-style". The norns '
+                         'pack carries its prefix in the ENTRY IDS (norns-clock), so it '
+                         'needs none.')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
 
@@ -244,12 +251,13 @@ def main():
             if p.exists():
                 pattern = json.loads(p.read_text())
 
-        skill_path = skills_dir / eid / 'SKILL.md'
+        skill_name = f'{args.skill_prefix}-{eid}' if args.skill_prefix else eid
+        skill_path = skills_dir / skill_name / 'SKILL.md'
         if not skill_path.exists():
             print(f'  [new ] {eid}: no installed skill at {skill_path}')
             if args.mode != 'check' and not args.dry_run:
                 skill_path.parent.mkdir(parents=True, exist_ok=True)
-                frontmatter = build_frontmatter(entry, pattern)
+                frontmatter = build_frontmatter(entry, pattern, skill_name)
                 tmp = skill_path.with_suffix('.md.tmp')
                 tmp.write_text(frontmatter + body.strip() + '\n')
                 tmp.rename(skill_path)
@@ -258,7 +266,7 @@ def main():
             continue
 
         skill_text = skill_path.read_text()
-        frontmatter = build_frontmatter(entry, pattern)
+        frontmatter = build_frontmatter(entry, pattern, skill_name)
         new_text, notes = fold(skill_text, frontmatter, body, args.mode)
 
         if new_text == skill_text:
