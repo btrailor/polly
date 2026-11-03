@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-013",
+  "name": "Layered Study",
+  "description": "Blended: Convergent Stream + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "tension-line"
+    ],
+    "seed": 777403267,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "tension-line"
+  ],
+  "score": 0.8514699569069432,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

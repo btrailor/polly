@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Loom — Tarot Card Encoding",
+  "description": "Per-card knowledge base schema for the Loom's Daily Draw mechanism. Each card encodes enough texture and relational structure for an LLM to produce genuinely relational readings.",
+  "type": "object",
+  "required": ["id", "name", "arcana", "number", "keywords", "thematic_domains", "meaning_upright", "meaning_inverted", "prose_description"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier. Format: major-XX (zero-padded, 00-21) or minor-<suit>-<number> (01-14, where Ace=1, Page=11, Knight=12, Queen=13, King=14).",
+      "examples": ["major-00", "major-17", "minor-wands-01", "minor-cups-13"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Full card name.",
+      "examples": ["The Fool", "Ace of Wands", "Queen of Cups"]
+    },
+    "arcana": {
+      "type": "string",
+      "enum": ["major", "minor"]
+    },
+    "number": {
+      "type": "integer",
+      "description": "0-21 for major arcana. 1-14 for minor arcana (Ace=1, 2-10 numbered, Page=11, Knight=12, Queen=13, King=14)."
+    },
+    "suit": {
+      "type": ["string", "null"],
+      "enum": ["Wands", "Cups", "Swords", "Pentacles", null],
+      "description": "Suit for minor arcana. null for major arcana."
+    },
+    "element": {
+      "type": ["string", "null"],
+      "description": "Elemental association. Wands=fire, Cups=water, Swords=air, Pentacles=earth. Major arcana have per-card elements or 'all'. null for major arcana without a specific element.",
+      "examples": ["fire", "water", "air", "earth", "all (fire, water, air, earth — the Magician wields all four)", null]
+    },
+    "numerological_correspondence": {
+      "type": ["string", "null"],
+      "description": "For minor arcana: the major arcana card this number corresponds to (e.g., 4 of Wands ↔ The Emperor), with a note on how the correspondence manifests through the suit's element. null for major arcana."
+    },
+    "court_personality_mode": {
+      "type": ["string", "null"],
+      "description": "For court cards only: the personality mode of engaging with the suit's element. null for non-court cards."
+    },
+    "keywords": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 5,
+      "maxItems": 7,
+      "description": "5-7 keywords capturing the card's semantic range."
+    },
+    "thematic_domains": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 4,
+      "maxItems": 7,
+      "description": "4-7 thematic domains the card operates within."
+    },
+    "meaning_upright": {
+      "type": "string",
+      "description": "Rich, textured description of the upright meaning. Not a keyword — the texture of the card. Should give an LLM enough to produce nuanced readings."
+    },
+    "meaning_inverted": {
+      "type": "string",
+      "description": "The inverted meaning — not opposite, but blocked/internalized/shadow. What happens when the card's energy cannot flow freely."
+    },
+    "prose_description": {
+      "type": "string",
+      "description": "A prose paragraph capturing the card's quality. This is the field the LLM reads for texture. It should evoke the card, not just describe it."
+    }
+  }
+}

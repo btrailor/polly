@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-011",
+  "name": "Asymmetric Drift",
+  "description": "Blended: Layered Overlay + Convergent Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "C-007-003"
+    ],
+    "seed": 1061616153,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "layered-overlay",
+    "C-007-003"
+  ],
+  "score": 0.755,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

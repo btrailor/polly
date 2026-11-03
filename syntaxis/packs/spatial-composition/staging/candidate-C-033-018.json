@@ -1,0 +1,26 @@
+{
+  "id": "C-033-018",
+  "name": "Tension Division",
+  "description": "Blended: Layered Overlay + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "columnar-division"
+    ],
+    "seed": 2860300884,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "016"
+  ],
+  "parents": [
+    "layered-overlay",
+    "columnar-division"
+  ],
+  "score": 0.8449702846727315,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

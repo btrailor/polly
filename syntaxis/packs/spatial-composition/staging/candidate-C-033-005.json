@@ -1,0 +1,28 @@
+{
+  "id": "C-033-005",
+  "name": "Marginal Composition",
+  "description": "Blended: Rhythmic Stripes + Rhythmic Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "C-007-002"
+    ],
+    "seed": 2539294936,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "007",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "C-007-002"
+  ],
+  "score": 0.7962330490597879,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

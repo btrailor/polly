@@ -1,0 +1,26 @@
+{
+  "id": "C-033-022",
+  "name": "Tension Stripes",
+  "description": "Blended: Triangulation + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "layered-overlay"
+    ],
+    "seed": 987730132,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "layered-overlay"
+  ],
+  "score": 0.7177283556045368,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

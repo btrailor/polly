@@ -1,0 +1,116 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "scaffoldId": "nodejs-generic",
+  "name": "Node.js Generic",
+  "description": "Generic Node.js project template with package.json, src/, test/, and lint config. Pre-wired for pre-validation hooks.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "The Lexicographer",
+  "steward": "Brett Gershon / The Lexicographer",
+
+  "variables": [
+    {
+      "name": "PROJECT_NAME",
+      "description": "Project name (npm package name, kebab-case)",
+      "default": "my-project",
+      "required": true
+    },
+    {
+      "name": "PROJECT_DESCRIPTION",
+      "description": "One-line project description",
+      "default": "A Node.js project",
+      "required": false
+    }
+  ],
+
+  "files": [
+    {
+      "source": "files/package.json",
+      "target": "package.json",
+      "rename": true
+    },
+    {
+      "source": "files/index.js",
+      "target": "src/index.js",
+      "rename": true
+    },
+    {
+      "source": "files/test.js",
+      "target": "test/index.test.js",
+      "rename": true
+    },
+    {
+      "source": "files/eslint.config.mjs",
+      "target": "eslint.config.mjs"
+    },
+    {
+      "source": "files/.prettierrc",
+      "target": ".prettierrc"
+    },
+    {
+      "source": "files/.gitignore",
+      "target": ".gitignore"
+    },
+    {
+      "source": "files/README.md",
+      "target": "README.md",
+      "rename": true
+    }
+  ],
+
+  "integrations": {
+    "packs": [],
+    "hooks": [
+      {
+        "name": "js-lint-check",
+        "script": "~/.openclaw/workspace/hooks/js-lint-check.sh",
+        "filePattern": "*.js",
+        "blocking": true
+      },
+      {
+        "name": "format-check",
+        "script": "~/.openclaw/workspace/hooks/format-check.sh",
+        "filePattern": "*.js",
+        "blocking": false
+      },
+      {
+        "name": "import-resolution-check",
+        "script": "~/.openclaw/workspace/hooks/import-resolution-check.sh",
+        "filePattern": "*.js",
+        "blocking": true
+      },
+      {
+        "name": "statement-detection-check",
+        "script": "~/.openclaw/workspace/hooks/statement-detection-check.sh",
+        "filePattern": "*.js",
+        "blocking": false
+      }
+    ],
+    "codemap": {
+      "enabled": true,
+      "reason": "Multi-file Node.js projects benefit from codemap for module/dependency awareness."
+    },
+    "confidence": {
+      "knownSymbols": [
+        "require", "module.exports", "exports", "console.log", "console.error",
+        "process.argv", "process.env", "process.exit",
+        "setTimeout", "setInterval", "clearTimeout", "clearInterval",
+        "Promise", "async", "await", "Buffer",
+        "fs.readFile", "fs.writeFile", "fs.existsSync", "fs.mkdirSync",
+        "path.join", "path.resolve", "path.dirname", "path.basename",
+        "EventEmitter", "stream", "http", "https"
+      ],
+      "knownImports": ["fs", "path", "os", "url", "http", "https", "crypto", "stream", "events", "util", "assert", "child_process"]
+    },
+    "contextBudget": {
+      "total": 10000,
+      "allocation": {
+        "packs": 0,
+        "codemap": 1500,
+        "conversation": 8500
+      }
+    }
+  },
+
+  "postInstantiate": []
+}

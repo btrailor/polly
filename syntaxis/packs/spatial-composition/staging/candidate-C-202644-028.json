@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-028",
+  "name": "Layered Lattice",
+  "description": "Blended: Dominant Void + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "margin-breakout"
+    ],
+    "seed": 1477987306,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "margin-breakout"
+  ],
+  "score": 0.8832486197091541,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

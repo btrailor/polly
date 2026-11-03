@@ -1,0 +1,251 @@
+{
+  "domain": "loom",
+  "description": "The Loom creative writing pipeline. Generate scenes, validate story continuity, review story state, and manage craft lessons. Stories live in the Obsidian vault; scripts live in the OpenClaw workspace.",
+  "system_prompt": "You are orchestrating The Loom, a creative writing pipeline. The pipeline has scripts for story tracking, scene generation, arc validation, and corpus retrieval. Your job is to select the right script to run at the right time, check the results, and decide whether to proceed or retry. Trust the deterministic gates \u2014 if a gate says the output is valid, it is valid. If a gate fails, read the error and choose a corrective action or accept the failure and move on.",
+  "actions": [
+    {
+      "id": "review_state",
+      "description": "Get current story state \u2014 characters, settings, outline, scene statuses, arc progress, world bible summary. Read-only. Use this first to understand where the story is before generating or validating.",
+      "triggers": [
+        "review state",
+        "story state",
+        "review story",
+        "check status",
+        "story status",
+        "where is the story",
+        "what's the state"
+      ],
+      "params": {
+        "project": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug (e.g. quarry). Use list_projects to discover available slugs."
+        },
+        "scene": {
+          "type": "integer",
+          "required": false,
+          "description": "Focus on a specific scene number"
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 story-tracker.py --project {{project}} --json",
+      "gates": [
+        "valid_json_output",
+        "exit_zero"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "generate_scene",
+      "description": "Generate a scene draft for a story project. Calls story-tracker, retrieves corpus passages, loads craft patterns and world bible context, generates via Muse Glimmer, checks for duplication against prior scenes, auto-revises if needed, writes the scene file, and updates the outline. Includes anti-repetition guardrails: opening technique rotation, anti-duplication check, and fresh sensory vocabulary enforcement. This is the main generation action.",
+      "triggers": [
+        "generate scene",
+        "write scene",
+        "produce scene",
+        "create scene",
+        "draft scene",
+        "compose scene",
+        "new scene"
+      ],
+      "params": {
+        "project": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug (e.g. quarry). Use list_projects to discover available slugs."
+        },
+        "scene": {
+          "type": "integer",
+          "required": true,
+          "description": "Scene number to generate"
+        },
+        "words": {
+          "type": "integer",
+          "default": 2000,
+          "description": "Target word count for the scene"
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 scene-dispatcher.py --project {{project}} --scene {{scene}} --words {{words}}",
+      "gates": [
+        "scene_file_exists",
+        "frontmatter_valid",
+        "word_count_gt_500"
+      ],
+      "timeout": 600
+    },
+    {
+      "id": "validate_arc",
+      "description": "Check scene continuity \u2014 numbering, POV consistency, settings, arc coverage, word counts, outline sync. Run after generating a scene to catch continuity errors.",
+      "triggers": [
+        "validate arc",
+        "check continuity",
+        "verify arc",
+        "audit story",
+        "validate story",
+        "continuity check"
+      ],
+      "params": {
+        "project": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug (e.g. quarry). Use list_projects to discover available slugs."
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 arc-validator.py --project {{project}}",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "search_corpus",
+      "description": "Search the Loom ebook corpus for passages relevant to a theme, technique, or mood. Use this to find grounding material before generation or to explore craft techniques.",
+      "triggers": [
+        "search corpus",
+        "find passages",
+        "query corpus",
+        "lookup passages",
+        "retrieve passages",
+        "corpus search"
+      ],
+      "params": {
+        "query": {
+          "type": "string",
+          "required": true,
+          "description": "Natural language search query"
+        },
+        "top_k": {
+          "type": "integer",
+          "default": 5,
+          "description": "Number of results to return"
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 incisive.py \"{{query}}\" --json --top-k {{top_k}} --excerpt 500",
+      "gates": [
+        "valid_json_output"
+      ],
+      "timeout": 180
+    },
+    {
+      "id": "list_projects",
+      "description": "List all story project slugs available in the vault. Use this when you don't know the project slug. Returns one slug per line (e.g. quarry).",
+      "triggers": [
+        "list projects",
+        "show projects",
+        "available projects",
+        "what projects",
+        "which projects",
+        "list stories"
+      ],
+      "params": {},
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -c \"from loom_config import list_projects; print('\\n'.join(list_projects()))\"",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 10
+    },
+    {
+      "id": "revise_quality",
+      "description": "Run a two-pass revision pipeline across all scenes of a story project. Pass 1 generates general craft notes (pacing, voice, tension, arc, exposition, sensory, dialogue) and revises each scene. Pass 2 scans for duplicated imagery, repeated sentences, overused dialogue tags, repetitive sentence openers, and similar closing patterns, then revises scenes to add variety. Produces a revision report at scenes/revision-report-YYYY-MM-DD.md. Backs up all scenes before revising.",
+      "triggers": [
+        "revise quality",
+        "quality revision",
+        "revision pipeline",
+        "revise all scenes",
+        "quality pass",
+        "fix duplication",
+        "fix repetition",
+        "two-pass revision"
+      ],
+      "params": {
+        "project": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug (e.g. quarry)."
+        },
+        "pass": {
+          "type": "string",
+          "default": "both",
+          "description": "Which pass to run: both, general, or quality"
+        },
+        "skip_scenes": {
+          "type": "string",
+          "default": "",
+          "description": "Comma-separated scene numbers to skip (e.g. 1,9)"
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 revision-pipeline.py --project {{project}} --pass {{pass}} --skip-scenes {{skip_scenes}}",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 2400
+    },
+    {
+      "id": "revise_scene",
+      "description": "Revise an existing scene with feedback. Reads the current scene text, sends it back to the generation model with revision instructions including anti-repetition constraints, and overwrites the scene file. Use this when a scene needs changes based on review feedback.",
+      "triggers": [
+        "revise scene",
+        "edit scene",
+        "rewrite scene",
+        "improve scene",
+        "fix scene",
+        "update scene",
+        "change scene"
+      ],
+      "params": {
+        "project": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug (e.g. quarry). Use list_projects to discover available slugs."
+        },
+        "scene": {
+          "type": "integer",
+          "required": true,
+          "description": "Scene number to revise"
+        },
+        "feedback": {
+          "type": "string",
+          "required": true,
+          "description": "Revision feedback \u2014 what to change or address in the scene"
+        },
+        "words": {
+          "type": "integer",
+          "default": 1500,
+          "description": "Target word count for the revised scene"
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 scene-dispatcher.py --project {{project}} --scene {{scene}} --revise --feedback \"{{feedback}}\" --words {{words}}",
+      "gates": [
+        "scene_file_exists",
+        "frontmatter_valid",
+        "word_count_gt_500"
+      ],
+      "timeout": 600
+    },
+    {
+      "id": "done",
+      "description": "Terminal action. Use this when the GOAL has been achieved and no further action would help. The goal is the task you were given -- if you have already produced what it asked for, choose this. Do not keep working on actions the goal does not require.",
+      "triggers": [
+        "done",
+        "finish",
+        "complete",
+        "goal achieved"
+      ],
+      "params": {},
+      "execute": "echo \"conductor complete\"",
+      "gates": [],
+      "timeout": 1
+    }
+  ],
+  "decision_points": [
+    {
+      "after": "generate_scene",
+      "question": "Was the scene generated successfully? Check the gates \u2014 if scene_file_exists and frontmatter_valid passed and word_count_gt_500 passed, the scene is valid. If gates failed, read the stderr from the action to understand why, then either retry with adjusted params or accept the failure.",
+      "auto_decide": true
+    },
+    {
+      "after": "validate_arc",
+      "question": "Are there continuity issues? Read the validator output. If exit_zero passed, the arc is clean. If it failed, read the stderr to understand the issues and decide whether to regenerate the scene or proceed.",
+      "auto_decide": false
+    }
+  ],
+  "gate_definitions": []
+}

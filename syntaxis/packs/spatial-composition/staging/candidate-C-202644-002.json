@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-002",
+  "name": "Rhythmic Triangulation",
+  "description": "Blended: Modular Grid + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "tension-line"
+    ],
+    "seed": 1968247503,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "tension-line"
+  ],
+  "score": 0.7647225229026038,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.033Z"
+}

@@ -1,0 +1,10 @@
+{
+  "flowId": "story-idea-world-domain",
+  "specPath": "conductor/flows/live/story-idea-world-domain.flow.json",
+  "specSha256": "3a1b3c06bd1b482a1e8e0851517207398a345b0173597c948570f239bafa4cff",
+  "approvedBy": "Brett Gershon",
+  "approvedAt": "2026-11-01T02:27:27.761Z",
+  "note": "Re-signed 2026-10-31: Chain -> Flow rename (Q1); descriptions updated for consistency.",
+  "stepCount": 3,
+  "modelCalls": 1
+}

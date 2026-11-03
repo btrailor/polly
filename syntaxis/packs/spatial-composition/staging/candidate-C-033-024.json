@@ -1,0 +1,26 @@
+{
+  "id": "C-033-024",
+  "name": "Nested Inset",
+  "description": "Blended: Nested Inset + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "columnar-division"
+    ],
+    "seed": 2260666416,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "columnar-division"
+  ],
+  "score": 0.7832918738438357,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.260Z"
+}

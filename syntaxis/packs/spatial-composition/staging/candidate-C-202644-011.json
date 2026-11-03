@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-011",
+  "name": "Stacked Composition",
+  "description": "Blended: Layered Overlay + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "radial-expansion"
+    ],
+    "seed": 4262036232,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "016"
+  ],
+  "parents": [
+    "layered-overlay",
+    "radial-expansion"
+  ],
+  "score": 0.8033820389990012,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

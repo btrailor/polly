@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-022",
+  "name": "Orbital Inset",
+  "description": "Blended: Convergent Stream + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "dominant-void"
+    ],
+    "seed": 2679991342,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "convergent-stream",
+    "dominant-void"
+  ],
+  "score": 0.8280307534540456,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "norns-screen",
+  "name": "Norns Screen",
+  "description": "Drawing the norns screen — text, lines, shapes, brightness as UI hierarchy, fonts, redraw patterns.",
+  "techniqueIds": [
+    "screen"
+  ],
+  "requires": [
+    "norns-script-lifecycle"
+  ],
+  "body": "# norns screen\n\n128x64 px, 16 brightness levels (0 = off, 15 = full). All drawing happens\ninside `redraw()`: begin `screen.clear()`, end `screen.update()`.\n\n## Vocabulary\n\n```lua\nfunction redraw()\n  screen.clear()\n\n  -- text\n  screen.level(15)\n  screen.move(64, 32)            -- position BEFORE drawing; y is baseline\n  screen.text_center(\"hello\")    -- also: screen.text (left), screen.text_right\n  screen.font_face(1)            -- 1 = default norns font; change sparingly\n  screen.font_size(8)            -- 8 is the norns default\n\n  -- lines and shapes: build a path, then stroke() or fill()\n  screen.level(4)\n  screen.line_width(1)\n  screen.move(10, 50)\n  screen.line(60, 50)            -- absolute; line_rel(dx, dy) = relative\n  screen.stroke()                -- nothing appears until stroke/fill\n\n  screen.rect(80, 40, 20, 10)    -- x, y, w, h\n  screen.fill()\n\n  screen.circle(100, 20, 6)      -- x, y, radius\n  screen.stroke()\n\n  screen.update()                -- REQUIRED, exactly once, at the end\nend\n```\n\n## Brightness is hierarchy\n\nUse level to encode meaning, not decoration. Convention across canonical\nscripts: 15 = focused/active element, 3–6 = present but inactive,\n1–2 = background structure. Example (step sequencer cursor):\n\n```lua\nscreen.level(i == pos and 15 or (data[i] > 0 and 4 or 1))\n```\n\n## Dynamic values\n\nShow param values with `params:string(id)` (formatted), not `params:get`.\n`screen.text_extents(str)` returns pixel width for manual layout.\n`screen.aa(0)` (default) for crisp 1px UI lines; `screen.aa(1)` only for\ncurves/diagonals — anti-aliasing blurs straight lines.\n\n## Redraw strategy\n\n- Event-driven UI: call `redraw()` at the end of `enc`, `key`, and any\n  state-changing clock/grid/midi handler.\n- Animated UI: one metro at 1/15 calling `redraw()`; handlers just mutate\n  state. Pick ONE strategy per script; mixing causes flicker and races.\n\n## DO NOT\n\n- DO NOT draw outside `redraw()`.\n- DO NOT call `screen.update()` more than once per redraw, or mid-path.\n- DO NOT draw text without `screen.move` first — position is stateful.\n- DO NOT expect shapes without `stroke()`/`fill()` — paths are deferred.\n- DO NOT exceed level 15 or use fractional levels.\n"
+}

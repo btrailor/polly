@@ -1,0 +1,27 @@
+{
+  "id": "C-033-010",
+  "name": "Tension Mass",
+  "description": "Blended: Triangulation + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "modular-grid"
+    ],
+    "seed": 1838450846,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "011",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "modular-grid"
+  ],
+  "score": 0.6804292916948644,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

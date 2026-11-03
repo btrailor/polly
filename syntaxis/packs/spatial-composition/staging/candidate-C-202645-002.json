@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-002",
+  "name": "Fragmented Void",
+  "description": "Blended: Dominant Void + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "asymmetric-balance"
+    ],
+    "seed": 1450044984,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "dominant-void",
+    "asymmetric-balance"
+  ],
+  "score": 0.8981990672857258,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.233Z"
+}

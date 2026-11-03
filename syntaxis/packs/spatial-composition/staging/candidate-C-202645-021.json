@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-021",
+  "name": "Layered Overlay",
+  "description": "Blended: Layered Overlay + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "nested-inset"
+    ],
+    "seed": 426001145,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "nested-inset"
+  ],
+  "score": 0.763800720064124,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

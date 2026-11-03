@@ -1,0 +1,10 @@
+{
+  "flowId": "story-idea-capture",
+  "specPath": "conductor/flows/live/story-idea-capture.flow.json",
+  "specSha256": "b0c8833cb187ac1ef79c2aa13bcc4e76fad8b33c72146d93f6a763c831ed5504",
+  "approvedBy": "Brett Gershon",
+  "approvedAt": "2026-11-01T02:26:09.213Z",
+  "note": "Re-signed 2026-10-31: Chain -> Flow rename (Q1). Content unchanged; spec hash re-bound.",
+  "stepCount": 5,
+  "modelCalls": 1
+}

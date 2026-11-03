@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Divergent Balance</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Score: 0.767 · Parents: asymmetric-balance + nested-inset · Seed: 1909534338</text>
+  <rect x="93" y="75" width="585" height="425" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.48"/>
+  <text x="97" y="87" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">inset</text>
+  <rect x="369" y="78" width="348" height="412" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.69"/>
+  <text x="373" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">mass</text>
+  <rect x="97" y="216" width="111" height="223" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.63"/>
+  <text x="101" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">column</text>
+  <rect x="172" y="125" width="458" height="333" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.50"/>
+  <text x="176" y="137" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">inset</text>
+  <rect x="182" y="276" width="413" height="30" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.47"/>
+  <text x="186" y="288" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">bridge</text>
+  <rect x="218" y="158" width="377" height="274" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+  <text x="222" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">inset</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">6 zones</text>
+</svg>

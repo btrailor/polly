@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-012",
+  "name": "Layered Inset",
+  "description": "Blended: Radial Expansion + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "asymmetric-balance"
+    ],
+    "seed": 1306585136,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "radial-expansion",
+    "asymmetric-balance"
+  ],
+  "score": 0.7019548828054731,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-006",
+  "name": "Convergent Mass",
+  "description": "Blended: Rhythmic Stripes + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "radial-expansion"
+    ],
+    "seed": 1711273829,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "radial-expansion"
+  ],
+  "score": 0.6848906394632617,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

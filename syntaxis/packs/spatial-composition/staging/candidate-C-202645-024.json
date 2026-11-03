@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-024",
+  "name": "Stacked Inset",
+  "description": "Blended: Divergent Fan + Rhythmic Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-007-002"
+    ],
+    "seed": 4156721842,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-007-002"
+  ],
+  "score": 0.7131399469623916,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

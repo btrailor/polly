@@ -1,0 +1,12 @@
+{
+  "stories_base": "/Volumes/polly-workspace/vault/Projects/The Loom/Stories",
+  "scripts_dir": "~/.openclaw/workspace/projects/the-loom/scripts",
+  "loom_index_db": "~/.openclaw/workspace/projects/the-loom/index/loom-rag.db",
+  "incisive_script": "~/.openclaw/workspace/projects/the-loom/scripts/incisive.py",
+  "syntaxis_packs_dir": "~/.openclaw/workspace/projects/syntaxis/packs",
+  "craft_lessons_file": "~/.openclaw/workspace/projects/the-loom/craft-lessons.md",
+  "generation_url": "http://localhost:11434/v1/chat/completions",
+  "generation_model": "qwen2.5-coder:32b",
+  "embedding_url": "http://localhost:11434/v1/embeddings",
+  "embedding_model": "nomic-embed-text"
+}

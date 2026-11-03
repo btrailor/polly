@@ -1,0 +1,27 @@
+{
+  "id": "C-033-009",
+  "name": "Stacked Asymmetry",
+  "description": "Blended: Margin Breakout + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "triangulation"
+    ],
+    "seed": 3938142506,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "triangulation"
+  ],
+  "score": 0.6634414778206366,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

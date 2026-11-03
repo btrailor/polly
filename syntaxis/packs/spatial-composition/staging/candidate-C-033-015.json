@@ -1,0 +1,27 @@
+{
+  "id": "C-033-015",
+  "name": "Mirrored Fan",
+  "description": "Blended: Convergent Composition + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "convergent-stream"
+    ],
+    "seed": 4220714846,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "016",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-007-003",
+    "convergent-stream"
+  ],
+  "score": 0.7313546847017496,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

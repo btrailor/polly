@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-016",
+  "name": "Radial Fan",
+  "description": "Blended: Rhythmic Stripes + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "divergent-fan"
+    ],
+    "seed": 4266161192,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "divergent-fan"
+  ],
+  "score": 0.6695412415392843,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

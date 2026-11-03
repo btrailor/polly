@@ -1,0 +1,120 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "scaffoldId": "design-engine",
+  "name": "Design Engine",
+  "description": "Project template for a design engine with canvas setup, output config, and texture pipeline. Pre-wired for the spatial-composition technique pack.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "The Lexicographer",
+  "steward": "Brett Gershon / The Lexicographer",
+
+  "variables": [
+    {
+      "name": "PROJECT_NAME",
+      "description": "Project name (used for directory naming and config)",
+      "default": "design-engine",
+      "required": true
+    },
+    {
+      "name": "CANVAS_WIDTH",
+      "description": "Default canvas width in pixels",
+      "default": "1200",
+      "required": false
+    },
+    {
+      "name": "CANVAS_HEIGHT",
+      "description": "Default canvas height in pixels",
+      "default": "1600",
+      "required": false
+    }
+  ],
+
+  "files": [
+    {
+      "source": "files/package.json",
+      "target": "package.json",
+      "rename": true
+    },
+    {
+      "source": "files/engine.js",
+      "target": "src/engine.js",
+      "rename": true
+    },
+    {
+      "source": "files/canvas.js",
+      "target": "src/canvas.js",
+      "rename": true
+    },
+    {
+      "source": "files/output.js",
+      "target": "src/output.js",
+      "rename": true
+    },
+    {
+      "source": "files/textures.js",
+      "target": "src/textures.js",
+      "rename": true
+    },
+    {
+      "source": "files/config.json",
+      "target": "config.json",
+      "rename": true
+    },
+    {
+      "source": "files/README.md",
+      "target": "README.md",
+      "rename": true
+    }
+  ],
+
+  "integrations": {
+    "packs": [
+      {
+        "packId": "spatial-composition",
+        "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+        "entries": [],
+        "injectMode": "all"
+      }
+    ],
+    "hooks": [
+      {
+        "name": "js-lint-check",
+        "script": "~/.openclaw/workspace/hooks/js-lint-check.sh",
+        "filePattern": "*.js",
+        "blocking": true
+      },
+      {
+        "name": "format-check",
+        "script": "~/.openclaw/workspace/hooks/format-check.sh",
+        "filePattern": "*.js",
+        "blocking": false
+      }
+    ],
+    "codemap": {
+      "enabled": true,
+      "reason": "Multi-file JS project benefits from codemap generation for module/dependency awareness."
+    },
+    "confidence": {
+      "knownSymbols": [
+        "createCanvas", "renderCanvas", "exportPNG", "exportSVG",
+        "addLayer", "removeLayer", "getLayer", "setLayer",
+        "drawRect", "drawCircle", "drawLine", "drawText", "drawImage",
+        "fill", "stroke", "setFill", "setStroke",
+        "applyTechnique", "getTechnique", "listTechniques",
+        "SyntaxisRuntime", "safeArea", "SeededRandom",
+        "loadTexture", "applyTexture", "unloadTexture"
+      ],
+      "knownImports": ["fs", "path", "canvas", "sharp"]
+    },
+    "contextBudget": {
+      "total": 12000,
+      "allocation": {
+        "packs": 2000,
+        "codemap": 1500,
+        "conversation": 8500
+      }
+    }
+  },
+
+  "postInstantiate": []
+}

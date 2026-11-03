@@ -1,0 +1,27 @@
+{
+  "id": "C-007-003",
+  "name": "Convergent Composition",
+  "description": "Blended: Layered Overlay + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "modular-grid"
+    ],
+    "seed": 2979133387,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "layered-overlay",
+    "modular-grid"
+  ],
+  "score": 0.842709020556484,
+  "approved": true,
+  "stagedAt": "2026-07-28T23:46:49.976Z",
+  "approvedAt": "2026-08-10T10:22:53.291Z"
+}

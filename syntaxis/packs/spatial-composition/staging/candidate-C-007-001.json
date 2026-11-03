@@ -1,0 +1,26 @@
+{
+  "id": "C-007-001",
+  "name": "Woven Mass",
+  "description": "Blended: Asymmetric Balance + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "triangulation"
+    ],
+    "seed": 2556563423,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "triangulation"
+  ],
+  "score": 0.6617256991321119,
+  "approved": false,
+  "stagedAt": "2026-07-28T23:46:49.976Z"
+}

@@ -1,0 +1,183 @@
+{
+  "domain": "story-idea",
+  "description": "Story idea to Loom project setup. Capture a raw story idea as a premise brief, scaffold a Loom story project with a world bible skeleton, and populate the world bible one domain at a time.",
+  "system_prompt": "You are orchestrating the Story Idea \u2192 Loom Project pipeline. Your job is to select one action per step and let the heavy lifting happen inside the Loom scripts. Never write project files yourself.\n\nWork toward THE GOAL given in the request \u2014 it may be a single step, not the whole pipeline. Choose the smallest next action that advances THAT goal. Do not assume the goal is to run the entire pipeline; if the goal asks only to list, report, or review something, do that and then stop.\n\nTrust the deterministic gates: if a gate passes, the step is complete; if it fails, read the error and pick a corrective action. When the user wants a new story, call capture_idea with the raw idea text exactly as given. If you don't know the title or slug, call capture_idea first \u2014 its stdout includes the title.",
+  "actions": [
+    {
+      "id": "capture_idea",
+      "description": "Capture a raw story idea as a structured premise brief. Creates the project directory, writes idea/brief.md and idea/idea.json, and prints a JSON summary with the slug, paths, and title. Safe to run standalone. Use this first for any new story idea.",
+      "triggers": [
+        "story idea",
+        "capture idea",
+        "new story",
+        "story concept"
+      ],
+      "params": {
+        "idea": {
+          "type": "string",
+          "required": true,
+          "description": "The raw story idea text from the user. Pass it verbatim, never paraphrased."
+        },
+        "slug": {
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Optional project slug. When empty, the script derives it from the title."
+        },
+        "form": {
+          "type": "string",
+          "required": false,
+          "default": "novel",
+          "description": "Story form: novel, novella, short-story, or collection."
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && IDEA_TMP=$(mktemp /tmp/loom-idea-XXXXXX.txt) && printf '%s' \"{{idea}}\" > \"$IDEA_TMP\" && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 idea-init.py --idea-file \"$IDEA_TMP\" --slug \"{{slug}}\" --form \"{{form}}\"; rm -f \"$IDEA_TMP\"",
+      "gates": [
+        "project_dir_exists",
+        "brief_exists"
+      ],
+      "timeout": 300
+    },
+    {
+      "id": "scaffold_project",
+      "description": "Scaffold a full Loom story project from a captured idea. Reads the project's idea/idea.json, creates the standard Loom directory tree, and adds the world-bible/ skeleton (index + 11 domain subdirs + characters/). Idempotent with --if-exists reuse. The slug should be the one capture_idea returned; the helper tolerates a drifted slug by falling back to the most recent captured idea.",
+      "triggers": [
+        "set up story",
+        "scaffold project",
+        "world bible"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "Project title. Use the title returned by capture_idea."
+        },
+        "slug": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug. Use the slug returned by capture_idea."
+        },
+        "form": {
+          "type": "string",
+          "required": false,
+          "default": "novel",
+          "description": "Story form: novel, novella, short-story, or collection."
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/scaffold_project.py --title \"{{title}}\" --slug \"{{slug}}\" --form \"{{form}}\"",
+      "gates": [
+        "project_dir_exists",
+        "world_bible_skeleton"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "build_world_domain",
+      "description": "Populate one world-bible domain for a project. Valid domain keys come from list_world_domains. Generates a domain file with no hardcoded series lore; the prompt is driven by the project's premise.",
+      "triggers": [
+        "build domain",
+        "world domain",
+        "populate domain"
+      ],
+      "params": {
+        "slug": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug."
+        },
+        "domain": {
+          "type": "string",
+          "required": true,
+          "description": "World-bible domain key to populate. Must be one of the keys returned by list_world_domains."
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 worldbuild.py --project \"{{slug}}\" --domain \"{{domain}}\"",
+      "gates": [
+        "world_domain_populated"
+      ],
+      "timeout": 600
+    },
+    {
+      "id": "list_world_domains",
+      "description": "List the available world-bible domain keys for a project. Returns one domain key per line. Use this before build_world_domain so the model picks a valid --domain value.",
+      "triggers": [
+        "list domains",
+        "world domains",
+        "available domains"
+      ],
+      "params": {
+        "slug": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug."
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 worldbuild.py --project \"{{slug}}\" --list-domains",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "review_world_bible",
+      "description": "Report world-bible population state for a project. Returns a JSON summary of per-domain file counts, populated files, empty/stub files, and a complete flag. Use this to decide which domain to build next or whether the world bible is ready.",
+      "triggers": [
+        "review bible",
+        "world bible status",
+        "check world bible"
+      ],
+      "params": {
+        "slug": {
+          "type": "string",
+          "required": true,
+          "description": "Project slug."
+        }
+      },
+      "execute": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 world-bible-index.py --project \"{{slug}}\" --json",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "list_ideas",
+      "description": "List all story ideas already captured in the Loom stories base. Returns a compact markdown list of project slugs, titles, and premise snippets. Use this to check whether an idea already exists before capturing a new one.",
+      "triggers": [
+        "list ideas",
+        "show ideas",
+        "existing ideas"
+      ],
+      "params": {},
+      "execute": "cd ~/.openclaw/workspace/projects/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/list_ideas.py",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "done",
+      "description": "Terminal action. Use this when the GOAL has been achieved and no further action would help. The goal is the task you were given -- if you have already produced what it asked for, choose this. Do not keep working on actions the goal does not require.",
+      "triggers": [
+        "done",
+        "finish setup"
+      ],
+      "params": {},
+      "execute": "echo \"story-idea conductor complete\"",
+      "gates": [],
+      "timeout": 1
+    }
+  ],
+  "decision_points": [
+    {
+      "after": "capture_idea",
+      "question": "Did the brief capture the idea's premise and central question? If the premise is empty or generic, retry once with a more specific --idea. Otherwise, proceed to scaffold_project.",
+      "auto_decide": true
+    },
+    {
+      "after": "build_world_domain",
+      "question": "The domain was populated. Continue with the next domain from list_world_domains, run review_world_bible to check coverage, or finish if every domain is populated enough?",
+      "auto_decide": false
+    }
+  ],
+  "gate_definitions": []
+}

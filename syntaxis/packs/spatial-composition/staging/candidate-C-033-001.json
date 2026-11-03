@@ -1,0 +1,26 @@
+{
+  "id": "C-033-001",
+  "name": "Fragmented Mass",
+  "description": "Blended: Margin Breakout + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "rhythmic-stripes"
+    ],
+    "seed": 539830360,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "027"
+  ],
+  "parents": [
+    "margin-breakout",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7087976886451302,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.252Z"
+}

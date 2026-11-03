@@ -1,0 +1,11 @@
+{
+  "name": "polly-router",
+  "version": "1.0.0",
+  "description": "Lightweight OpenAI-compatible reverse proxy for routing to local models",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:bg": "nohup node server.js > /dev/null 2>&1 &"
+  },
+  "dependencies": {}
+}

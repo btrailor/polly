@@ -1,0 +1,92 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "scaffoldId": "norns-script",
+  "name": "Norns Script",
+  "description": "Starting template for a monome norns Lua script with correct lifecycle structure, params, engine, screen, and cleanup.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "The Lexicographer",
+  "steward": "Brett Gershon / The Lexicographer",
+
+  "variables": [
+    {
+      "name": "PROJECT_NAME",
+      "description": "Script name (used for the .lua filename and script title)",
+      "default": "untitled",
+      "required": true
+    },
+    {
+      "name": "ENGINE_NAME",
+      "description": "norns engine name (e.g. PolyPerc, SoftCut) or 'none' for no engine",
+      "default": "PolyPerc",
+      "required": false
+    }
+  ],
+
+  "files": [
+    {
+      "source": "files/PROJECT_NAME.lua",
+      "target": "{{PROJECT_NAME}}.lua",
+      "rename": true
+    },
+    {
+      "source": "files/README.md",
+      "target": "README.md",
+      "rename": true
+    }
+  ],
+
+  "integrations": {
+    "packs": [
+      {
+        "packId": "norns-lua",
+        "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/norns-lua",
+        "entries": ["norns-script-lifecycle", "norns-params", "norns-engine-interface", "norns-screen", "norns-clock"],
+        "injectMode": "all"
+      }
+    ],
+    "hooks": [
+      {
+        "name": "lua-syntax-check",
+        "script": "~/.openclaw/workspace/hooks/lua-syntax-check.sh",
+        "filePattern": "*.lua",
+        "blocking": true
+      },
+      {
+        "name": "import-resolution-check",
+        "script": "~/.openclaw/workspace/hooks/import-resolution-check.sh",
+        "filePattern": "*.lua",
+        "blocking": true
+      }
+    ],
+    "codemap": {
+      "enabled": false,
+      "reason": "Single-file Lua scripts do not benefit from codemap generation."
+    },
+    "confidence": {
+      "knownSymbols": [
+        "engine.name", "init", "enc", "key", "redraw", "cleanup",
+        "screen.clear", "screen.move", "screen.level", "screen.text",
+        "screen.text_right", "screen.line", "screen.rect", "screen.fill",
+        "screen.stroke", "screen.update", "screen.font_size", "screen.aa",
+        "params:add", "params:set", "params:get", "params:lookup",
+        "clock.run", "clock.sync", "clock.cancel",
+        "metro", "metro.start", "metro.stop",
+        "grid.connect", "arc.connect", "midi.connect",
+        "audio.level_adc", "audio.level_dac", "audio.level_eng",
+        "softcut", "crow"
+      ],
+      "knownImports": ["musicutil", "ui", "util", "tabutil", "fileselect", "textentry", "ping"]
+    },
+    "contextBudget": {
+      "total": 8000,
+      "allocation": {
+        "packs": 3000,
+        "codemap": 0,
+        "conversation": 5000
+      }
+    }
+  },
+
+  "postInstantiate": []
+}

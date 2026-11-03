@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-014",
+  "name": "Stacked Inset",
+  "description": "Blended: Margin Breakout + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "columnar-division"
+    ],
+    "seed": 2553636063,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "columnar-division"
+  ],
+  "score": 0.7549062031831175,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

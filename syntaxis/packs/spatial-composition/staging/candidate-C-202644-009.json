@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-009",
+  "name": "Woven Stripes",
+  "description": "Blended: Asymmetric Balance + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "modular-grid"
+    ],
+    "seed": 942455836,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "modular-grid"
+  ],
+  "score": 0.7925,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

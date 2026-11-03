@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-015",
+  "name": "Radial Overlay",
+  "description": "Blended: Convergent Composition + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "divergent-fan"
+    ],
+    "seed": 3249188210,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "C-007-003",
+    "divergent-fan"
+  ],
+  "score": 0.757644975884821,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

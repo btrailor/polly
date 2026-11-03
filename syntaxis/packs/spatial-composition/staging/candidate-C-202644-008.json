@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-008",
+  "name": "Stacked Drift",
+  "description": "Blended: Nested Inset + Rhythmic Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "C-007-002"
+    ],
+    "seed": 3779697172,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "C-007-002"
+  ],
+  "score": 0.7542674167771617,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

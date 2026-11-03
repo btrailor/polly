@@ -1,0 +1,28 @@
+{
+  "id": "C-202645-029",
+  "name": "Mirrored Division",
+  "description": "Blended: Convergent Composition + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "asymmetric-balance"
+    ],
+    "seed": 1892229215,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "016",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-007-003",
+    "asymmetric-balance"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.235Z"
+}

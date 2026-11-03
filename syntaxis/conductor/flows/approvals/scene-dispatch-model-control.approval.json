@@ -1,0 +1,10 @@
+{
+  "flowId": "scene-dispatch-model-control",
+  "specPath": "conductor/flows/live/scene-dispatch-model-control.flow.json",
+  "specSha256": "2d64eeebec1be417f74ca0da9b14f97b0d84986629cef6a2169243774471134c",
+  "approvedBy": "Brett Gershon",
+  "approvedAt": "2026-11-01T02:31:49.624Z",
+  "note": "Re-signed 2026-10-31: Chain -> Flow rename (Q1); descriptions updated for consistency.",
+  "stepCount": 2,
+  "modelCalls": 1
+}

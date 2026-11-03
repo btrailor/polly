@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-030",
+  "name": "Asymmetric Field",
+  "description": "Blended: Convergent Composition + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "rhythmic-stripes"
+    ],
+    "seed": 3478809979,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "C-007-003",
+    "rhythmic-stripes"
+  ],
+  "score": 0.77,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

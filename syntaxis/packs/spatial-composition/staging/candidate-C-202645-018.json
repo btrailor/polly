@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-018",
+  "name": "Divergent Line",
+  "description": "Blended: Modular Grid + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "radial-expansion"
+    ],
+    "seed": 1474645730,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "modular-grid",
+    "radial-expansion"
+  ],
+  "score": 0.8543009675502627,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

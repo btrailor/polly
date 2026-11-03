@@ -1,0 +1,887 @@
+#!/usr/bin/env python3
+"""Syntaxis Flow runner.
+
+Executes a declarative flow spec: a DAG of steps, each typed by the kind of
+work it requires. The model is called BY a step, not the other way round --
+that inversion is the mechanism that removes the per-step orchestrator call.
+
+Implements `specs/local-model-workflows.md` §4.1 (flow schema), §4.2 (epitome
+schema), §7 (conductor changes) and §9 Phase 0.
+
+Design rules enforced here:
+  - A `script` step consults no model. A `infer` step is the only one that does.
+  - Every model call passes `metadata.localOnly: true` to Polly Router, so a
+    local failure surfaces as an error instead of silently escalating to cloud.
+  - Params are never spliced into a shell command. Values are passed through
+    the subprocess environment and referenced as shell variables (see the D10
+    fix in conductor.py: `substitute_params_safely`).
+  - The epitome handed to the model is compact: symbols, deltas, constraints,
+    failure classes and artifact paths. Never raw file bodies or full state.
+
+Usage:
+    python3 flow_runner.py --flow flows/<name>.flow.json --dry-run
+    python3 flow_runner.py --flow flows/<name>.flow.json
+    python3 flow_runner.py --flow flows/<name>.flow.json --tier light
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+CONDUCTOR_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(CONDUCTOR_DIR))
+
+from conductor import substitute_params_safely  # noqa: E402
+
+DEFAULT_ROUTER = "http://127.0.0.1:4200"
+DEFAULT_OLLAMA = "http://127.0.0.1:11434"
+HOOK_LIBRARY = Path.home() / ".openclaw/workspace/hooks"
+
+BUILTIN_GATES = {"exit_zero", "valid_json_output"}
+
+# --- Human gate -----------------------------------------------------------
+# A flow spec executes shell commands. Unlike an ordinary script in a repo, a
+# flow can run unattended -- on a schedule, or on an agent's initiative --
+# so it is held to the same governance standard as pack entries: nothing
+# executes without explicit, attributed human approval.
+#
+# The approval record lives in a SEPARATE directory from the spec and is bound
+# to the spec's exact bytes by SHA-256. An agent that edits a spec does not
+# thereby approve it, and an edit after approval invalidates the approval.
+FLOWS_DIR = CONDUCTOR_DIR / "flows"
+LIVE_DIR = FLOWS_DIR / "live"
+APPROVALS_DIR = FLOWS_DIR / "approvals"
+
+
+class FlowError(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(f"{code}: {message}")
+        self.code = code
+
+
+# ---------------------------------------------------------------------------
+# Human gate
+# ---------------------------------------------------------------------------
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def check_approval(spec_path: Path) -> dict:
+    """Verify a flow spec carries a valid, hash-bound human approval.
+
+    Returns the approval record. Raises FlowError when the spec is not
+    approved, which means the runner refuses to execute it.
+
+    Checks, in order:
+      1. The spec lives in the live directory (staging specs never run).
+      2. An approval record exists for it.
+      3. The recorded sha256 matches the spec's current bytes -- so any edit
+         after approval invalidates the approval.
+    """
+    spec_path = spec_path.resolve()
+
+    try:
+        spec_path.relative_to(LIVE_DIR.resolve())
+    except ValueError:
+        raise FlowError(
+            "FLOW_NOT_PROMOTED",
+            f"Flow spec is not in the live directory: {spec_path}\n"
+            f"  live directory: {LIVE_DIR}\n"
+            f"  Promote it first: node scripts/promote-flow.js --flow <path> --approved-by <name>"
+        )
+
+    name = spec_path.name.replace(".flow.json", "")
+    approval_path = APPROVALS_DIR / f"{name}.approval.json"
+
+    if not approval_path.exists():
+        raise FlowError(
+            "FLOW_NOT_APPROVED",
+            f"No approval record for flow '{name}': {approval_path}\n"
+            f"  A flow executes shell commands and needs explicit human sign-off:\n"
+            f"  node scripts/promote-flow.js --flow {spec_path} --approved-by <your-name>"
+        )
+
+    try:
+        record = json.loads(approval_path.read_text())
+    except Exception as e:
+        raise FlowError(
+            "FLOW_APPROVAL_CORRUPT",
+            f"Approval record is unreadable: {approval_path} ({e})",
+        )
+
+    recorded_hash = record.get("specSha256")
+    actual_hash = _sha256(spec_path.read_bytes())
+
+    if recorded_hash != actual_hash:
+        raise FlowError(
+            "FLOW_APPROVAL_STALE",
+            f"Approval for '{name}' does not match the current spec.\n"
+            f"  approved sha256: {recorded_hash}\n"
+            f"  current  sha256: {actual_hash}\n"
+            f"  The spec was edited after approval. Re-sign it:\n"
+            f"  node scripts/promote-flow.js --flow {spec_path} --approved-by <your-name>"
+        )
+
+    return record
+
+
+# ---------------------------------------------------------------------------
+# Epitome
+# ---------------------------------------------------------------------------
+
+def build_epitome(
+    flow_id: str,
+    step_id: str,
+    results: list[dict],
+    artifacts: dict,
+    failure_classes: list[dict],
+    max_chars: int,
+    include: list[str] | None = None,
+    exclude: list[str] | None = None,
+) -> dict:
+    """Build the model-ready artifact (spec §4.2).
+
+    MUST contain: symbols, deltas, constraints, failureClasses, artifacts.
+    MUST NOT contain: raw file bodies, full logs, full state, prose.
+
+    The deltas are the outcome of each step -- what it produced and whether it
+    passed its gates. That is the only state a later step needs.
+    """
+    include = include or ["state_delta", "gate_results", "artifact_paths", "failure_class"]
+    exclude = exclude or ["raw_stdout", "file_bodies", "full_state", "full_logs", "prose"]
+
+    deltas = []
+    gate_results = []
+    for r in results:
+        if r["step"] == step_id:
+            continue
+        entry = {
+            "op": "replace",
+            "path": f"steps.{r['step']}.status",
+            "was": "pending",
+            "now": "passed" if r["passed"] else "failed",
+        }
+        if r.get("emits"):
+            entry["emits"] = r["emits"]
+        deltas.append(entry)
+        gate_results.append({
+            "step": r["step"],
+            "kind": r["kind"],
+            "gates": r.get("gates", []),
+            "passed": r["passed"],
+        })
+
+    symbols = {"flowId": flow_id, "completedSteps": [r["step"] for r in results]}
+    if artifacts:
+        symbols["artifacts"] = artifacts
+
+    constraints = []
+    for r in results:
+        for g in r.get("gates", []):
+            if not g.get("passed", True):
+                constraints.append(
+                    f"Step {r['step']} failed gate '{g.get('name', '?')}': {g.get('detail', '')}"
+                )
+    if not constraints:
+        constraints.append("All gates passed so far.")
+
+    epitome = {
+        "version": "1.0",
+        "epitomeId": f"{flow_id}@{step_id}",
+        "source": "flow-step-delta",
+        "chainStep": step_id,
+        "symbols": symbols,
+        "deltas": deltas,
+        "constraints": constraints,
+        "failureClasses": failure_classes,
+        "artifacts": artifacts,
+        "excluded": exclude,
+    }
+
+    if "state_delta" not in include:
+        epitome["deltas"] = []
+    if "gate_results" not in include:
+        epitome["constraints"] = []
+
+    rendered = json.dumps(epitome, separators=(",", ":"))
+    if len(rendered) > max_chars:
+        # Trim deltas (the bulk) from the oldest first, never the constraints
+        # or failure classes -- those are what a model needs to act on.
+        while epitome["deltas"] and len(json.dumps(epitome, separators=(",", ":"))) > max_chars:
+            epitome["deltas"].pop(0)
+        rendered = json.dumps(epitome, separators=(",", ":"))
+    return epitome
+
+
+# ---------------------------------------------------------------------------
+# Gates
+# ---------------------------------------------------------------------------
+
+def run_gate(name: str, context: dict, workspace: Path) -> dict:
+    """Resolve and run one gate.
+
+    Resolution order mirrors the conductor (conductor.py GateExecutor._run_single_gate):
+      1. inline gate definitions from the flow spec
+      2. domain gates/ directory
+      3. shared hook library (~/.openclaw/workspace/hooks/)
+      4. built-ins (exit_zero, valid_json_output)
+    """
+    # Built-ins
+    if name == "exit_zero":
+        passed = context.get("exit_code", -1) == 0
+        return {"name": name, "passed": passed, "detail": f"exit={context.get('exit_code')}"}
+    if name == "valid_json_output":
+        try:
+            json.loads(context.get("stdout", "") or "")
+            return {"name": name, "passed": True, "detail": "valid json"}
+        except Exception as e:
+            return {"name": name, "passed": False, "detail": f"invalid json: {e}"}
+
+    # Inline gate definition
+    inline = context.get("inline_gates", {}).get(name)
+    if inline:
+        command, env_overrides = substitute_params_safely(inline.get("command", ""), context.get("params", {}))
+        env = os.environ.copy()
+        env["CONDUCTOR_WORKSPACE"] = str(workspace)
+        env.update(env_overrides)
+        try:
+            proc = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=15, env=env)
+            return {"name": name, "passed": proc.returncode == 0,
+                    "detail": (proc.stderr or proc.stdout).strip()[:300] or "passed"}
+        except subprocess.TimeoutExpired:
+            return {"name": name, "passed": False, "detail": "gate timed out"}
+
+    # Hook library
+    hook = HOOK_LIBRARY / f"{name}.sh"
+    if hook.exists():
+        env = os.environ.copy()
+        env["CONDUCTOR_WORKSPACE"] = str(workspace)
+        env["CONDUCTOR_GATE_CONTEXT_FILE"] = context.get("context_file", "")
+        try:
+            proc = subprocess.run([str(hook), context.get("output_path", "")],
+                                  capture_output=True, text=True, timeout=60, env=env)
+            return {"name": name, "passed": proc.returncode == 0,
+                    "detail": (proc.stderr or proc.stdout).strip()[:300] or "passed"}
+        except subprocess.TimeoutExpired:
+            return {"name": name, "passed": False, "detail": "hook timed out"}
+
+    # Domain gates directory
+    domain = context.get("domain")
+    if domain:
+        dom_gate = CONDUCTOR_DIR / "domains" / domain / "gates" / f"{name}.sh"
+        if dom_gate.exists():
+            env = os.environ.copy()
+            env["CONDUCTOR_WORKSPACE"] = str(workspace)
+            try:
+                proc = subprocess.run([str(dom_gate)], capture_output=True, text=True, timeout=60, env=env)
+                return {"name": name, "passed": proc.returncode == 0,
+                        "detail": (proc.stderr or proc.stdout).strip()[:300] or "passed"}
+            except subprocess.TimeoutExpired:
+                return {"name": name, "passed": False, "detail": "gate timed out"}
+
+    return {"name": name, "passed": False, "detail": "gate not found"}
+
+
+# ---------------------------------------------------------------------------
+# Model calls
+# ---------------------------------------------------------------------------
+
+def call_model(
+    router_url: str,
+    tier: str,
+    model: str | None,
+    flow_id: str,
+    step_id: str,
+    messages: list[dict],
+    max_tokens: int,
+    temperature: float,
+    local_only: bool = True,
+) -> dict:
+    """Call Polly Router with explicit routing metadata.
+
+    localOnly defaults to True: a flow step must not silently fall through to
+    a cloud provider. That is the entire point of the local-first goal.
+    """
+    metadata = {
+        "tier": tier,
+        "localOnly": local_only,
+        "flowId": flow_id,
+        "chainStep": step_id,
+    }
+    if model:
+        metadata["model"] = model
+
+    payload = {
+        "model": "auto",
+        "metadata": metadata,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+    }
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        f"{router_url.rstrip('/')}/v1/chat/completions",
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:400]
+        raise FlowError("MODEL_HTTP_ERROR", f"HTTP {e.code}: {detail}") from e
+    except Exception as e:
+        raise FlowError("MODEL_UNREACHABLE", f"Cannot reach router at {router_url}: {e}") from e
+
+    try:
+        content = body["choices"][0]["message"]["content"]
+    except Exception as e:
+        raise FlowError("MODEL_BAD_RESPONSE", f"Unexpected response shape: {str(body)[:300]}") from e
+
+    return {
+        "content": content,
+        "model": body.get("model", "unknown"),
+        "usage": body.get("usage", {}),
+    }
+
+
+def parse_model_json(content: str, output_schema: dict) -> dict:
+    """Parse a model's JSON response against the step's declared output schema."""
+    text = content.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text)
+    try:
+        parsed = json.loads(text)
+    except Exception:
+        m = re.search(r"\{.*\}", text, re.S)
+        if not m:
+            raise FlowError("MODEL_BAD_JSON", f"Could not parse JSON from: {text[:200]}")
+        parsed = json.loads(m.group(0))
+    if not isinstance(parsed, dict):
+        raise FlowError("MODEL_BAD_JSON", f"Expected an object, got {type(parsed).__name__}")
+    if output_schema:
+        missing = [k for k in output_schema if k not in parsed]
+        if missing:
+            raise FlowError("MODEL_SCHEMA_MISSING", f"Missing keys: {missing}")
+    return parsed
+
+
+# ---------------------------------------------------------------------------
+# Flow execution
+# ---------------------------------------------------------------------------
+
+def extract_actual_model(step: dict, stdout: str) -> str | None:
+    """Report the model a script step ACTUALLY used, when it can be determined.
+
+    D16: for a `script` step, the flow cannot control which model runs -- the
+    script picks it internally. A `tier` on such a step is therefore advisory,
+    not controlling. Rather than let that go unsaid (which would make the cost
+    accounting wrong), the runner reports the model the script really used.
+
+    Resolution order:
+      1. The step declares `model` AND the script accepts `--model` -- in which
+         case the flow DID control it, and we report the requested model.
+      2. The script's stdout mentions a model (many Loom scripts log it).
+      3. Otherwise unknown.
+    """
+    requested = step.get("model")
+    if requested:
+        return requested
+
+    # Scripts that generate content log the model they used, but in their own
+    # formats. Match those EXPLICIT log lines rather than any model-shaped
+    # token in the output -- a script that merely mentions a model name (a
+    # census listing, a help text) did not use it.
+    patterns = [
+        # worldbuild.py:  "  Generating via polly-router (qwen2.5-coder:32b)..."
+        r"Generating via polly-router \(([^)]+)\)",
+        # scene-dispatcher.py: "  Model: qwen2.5-coder:32b, ..."
+        r"^\s*Model:\s*([^,\s]+)",
+        # idea-init.py: "Model: qwen2.5-coder:32b"
+        r"^Model:\s*([^,\s]+)",
+        # revision-pipeline.py: "  [analysis] Generating general revision
+        # notes via Ollama (Model: qwen2.5-coder:32b)..."
+        r"via Ollama \(Model:\s*([^)]+)\)",
+    ]
+    for pattern in patterns:
+        m = re.search(pattern, stdout, re.M)
+        if m:
+            model = m.group(1).strip()
+            if model and model != "?":
+                return model
+    return None
+
+
+class FlowRunner:
+    def __init__(self, spec: dict, args: argparse.Namespace):
+        self.spec = spec
+        self.args = args
+        self.flow_id = spec.get("flowId", "unnamed-flow")
+        self.workspace = Path(os.path.expanduser(
+            spec.get("workspace") or str(CONDUCTOR_DIR)))
+        self.domain = spec.get("domain")
+        self.router_url = args.router or os.environ.get("SYNTAXIS_ROUTER", DEFAULT_ROUTER)
+        self.results: list[dict] = []
+        self.artifacts: dict = {}
+        self.step_outputs: dict = {}
+        self.failure_classes: list[dict] = []
+        self.model_calls = 0
+        self.embedding_calls = 0
+        self.prompt_chars_total = 0
+        self.state_path = Path(args.state_file) if args.state_file else (
+            CONDUCTOR_DIR / "flows" / f".{self.flow_id}-state.json")
+        self.epitome_cfg = spec.get("epitome", {}) or {}
+
+    # -- planning ----------------------------------------------------------
+
+    def resolve_params(self, step: dict) -> dict:
+        """Resolve a step's params: literals, ${params.x}, ${steps.<id>.<field>}."""
+        resolved: dict = {}
+        for key, value in (step.get("params") or {}).items():
+            resolved[key] = self._resolve_value(value)
+        return resolved
+
+    def _resolve_value(self, value: Any) -> Any:
+        if isinstance(value, str):
+            m = re.fullmatch(r"\$\{params\.([^}]+)\}", value)
+            if m:
+                return (self.args.params or {}).get(m.group(1), "")
+            m = re.fullmatch(r"\$\{steps\.([^.]+)\.([^}]+)\}", value)
+            if m:
+                step_id, field = m.group(1), m.group(2)
+                return (self.step_outputs.get(step_id) or {}).get(field, "")
+            m = re.fullmatch(r"\$\{params\.([^}]+)\.default\}", value)
+            if m:
+                return (self.args.params or {}).get(m.group(1), "")
+            return value
+        if isinstance(value, dict):
+            return {k: self._resolve_value(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self._resolve_value(v) for v in value]
+        return value
+
+    def plan(self) -> list[dict]:
+        plan = []
+        for step in self.spec.get("steps", []):
+            kind = step.get("kind", "script")
+            tier = step.get("tier")
+            if self.args.tier and kind in ("infer", "embed"):
+                tier = self.args.tier
+            plan.append({
+                "id": step.get("id"),
+                "kind": kind,
+                "tier": tier,
+                "gates": step.get("gates", []),
+                "timeout": step.get("timeout", 120),
+                "params": self.resolve_params(step),
+                "command": step.get("command", ""),
+                "purpose": step.get("purpose", ""),
+                "output": step.get("output", {}),
+                "on_fail": step.get("on_fail", "abort"),
+                "emits": step.get("emits", {}),
+                "context": step.get("context", []),
+            })
+        return plan
+
+    def print_plan(self, plan: list[dict]) -> None:
+        print(f"\n=== FLOW PLAN: {self.flow_id} ===")
+        print(f"description: {self.spec.get('description', '')}")
+        print(f"domain: {self.domain or '(none)'}   workspace: {self.workspace}")
+        print(f"dry-run: no model calls, no state mutation\n")
+        infer_count = sum(1 for s in plan if s["kind"] == "infer")
+        print(f"{'#':<3} {'step':<24} {'kind':<8} {'tier':<8} {'gates':<30}")
+        print("-" * 78)
+        for i, s in enumerate(plan, 1):
+            print(f"{i:<3} {str(s['id']):<24} {s['kind']:<8} {str(s['tier'] or '-'):<8} "
+                  f"{','.join(s['gates']) or '-':<30}")
+        print("-" * 78)
+        print(f"steps: {len(plan)}   infer (model-calling): {infer_count}   "
+              f"script (model-free): {sum(1 for s in plan if s['kind'] == 'script')}")
+        print(f"expected model calls if all infer steps run: {infer_count}")
+        print()
+
+    # -- execution ---------------------------------------------------------
+
+    def run(self) -> dict:
+        plan = self.plan()
+        if self.args.dry_run:
+            self.print_plan(plan)
+            return {"dry_run": True, "flowId": self.flow_id, "steps": plan}
+
+        for step in plan:
+            outcome = self.run_step(step)
+            self.results.append(outcome)
+            if outcome.get("emits"):
+                for key, field in outcome["emits"].items():
+                    self.artifacts[key] = outcome.get("value", "")
+            if outcome.get("output") is not None:
+                self.step_outputs[step["id"]] = outcome["output"]
+
+            if not outcome["passed"]:
+                policy = self._on_fail_policy(step["on_fail"])
+                if policy["policy"] == "abort":
+                    raise FlowError(
+                        "STEP_FAILED",
+                        f"step '{step['id']}' failed and on_fail=abort: "
+                        f"{outcome.get('failure_detail', '')}")
+                if policy["policy"] == "fallback":
+                    self.step_outputs[step["id"]] = {"fallback": policy.get("value")}
+                    print(f"  [fallback] using {policy.get('value')!r}")
+                elif policy["policy"] == "warn":
+                    print(f"  [warn] step '{step['id']}' failed but policy is warn")
+                elif policy["policy"] == "escalate":
+                    print(f"  [escalate] step '{step['id']}' failed")
+
+        self.save_state()
+        return self.summary()
+
+    def _on_fail_policy(self, on_fail: Any) -> dict:
+        if isinstance(on_fail, str):
+            return {"policy": on_fail}
+        if isinstance(on_fail, dict):
+            return on_fail
+        return {"policy": "abort"}
+
+    def run_step(self, step: dict) -> dict:
+        kind = step["kind"]
+        print(f"\n--- step: {step['id']} ({kind}) ---")
+
+        if kind == "script":
+            return self.run_script(step)
+        if kind == "infer":
+            return self.run_infer(step)
+        if kind == "embed":
+            return self.run_embed(step)
+        if kind == "gate":
+            return self.run_gate_step(step)
+        if kind == "branch":
+            return self.run_branch(step)
+        raise FlowError("BAD_KIND", f"Unknown step kind: {kind}")
+
+    def run_script(self, step: dict) -> dict:
+        command_template = step["command"]
+        # Resolve params, do NOT use the raw spec values. A step whose params
+        # are "${params.slug}" must pick up the value passed on the command
+        # line; the raw spec holds only the literal "${params.slug}" string.
+        #
+        # Measured 2026-10-29: the live flow 'story-idea-world-domain' used
+        # raw params, so --param slug=Underlight never reached the script and
+        # the command ran with an EMPTY --project.
+        params = self.resolve_params(step)
+        # D10-safe: values go through the environment, never into the string.
+        command, env_overrides = substitute_params_safely(command_template, params)
+        command = command.replace("~/", str(Path.home()) + "/")
+
+        env = os.environ.copy()
+        env.update(env_overrides)
+        env["SYNTAXIS_FLOW_ID"] = self.flow_id
+        env["SYNTAXIS_FLOW_STEP"] = step["id"]
+
+        start = time.time()
+        try:
+            proc = subprocess.run(
+                command, shell=True, capture_output=True, text=True,
+                timeout=step["timeout"], cwd=str(self.workspace), env=env)
+            stdout, stderr, exit_code = proc.stdout, proc.stderr, proc.returncode
+            timed_out = False
+        except subprocess.TimeoutExpired as e:
+            stdout = e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
+            stderr = f"timed out after {step['timeout']}s"
+            exit_code = -1
+            timed_out = True
+
+        duration = round(time.time() - start, 2)
+        print(f"  exit={exit_code} duration={duration}s stdout={len(stdout)}ch")
+        if stderr.strip():
+            print(f"  stderr: {stderr.strip()[:300]}")
+
+        context = {
+            "stdout": stdout, "stderr": stderr, "exit_code": exit_code,
+            "params": params, "domain": self.domain,
+            "inline_gates": step.get("inline_gates", {}),
+        }
+        gates = []
+        all_passed = exit_code == 0
+        for g in step["gates"]:
+            result = run_gate(g, context, self.workspace)
+            gates.append(result)
+            print(f"  gate {g}: {'PASS' if result['passed'] else 'FAIL'} {result['detail'][:120]}")
+            if not result["passed"]:
+                all_passed = False
+
+        if not all_passed and exit_code == 0:
+            self.failure_classes.append({
+                "name": f"{step['id']}_gate_failed",
+                "severity": "medium",
+                "fixGuidance": f"Inspect gate output for step {step['id']}.",
+                "relatedGate": ",".join(step["gates"]),
+            })
+
+        actual_model = extract_actual_model(step, stdout)
+        if actual_model:
+            declared = step.get("tier")
+            if declared and actual_model != declared:
+                print(f"  actual model: {actual_model} "
+                      f"(tier '{declared}' is ADVISORY on script steps -- "
+                      f"the script picks the model internally)")
+            else:
+                print(f"  actual model: {actual_model}")
+
+        return {
+            "step": step["id"], "kind": "script", "passed": all_passed,
+            "gates": gates, "exit_code": exit_code, "duration": duration,
+            "emits": step["emits"], "output": {"stdout": stdout[-2000:]},
+            "failure_detail": stderr.strip()[:300],
+            "actualModel": actual_model,
+            "modelControlled": bool(step.get("model")),
+        }
+
+    def run_infer(self, step: dict) -> dict:
+        tier = step.get("tier") or self.spec.get("defaultTier") or "light"
+        model = step.get("model")
+        budget = step.get("budget", {}) or {}
+        max_tokens = budget.get("maxTokens", 512)
+
+        # Build the model-facing context: the EPITOME, not the full state.
+        epitome = build_epitome(
+            self.flow_id, step["id"], self.results, self.artifacts,
+            self.failure_classes,
+            self.epitome_cfg.get("maxChars", 1200),
+            self.epitome_cfg.get("include"),
+            self.epitome_cfg.get("exclude"),
+        )
+        context_text = json.dumps(epitome, separators=(",", ":"))
+        self.prompt_chars_total += len(context_text)
+
+        system = (
+            "You are a step in a deterministic local pipeline. "
+            "Respond with JSON only. Use only the context given; do not invent "
+            "symbols, paths, or facts."
+        )
+        user = (
+            f"Purpose: {step.get('purpose', step['id'])}\n\n"
+            f"Context (epitome):\n{context_text}\n\n"
+            f"Return JSON with keys: {', '.join((step.get('output') or {}).keys()) or 'result'}"
+        )
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+        try:
+            resp = call_model(
+                self.router_url, tier, model, self.flow_id, step["id"],
+                messages, max_tokens, float(self.args.temperature),
+                local_only=not self.args.allow_cloud,
+            )
+        except FlowError as e:
+            print(f"  MODEL ERROR: {e}")
+            return {
+                "step": step["id"], "kind": "infer", "passed": False,
+                "gates": [], "exit_code": -1, "duration": 0,
+                "emits": step["emits"], "output": None,
+                "failure_detail": str(e),
+            }
+
+        self.model_calls += 1
+        used_model = resp["model"]
+        usage = resp.get("usage", {})
+        prompt_chars = usage.get("prompt_tokens", 0) * 4
+        self.prompt_chars_total += prompt_chars
+        print(f"  model={used_model} tier={tier} prompt~{prompt_chars}ch "
+              f"completion={usage.get('completion_tokens', 0)}tok")
+
+        try:
+            parsed = parse_model_json(resp["content"], step.get("output"))
+        except FlowError as e:
+            print(f"  PARSE ERROR: {e}")
+            return {
+                "step": step["id"], "kind": "infer", "passed": False,
+                "gates": [], "exit_code": -1, "duration": 0,
+                "emits": step["emits"], "output": None,
+                "failure_detail": str(e),
+            }
+
+        print(f"  output: {json.dumps(parsed)[:200]}")
+        return {
+            "step": step["id"], "kind": "infer", "passed": True,
+            "gates": [], "exit_code": 0, "duration": 0,
+            "emits": step["emits"], "output": parsed, "model": used_model, "tier": tier,
+        }
+
+    def run_embed(self, step: dict) -> dict:
+        model = step.get("model") or "nomic-embed-text"
+        text = step.get("text") or ""
+        url = f"{DEFAULT_OLLAMA}/v1/embeddings"
+        payload = {"model": model, "input": text}
+        try:
+            req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                         headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                body = json.loads(resp.read().decode())
+            self.embedding_calls += 1
+            dims = len(body.get("data", [{}])[0].get("embedding", []))
+            print(f"  embedded {len(text)}ch -> {dims} dims (model={model})")
+            return {
+                "step": step["id"], "kind": "embed", "passed": True,
+                "gates": [], "exit_code": 0, "duration": 0,
+                "emits": step["emits"], "output": {"dims": dims},
+            }
+        except Exception as e:
+            print(f"  EMBED ERROR: {e}")
+            return {
+                "step": step["id"], "kind": "embed", "passed": False,
+                "gates": [], "exit_code": -1, "duration": 0,
+                "emits": step["emits"], "output": None,
+                "failure_detail": str(e),
+            }
+
+    def run_gate_step(self, step: dict) -> dict:
+        context = {
+            "stdout": (self.step_outputs.get(step.get("depends_on", "")) or {}).get("stdout", ""),
+            "exit_code": 0, "params": step.get("params", {}),
+            "domain": self.domain, "inline_gates": step.get("inline_gates", {}),
+        }
+        gates = []
+        all_passed = True
+        for g in step["gates"]:
+            r = run_gate(g, context, self.workspace)
+            gates.append(r)
+            print(f"  gate {g}: {'PASS' if r['passed'] else 'FAIL'} {r['detail'][:120]}")
+            if not r["passed"]:
+                all_passed = False
+        return {
+            "step": step["id"], "kind": "gate", "passed": all_passed,
+            "gates": gates, "exit_code": 0, "duration": 0,
+            "emits": step["emits"], "output": None,
+        }
+
+    def run_branch(self, step: dict) -> dict:
+        when = step.get("when", "")
+        # Support a simple expression over the step outputs.
+        expr = when.strip()
+        matched = False
+        m = re.match(r"^\s*(\w+)\s*==\s*(.+?)\s*$", expr)
+        if m:
+            key, want = m.group(1), m.group(2).strip().strip("'\"")
+            have = self.step_outputs.get(key, {})
+            matched = str(have.get("value", have)) == want
+        print(f"  branch when={expr!r} -> {'matched' if matched else 'not matched'}")
+        return {
+            "step": step["id"], "kind": "branch", "passed": True,
+            "gates": [], "exit_code": 0, "duration": 0,
+            "emits": step["emits"], "output": {"matched": matched},
+        }
+
+    # -- state + summary ----------------------------------------------------
+
+    def save_state(self) -> None:
+        state = {
+            "flowId": self.flow_id,
+            "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "completedSteps": [
+                {"step": r["step"], "kind": r["kind"], "passed": r["passed"],
+                 "gates": [{"name": g["name"], "passed": g["passed"]} for g in r.get("gates", [])],
+                 "output": r.get("output")}
+                for r in self.results
+            ],
+            "artifacts": self.artifacts,
+            "modelCalls": self.model_calls,
+            "embeddingCalls": self.embedding_calls,
+        }
+        try:
+            self.state_path.parent.mkdir(parents=True, exist_ok=True)
+            self.state_path.write_text(json.dumps(state, indent=2))
+            print(f"\n[flow] state written: {self.state_path}")
+        except Exception as e:
+            print(f"[flow] could not write state: {e}")
+
+    def summary(self) -> dict:
+        print("\n" + "=" * 70)
+        print("FLOW SUMMARY")
+        print("=" * 70)
+        print(f"flowId           : {self.flow_id}")
+        print(f"steps executed    : {len(self.results)}")
+        for r in self.results:
+            marker = "PASS" if r["passed"] else "FAIL"
+            model = f" model={r.get('model')}" if r.get("model") else ""
+            if r.get("actualModel"):
+                tag = " (controlled)" if r.get("modelControlled") else " (advisory)"
+                model += f" model={r['actualModel']}{tag}"
+            print(f"  - {r['step']:<26} {r['kind']:<8} {marker}{model}")
+        print("-" * 70)
+        print(f"MODEL CALLS       : {self.model_calls} generative, {self.embedding_calls} embedding")
+        print(f"PROMPT CHARS      : ~{self.prompt_chars_total} (epitome + model prompts)")
+        print(f"state file        : {self.state_path}")
+        print("=" * 70)
+        return {
+            "flowId": self.flow_id,
+            "stepsExecuted": len(self.results),
+            "modelCalls": self.model_calls,
+            "embeddingCalls": self.embedding_calls,
+            "promptChars": self.prompt_chars_total,
+            "passed": all(r["passed"] for r in self.results),
+        }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Syntaxis Flow runner")
+    ap.add_argument("--flow", required=True, help="path to the flow spec JSON")
+    ap.add_argument("--dry-run", action="store_true", help="print the plan; no model calls, no mutation")
+    ap.add_argument("--tier", default=None, help="force a tier for all infer/embed steps")
+    ap.add_argument("--router", default=None, help="router base URL (default http://127.0.0.1:4200)")
+    ap.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
+                    help="flow parameter; repeatable")
+    ap.add_argument("--state-file", default=None, help="path for the flow state file")
+    ap.add_argument("--temperature", type=float, default=0.2)
+    ap.add_argument("--allow-cloud", action="store_true",
+                    help="permit cloud fallback (off by default: local-first)")
+    args = ap.parse_args()
+
+    flow_path = Path(os.path.expanduser(args.flow))
+    if not flow_path.exists():
+        print(f"flow spec not found: {flow_path}", file=sys.stderr)
+        return 2
+    spec = json.loads(flow_path.read_text())
+
+    params: dict = {}
+    for item in args.param:
+        if "=" in item:
+            k, v = item.split("=", 1)
+            params[k] = v
+    args.params = params
+
+    runner = FlowRunner(spec, args)
+
+    # Human gate. --dry-run is allowed to inspect an UNAPPROVED spec (that is
+    # how a reviewer sees what would execute); an actual run is not.
+    if not args.dry_run:
+        try:
+            record = check_approval(flow_path)
+            print(f"[flow] approved by {record.get('approvedBy')} "
+                  f"at {record.get('approvedAt')}")
+        except FlowError as e:
+            print(f"\n[flow] REFUSED — {e}", file=sys.stderr)
+            return 3
+
+    try:
+        runner.run()
+    except FlowError as e:
+        print(f"\n[flow] ABORTED: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

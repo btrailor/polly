@@ -1,0 +1,26 @@
+{
+  "id": "C-033-008",
+  "name": "Stacked Stripes",
+  "description": "Blended: Tension Line + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "margin-breakout"
+    ],
+    "seed": 2669264589,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "margin-breakout"
+  ],
+  "score": 0.7080237463837995,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

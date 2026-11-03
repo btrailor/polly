@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-006",
+  "name": "Convergent Asymmetry",
+  "description": "Blended: Rhythmic Stripes + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "radial-expansion"
+    ],
+    "seed": 1711273830,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "radial-expansion"
+  ],
+  "score": 0.6848906394632617,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.233Z"
+}

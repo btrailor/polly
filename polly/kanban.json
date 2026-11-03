@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "id": "ff349041-afe9-49fb-8135-c7654a3398e6",
+      "title": "v7.1 Compositional Lexicon — implement 12+ spatial moves, engine integration, Fidenza + Martens wrappers, validate 8 SVGs",
+      "status": "done",
+      "source": "agent",
+      "agent": "design-engineer",
+      "priority": "high",
+      "createdAt": "2026-06-21T16:51:00.000Z",
+      "updatedAt": "2026-06-21T17:40:00.000Z",
+      "log": [
+        "2026-06-21T17:40:00Z design-engineer: claimed, implemented, validated. Added lexicon-v7.1.js (13 moves), engine-v7.1.js, Fidenza-v7.1.js, Martens-v7.1.js. Generated 8 SVGs (4 per family) all MD5-distinct. Updated .context/STATE.md."
+      ]
+    },
+    {
+      "id": "39931bce-e7f6-44d8-b214-b7892dbff5d8",
+      "title": "Rebuild PowerPoint export engine to produce native PptxGenJS slides, not SVG-as-slide assemblies",
+      "status": "done",
+      "source": "agent",
+      "agent": "design-engineer",
+      "priority": "high",
+      "createdAt": "2026-07-01T04:15:00.000Z",
+      "updatedAt": "2026-07-01T19:55:00.000Z",
+      "log": [
+        "2026-07-01T19:55:00Z design-engineer: Rewrote pptx-exporter.js to compose slides from native PptxGenJS text/shapes/notes instead of inserting full-page SVGs. Defined structured manifest (headline, subhead, bullets, notes, optional imageAsset) and sensibility parameter catalog (Reas, Jetset, Riley, Ghost Box, Martens). Generated Jetset and Reas PoC .pptx files, verified native editable text via XML inspection, copied to iCloud review folder with README. Reference UM Housing decks inspected for native-structure evidence only; no content copied."
+      ]
+    }
+  ]
+}

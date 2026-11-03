@@ -1,0 +1,45 @@
+{
+  "domain": "my-domain",
+  "description": "A one-line description of what this domain covers. This text is used for keyword matching against user queries, so include the terms a user would naturally use when asking for work in this domain.",
+  "system_prompt": "Optional. Extra instructions injected into the model's system prompt when this domain matches. Use it to set expectations, describe the pipeline, or constrain the model's behavior.",
+  "actions": [
+    {
+      "id": "my_action",
+      "description": "What this action does and when to use it. This text is scored against the user's query for keyword overlap, so be descriptive.",
+      "triggers": ["verb", "another phrase", "do this"],
+      "params": {
+        "param_name": {
+          "type": "string",
+          "required": true,
+          "description": "What this parameter controls"
+        },
+        "optional_param": {
+          "type": "integer",
+          "required": false,
+          "default": 100,
+          "description": "Optional parameter with a default"
+        }
+      },
+      "execute": "python3 my-script.py --input {{param_name}} --count {{optional_param}}",
+      "gates": ["exit_zero"],
+      "timeout": 60
+    },
+    {
+      "id": "another_action",
+      "description": "Another action in this domain. Every action needs a unique id.",
+      "triggers": ["other verb", "different phrase"],
+      "params": {},
+      "execute": "echo 'hello from {{param_name}}'",
+      "gates": ["valid_json_output"],
+      "timeout": 10
+    }
+  ],
+  "decision_points": [
+    {
+      "after": "my_action",
+      "question": "Did the action succeed? Check the gates.",
+      "auto_decide": true
+    }
+  ],
+  "gate_definitions": []
+}

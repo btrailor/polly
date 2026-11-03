@@ -1,0 +1,105 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "scaffoldId": "story-piece",
+  "name": "Story Piece",
+  "description": "Starting template for a standalone creative writing piece — short story, novel chapter, fable, or poem. Pre-wired for the creative-prose pattern pack. Includes a .story-state.md tracker for draft progression. Context budget sized for Muse Glimmer's 262K window.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "The Ward",
+  "steward": "Brett Gershon / The Ward",
+
+  "variables": [
+    {
+      "name": "PROJECT_NAME",
+      "description": "Piece title (used for the .md filename and frontmatter title)",
+      "default": "untitled",
+      "required": true
+    },
+    {
+      "name": "FORM",
+      "description": "Creative form: short-story, novel-chapter, fable, poem, microfiction, concept-collage, song-lyric",
+      "default": "short-story",
+      "required": true
+    },
+    {
+      "name": "THEME",
+      "description": "Thematic seed — a phrase, question, or emotional current the piece explores",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "CORPUS_SEED",
+      "description": "Corpus passage or Pensive bridge note to ground the piece in Loom material (optional — can be added during generation)",
+      "default": "",
+      "required": false
+    }
+  ],
+
+  "files": [
+    {
+      "source": "files/PROJECT_NAME.md",
+      "target": "{{PROJECT_NAME}}.md",
+      "rename": true
+    },
+    {
+      "source": "files/.story-state.md",
+      "target": ".story-state.md",
+      "rename": false
+    },
+    {
+      "source": "files/README.md",
+      "target": "README.md",
+      "rename": false
+    }
+  ],
+
+  "integrations": {
+    "packs": [
+      {
+        "packId": "creative-prose",
+        "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/creative-prose",
+        "entries": [
+          "narrative-voice",
+          "scene-construction",
+          "prose-style",
+          "dialogue-craft",
+          "pacing-tension",
+          "thematic-resonance",
+          "character-interiority"
+        ],
+        "injectMode": "all"
+      }
+    ],
+    "hooks": [],
+    "_hooksNote": "No hooks declared. The previous declarations pointed at ~/.openclaw/workspace/projects/the-loom/scripts/hooks/prose-word-count.sh and frontmatter-check.sh, which do not exist (there is no scripts/hooks/ directory), and a format-check hook (a JS/JSON formatter) was declared on a markdown creative piece. The shared hook library at ~/.openclaw/workspace/hooks/ contains code-tooling checks (js-lint, ts-type, lua-syntax, import-resolution, statement-detection, format) — none of which apply to a single markdown prose file. The scaffold runtime skips missing hook scripts with a 'skipped' status, so declaring them was dead integration rather than a failure, but the declarations were misleading. Prose validation for this scaffold is the confidence known-symbols list below plus human review.",
+    "codemap": {
+      "enabled": false,
+      "reason": "Single-file markdown creative pieces do not benefit from codemap generation."
+    },
+    "confidence": {
+      "knownSymbols": [
+        "---", "date:", "form:", "theme:", "status:", "word_count:",
+        "## ", "### ", "**", "> ",
+        "frontmatter", "draft", "revision", "final"
+      ],
+      "knownImports": []
+    },
+    "contextBudget": {
+      "total": 200000,
+      "modelWindow": 262144,
+      "allocation": {
+        "packs": 12000,
+        "codemap": 0,
+        "system": 2000,
+        "conversation": 100000,
+        "task": 8000,
+        "output": 78000
+      }
+    }
+  },
+
+  "postInstantiate": [
+    "echo 'Story-piece scaffold instantiated. Edit {{PROJECT_NAME}}.md to begin writing.'",
+    "echo 'Track progress in .story-state.md. Creative-prose pack patterns are pre-wired.'"
+  ]
+}
