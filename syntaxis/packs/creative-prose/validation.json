@@ -1,0 +1,21 @@
+{
+  "packId": "creative-prose",
+  "description": "Validation configuration for A/B testing this pack against a bare model.",
+  "model": "qwen2.5-coder:32b",
+  "systemMessage": "You are a fiction writer. Follow these patterns and constraints:",
+  "codeFenceLabel": "",
+  "prompts": [
+    {
+      "label": "Simple: a scene with a clear point of view",
+      "prompt": "Write a short scene (about 250 words) in which a character discovers something has gone wrong in a place they thought they knew. Keep the point of view consistent and stay close to one character's awareness. Do not explain the story in a summary at the end."
+    },
+    {
+      "label": "Medium: dialogue that carries subtext",
+      "prompt": "Write a scene (about 350 words) that is built almost entirely from dialogue between two people who are arguing about something other than what they appear to be arguing about. Do not narrate the subtext. Do not add a paragraph explaining what was really going on."
+    },
+    {
+      "label": "Complex: a scene that turns",
+      "prompt": "Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "packId": "norns-lua",
+  "description": "Validation configuration for A/B testing this pack against a bare model.",
+  "model": "qwen2.5-coder:32b",
+  "systemMessage": "You are writing a norns Lua script. Follow these patterns and constraints:",
+  "codeFenceLabel": "lua",
+  "prompts": [
+    {
+      "label": "Simple: Step Sequencer with Screen",
+      "prompt": "Write a complete norns Lua script that implements a 16-step sequencer. Requirements:\n  - Use the PolyPerc engine\n  - 16 steps, each with a frequency (use a pentatonic scale)\n  - Encoder 2 changes the current step's frequency\n  - Encoder 3 changes tempo (via params)\n  - Key 2 starts/stops playback\n  - Screen shows all 16 steps with the current step highlighted\n  - Use clock.sync for timing\n\nWrite the complete script. Do not omit any section."
+    },
+    {
+      "label": "Medium: Parametric Drone Synthesizer",
+      "prompt": "Write a complete norns Lua script that is a parametric drone synthesizer. Requirements:\n  - Use the PolyPerc engine\n  - A drone voice whose frequency and amplitude are adjustable via params\n  - Controls for a filter cutoff and a mix between two oscillator voices\n  - Params grouped into logical sections\n  - Screen shows the current parameter values\n  - Must load cleanly with no errors\n\nWrite the complete script. Do not omit any section."
+    },
+    {
+      "label": "Complex: Amplitude Poll, MIDI and Grid",
+      "prompt": "Write a complete norns Lua script that combines an amplitude poll, MIDI input, and grid input. Requirements:\n  - Use the PolyPerc engine\n  - An amplitude poll that reads the engine output and displays a level meter on screen\n  - MIDI input: note-on from a connected MIDI device triggers engine.hz at the received frequency\n  - Grid input: pressing a grid button toggles a step in an 8-step pattern; when the pattern is running (clock-synced at 1/4 notes), the active step highlights\n  - Screen updates only inside redraw\n  - Params for tempo, pattern length, and the master level\n\nWrite the complete script. Do not omit any section."
+    }
+  ]
+}

@@ -75,47 +75,51 @@ function ollamaChat(model, messages, options = {}) {
 }
 
 // --- Prompts ---
-const PROMPTS = [
-  {
-    label: 'Simple: Step Sequencer with Screen',
-    prompt: `Write a complete norns Lua script that implements a 16-step sequencer. Requirements:
-- Use the PolyPerc engine
-- 16 steps, each with a frequency (use a pentatonic scale)
-- Encoder 2 changes the current step's frequency
-- Encoder 3 changes tempo (via params)
-- Key 2 starts/stops playback
-- Screen shows all 16 steps with the current step highlighted
-- Use clock.sync for timing
+/**
+ * Validation configuration lives with the PACK, not in this script.
+ *
+ * The prompts, the system message, and the code-fence label are domain
+ * knowledge: asking a model for a norns Lua script is a norns-specific
+ * question. Only the MECHANISM -- inject the pack as a system message, run
+ * the same prompt with and without it, count DO NOT violations -- is
+ * generic.
+ *
+ * So the pack declares a `validation.json` next to its manifest, and this
+ * runner reads it. That is what makes a second pack A/B-testable without
+ * editing this file.
+ *
+ * Measured 2026-11-03: this runner was 16% norns-shaped (68 of 428 lines),
+ * and the norns-specific part was exactly these prompts plus the report
+ * template.
+ */
+function loadValidationConfig(packDir) {
+  const candidates = [
+    path.join(packDir, 'validation.json'),
+    path.join(packDir, 'validation', 'ab.json'),
+  ];
+  for (const file of candidates) {
+    if (fs.existsSync(file)) {
+      try {
+        const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+        if (Array.isArray(cfg.prompts) && cfg.prompts.length) {
+          console.log(`Validation config: ${file}`);
+          return cfg;
+        }
+      } catch (e) {
+        console.log(`WARNING: could not read ${file}: ${e.message}`);
+      }
+    }
+  }
+  return null;
+}
 
-Write the complete script. Do not omit any section.`,
-  },
-  {
-    label: 'Medium: Param-driven Engine with Clock and Screen',
-    prompt: `Write a complete norns Lua script that is a parametric drone synthesizer. Requirements:
-- Use the PolyPerc engine
-- Params: root frequency (control, 50-500 Hz exp), harmonic ratio (number, 1-8), cutoff (control, 50-5000 Hz exp), release (control, 0.05-2s exp)
-- A clock loop that triggers a note at the root frequency every 4 beats
-- Encoder 1 adjusts root frequency param, encoder 2 adjusts cutoff param, encoder 3 adjusts release param
-- Key 3 triggers a one-shot note at root * harmonic ratio
-- Screen shows current param values and whether the clock loop is running
-- Start/stop the clock loop with key 2
+const VALIDATION = loadValidationConfig(PACK_DIR);
+const PROMPTS = (VALIDATION && VALIDATION.prompts) || [];
+const SYSTEM_MESSAGE = (VALIDATION && VALIDATION.systemMessage)
+  || "You are a step in a deterministic pipeline. Follow these patterns and constraints:";
+const CODE_FENCE_LABEL = (VALIDATION && VALIDATION.codeFenceLabel) || '';
+const PACK_LABEL = path.basename(PACK_DIR);
 
-Write the complete script. Do not omit any section.`,
-  },
-  {
-    label: 'Hard: Polls + MIDI + Grid Input',
-    prompt: `Write a complete norns Lua script that combines an amplitude poll, MIDI input, and grid input. Requirements:
-- Use the PolyPerc engine
-- An amplitude poll that reads the engine output and displays a level meter on screen
-- MIDI input: note-on from a connected MIDI device triggers engine.hz at the received frequency
-- Grid input: pressing a grid button toggles a step in an 8-step pattern; when the pattern is running (clock-synced at 1/4 notes), each active step triggers engine.hz at a frequency derived from the grid row
-- Params: pattern speed (clock division, option: 1/4, 1/8, 1/16), base note (number, MIDI note number 36-84), output mode (option: audio, midi, both)
-- Screen shows the 8-step pattern (active/inactive), current step cursor, and the amplitude level meter
-- Key 2 starts/stops the pattern; Key 3 sends an all-notes-off to connected MIDI devices
-
-Write the complete script. Do not omit any section.`,
-  },
-];
 
 // --- DO NOT violation checker ---
 function extractDoNots(packText) {
@@ -275,7 +279,7 @@ function checkViolations(code, doNots) {
 
 // --- Main ---
 async function main() {
-  console.log('Loading norns-lua pack...');
+  console.log(`Loading ${PACK_LABEL} pack...`);
   const { injected, runtime } = loadPackInjection(PACK_DIR);
   const packChars = injected.length;
   console.log(`Pack injected: ${packChars} chars, ${runtime.list().length} entries`);
@@ -290,11 +294,11 @@ async function main() {
   // Ensure report directory exists
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
 
-  let report = `# A/B Validation: norns-lua Pattern Pack
+  let report = `# A/B Validation: ${PACK_LABEL} Pack
 
 **Date:** 2026-08-10
 **Model:** ${MODEL} (local Ollama, localhost:11434)
-**Pack:** norns-lua v1.0.0 (${packChars} chars, ${runtime.list().length} entries)
+**Pack:** ${PACK_LABEL} ${runtime.manifest.version || ''} (${packChars} chars, ${runtime.list().length} entries)
 **Method:** Direct API calls to /api/chat, identical seed (42), temperature (0.7), num_ctx (8192). Run A injects pack text as system message; Run B has no system message.
 
 ## DO NOT rules in pack
@@ -314,7 +318,7 @@ async function main() {
     // --- Run A: with pack ---
     console.log('  Run A (with pack)...');
     const messagesA = [
-      { role: 'system', content: `You are writing a norns Lua script. Follow these patterns and constraints:\n\n${injected}` },
+      { role: 'system', content: `${SYSTEM_MESSAGE}\n\n${injected}` },
       { role: 'user', content: p.prompt },
     ];
     const resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42 });
@@ -413,7 +417,7 @@ async function main() {
 
   report += `\n### Notes\n\n`;
   report += `- Violations are detected by heuristic pattern matching against DO NOT rules extracted from the pack. False positives and false negatives are possible.\n`;
-  report += `- Ground truth (running on norns hardware) was not performed in this A/B run. The lexicon-development SKILL.md §3 requires ground-truth testing for full validation; this A/B is the first step.\n`;
+  report += `- Ground truth (running in the real environment for this domain) was not performed in this A/B run. The lexicon-development SKILL.md §3 requires ground-truth testing for full validation; this A/B is the first step.\n`;
   report += `- Token counts are measured from Ollama API response metadata (prompt_eval_count, eval_count).\n`;
   report += `- Pack injection adds ${packChars} chars (${Math.round(packChars / 4)} tokens approx) to the prompt context.\n`;
 
