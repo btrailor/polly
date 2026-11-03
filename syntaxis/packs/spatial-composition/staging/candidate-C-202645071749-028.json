@@ -1,0 +1,26 @@
+{
+  "id": "C-202645071749-028",
+  "name": "Fragmented Composition",
+  "description": "Blended: Nested Inset + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "triangulation"
+    ],
+    "seed": 326547234,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "triangulation"
+  ],
+  "score": 0.7721257191144901,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.062Z"
+}

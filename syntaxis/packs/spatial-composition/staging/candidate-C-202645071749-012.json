@@ -1,0 +1,27 @@
+{
+  "id": "C-202645071749-012",
+  "name": "Diagonal Stream",
+  "description": "Blended: Convergent Stream + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-202644-021"
+    ],
+    "seed": 4014933938,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-202644-021"
+  ],
+  "score": 0.77,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}

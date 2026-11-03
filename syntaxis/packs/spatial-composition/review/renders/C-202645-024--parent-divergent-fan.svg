@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Divergent Fan</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Parent of Stacked Inset</text>
+  <rect x="345" y="183" width="110" height="80" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.72"/>
+  <text x="349" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">origin</text>
+  <rect x="158" y="92" width="93" height="87" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.64"/>
+  <text x="162" y="104" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">fan</text>
+  <rect x="354" y="65" width="84" height="65" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.56"/>
+  <text x="358" y="77" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">fan</text>
+  <rect x="514" y="80" width="125" height="90" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.50"/>
+  <text x="518" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">fan</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">4 zones</text>
+</svg>

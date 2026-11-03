@@ -1,0 +1,27 @@
+{
+  "id": "C-202645071749-026",
+  "name": "Modular Drift",
+  "description": "Blended: Convergent Stream + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "margin-breakout"
+    ],
+    "seed": 3377536656,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "margin-breakout"
+  ],
+  "score": 0.7806715423267433,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.062Z"
+}

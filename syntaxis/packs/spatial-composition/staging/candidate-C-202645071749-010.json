@@ -1,0 +1,27 @@
+{
+  "id": "C-202645071749-010",
+  "name": "Convergent Study",
+  "description": "Blended: Radial Expansion + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "divergent-fan"
+    ],
+    "seed": 133416747,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "radial-expansion",
+    "divergent-fan"
+  ],
+  "score": 0.7543148728363508,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}

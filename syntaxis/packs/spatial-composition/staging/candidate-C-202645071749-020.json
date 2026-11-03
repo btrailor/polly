@@ -1,0 +1,28 @@
+{
+  "id": "C-202645071749-020",
+  "name": "Diagonal Asymmetry",
+  "description": "Blended: Asymmetric Study + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "tension-line"
+    ],
+    "seed": 1848942877,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "tension-line"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}

@@ -169,5 +169,77 @@ console.log('=== density pool gate ===');
 }
 
 console.log('');
+console.log('=== stage() guards against clobbering an approval ===');
+{
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stage-guard-'));
+
+  const cand = rt.mutate({ count: 1, seed: 999999 })[0];
+  const f = rt.stage(cand, tmp);
+  check('stage() writes a new descriptor', fs.existsSync(f));
+
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  d.approved = true;
+  d.approvedAt = new Date().toISOString();
+  fs.writeFileSync(f, JSON.stringify(d, null, 2));
+
+  let refused = false;
+  try {
+    rt.stage(cand, tmp);
+  } catch (e) {
+    refused = true;
+  }
+  check('stage() refuses to overwrite an approved descriptor', refused);
+  check(
+    'the approval survives the refused stage',
+    JSON.parse(fs.readFileSync(f, 'utf8')).approved === true
+  );
+
+  // An unapproved descriptor may be restaged (a re-run refreshes it).
+  const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'stage-guard2-'));
+  const c2 = rt.mutate({ count: 1, seed: 888888 })[0];
+  rt.stage(c2, tmp2);
+  let allowed = true;
+  try {
+    rt.stage(c2, tmp2);
+  } catch (e) {
+    allowed = false;
+  }
+  check('stage() may restage an UNapproved descriptor', allowed);
+
+  fs.rmSync(tmp, { recursive: true, force: true });
+  fs.rmSync(tmp2, { recursive: true, force: true });
+}
+
+console.log('');
+console.log('=== idSeed keeps candidate ids unique per run ===');
+{
+  const a = rt.mutate({ count: 3, seed: 202645, idSeed: 202645071530 });
+  const b = rt.mutate({ count: 3, seed: 202645, idSeed: 202645071531 });
+  const idsA = a.map((x) => x.id);
+  const idsB = b.map((x) => x.id);
+  check(
+    'two runs with different idSeeds share no ids',
+    idsA.filter((id) => idsB.includes(id)).length === 0,
+    `${idsA.join(',')} vs ${idsB.join(',')}`
+  );
+
+  const c = rt.mutate({ count: 3, seed: 202645, idSeed: 202645071530 });
+  check(
+    'the same idSeed reproduces the same ids',
+    JSON.stringify(c.map((x) => x.id)) === JSON.stringify(idsA)
+  );
+
+  const d = rt.mutate({ count: 2, seed: 31415 });
+  check(
+    'the default idSeed is the mutation seed',
+    d[0].id === 'C-31415-001',
+    d[0].id
+  );
+}
+
+console.log('');
 console.log(`passed ${passed}, failed ${failed}`);
 if (failed > 0) process.exit(1);

@@ -1,0 +1,27 @@
+{
+  "id": "C-202645071749-019",
+  "name": "Rhythmic Expansion",
+  "description": "Blended: Rhythmic Stripes + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "asymmetric-balance"
+    ],
+    "seed": 1066643143,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "asymmetric-balance"
+  ],
+  "score": 0.7331504521326974,
+  "approved": false,
+  "stagedAt": "2026-11-03T12:17:49.061Z"
+}
