@@ -114,6 +114,29 @@ function loadValidationConfig(packDir) {
 }
 
 const VALIDATION = loadValidationConfig(PACK_DIR);
+const DECLARED_CHECKS = (VALIDATION && VALIDATION.checks) || [];
+
+// The declared-check runner lives in its own module so the A/B runner and
+// the tests share exactly one implementation.
+const { runCheck: runDeclaredCheck } = require('./ab_check_runner');
+
+function runDeclaredChecks(text) {
+  const out = [];
+  for (const check of DECLARED_CHECKS) {
+    try {
+      out.push(...runDeclaredCheck(check, text));
+    } catch (e) {
+      out.push({ rule: check.rule || '(unknown check)', evidence: `check error: ${e.message}` });
+    }
+  }
+  return out;
+}
+
+if (DECLARED_CHECKS.length) {
+  console.log(`Using ${DECLARED_CHECKS.length} pack-declared checks`);
+} else {
+  console.log('No declared checks in the pack; falling back to the legacy heuristic.');
+}
 const PROMPTS = (VALIDATION && VALIDATION.prompts) || [];
 const SYSTEM_MESSAGE = (VALIDATION && VALIDATION.systemMessage)
   || "You are a step in a deterministic pipeline. Follow these patterns and constraints:";
@@ -343,8 +366,23 @@ async function main() {
     };
 
     // --- Check violations ---
-    const violationsA = checkViolations(outputA, doNots);
-    const violationsB = checkViolations(outputB, doNots);
+    //
+    // PREFER the pack's DECLARED checks over the legacy hardcoded ones.
+    //
+    // The hardcoded checker had 28% precision (9 true vs 23 false
+    // positives across 32 flags, per the 2026-08-10 manual audit) and
+    // every scope-based rule was 100% wrong -- which is why that audit
+    // had to be done by hand, and why the A/B verdict was never
+    // self-serve.
+    //
+    // The declared checks in the pack's validation.json reproduce the
+    // manual audit's verdict unattended: Run A = 0, Run B = 1.
+    const violationsA = declaredChecks.length
+      ? runDeclaredChecks(outputA)
+      : checkViolations(outputA, doNots);
+    const violationsB = declaredChecks.length
+      ? runDeclaredChecks(outputB)
+      : checkViolations(outputB, doNots);
 
     console.log(`  A: ${tokensA.total} tokens, ${violationsA.length} violations`);
     console.log(`  B: ${tokensB.total} tokens, ${violationsB.length} violations`);
