@@ -81,6 +81,27 @@
       "pattern": "\\b(the theme|the moral|life is about|the meaning of (life|it) is)\\b",
       "flags": "gi",
       "evidence": "theme stated explicitly"
+    },
+    {
+      "kind": "max-count",
+      "rule": "DO NOT use adverbs to carry emotional weight. Put the weight in the verb or an action beat.",
+      "pattern": "\\b(said|replied|asked|answered|shouted|whispered|murmured|added|continued)\\s+\\w+ly\\b",
+      "limit": 1,
+      "evidence": "more than one dialogue tag carries a manner adverb"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT reach for a stock comparison or phrase where a concrete detail would do.",
+      "pattern": "\\b(hit (him|her|me|them|it) like a wave|like a wave|a wave of|tide of|chill (ran|crawled) (down|up)|like a thunderbolt|knife (in|twisted) (his|her|my) (gut|heart))\\b",
+      "flags": "gi",
+      "evidence": "stock comparison or phrase"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT name emotions when you can show them through gesture or free indirect thought.",
+      "pattern": "\\b(she|he|they)\\s+(felt|feels)\\s+(anxious|nervous|sad|happy|angry|afraid|scared|excited|worried|guilty|jealous|ashamed|relieved|frustrated|lonely|overjoyed|numb|heartbroken)\\b",
+      "flags": "gi",
+      "evidence": "emotion named directly"
     }
   ]
 }
