@@ -89,6 +89,12 @@ experiments/
 secrets/
 credentials/
 
+# ── Nested repositories ────────────────────────────────────────────────────
+# mission-control is its own git repo (129 files, its own history). Tracking
+# it here as well would duplicate every file and create two sources of truth
+# for the same commits. It is excluded and stands on its own.
+mission-control/
+
 # ── Logs ───────────────────────────────────────────────────────────────────
 # Cron run logs grow without bound (the-loom/index/cron-log.md reached 3.8 MB).
 *.log
