@@ -1,0 +1,187 @@
+{
+  "packId": "creative-prose",
+  "description": "The pack's DO NOT rules, each with a stable id. The ids let a check say which rule it verifies, so rule coverage is a lookup rather than an inference from prose. This file is framework bookkeeping: the model never sees it, and the injected pack text is unchanged.",
+  "ruleCount": 36,
+  "rules": [
+    {
+      "id": "R-character-interiority-01",
+      "source": "character-interiority.json",
+      "text": "DO NOT use thought tags (\"she thought,\" \"he wondered\") in close third. They break the free indirect spell."
+    },
+    {
+      "id": "R-character-interiority-02",
+      "source": "character-interiority.json",
+      "text": "DO NOT name emotions when you can show them through gesture or free indirect thought. \"She felt sad\" is always weaker than its alternative."
+    },
+    {
+      "id": "R-character-interiority-03",
+      "source": "character-interiority.json",
+      "text": "DO NOT give every character the same interior depth. Minor characters can stay external; depth them only when the story demands it."
+    },
+    {
+      "id": "R-character-interiority-04",
+      "source": "character-interiority.json",
+      "text": "DO NOT let interiority stall the scene. If the character is thinking for a full page while the scene waits, cut or integrate."
+    },
+    {
+      "id": "R-character-interiority-05",
+      "source": "character-interiority.json",
+      "text": "DO NOT write interior monologue that sounds like the author's essay. The character's thoughts should sound like the character, not the writer."
+    },
+    {
+      "id": "R-dialogue-craft-01",
+      "source": "dialogue-craft.json",
+      "text": "DO NOT use fancy attributions (chortled, opined, declared) — they distract."
+    },
+    {
+      "id": "R-dialogue-craft-02",
+      "source": "dialogue-craft.json",
+      "text": "DO NOT explain the subtext. If the reader needs it explained, the dialogue isn't doing its job."
+    },
+    {
+      "id": "R-dialogue-craft-03",
+      "source": "dialogue-craft.json",
+      "text": "DO NOT write dialect phonetically. Use rhythm and word choice instead."
+    },
+    {
+      "id": "R-dialogue-craft-04",
+      "source": "dialogue-craft.json",
+      "text": "DO NOT let every character sound the same. Voice differentiation is essential in multi-speaker scenes."
+    },
+    {
+      "id": "R-dialogue-craft-05",
+      "source": "dialogue-craft.json",
+      "text": "DO NOT resolve tension with a speech. The most powerful dialogue moments are often a single line or a silence."
+    },
+    {
+      "id": "R-narrative-voice-01",
+      "source": "narrative-voice.json",
+      "text": "DO NOT head-hop within a scene. If you need another consciousness, use a scene break or chapter break."
+    },
+    {
+      "id": "R-narrative-voice-02",
+      "source": "narrative-voice.json",
+      "text": "DO NOT confuse authorial voice with character voice. In close third, the prose should sound like the character's mind, not the writer's essay."
+    },
+    {
+      "id": "R-narrative-voice-03",
+      "source": "narrative-voice.json",
+      "text": "DO NOT begin with one voice and shift to another without a structural reason (frame narrative, time jump, POV switch)."
+    },
+    {
+      "id": "R-narrative-voice-04",
+      "source": "narrative-voice.json",
+      "text": "DO NOT use omniscient asseverations (\"little did he know\") — they break the distance contract and feel Victorian."
+    },
+    {
+      "id": "R-narrative-voice-05",
+      "source": "narrative-voice.json",
+      "text": "DO NOT narrate what the viewpoint character cannot perceive. If the character is absent, the narrator cannot know what happened."
+    },
+    {
+      "id": "R-pacing-tension-01",
+      "source": "pacing-tension.json",
+      "text": "DO NOT sustain high tension for too long. The reader becomes numb."
+    },
+    {
+      "id": "R-pacing-tension-02",
+      "source": "pacing-tension.json",
+      "text": "DO NOT reveal everything in summary. Key revelations belong in scenes."
+    },
+    {
+      "id": "R-pacing-tension-03",
+      "source": "pacing-tension.json",
+      "text": "DO NOT pad with low-tension scenes that don't develop character or theme. Cut them or make them summary."
+    },
+    {
+      "id": "R-pacing-tension-04",
+      "source": "pacing-tension.json",
+      "text": "DO NOT end chapters on resolution unless you're at a section break."
+    },
+    {
+      "id": "R-pacing-tension-05",
+      "source": "pacing-tension.json",
+      "text": "DO NOT confuse mystery with tension. A reader who doesn't know what's going on is confused, not tense. Tension requires understanding what's at stake."
+    },
+    {
+      "id": "R-prose-style-01",
+      "source": "prose-style.json",
+      "text": "DO NOT stack adjectives. Two strong ones are better than four weak ones."
+    },
+    {
+      "id": "R-prose-style-02",
+      "source": "prose-style.json",
+      "text": "DO NOT use adverbs to carry emotional weight (\"she said angrily\"). Put the weight in the verb or in the action beat instead: \"Stop it,\" she said, her jaw tight. If a tag needs a modifier, the scene is missing an action beat."
+    },
+    {
+      "id": "R-prose-style-03",
+      "source": "prose-style.json",
+      "text": "DO NOT describe everything. Choose the details that matter and trust the reader to fill the rest."
+    },
+    {
+      "id": "R-prose-style-04",
+      "source": "prose-style.json",
+      "text": "DO NOT reach for a stock comparison or phrase where a concrete detail would do."
+    },
+    {
+      "id": "R-prose-style-05",
+      "source": "prose-style.json",
+      "text": "DO NOT use metaphor as decoration. A metaphor must illuminate; if it doesn't add meaning, cut it."
+    },
+    {
+      "id": "R-prose-style-06",
+      "source": "prose-style.json",
+      "text": "DO NOT confuse ornate prose with good prose. Clarity is the foundation; music is built on clarity, not instead of it."
+    },
+    {
+      "id": "R-scene-construction-01",
+      "source": "scene-construction.json",
+      "text": "DO NOT open a scene with exposition or summary. Start in motion."
+    },
+    {
+      "id": "R-scene-construction-02",
+      "source": "scene-construction.json",
+      "text": "DO NOT write a scene where nothing changes. Cut it or make it summary."
+    },
+    {
+      "id": "R-scene-construction-03",
+      "source": "scene-construction.json",
+      "text": "DO NOT resolve a scene's tension with convenience or coincidence."
+    },
+    {
+      "id": "R-scene-construction-04",
+      "source": "scene-construction.json",
+      "text": "DO NOT let every scene end at the same emotional pitch. Vary the exits."
+    },
+    {
+      "id": "R-scene-construction-05",
+      "source": "scene-construction.json",
+      "text": "DO NOT confuse dialogue with scene. Two people talking is not a scene unless the conversation has a turn."
+    },
+    {
+      "id": "R-thematic-resonance-01",
+      "source": "thematic-resonance.json",
+      "text": "DO NOT state the theme. No character should deliver it as a speech."
+    },
+    {
+      "id": "R-thematic-resonance-02",
+      "source": "thematic-resonance.json",
+      "text": "DO NOT use symbols that only mean one thing. Fixed meaning is allegory, not symbolism."
+    },
+    {
+      "id": "R-thematic-resonance-03",
+      "source": "thematic-resonance.json",
+      "text": "DO NOT impose theme on a story that doesn't earn it. If the plot and characters don't naturally generate the theme, forcing it creates didacticism."
+    },
+    {
+      "id": "R-thematic-resonance-04",
+      "source": "thematic-resonance.json",
+      "text": "DO NOT confuse coincidence with resonance. Things recurring isn't thematic; things recurring with transformed meaning is."
+    },
+    {
+      "id": "R-thematic-resonance-05",
+      "source": "thematic-resonance.json",
+      "text": "DO NOT end with a moral or a lesson. The story is not a sermon."
+    }
+  ]
+}

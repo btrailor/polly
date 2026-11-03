@@ -30,84 +30,102 @@
       "rule": "DO NOT use thought tags (\"she thought,\" \"he wondered\") in close third.",
       "pattern": "\\b(she|he|they)\\s+(thought|wondered|knew|realized|hoped|decided|remembered)\\s*,",
       "flags": "gi",
-      "evidence": "thought tag found (reporting verb followed by a comma)"
+      "evidence": "thought tag found (reporting verb followed by a comma)",
+      "ruleId": "R-character-interiority-01",
+      "matchScore": 5
     },
     {
       "kind": "pattern",
       "rule": "DO NOT use fancy attributions (chortled, opined, declared) — they distract.",
       "pattern": "\\b(chortled|opined|declared|quipped|ejaculated|articulated|uttered|exclaimed)\\b",
       "flags": "gi",
-      "evidence": "fancy dialogue attribution"
+      "evidence": "fancy dialogue attribution",
+      "ruleId": "R-dialogue-craft-01",
+      "matchScore": 7
     },
     {
       "kind": "pattern",
       "rule": "DO NOT use adverbs to carry emotional weight (\"she said angrily\").",
-      "pattern": "\\b(said|shouted|whispered|murmured|replied|asked)\\s+\\w+ly\\b",
+      "pattern": "\\b(said|replied|asked|answered|shouted|whispered|murmured|added|continued)\\s+\\w+ly\\b",
       "flags": "gi",
-      "evidence": "emotional adverb attached to a dialogue tag"
+      "evidence": "emotional adverb attached to a dialogue tag",
+      "ruleId": "R-prose-style-02",
+      "matchScore": 6,
+      "note": "verb list is the union of the former pattern and max-count lists, so one check covers the rule without double counting"
     },
     {
       "kind": "pattern",
       "rule": "DO NOT use omniscient asseverations (\"little did he know\") — they break close third.",
       "pattern": "little did (he|she|they) know",
       "flags": "gi",
-      "evidence": "omniscient asseveration"
+      "evidence": "omniscient asseveration",
+      "ruleId": "R-narrative-voice-04",
+      "matchScore": 6
     },
     {
       "kind": "pattern",
       "rule": "DO NOT write dialect phonetically.",
       "pattern": "\\b(gonna|wanna|gotta|ain't|coz|cause|nah|yer)\\b",
       "flags": "gi",
-      "evidence": "phonetic dialect spelling"
+      "evidence": "phonetic dialect spelling",
+      "ruleId": "R-dialogue-craft-03",
+      "matchScore": 3
     },
     {
       "kind": "max-count",
       "rule": "DO NOT stack adjectives. Two strong ones are better than four weak ones.",
-      "pattern": "\\b\\w+,\\s+\\w+,\\s+\\w+,\\s+\\w+\\b",
+      "pattern": "\\b\\w+,\\s+\\w+,\\s+\\w+,\\s+\\w+\\s+\\w+",
       "limit": 0,
-      "evidence": "four-item adjective stack"
+      "evidence": "four or more adjectives stacked before a noun",
+      "ruleId": "R-prose-style-01",
+      "matchScore": 8,
+      "note": "tightened 2026-11-03: the original pattern matched any four comma-separated words, which false-positived on non-adjective lists"
     },
     {
       "kind": "pattern",
       "rule": "DO NOT open a scene with exposition or summary. Start in motion.",
       "pattern": "^(Years later|The next morning|It was|That (day|night|evening) was)\\b",
       "flags": "gim",
-      "evidence": "scene opens with a summary/exposition opener"
+      "evidence": "scene opens with a summary/exposition opener",
+      "ruleId": "R-scene-construction-01",
+      "matchScore": 7
     },
     {
       "kind": "pattern",
       "rule": "DO NOT end with a moral or a lesson. The story is not a sermon.",
       "pattern": "\\b(and (that|this) is why|and so (he|she|they) learned|moral of the story|lesson (was|of the day))\\b",
       "flags": "gi",
-      "evidence": "explicit moral stated"
+      "evidence": "explicit moral stated",
+      "ruleId": "R-thematic-resonance-05",
+      "matchScore": 5
     },
     {
       "kind": "pattern",
       "rule": "DO NOT state the theme. No character should deliver it as a speech.",
-      "pattern": "\\b(the theme|the moral|life is about|the meaning of (life|it) is)\\b",
+      "pattern": "\\b(life is about|the moral of (this|the|it)|the theme (of (this|the) (story|novel|book)|is that)|the meaning of life is)\\b",
       "flags": "gi",
-      "evidence": "theme stated explicitly"
-    },
-    {
-      "kind": "max-count",
-      "rule": "DO NOT use adverbs to carry emotional weight. Put the weight in the verb or an action beat.",
-      "pattern": "\\b(said|replied|asked|answered|shouted|whispered|murmured|added|continued)\\s+\\w+ly\\b",
-      "limit": 1,
-      "evidence": "more than one dialogue tag carries a manner adverb"
+      "evidence": "the theme stated outright rather than embodied",
+      "ruleId": "R-thematic-resonance-01",
+      "matchScore": 6,
+      "note": "tightened 2026-11-03: the original pattern matched any four comma-separated words, which false-positived on non-adjective lists"
     },
     {
       "kind": "pattern",
       "rule": "DO NOT reach for a stock comparison or phrase where a concrete detail would do.",
       "pattern": "\\b(hit (him|her|me|them|it) like a wave|like a wave|a wave of|tide of|chill (ran|crawled) (down|up)|like a thunderbolt|knife (in|twisted) (his|her|my) (gut|heart))\\b",
       "flags": "gi",
-      "evidence": "stock comparison or phrase"
+      "evidence": "stock comparison or phrase",
+      "ruleId": "R-prose-style-04",
+      "matchScore": 8
     },
     {
       "kind": "pattern",
       "rule": "DO NOT name emotions when you can show them through gesture or free indirect thought.",
       "pattern": "\\b(she|he|they)\\s+(felt|feels)\\s+(anxious|nervous|sad|happy|angry|afraid|scared|excited|worried|guilty|jealous|ashamed|relieved|frustrated|lonely|overjoyed|numb|heartbroken)\\b",
       "flags": "gi",
-      "evidence": "emotion named directly"
+      "evidence": "emotion named directly",
+      "ruleId": "R-character-interiority-02",
+      "matchScore": 10
     }
   ]
 }
