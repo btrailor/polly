@@ -82,3 +82,49 @@ which had been silently degrading every other flow in the system since the
 framework was built. The fix that mattered most (`emits`) was one line.
 
 <!-- project: path:/Users/brettgershon/.openclaw/workspace/main -->
+
+## Production verification of the density gate (later the same day)
+
+The gate had only been measured in isolation. Measured in production, on the
+candidates the flow actually staged:
+
+| | crowding mean | median | zones mean | crowded (>0.55) |
+|---|---|---|---|---|
+| before the gate (unfiltered pool) | 0.570 | 0.631 | 12.6 | 59/100 (59%) |
+| after the gate (filtered pool) | 0.519 | 0.560 | 11.0 | 28/56 (50%) |
+
+Real, but **smaller than the isolated test predicted** (77% → 49%). The reason:
+the gate bounds the *parents*, while the blend is *additive* — two non-dense
+parents can still produce a crowded child. The gate slows the drift; it does
+not stop it.
+
+Pool state: **17 of 25** live entries qualify. 8 are excluded, including 5 of
+the 10 promoted on 2026-11-02.
+
+## Unique-seed fix confirmed in production
+
+Three growth runs happened today (flow test, flow run, cron run).
+**169 distinct candidate ids across 7 review artifacts, zero collisions** —
+which is exactly what the per-run seed was for.
+
+## Cleanup
+
+The batch from my manual flow *test* (seed 202645071749) was removed rather
+than left for a human to review by eye. The two legitimate batches (the flow
+run and the cron run) were kept. Queue rebuilt: 128 pending, 0 missing,
+0 extra.
+
+## Lessons
+
+- **A flow that has never been run end to end has bugs you cannot find by
+  reading it.** Promoting the flow looked fine; running it against a local
+  model surfaced four defects in the shared runner, three of which had been
+  silently degrading every other flow since the framework was built.
+- **Measure the thing in production, not just in isolation.** The density
+  gate's isolated numbers (77% → 49%) overstated its real effect (59% → 50%).
+  Both are true; only one describes what happens on Monday.
+- **The gate bounds the parents; the blend determines the child.** Any future
+  tightening of the pack's density has to act on the blend operator, not on
+  the pool, or it will always under-deliver.
+
+<!-- project: path:/Users/brettgershon/.openclaw/workspace/main -->
