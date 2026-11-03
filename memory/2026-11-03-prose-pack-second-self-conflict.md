@@ -166,7 +166,37 @@ arm for doing more of the thing the dialogue-tag rules govern.
 | thought tags | 0.2% | 0.0% | pack worse (1 violation — not yet a finding) |
 | **aggregate** | **0.71%** | **0.80%** | **pack better** |
 
-## 8. The blind spot, as a number
+## 8. The blind spot, as a number — and the number itself was wrong
+
+The check runner now emits `ruleId`, so violations can be attributed. The
+13 prompts target 32 rules; 8 of those have a mechanical check; **24 are
+blind.** The pack's benefit on those rules is **unmeasured, not absent.**
+
+But reconciling that number exposed two more defects, both quiet:
+
+**The sidecar was missing 2 of the 38 rules.** The runner extracted 38; the
+sidecar listed 36. The two it missed were neither list items nor did they
+open with "DO NOT" — one was a plain paragraph, the other had the prohibition
+in its second sentence. **A coverage number over a subset is not a coverage
+number.** Corrected: 38 rules, **28.9%** coverage (down from the 30.6% I
+reported, because the denominator was wrong).
+
+**The rule ids were positional, and the shift mis-pointed a check.** Ids were
+`R-<file>-<NN>` — a function of extraction order, not of the rule. Fixing the
+extractor shifted them, and the check for *"DO NOT open a scene with
+exposition"* **silently came to point at the cross-scene opening rule
+instead.** The reference was not broken — the id still existed — it just named
+a different rule.
+
+**A reference that RESOLVES TO THE WRONG THING is worse than a reference
+that FAILS.** The phantom check was loud; the shifted id was silent. Both
+corrupt a measurement, and only one announces itself.
+
+Ids are now derived from the rule's text; every script resolves rules by a
+fragment of that text; and a test enforces that no executable line may
+hardcode a rule id at all.
+
+## 9. The blind spot, as a number
 
 The check runner now emits `ruleId`, so violations can be attributed. Every
 one of the 12 violations is on a rule **with** a check; **0 are on a rule the
