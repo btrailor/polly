@@ -75,11 +75,26 @@ caveats worth stating.
   adverb check. The raw counts do not control for length.
 - The mechanical checks cover 12 of ~46 rules. The other 34 are still
   only auditable by a human.
+- **The model is sampled at temperature 0.7**, so each arm carries
+  run-to-run variance. The before/after adverb totals (34 -> 19 with the
+  pack, 10 bare in both runs) are a large enough move to be real, but the
+  mechanical 2-vs-3 margin on its own would not survive a second run.
 
 **Next:** re-run with length-matched prompts (fixed word count per arm)
 and more prompts, so the margin means something. The advisory at the
 top of this file is that the pack is now directionally correct; it is not
 yet established as reliably better than bare.
+
+## A note on verifying the fix
+
+While writing this up, a check for the fixed guidance reported it MISSING
+from the pack — and it was present. The guidance wraps across lines, so a
+naive substring search on the raw body does not find it. The fix was
+correct and the post-fix A/B was valid; the *verification* was wrong.
+
+That is now a regression test (`scripts/test_pack_guidance.js`, 14 checks)
+that normalises whitespace and checks the **injected** text — what the
+model actually sees — rather than the files on disk.
 
 ## The general lesson
 
