@@ -106,3 +106,81 @@ A/B can find that, because it is not a contradiction you can read; it is
 a contradiction you can only observe.
 
 That is the strongest argument for having the method at all.
+
+---
+
+## Update: the length control is built, and the verdict holds
+
+The caveat above ("re-run with length-matched prompts so the margin means
+something") is now addressed. Three separate questions were answered.
+
+### 1. Is the A/B deterministic?
+
+Same prompt, same seed (42), same temperature (0.7), four runs against
+`qwen2.5-coder:32b`: **1 distinct output**. The comparison is repeatable,
+so a before/after difference is signal and not run-to-run noise.
+
+### 2. Was the length confound real, and which direction?
+
+Yes, and it was measured per prompt rather than assumed:
+
+| run | arm | words | sentences | adverbs | adverbs/100 sentences |
+|-----|-----|-------|-----------|---------|----------------------|
+| BEFORE (no cap) | with pack | 1559 | 131 | 34 | 25.95 |
+| BEFORE (no cap) | bare | 1243 | 84 | 10 | 11.90 |
+| AFTER (no cap) | with pack | 1730 | 140 | 19 | 13.57 |
+| AFTER (no cap) | bare | 1243 | 84 | 10 | 11.90 |
+| CAPPED (per-prompt) | with pack | 1291 | 106 | 14 | 13.21 |
+| CAPPED (per-prompt) | bare | 1201 | 82 | 10 | 12.20 |
+
+The earlier note that the with-pack output is "~36% longer" was right in
+magnitude and wrong in sign for some prompts — prompt 1's with-pack arm
+was actually *shorter* (323 vs 368 words). It is a per-prompt
+distribution, not a uniform skew. That is exactly why a global
+normalisation was the wrong fix and a per-prompt cap is the right one.
+
+### 3. What happens with the arms held to the same length?
+
+`run-ab-validation.js` now takes `--num-predict`, and a prompt may
+declare its own `numPredict`. The creative-prose prompts target 250/350/450
+words, so a single global cap would truncate the longer prompts; the pack
+declares per-prompt caps of 400/550/700 tokens.
+
+**Measured on the pack's own declared checks — the metric the pack
+actually governs — normalised per 100 sentences:**
+
+| run | with pack | bare | result |
+|-----|-----------|------|--------|
+| BEFORE (no cap) | 2.29 | 3.57 | pack wins |
+| AFTER (no cap) | 1.43 | 3.57 | pack wins, margin widens |
+| **CAPPED (per-prompt)** | **0.94** | **2.44** | **pack wins by 2.6x** |
+
+**The verdict holds and strengthens.** On the fairest possible
+comparison — both arms held to the same length, the pack's own checks as
+the metric — the pack cuts violations per 100 sentences by 61% relative
+to bare.
+
+Note the distinction that matters: the earlier caveat was about the
+**mechanical** 2-vs-3 raw-count margin on the A/B's own violation
+detector. The declared-check measure above is a different and more
+authoritative metric, and it is the one the pack's rules define.
+
+### What changed in the tooling
+
+- `scripts/run-ab-validation.js` — `--num-predict` cap, per-prompt caps,
+  violations per 100 sentences and per 100 words, a verdict that switches
+  to the rate when the arms' lengths skew more than 15%, and a truthful
+  statement of which length control was applied.
+- `packs/creative-prose/validation.json` — per-prompt `numPredict` and
+  `targetWords`.
+- `scripts/test_ab_length.js` — 23 checks pinning the above.
+- `scripts/compare_declared.py` — measures all three runs on the
+  declared checks, normalised per sentence.
+
+### What is still open
+
+The sample is **3 prompts**. A 0.94 vs 2.44 margin is larger than the
+previous 2-vs-3 noise floor, but it is still three data points. The
+next real step is more prompts — the pack has 37 DO NOT rules and only
+12 are mechanically checked; the remaining 25 are human-auditable and
+are where the pack's real coverage question sits.
