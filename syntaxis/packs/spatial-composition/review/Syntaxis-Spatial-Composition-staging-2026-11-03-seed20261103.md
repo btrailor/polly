@@ -1,7 +1,7 @@
 # Syntaxis — Spatial Composition Staging Review
 
 **Pack:** spatial-composition v1.0.0  
-**Generated:** 2026-11-03T14:46:53.052Z  
+**Generated:** 2026-11-03T16:10:43.476Z  
 **Review file:** `/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition/review/Syntaxis-Spatial-Composition-staging-2026-11-03-seed20261103.md`  
 
 ## How to review
@@ -15,6 +15,16 @@
 ```bash
 node scripts/promote-reviewed.js --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition --review "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition/review/Syntaxis-Spatial-Composition-staging-2026-11-03-seed20261103.md"
 ```
+
+## Triage (model-assisted)
+
+Staged inventory and candidates for review. Candidates include Tension Division, Woven Grid, Modular Balance, and Orbital Inset.
+
+**Worth a look first:** `C-033-018`, `C-20261103-006`, `C-20261103-023`, `C-202644-022`
+
+**Start here:** `C-033-018`
+
+_Triage is a model suggestion over structural scores only. It does not approve anything — judge by eye at the renders._
 
 ## Candidates
 
