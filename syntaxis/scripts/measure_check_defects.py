@@ -89,7 +89,7 @@ ALL_CHECKS = json.loads((PACK / 'validation.json').read_text())['checks']
 # The phantom: its rule text is absent from the pack.
 PHANTOM = [c for c in ALL_CHECKS if 'stock comparison' in c.get('rule', '')]
 # The duplicate: the max-count check on the adverb rule.
-DUP = [c for c in ALL_CHECKS if c.get('ruleId') == 'R-prose-style-02'
+DUP = [c for c in ALL_CHECKS if 'adverb' in c.get('rule', '').lower()
        and c.get('kind') == 'max-count']
 
 print('  phantom checks (rule absent from pack):', [c['rule'][:48] for c in PHANTOM])

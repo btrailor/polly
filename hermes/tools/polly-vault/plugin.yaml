@@ -1,9 +1,0 @@
-name: polly-vault
-version: 1.0.0
-description: "Polly Obsidian vault semantic search — query the knowledge base via the local Knowledge Skill API. No API key required."
-author: Brett Gershon
-kind: standalone
-provides_tools:
-  - vault_search
-  - vault_graph
-  - vault_health

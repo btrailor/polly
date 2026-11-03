@@ -26,7 +26,7 @@ PACK = SYN / 'packs' / 'creative-prose'
 RUNNER = SYN / 'scripts' / 'ab_check_runner.js'
 
 cfg = json.loads((PACK / 'validation.json').read_text())
-check = next(c for c in cfg['checks'] if c.get('ruleId') == 'R-prose-style-02')
+check = next(c for c in cfg['checks'] if 'adverb' in c.get('rule', '').lower() and c.get('kind') == 'pattern')
 pattern = check['pattern']
 print(f'  pattern: {pattern}')
 print()

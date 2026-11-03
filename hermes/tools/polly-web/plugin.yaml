@@ -1,8 +1,0 @@
-name: polly-web
-version: 1.0.0
-description: "Local-first web search and page fetch — no cloud API keys required. DuckDuckGo HTML scraping for search, requests+bs4 for page extraction."
-author: Brett Gershon
-kind: standalone
-provides_tools:
-  - web_search
-  - web_fetch

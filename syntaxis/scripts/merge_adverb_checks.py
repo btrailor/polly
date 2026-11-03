@@ -38,7 +38,7 @@ UNION_VERBS = r'\b(said|replied|asked|answered|shouted|whispered|murmured|added|
 
 changed = False
 for c in cfg['checks']:
-    if c.get('ruleId') == 'R-prose-style-02':
+    if 'adverb' in c.get('rule', '').lower():
         if c.get('kind') == 'max-count':
             c['_removed'] = 'merged into the pattern check: same rule, union of verb lists'
             changed = True
@@ -61,5 +61,5 @@ val.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + '\n')
 
 print(f'  checks now: {len(cfg["checks"])}')
 for c in cfg['checks']:
-    if c.get('ruleId') == 'R-prose-style-02':
+    if 'adverb' in c.get('rule', '').lower():
         print(f"  {c['ruleId']}: kind={c['kind']}  pattern={c.get('pattern')}")

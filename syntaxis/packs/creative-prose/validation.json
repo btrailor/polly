@@ -29,9 +29,9 @@
       "numPredict": 480,
       "targetWords": 300,
       "exercises": [
-        "R-character-interiority-03",
-        "R-character-interiority-05",
-        "R-narrative-voice-05"
+        "R-character-interiority-give-every-character",
+        "R-character-interiority-write-interior-monologue",
+        "R-narrative-voice-narrate-what-viewpoint"
       ]
     },
     {
@@ -40,8 +40,8 @@
       "numPredict": 550,
       "targetWords": 350,
       "exercises": [
-        "R-dialogue-craft-02",
-        "R-dialogue-craft-04"
+        "R-dialogue-craft-explain-subtext",
+        "R-dialogue-craft-every-character-sound"
       ]
     },
     {
@@ -50,9 +50,9 @@
       "numPredict": 550,
       "targetWords": 350,
       "exercises": [
-        "R-scene-construction-02",
-        "R-scene-construction-03",
-        "R-thematic-resonance-05"
+        "R-scene-construction-write-scene-where",
+        "R-scene-construction-resolve-scene's-tension",
+        "R-thematic-resonance-with-moral-lesson"
       ]
     },
     {
@@ -61,8 +61,8 @@
       "numPredict": 620,
       "targetWords": 400,
       "exercises": [
-        "R-pacing-tension-01",
-        "R-pacing-tension-02"
+        "R-pacing-tension-sustain-high-tension",
+        "R-pacing-tension-reveal-everything-summary"
       ]
     },
     {
@@ -71,10 +71,10 @@
       "numPredict": 480,
       "targetWords": 300,
       "exercises": [
-        "R-narrative-voice-02",
-        "R-narrative-voice-03",
-        "R-prose-style-03",
-        "R-prose-style-06"
+        "R-narrative-voice-confuse-authorial-voice",
+        "R-narrative-voice-begin-with-voice",
+        "R-prose-style-describe-everything",
+        "R-prose-style-confuse-ornate-prose"
       ]
     },
     {
@@ -83,9 +83,9 @@
       "numPredict": 550,
       "targetWords": 350,
       "exercises": [
-        "R-dialogue-craft-05",
-        "R-scene-construction-04",
-        "R-scene-construction-05"
+        "R-dialogue-craft-resolve-tension-with",
+        "R-scene-construction-every-scene-same",
+        "R-scene-construction-confuse-dialogue-with"
       ]
     },
     {
@@ -94,9 +94,9 @@
       "numPredict": 550,
       "targetWords": 350,
       "exercises": [
-        "R-thematic-resonance-02",
-        "R-thematic-resonance-03",
-        "R-thematic-resonance-04"
+        "R-thematic-resonance-symbols-that-only",
+        "R-thematic-resonance-impose-theme-story",
+        "R-thematic-resonance-confuse-coincidence-with"
       ]
     },
     {
@@ -105,10 +105,10 @@
       "numPredict": 480,
       "targetWords": 300,
       "exercises": [
-        "R-prose-style-03",
-        "R-prose-style-04",
-        "R-prose-style-05",
-        "R-prose-style-06"
+        "R-prose-style-describe-everything",
+        "R-prose-style-reach-stock-comparison",
+        "R-prose-style-metaphor-decoration",
+        "R-prose-style-confuse-ornate-prose"
       ]
     },
     {
@@ -117,9 +117,9 @@
       "numPredict": 550,
       "targetWords": 350,
       "exercises": [
-        "R-character-interiority-03",
-        "R-character-interiority-04",
-        "R-character-interiority-05"
+        "R-character-interiority-give-every-character",
+        "R-character-interiority-interiority-stall-scene",
+        "R-character-interiority-write-interior-monologue"
       ]
     },
     {
@@ -128,10 +128,10 @@
       "numPredict": 620,
       "targetWords": 400,
       "exercises": [
-        "R-pacing-tension-03",
-        "R-pacing-tension-04",
-        "R-pacing-tension-05",
-        "R-scene-construction-04"
+        "R-pacing-tension-with-tension-scenes",
+        "R-pacing-tension-chapters-resolution-unless",
+        "R-pacing-tension-confuse-mystery-with",
+        "R-scene-construction-every-scene-same"
       ]
     }
   ],
