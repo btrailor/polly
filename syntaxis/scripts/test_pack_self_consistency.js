@@ -111,8 +111,7 @@ console.log('');
 console.log('=== every check names the rule it verifies ===');
 {
   const rules = JSON.parse(fs.readFileSync(path.join(PACK_DIR, 'rules.json'), 'utf8')).rules;
-  const ids = new Set(rules.map((r) => r.id));
-  check('every check has a ruleId',
+  const ids = new Set(rules.map((r) => r.id));  check('every check has a ruleId',
     cfg.checks.every((c) => c.ruleId), 'a check is missing ruleId');
   check('every ruleId exists in the sidecar',
     cfg.checks.every((c) => ids.has(c.ruleId)),
@@ -120,8 +119,14 @@ console.log('=== every check names the rule it verifies ===');
   check('no two checks target the same rule',
     new Set(cfg.checks.map((c) => c.ruleId)).size === cfg.checks.length,
     'duplicate rule coverage');
+  const sidecarJson = JSON.parse(fs.readFileSync(path.join(PACK_DIR, 'rules.json'), 'utf8'));
   check('the sidecar lists every rule',
-    rules.length === 36, `sidecar has ${rules.length}`);
+    rules.length === sidecarJson.ruleCount,
+    `sidecar has ${rules.length}, ruleCount says ${sidecarJson.ruleCount}`);
+  const runnerCount = injected.split('\n').filter((l) => /DO NOT\s+/i.test(l)).length;
+  check('the sidecar agrees with the runner\'s own extraction',
+    rules.length === runnerCount,
+    `sidecar ${rules.length}, runner ${runnerCount}`);
 }
 
 console.log('');
