@@ -78,15 +78,41 @@ No remote. Restoring a clobbered script:
 `git log --oneline -- crons/repertoire-growth.sh` → `git diff HEAD~1 -- <path>`
 → `git checkout HEAD~1 -- <path>`. Documented in the README.
 
-## Note on a stray exec session
+## Note: the runtime's "Active exec sessions" block is a per-turn SNAPSHOT
 
-An earlier `find`/`grep` across the workspace was terminated with SIGTERM
-mid-run; the runtime kept reporting it as "running" while every authoritative
-gateway tool (`process list` → failed, `process poll` → SIGTERM, `process kill`
-→ no active session) said otherwise. A cross-call test proved exec calls are
-namespace-isolated from gateway-spawned processes, so shell-level `kill -0`
-could not observe it either way. It was read-only, so nothing was at risk —
-but the runtime's "Active exec sessions" line can lag the gateway's own
-process registry. Worth knowing when a session looks stuck.
+Worth knowing, because it cost real time to work out.
+
+The `OpenClaw runtime context` block at the top of each turn lists exec
+sessions. It is computed **when the turn begins**, not live. So it shows
+sessions that were running at turn start and never updates.
+
+Evidence (2026-11-03): `keen-crest` was listed as `running pid=47183`
+for the entire turn. But:
+
+- `process log` returned `Process stopped by request (signal SIGTERM)` —
+  it had been killed mid-`grep`.
+- `process list` did not show it; `clear` said "Cleared session keen-crest";
+  `kill` / `remove` / `send-keys` all said "No active session found".
+- **Decisive:** I spawned a fresh background session (`good-nexus`) mid-turn.
+  The registry confirmed it running (`process list` → `good-nexus running`),
+  and it did **not** appear in the runtime context. The context only ever
+  showed the same static line — status and elapsed time never changed across
+  ~40 minutes.
+
+**How to tell live state from the snapshot:** use `process list`. It reads
+the registry directly. The runtime block is a snapshot for orientation, not
+a liveness signal.
+
+Also worth knowing: exec calls run in a **namespace isolated** from the
+gateway's own process tree, so a shell `kill -0 <pid>` from an exec call
+cannot observe a gateway-spawned process either way — it fails on a live
+one just as it fails on a dead one. Two OpenClaw gateways can be running
+simultaneously (observed: pid 4850 on :18899 and pid 90270 on :18789), so
+"the gateway" is not necessarily a single process.
+
+Source: `/opt/homebrew/lib/node_modules/openclaw/dist/messages-DeCJaCrW.mjs`
+(`buildExecutionHostRuntimeFacts`) builds the block from
+`listActiveProcessSessionReferences`, which hardcodes `status: "running"`
+for anything left in the in-memory `runningSessions` map.
 
 <!-- project: path:/Users/brettgershon/.openclaw/workspace/main -->
