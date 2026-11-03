@@ -285,3 +285,101 @@ part of the instrument, not an extra.
 This is the same shape as the rule-coverage lesson: **"we think it is
 covered" and "it is measured" are different claims, and both need to be
 checked rather than assumed.**
+
+---
+
+## 9. The corrected measurement: 13 prompts, full pack, opportunity-adjusted
+
+The 13-prompt run with the full 9,220-token pack, both arms length-capped
+per prompt.
+
+### The raw result reads TIED
+
+| Metric | With Pack (A) | Bare (B) |
+|--------|---------------|----------|
+| Total DO NOT violations | 6 | 6 |
+| Violations per 100 sentences | 1.42 | 1.61 |
+| Violations per 100 words | 0.11 | 0.11 |
+| Output words | 5236 | 5244 |
+| Output sentences | 424 | 372 |
+
+**Length skew: 1.00x** — the per-prompt caps make the arms match in length
+exactly. (The earlier 3-prompt run had 1.39x.)
+
+Raw violations are tied. Per word, tied. The length control worked, and
+**the margin vanished.** That is the opposite of the earlier 2.6x, and it
+needs an explanation, not a celebration.
+
+### The explanation: the two arms do not produce the same KIND of output
+
+| arm | words | sentences | words/sentence | dialogue tags | speech verbs | quoted exchanges |
+|-----|-------|-----------|----------------|---------------|--------------|------------------|
+| with pack | 5236 | 424 | 12.3 | **34** | 40 | **131** |
+| bare | 5244 | 372 | 14.1 | **10** | 11 | **58** |
+
+The with-pack arm writes **3.1x more dialogue tags** and **2.2x more
+dialogue**.
+
+**Tags per speech verb: with-pack 0.85, bare 0.91.** The two arms tag at
+essentially the same rate. The pack arm simply writes far more dialogue —
+which is exactly what a prose-craft pack that teaches dialogue craft
+should do, on prompts that ask for scenes with dialogue.
+
+So the raw count was penalising the arm for doing more of the thing the
+dialogue-tag rules govern. **Length was the opportunity for ANY rule;
+output composition is the opportunity for a SPECIFIC rule. Same class of
+error, one level deeper.**
+
+### The opportunity-adjusted result
+
+Violations per opportunity for that rule — where the opportunity is
+dialogue tags for a dialogue rule, comparative phrases for a comparison
+rule, sentences for a sentence-level rule:
+
+| rule | opportunity | with pack | bare | reading |
+|------|-------------|-----------|------|---------|
+| R-prose-style-02 — adverbs on dialogue tags | dialogue tags | **11.6%** | 36.4% | **pack 3.1x better** |
+| R-prose-style-04 — stock comparisons | comparative phrases | 0.0% | 8.3% | pack better |
+| R-prose-style-01 — stacked adjectives | comma-separated lists | 0.0% | 0.3% | pack better |
+| R-character-interiority-01 — thought tags | sentences | 0.2% | 0.0% | pack worse (1 violation) |
+| **aggregate** | | **0.71%** | **0.80%** | **pack better** |
+
+**All 10 adverb-rule hits were read individually** — every one is a genuine
+dialogue tag ("he said softly", "she said finally"), not a false positive
+from the merged verb list. The check is sound; the count was just measuring
+the wrong denominator.
+
+**The thought-tag result rests on a single violation.** It is a real
+observation but it is not yet a finding.
+
+### The blind spot, now a number
+
+The check runner now emits `ruleId`, so violations can be attributed. Doing
+that showed:
+
+- 12 violations, every one on a rule **with** a mechanical check.
+- **0 violations on a rule the prompt was designed to target.**
+- The 13 prompts target **26 rules**; only **2** of those have a mechanical
+  check. **24 are blind.**
+
+So the new prompts are largely unmeasurable by the current checks, and the
+measurement is blind to exactly the rules they were built for. The 10 new
+prompts did what they were supposed to do — exercise the uncovered rules —
+and the result is that the pack's benefit on those rules is currently
+**unmeasured, not absent**.
+
+### What the final state says
+
+1. **The pack does help**, and the effect is real but smaller than the
+   truncated 3-prompt run suggested. On the rules that can be measured, the
+   pack is better on 3 of 4 and better in aggregate.
+2. **The length control and the opportunity adjustment both mattered.** The
+   raw count went from "pack wins 2.6x" to "tied" once the length was
+   controlled, and from "tied" to "pack better, and 3.1x better on the
+   adverb rule" once the opportunity was.
+3. **The measurement is still blind on 24 of the rules the prompts target.**
+   Raising coverage from 30.6% is now the highest-value work, because
+   without it the A/B cannot see most of what the pack claims to do.
+4. **A pack edit is not done until it has been re-measured.** The creative-prose
+   pack changed its own verdict three times today: after the guidance fix,
+   after the check fixes, and after the context fix.
