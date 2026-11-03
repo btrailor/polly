@@ -406,8 +406,28 @@ def parse_model_json(content: str, output_schema: dict) -> dict:
     except Exception:
         m = re.search(r"\{.*\}", text, re.S)
         if not m:
-            raise FlowError("MODEL_BAD_JSON", f"Could not parse JSON from: {text[:200]}")
-        parsed = json.loads(m.group(0))
+            raise FlowError(
+                "MODEL_BAD_JSON",
+                f"Could not parse JSON from: {text[:200]}\n  content: {text[:300]}",
+            )
+        # The extracted span can still be malformed -- a model that emits a
+        # stray quote or an unescaped newline inside a string produces
+        # something that LOOKS like an object but does not parse.
+        #
+        # This used to let a bare JSONDecodeError escape, which is NOT a
+        # FlowError, so the caller's `except FlowError` missed it and the
+        # whole flow CRASHED instead of honouring the step's on_fail
+        # policy. Measured 2026-11-03: a 7B model emitted malformed JSON
+        # and the lexicographer-growth flow died outright rather than
+        # falling back.
+        try:
+            parsed = json.loads(m.group(0))
+        except Exception as e:
+            raise FlowError(
+                "MODEL_BAD_JSON",
+                f"Model response is not valid JSON: {e}\n"
+                f"  content: {text[:300]}",
+            )
     if not isinstance(parsed, dict):
         raise FlowError("MODEL_BAD_JSON", f"Expected an object, got {type(parsed).__name__}")
     if output_schema:
@@ -733,10 +753,24 @@ class FlowRunner:
             "Respond with JSON only. Use only the context given; do not invent "
             "symbols, paths, or facts."
         )
+        schema = step.get("output") or {}
+        # Describe the SHAPE of each key, not just its name.
+        #
+        # The old prompt said only "Return JSON with keys: a, b, c". A model
+        # then has to guess what each key holds, and a small local model
+        # guesses wrong often enough to matter: measured 2026-11-03, the 7B
+        # returned an array of OBJECTS for a key declared as an array of
+        # strings, then ran past its token ceiling mid-object and produced
+        # malformed JSON. The flow had to fall back.
+        #
+        # Spelling out "key (type)" costs a few tokens and removes the guess.
+        shape = ", ".join(f"{k} ({v})" for k, v in schema.items()) or "result"
         user = (
             f"Purpose: {step.get('purpose', step['id'])}\n\n"
             f"Context (epitome):\n{context_text}\n\n"
-            f"Return JSON with keys: {', '.join((step.get('output') or {}).keys()) or 'result'}"
+            f"Return JSON with keys: {shape}\n"
+            f"Respond with the JSON object only -- no prose, no markdown fence. "
+            f"Keep it under {budget.get('expectChars', 600)} characters."
         )
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
