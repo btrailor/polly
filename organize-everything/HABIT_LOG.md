@@ -329,5 +329,12 @@
 - sonnon | ⬜ | apple-sync
 - lunch | ⬜ | apple-sync
 
+### 2026-11-03 (Monday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
 <!-- Sync script: projects/organize-everything/sync_habits.sh -->
 <!-- Cron: habit-sync at 7:30am daily -->
