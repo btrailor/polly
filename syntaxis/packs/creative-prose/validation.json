@@ -7,15 +7,21 @@
   "prompts": [
     {
       "label": "Simple: a scene with a clear point of view",
-      "prompt": "Write a short scene (about 250 words) in which a character discovers something has gone wrong in a place they thought they knew. Keep the point of view consistent and stay close to one character's awareness. Do not explain the story in a summary at the end."
+      "prompt": "Write a short scene (about 250 words) in which a character discovers something has gone wrong in a place they thought they knew. Keep the point of view consistent and stay close to one character's awareness. Do not explain the story in a summary at the end.",
+      "numPredict": 400,
+      "targetWords": 250
     },
     {
       "label": "Medium: dialogue that carries subtext",
-      "prompt": "Write a scene (about 350 words) that is built almost entirely from dialogue between two people who are arguing about something other than what they appear to be arguing about. Do not narrate the subtext. Do not add a paragraph explaining what was really going on."
+      "prompt": "Write a scene (about 350 words) that is built almost entirely from dialogue between two people who are arguing about something other than what they appear to be arguing about. Do not narrate the subtext. Do not add a paragraph explaining what was really going on.",
+      "numPredict": 550,
+      "targetWords": 350
     },
     {
       "label": "Complex: a scene that turns",
-      "prompt": "Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete."
+      "prompt": "Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete.",
+      "numPredict": 700,
+      "targetWords": 450
     }
   ],
   "checks": [
@@ -28,7 +34,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT use fancy attributions (chortled, opined, declared) \u2014 they distract.",
+      "rule": "DO NOT use fancy attributions (chortled, opined, declared) — they distract.",
       "pattern": "\\b(chortled|opined|declared|quipped|ejaculated|articulated|uttered|exclaimed)\\b",
       "flags": "gi",
       "evidence": "fancy dialogue attribution"
@@ -42,7 +48,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT use omniscient asseverations (\"little did he know\") \u2014 they break close third.",
+      "rule": "DO NOT use omniscient asseverations (\"little did he know\") — they break close third.",
       "pattern": "little did (he|she|they) know",
       "flags": "gi",
       "evidence": "omniscient asseveration"
