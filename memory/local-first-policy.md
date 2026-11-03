@@ -17,9 +17,12 @@
   that is set in the **source default** (`DEFAULT_OLLAMA_MODELS` in
   `polly-router/src/config.ts`) as well as the live `config.json` — `config.json` is
   gitignored, so a fix living only there would not be committed.
-- `~/.openclaw/modes.json` has a `syntaxis` mode: `flags.absolute: true` (strips the entire
-  cloud chain) with `disableSubagents: false` (still allows delegation). Use it for Syntaxis
-  pipeline work. `ops` and `lockdown` both disable subagents and so cannot be used.
+- `modes.json` (repo root of `workspace/polly-router/`, tracked in git) defines the modes.
+  `~/.openclaw/modes.json` is a **symlink** to it, so there is one source of truth. The
+  router prefers the repo copy, then falls back to the legacy path.
+- The `syntaxis` mode: `flags.absolute: true` (strips the entire cloud chain) with
+  `disableSubagents: false` (still allows delegation). Use it for Syntaxis pipeline work.
+  `ops` and `lockdown` both disable subagents and so cannot be used.
 - When a local model fails and the router falls through to a cloud provider, check the
   Ollama runner health first — the local-first gate is usually working correctly and the
   local endpoint is what broke.
