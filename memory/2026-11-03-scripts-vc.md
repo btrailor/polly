@@ -49,6 +49,20 @@ SCREAMING_SNAKE identifiers.
 All tracked files parse: **58 shell scripts, 35 Python files, 36 JS files —
 zero failures.**
 
+## Restore drill — the actual proof
+
+Clobbered `crons/repertoire-growth.sh` with a bad edit, then restored:
+
+```
+sha1 before:  75aa1198760704ba
+sha1 clobbered: 4246d3c4e44f19e2   (git saw: M crons/repertoire-growth.sh)
+git checkout -- crons/repertoire-growth.sh
+sha1 after:   75aa1198760704ba   identical to HEAD: YES
+```
+
+The broken line is gone and the tree is clean. That is the capability that
+did not exist before today — a bad cron edit was previously unrecoverable.
+
 ## What is NOT version controlled, and why
 
 - `~/.openclaw/scripts/cron-wrap/` (50 files) — **gateway-generated output**,
