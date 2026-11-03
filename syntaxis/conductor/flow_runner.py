@@ -185,7 +185,7 @@ def build_epitome(
 
     symbols = {"flowId": flow_id, "completedSteps": [r["step"] for r in results]}
     if artifacts:
-        symbols["artifacts"] = artifacts
+        symbols["artifactKeys"] = sorted(artifacts.keys())
 
     constraints = []
     for r in results:
@@ -217,10 +217,47 @@ def build_epitome(
 
     rendered = json.dumps(epitome, separators=(",", ":"))
     if len(rendered) > max_chars:
-        # Trim deltas (the bulk) from the oldest first, never the constraints
-        # or failure classes -- those are what a model needs to act on.
+        # Trim the bulk from the oldest first, never the constraints or
+        # failure classes -- those are what a model needs to act on.
+        #
+        # Measured 2026-11-03: this only popped `deltas`, which is usually
+        # EMPTY (deltas are only populated for steps that ran before this
+        # one in the same flow), so the cap was never actually enforced.
+        # The real bulk is the ARTIFACTS blob -- a script step can emit
+        # thousands of characters, and they were being included TWICE (once
+        # under symbols.artifacts, once at top level).
+        #
+        # Order of sacrifice: deltas (oldest first), then duplicate artifact
+        # copies, then the artifact values themselves (oldest step first),
+        # and only then are constraints/failureClasses left intact.
         while epitome["deltas"] and len(json.dumps(epitome, separators=(",", ":"))) > max_chars:
             epitome["deltas"].pop(0)
+
+        # Drop the duplicate copy under symbols.
+        if "artifacts" in epitome["symbols"]:
+            del epitome["symbols"]["artifacts"]
+
+        # Shrink artifact VALUES, longest first, until the cap is met.
+        while len(json.dumps(epitome, separators=(",", ":"))) > max_chars and epitome["artifacts"]:
+            longest = max(epitome["artifacts"], key=lambda k: len(str(epitome["artifacts"][k])))
+            val = epitome["artifacts"][longest]
+            if not isinstance(val, str):
+                del epitome["artifacts"][longest]
+                continue
+            keep = len(val) // 2
+            if keep < 200:
+                del epitome["artifacts"][longest]
+            else:
+                epitome["artifacts"][longest] = val[:keep] + f"...[truncated from {len(val)} chars]"
+
+        rendered = json.dumps(epitome, separators=(",", ":"))
+
+    if len(rendered) > max_chars:
+        # Last resort: drop artifacts entirely and note it. The model must
+        # still receive constraints and failure classes -- those are what it
+        # acts on -- so they are never trimmed.
+        epitome["artifacts"] = {}
+        epitome["artifactsDropped"] = "exceeded the epitome budget"
         rendered = json.dumps(epitome, separators=(",", ":"))
     return epitome
 
@@ -527,7 +564,31 @@ class FlowRunner:
             self.results.append(outcome)
             if outcome.get("emits"):
                 for key, field in outcome["emits"].items():
-                    self.artifacts[key] = outcome.get("value", "")
+                    # `emits` maps an artifact key to a FIELD of the step's
+                    # output: {"value": "stdout"} means "take the stdout
+                    # field and expose it as artifacts['value']".
+                    #
+                    # This used to read `outcome.get("value", "")` -- the
+                    # ARTIFACT key, not the FIELD name -- so every step
+                    # published an EMPTY artifact. Measured 2026-11-03: all
+                    # five live flows use {"value": "stdout"} and all five
+                    # were handing their infer step an empty artifact. The
+                    # infer steps still ran (the epitome carries deltas and
+                    # gate results) but were blind to the script output they
+                    # were supposed to summarise.
+                    #
+                    # Look the field up in the output first, then fall back
+                    # to the outcome itself for steps that emit at the top
+                    # level.
+                    out = outcome.get("output")
+                    value = ""
+                    if isinstance(out, dict) and field in out:
+                        value = out[field]
+                    elif field in outcome:
+                        value = outcome[field]
+                    elif out is not None and not isinstance(out, dict):
+                        value = out
+                    self.artifacts[key] = value
             if outcome.get("output") is not None:
                 self.step_outputs[step["id"]] = outcome["output"]
 
