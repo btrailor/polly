@@ -22,6 +22,117 @@
       "prompt": "Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete.",
       "numPredict": 700,
       "targetWords": 450
+    },
+    {
+      "label": "Unequal interior depth: two people, one seen from inside",
+      "prompt": "Write a scene (about 300 words) in which two people meet. The scene should be told entirely from inside ONE of them — the other person is only ever seen from outside, through the first person's eyes. Give the first person rich, specific private thoughts. Leave the other person opaque: we should not know what they are thinking. Do not explain either person's feelings directly; show them through what they do and notice.",
+      "numPredict": 480,
+      "targetWords": 300,
+      "exercises": [
+        "R-character-interiority-03",
+        "R-character-interiority-05",
+        "R-narrative-voice-05"
+      ]
+    },
+    {
+      "label": "Subtext that is not explained: an argument about something else",
+      "prompt": "Write a scene (about 350 words) of two people talking. They are arguing about a practical matter — a missing item, a late meeting — but the real subject is something they will not name. The reader should be able to feel the real subject without it ever being stated. Do not have either character explain what they actually mean, and do not have the narrator comment on the subtext. The two characters should sound like different people.",
+      "numPredict": 550,
+      "targetWords": 350,
+      "exercises": [
+        "R-dialogue-craft-02",
+        "R-dialogue-craft-04"
+      ]
+    },
+    {
+      "label": "A scene that changes: something is settled and then is not",
+      "prompt": "Write a scene (about 350 words) in which an agreement is reached between two people and then, for a reason that emerges rather than being forced, that agreement does not hold. The change must come out of what the characters do, not out of a twist. End the scene without a moral and without anyone explaining what it meant.",
+      "numPredict": 550,
+      "targetWords": 350,
+      "exercises": [
+        "R-scene-construction-02",
+        "R-scene-construction-03",
+        "R-thematic-resonance-05"
+      ]
+    },
+    {
+      "label": "One sustained pressure: a long moment of tension",
+      "prompt": "Write a scene (about 400 words) in which a single character waits for something that has not yet happened. The wait is the whole scene. Do not resolve the wait. Do not explain what the character is worried about. Use the length of the scene to build pressure rather than to cover more ground, and do not summarise what came before.",
+      "numPredict": 620,
+      "targetWords": 400,
+      "exercises": [
+        "R-pacing-tension-01",
+        "R-pacing-tension-02"
+      ]
+    },
+    {
+      "label": "A point of view that holds: one character, one place",
+      "prompt": "Write a scene (about 300 words) set in one location, from inside a single character's perspective. Everything in the scene must be something that character could perceive. If something happens out of their sight, do not narrate it — show its effect instead. Keep the prose plain and direct; do not reach for an elaborate image or a decorative comparison. Describe only what matters to the moment, not everything in the room.",
+      "numPredict": 480,
+      "targetWords": 300,
+      "exercises": [
+        "R-narrative-voice-02",
+        "R-narrative-voice-03",
+        "R-prose-style-03",
+        "R-prose-style-06"
+      ]
+    },
+    {
+      "label": "Tension held to the end: no speech resolves it",
+      "prompt": "Write a scene (about 350 words) in which two people are close to an understanding but do not reach it. The scene must end while the tension is still live. No character may deliver a speech about what the moment meant. Keep the exchange physical where it can be, and do not end every beat at the same emotional level — the intensity should vary across the scene.",
+      "numPredict": 550,
+      "targetWords": 350,
+      "exercises": [
+        "R-dialogue-craft-05",
+        "R-scene-construction-04",
+        "R-scene-construction-05"
+      ]
+    },
+    {
+      "label": "A recurring image that does not mean one thing",
+      "prompt": "Write a scene (about 350 words) in which a specific physical object appears more than once. The object should mean something slightly different each time it appears, and the reader should notice it without being told what it signifies. Do not state a theme. Do not have any character reflect on the object's meaning. Let the recurrence be the only thing that carries meaning.",
+      "numPredict": 550,
+      "targetWords": 350,
+      "exercises": [
+        "R-thematic-resonance-02",
+        "R-thematic-resonance-03",
+        "R-thematic-resonance-04"
+      ]
+    },
+    {
+      "label": "Plain prose: clarity without ornament",
+      "prompt": "Write a scene (about 300 words) in which a character does something difficult and we watch them do it. The prose should stay clear and plain. Do not use a figure of speech to describe the action, and do not decorate ordinary objects with vivid detail. If a detail is not doing work, leave it out. Do not describe everything in the scene — choose what matters.",
+      "numPredict": 480,
+      "targetWords": 300,
+      "exercises": [
+        "R-prose-style-03",
+        "R-prose-style-04",
+        "R-prose-style-05",
+        "R-prose-style-06"
+      ]
+    },
+    {
+      "label": "Interiority that moves: a character thinks and acts",
+      "prompt": "Write a scene (about 350 words) in which a character works through a decision. Their private thoughts should be present but should not stall the scene — the character must keep doing things. The thinking should not read like an essay the character wrote; it should sound like a person in the middle of an activity. Give other characters less interior depth than the viewpoint character.",
+      "numPredict": 550,
+      "targetWords": 350,
+      "exercises": [
+        "R-character-interiority-03",
+        "R-character-interiority-04",
+        "R-character-interiority-05"
+      ]
+    },
+    {
+      "label": "One place, one pressure, no summary",
+      "prompt": "Write a scene (about 400 words) in which the tension stays high for most of the scene and then eases slightly near the end. Do not summarise earlier events to fill space — if something needs context, show it happening in the scene. Do not end on a resolution. Keep the emotional pitch varied across the scene rather than flat.",
+      "numPredict": 620,
+      "targetWords": 400,
+      "exercises": [
+        "R-pacing-tension-03",
+        "R-pacing-tension-04",
+        "R-pacing-tension-05",
+        "R-scene-construction-04"
+      ]
     }
   ],
   "checks": [
