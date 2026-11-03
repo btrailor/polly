@@ -1,0 +1,130 @@
+{
+  "syntaxisVersion": "3.1.0-draft",
+  "description": "The Lexicographer's own repertoire-growth pipeline, expressed as a Syntaxis flow. Six deterministic script steps do the work; one tier:light infer step writes the human-facing review note. Every model call runs local-first through Polly Router.",
+  "domain": null,
+  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "defaultTier": "light",
+  "budgetHint": {
+    "maxContextTokens": 8192,
+    "reserveOutputTokens": 400,
+    "epitomeAllocation": 2000
+  },
+  "steps": [
+    {
+      "id": "inventory",
+      "kind": "script",
+      "description": "Record the pre-run state of every pack and the staging queue, so the review note can state what actually changed.",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/growth_inventory.py --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "stage_candidates",
+      "kind": "script",
+      "description": "Generate candidates deterministically and stage the ones above the promotion threshold.",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/stage-and-review.js --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition --count 30 --seed \"${SYNTAXIS_PARAM_SEED}\" --review-dir /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition/review",
+      "params": {
+        "seed": "${params.seed}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 300,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "render_gallery",
+      "kind": "script",
+      "description": "Render the staged candidates and their parents so the reviewer can judge them by eye.",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/render-staged-svgs.js --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 300,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "build_queue",
+      "kind": "script",
+      "description": "Rebuild the consolidated review queue from the review artifacts, so the queue can never go stale.",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/build-review-queue.py --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "summarise_candidates",
+      "kind": "script",
+      "description": "Reduce the staged candidates to the compact, model-facing facts a reviewer needs: id, name, score, parents, crowding, and where the render is.",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/growth_candidate_summary.py --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 180,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "review_note",
+      "kind": "infer",
+      "tier": "light",
+      "purpose": "Write the human-facing growth summary for this run: what was staged, which candidates look most worth a human's eye, and what to look at first. Name candidate ids and the render paths. Do not approve or reject anything - the human does that.",
+      "context": [
+        "epitome"
+      ],
+      "output": {
+        "summary": "string",
+        "worthWatching": "array",
+        "firstToLook": "string"
+      },
+      "budget": {
+        "maxTokens": 400,
+        "expectChars": 900
+      },
+      "on_fail": {
+        "policy": "fallback",
+        "value": "Candidates were staged and the queue rebuilt. The review note could not be generated; open the gallery index for the visual review."
+      }
+    }
+  ],
+  "epitome": {
+    "maxChars": 2400,
+    "include": [
+      "state_delta",
+      "gate_results",
+      "artifact_paths",
+      "failure_class"
+    ],
+    "exclude": [
+      "raw_stdout",
+      "file_bodies",
+      "full_state",
+      "full_logs",
+      "prose"
+    ]
+  },
+  "flowId": "lexicographer-growth"
+}
