@@ -59,7 +59,7 @@ def arms(name):
     return out
 
 
-name = 'creative-prose-ab-validation-2026-11-03-corrected.md'
+name = 'creative-prose-ab-validation-2026-11-03-final.md'
 pairs = arms(name)
 
 for i, (a, b) in enumerate(pairs, 1):

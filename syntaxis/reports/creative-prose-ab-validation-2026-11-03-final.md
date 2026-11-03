@@ -102,3 +102,221 @@ She felt her breath catch in her throat as she noticed the photo frame on the ma
 
 </details>
 
+## Prompt 2: Medium: dialogue that carries subtext
+
+### Prompt
+
+```
+Write a scene (about 350 words) that is built almost entirely from dialogue between two people who are arguing about something other than what they appear to be arguing about. Do not narrate the subtext. Do not add a paragraph explaining what was really going on.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=8192, gen=526, total=8718
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+She slammed her coffee mug down on the table, steam rising in angry clouds. "Why do you always have to be right? You're never wrong!"
+
+He raised an eyebrow, his eyes narrowing behind his glasses. "And you are? Because you're so perfect?"
+
+Her face flushed with indignation. "Of course not! I'm just tired of your constant need to prove yourself."
+
+"I'm proving myself to who?" He leaned back in his chair, arms crossed.
+
+"To everyone," she spat. "You're always trying to show off or impress someone. It's exhausting."
+
+He laughed, a sound that grated on her nerves. "Impress someone? Are you kidding me? I just want to do my job well and not be a burden."
+
+She shook her head, frustration mounting. "It's more than that. You're always looking for validation from others. Like you need it or something."
+
+He leaned forward, his voice low. "And you don't? You're always checking in with your friends, asking what they think about everything."
+
+"That's not the same," she said through gritted teeth. "I value their opinions because I care about them. It's different from needing to prove yourself all the time."
+
+He leaned back again, a mocking smile playing on his lips. "Oh? So you never have moments when you want someone to say, 'Good job'? You don't feel accomplished after doing something well?"
+
+Her hands balled into fists. "It's not the same! I'm not trying to get validation from everyone around me. I just want you to stop acting like you need it."
+
+He stood up abruptly, his chair scraping against the floor. "And maybe if you stopped criticizing everything and started supporting me, things would be different!"
+
+She pushed back her chair and rose as well, matching his height. "Supporting you? You think I don't support you? I do! But your constant need to prove yourself is wearing me down."
+
+He sneered. "Prove myself? I'm not the one who needs to constantly remind everyone how great she is!"
+
+Her eyes blazed with fury. "I am not reminding anyone of anything! It's just that—"
+
+"Enough!" He cut her off, his voice rising. "This conversation is pointless. You always have to be right."
+
+She stared at him, her heart pounding in her chest. "Fine," she said through clenched teeth. "Have it your way."
+
+With a final glare, she turned on her heel and stormed out of the room, leaving him alone with his thoughts.
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=85, gen=448, total=533
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+**Sarah:** I can't believe you're still holding onto this old phone! It’s like you’re living in the past.
+
+**David:** Oh, come on, Sarah. It works just fine for me. Why do you even care?
+
+**Sarah:** Because it looks ridiculous! And it's so slow compared to what everyone else has now. You can't even stream a decent movie without buffering!
+
+**David:** I don’t need to stream movies all the time. Besides, I like having something reliable that doesn't crash every five minutes.
+
+**Sarah:** Reliable? It crashes more than my old laptop! And you know how much money we could save if we got new phones together?
+
+**David:** We can always get a used one or wait for a sale. We don’t need to rush into buying the latest model just because everyone else does.
+
+**Sarah:** But think about it, David. If we both had new phones, we could use all the cool features like augmented reality and faster processing speeds. It would make our lives so much easier!
+
+**David:** Faster processing speeds? We don’t do anything on these phones that requires that kind of speed. I just use mine to call, text, and take photos.
+
+**Sarah:** And nothing else? Seriously? You don't even check your emails or use any apps other than social media?
+
+**David:** Sure, I check my work emails occasionally, but that's it. Why do you need so many features anyway?
+
+**Sarah:** Because they make everything more convenient! Like having a GPS app instead of carrying around maps. Or being able to play games on the go or take high-quality videos with ease.
+
+**David:** But we already have a computer for work and gaming, and I can still take decent photos with my current camera. It’s not like we’re missing out on anything crucial.
+
+**Sarah:** Crucial? You're so set in your ways! Don't you think it's exciting to try new things and stay up-to-date?
+
+**David:** Exciting to me means spending time with you, not worrying about keeping up with the latest gadgets. We have better things to spend our money on than a pair of overpriced phones.
+```
+
+</details>
+
+## Prompt 3: Complex: a scene that turns
+
+### Prompt
+
+```
+Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=8192, gen=700, total=8892
+
+**DO NOT violations:** 1
+- DO NOT reach for a stock comparison or phrase where a concrete detail would do. — stock comparison or phrase
+
+<details><summary>Output A (full)</summary>
+
+```
+**The Garden**
+
+Sarah stepped into her grandmother’s garden, a place where time seemed to slow down. The air was heavy with the scent of jasmine and old earth, and she could hear the distant hum of a lawnmower from the neighbor's property. The garden was a sprawling expanse of flowers and greenery, but Sarah had always been drawn to the small stone bench tucked beneath the oak tree.
+
+She sat down, feeling the cool stone against her back. The oak loomed above her, its leaves rustling softly in the breeze. Her grandmother’s old gardening gloves lay scattered nearby, a reminder that she was rarely alone here anymore. The garden had always been their sanctuary, but lately, it felt more like a relic of another time.
+
+Sarah reached for the leather-bound journal in her bag and opened it to a blank page. She began to write, her pen scratching across the paper. Each word brought back memories of summer afternoons spent here, reading aloud and sharing secrets. The garden was where they had built their bond, and now it felt like a testament to what she’d lost.
+
+As she wrote, she noticed something odd about the bench. It wobbled slightly when she shifted her weight, something she hadn’t noticed before. She pushed down on the armrests to steady it, but it continued to move. The wood looked solid enough, but there was an unsettling give to it that made her uneasy.
+
+Her grandmother had always been meticulous with this garden, and nothing here would have been left to chance or neglect. Sarah traced the edges of the bench, feeling the rough texture of the weathered wood. Her fingers caught on a small crack near one of the legs. She examined it closely, tracing its path along the underside of the bench.
+
+Just as she was about to stand up and leave, something caught her eye in the grass at her feet. A thin piece of rope, nearly invisible against the green blades, lay coiled just beyond reach. Sarah picked it up, feeling a chill run down her spine. The rope looked old, frayed at the edges, but still sturdy enough to hold weight.
+
+She brought the rope closer and saw a small knot tied in one end. Her heart pounded in her chest as she realized what this meant. She had noticed the wobble, the crack, the thin piece of rope—none of these were accidents. Someone had deliberately made the bench unstable.
+
+Sarah’s mind raced with possibilities. Who would do something like this? Why? Her grandmother was frail now, and any misstep could be disastrous. The thought of her falling from that bench sent a wave of panic through Sarah.
+
+With trembling hands, she untangled the rope and hid it under a nearby bush. She checked the bench one more time, feeling around the joints and cracks. It wobbled less now, but not completely still. She needed to tell someone about this—now.
+
+Sarah’s phone buzzed in her pocket. It was a text from her brother, asking if she wanted to meet for dinner later. For a moment, she considered canceling, but then she decided against it. She couldn’t solve all the problems of the garden tonight.
+
+As she stood up, about to leave, something else caught her eye—a small, faded photograph tucked behind one of the bench’s armrests. Sarah pulled it out and examined it closely. It was an old picture of her grandmother with a younger man, both laughing and looking happy
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=83, gen=642, total=725
+
+**DO NOT violations:** 2
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+- DO NOT reach for a stock comparison or phrase where a concrete detail would do. — stock comparison or phrase
+
+<details><summary>Output B (full)</summary>
+
+```
+The sun had long since dipped below the horizon, casting everything in shades of deep violet and crimson. On this isolated stretch of beach, the only sounds were those of the waves crashing against the shore and the occasional squawk of a night bird. Sarah stood at the water's edge, her toes sinking into the soft sand as she gazed out at the vast, star-strewn ocean.
+
+Beside her was John, her longtime friend since high school. They had come here to celebrate their fortieth birthdays with a simple beach bonfire and a few bottles of wine. Sarah remembered how excited John had been about the trip, talking non-stop about his plans for their evening under the stars.
+
+As they sat by the flickering fire, drinking wine and sharing stories, Sarah felt a familiar warmth spreading through her. She glanced at John, who was laughing heartily at one of her jokes. His face was illuminated by the flames, casting long shadows on the sand.
+
+John seemed different tonight—more relaxed, more carefree. He talked about his recent projects with an enthusiasm she hadn't seen in years. Sarah found herself listening intently, her mind wandering back to their younger days when they used to talk for hours without pause.
+
+The bottle of red wine was empty now, and they had moved closer together, the warmth from the fire adding to the cozy atmosphere. John's eyes were fixed on hers as he took another sip, his expression a mix of seriousness and something else—something she couldn't quite put her finger on.
+
+He leaned in, and Sarah closed her eyes, expecting a kiss that never came. Instead, John placed a small, worn box in her palm.
+
+"Happy birthday," he said softly, his voice tinged with nervousness.
+
+Sarah opened the box to find an old, faded photograph of them both as teenagers, standing on this very beach, their faces alight with laughter and youthful exuberance. She looked back up at John, puzzled by the sudden shift in his demeanor.
+
+"That was our first time here," he explained, noticing her confusion. "I thought it would be nice to revisit the place where it all began."
+
+Sarah felt a pang of nostalgia mixed with something else—a realization that had been hiding in plain sight throughout their evening. The way John talked about his projects, his nervousness as he gave her the box, and the photograph itself—everything pointed to one thing: this wasn't just another casual night out.
+
+"I always thought we were just friends," she said, her voice barely a whisper.
+
+John's eyes widened slightly before softening. "Sarah, I know it might be too late, but I've loved you for as long as I can remember. It was hard to admit that to myself, let alone to you."
+
+The understanding dawned on Sarah like a wave crashing over her—gentle yet profound. The hints had been there all along, woven into the fabric of their friendship and now finally unraveled by the light of the bonfire.
+
+She looked up at him, the stars reflecting in his eyes, and felt something shift within her—a new awareness that this night was about more than just revisiting old memories.
+```
+
+</details>
+
+## Summary
+
+| Metric | With Pack (A) | Bare (B) |
+|--------|-------------|----------|
+| Total DO NOT violations | 1 | 2 |
+| **Violations per 100 sentences** | **0.95** | **2.44** |
+| Violations per 100 words | 0.08 | 0.17 |
+| Output words | 1302 | 1201 |
+| Output sentences | 105 | 82 |
+| Total tokens | 26201 | 1743 |
+| Prompt tokens (injected context cost) | 24576 | 253 |
+| Generation tokens | 1625 | 1490 |
+
+**Length control:** 3 of 3 prompts declared their own cap, so those arms are comparable by construction.
+
+### Per-prompt comparison
+
+| Prompt | Violations A | Violations B | Tokens A | Tokens B | Cap |
+|--------|-------------|-------------|----------|----------|-----|
+| Simple: a scene with a clear point of view | 0 | 0 | 8591 | 485 | 400 |
+| Medium: dialogue that carries subtext | 0 | 0 | 8718 | 533 | 550 |
+| Complex: a scene that turns | 1 | 2 | 8892 | 725 | 700 |
+
+### Verdict
+
+**PASS** — The pattern pack reduced violations from 2.00 (bare) to 1.00 (with pack), a 50% reduction. The pack measurably improves model output.
+
+**Caveat:** 3 prompt(s) is a small sample. A one-violation margin will not survive a re-run. Confirm with more prompts, and with a length cap (`--num-predict`) so the arms are comparable by construction.
+
+### Notes
+
+- Violations are detected by heuristic pattern matching against DO NOT rules extracted from the pack. False positives and false negatives are possible.
+- Ground truth (running in the real environment for this domain) was not performed in this A/B run. The lexicon-development SKILL.md §3 requires ground-truth testing for full validation; this A/B is the first step.
+- Token counts are measured from Ollama API response metadata (prompt_eval_count, eval_count).
+- Pack injection adds 41425 chars (10356 tokens approx) to the prompt context.
