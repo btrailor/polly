@@ -1,0 +1,2 @@
+# Flow run state files — runtime artifacts, regenerated on every run.
+.*-state.json
