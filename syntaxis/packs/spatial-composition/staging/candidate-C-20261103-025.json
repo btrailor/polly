@@ -1,0 +1,27 @@
+{
+  "id": "C-20261103-025",
+  "name": "Woven Fan",
+  "description": "Blended: Asymmetric Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "convergent-stream"
+    ],
+    "seed": 679923518,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "convergent-stream"
+  ],
+  "score": 0.6641940463275474,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

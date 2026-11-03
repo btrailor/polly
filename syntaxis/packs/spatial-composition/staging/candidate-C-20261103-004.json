@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-004",
+  "name": "Convergent Sequence",
+  "description": "Blended: Triangulation + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "tension-line"
+    ],
+    "seed": 554810620,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "tension-line"
+  ],
+  "score": 0.6833973125952929,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

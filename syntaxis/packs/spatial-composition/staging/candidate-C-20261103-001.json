@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-001",
+  "name": "Broken Fan",
+  "description": "Blended: Modular Grid + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "convergent-stream"
+    ],
+    "seed": 1468663756,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "modular-grid",
+    "convergent-stream"
+  ],
+  "score": 0.8785286669791512,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

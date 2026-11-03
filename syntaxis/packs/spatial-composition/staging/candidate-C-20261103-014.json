@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-014",
+  "name": "Convergent Inset",
+  "description": "Blended: Layered Overlay + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "nested-inset"
+    ],
+    "seed": 3339845700,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "nested-inset"
+  ],
+  "score": 0.763800720064124,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

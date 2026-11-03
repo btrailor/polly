@@ -1,0 +1,27 @@
+{
+  "id": "C-20261103-028",
+  "name": "Orbital Expansion",
+  "description": "Blended: Columnar Division + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "triangulation"
+    ],
+    "seed": 3046642808,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "011",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "columnar-division",
+    "triangulation"
+  ],
+  "score": 0.6899169800707168,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.052Z"
+}

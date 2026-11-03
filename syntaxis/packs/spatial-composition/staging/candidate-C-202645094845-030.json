@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-030",
+  "name": "Stripes Overlay",
+  "description": "Blended: Asymmetric Stripes + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "tension-line"
+    ],
+    "seed": 617956018,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "tension-line"
+  ],
+  "score": 0.7621120858828504,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

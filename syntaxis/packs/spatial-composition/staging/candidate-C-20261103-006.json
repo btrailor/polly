@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-006",
+  "name": "Woven Grid",
+  "description": "Blended: Fragmented Void + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "asymmetric-balance"
+    ],
+    "seed": 1596354971,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "asymmetric-balance"
+  ],
+  "score": 0.8444228540793615,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

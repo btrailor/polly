@@ -1,0 +1,28 @@
+{
+  "id": "C-20261103-009",
+  "name": "Fragmented Line",
+  "description": "Blended: Triangulation + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202645-008"
+    ],
+    "seed": 4075094402,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "011",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202645-008"
+  ],
+  "score": 0.6700101856316297,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

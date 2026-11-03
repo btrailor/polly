@@ -1,0 +1,27 @@
+{
+  "id": "C-20261103-015",
+  "name": "Mirrored Rhythmic",
+  "description": "Blended: Rhythmic Stripes + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "tension-line"
+    ],
+    "seed": 2438884751,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "tension-line"
+  ],
+  "score": 0.6911889523796505,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

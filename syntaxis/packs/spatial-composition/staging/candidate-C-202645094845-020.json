@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-020",
+  "name": "Orbital Lattice",
+  "description": "Blended: Columnar Division + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "divergent-fan"
+    ],
+    "seed": 731161559,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "031"
+  ],
+  "parents": [
+    "columnar-division",
+    "divergent-fan"
+  ],
+  "score": 0.8202939890710383,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

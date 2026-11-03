@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-018",
+  "name": "Diagonal Triangulation",
+  "description": "Blended: Fragmented Void + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "tension-line"
+    ],
+    "seed": 4145890897,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "tension-line"
+  ],
+  "score": 0.734187194093826,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

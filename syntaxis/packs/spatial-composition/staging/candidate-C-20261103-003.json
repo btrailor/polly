@@ -1,0 +1,27 @@
+{
+  "id": "C-20261103-003",
+  "name": "Voided Margin",
+  "description": "Blended: Margin Breakout + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "C-202644-021"
+    ],
+    "seed": 3782185089,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "margin-breakout",
+    "C-202644-021"
+  ],
+  "score": 0.74,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

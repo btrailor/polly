@@ -1,0 +1,28 @@
+{
+  "id": "C-202645094845-004",
+  "name": "Layered Fan",
+  "description": "Blended: Divergent Fan + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-202645-002"
+    ],
+    "seed": 677609606,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-202645-002"
+  ],
+  "score": 0.6884177602444667,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

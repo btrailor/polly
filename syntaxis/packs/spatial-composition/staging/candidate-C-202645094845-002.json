@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-002",
+  "name": "Fragmented Asymmetry",
+  "description": "Blended: Convergent Stream + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "margin-breakout"
+    ],
+    "seed": 4095610736,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "margin-breakout"
+  ],
+  "score": 0.7806715423267433,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

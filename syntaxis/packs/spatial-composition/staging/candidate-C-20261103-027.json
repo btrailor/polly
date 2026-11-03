@@ -1,0 +1,28 @@
+{
+  "id": "C-20261103-027",
+  "name": "Voided Stripes",
+  "description": "Blended: Modular Grid + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "C-202645-002"
+    ],
+    "seed": 430701932,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "012",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "C-202645-002"
+  ],
+  "score": 0.7951483508383868,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-019",
+  "name": "Rhythmic Expansion",
+  "description": "Blended: Columnar Division + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "margin-breakout"
+    ],
+    "seed": 2960971478,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023"
+  ],
+  "parents": [
+    "columnar-division",
+    "margin-breakout"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

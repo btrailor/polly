@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-011",
+  "name": "Marginal Asymmetric",
+  "description": "Blended: Asymmetric Balance + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "modular-grid"
+    ],
+    "seed": 2737789367,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "modular-grid"
+  ],
+  "score": 0.7925,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

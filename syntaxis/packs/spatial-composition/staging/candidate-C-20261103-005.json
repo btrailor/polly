@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-005",
+  "name": "Margin Composition",
+  "description": "Blended: Nested Inset + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "margin-breakout"
+    ],
+    "seed": 2687274664,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "margin-breakout"
+  ],
+  "score": 0.7182792899690614,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

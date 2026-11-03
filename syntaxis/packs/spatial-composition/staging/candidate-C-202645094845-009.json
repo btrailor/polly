@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-009",
+  "name": "Diagonal Fan",
+  "description": "Blended: Columnar Division + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "modular-grid"
+    ],
+    "seed": 674038615,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "columnar-division",
+    "modular-grid"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

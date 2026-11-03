@@ -1,0 +1,28 @@
+{
+  "id": "C-20261103-024",
+  "name": "Fragmented Drift",
+  "description": "Blended: Diagonal Composition + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "modular-grid"
+    ],
+    "seed": 2318944763,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "modular-grid"
+  ],
+  "score": 0.6716427107194151,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

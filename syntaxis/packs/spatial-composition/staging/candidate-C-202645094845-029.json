@@ -1,0 +1,28 @@
+{
+  "id": "C-202645094845-029",
+  "name": "Diagonal Line",
+  "description": "Blended: Diagonal Composition + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "dominant-void"
+    ],
+    "seed": 2624416214,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "C-202645-008",
+    "dominant-void"
+  ],
+  "score": 0.8579184177974469,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

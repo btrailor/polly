@@ -1,0 +1,29 @@
+{
+  "id": "C-20261103-008",
+  "name": "Asymmetric Stripes",
+  "description": "Blended: Columnar Division + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "C-033-002"
+    ],
+    "seed": 2549758688,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "C-033-002"
+  ],
+  "score": 0.7850000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}
