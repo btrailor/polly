@@ -108,6 +108,27 @@
         "policy": "fallback",
         "value": "Candidates were staged and the queue rebuilt. The review note could not be generated; open the gallery index for the visual review."
       }
+    },
+    {
+      "id": "write_triage",
+      "kind": "script",
+      "description": "Write the model's triage note into the review artifact a human actually opens. Without this the triage is computed and then buried in a state file nobody reads.",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/growth_write_triage.py --pack \"${SYNTAXIS_PARAM_PACK}\" --seed \"${SYNTAXIS_PARAM_SEED}\" --summary \"${SYNTAXIS_PARAM_SUMMARY}\" --watching \"${SYNTAXIS_PARAM_WATCHING}\" --first \"${SYNTAXIS_PARAM_FIRST}\"",
+      "params": {
+        "pack": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+        "seed": "${params.seed}",
+        "summary": "${steps.review_note.summary}",
+        "watching": "${steps.review_note.worthWatching}",
+        "first": "${steps.review_note.firstToLook}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
     }
   ],
   "epitome": {

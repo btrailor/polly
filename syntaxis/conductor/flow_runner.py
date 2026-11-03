@@ -520,7 +520,24 @@ class FlowRunner:
             m = re.fullmatch(r"\$\{steps\.([^.]+)\.([^}]+)\}", value)
             if m:
                 step_id, field = m.group(1), m.group(2)
-                return (self.step_outputs.get(step_id) or {}).get(field, "")
+                # The field is a field of the step's OUTPUT, not the artifact
+                # key. A script step's output is {"stdout": "..."}, so the
+                # reference form is ${steps.<id>.stdout}. ("value" is the
+                # ARTIFACT key a step publishes via `emits`; it is not a
+                # field of the output.)
+                out = self.step_outputs.get(step_id) or {}
+                if field in out:
+                    val = out[field]
+                    # A list/dict from an infer step's parsed JSON would
+                    # otherwise be stringified as a PYTHON repr
+                    # ("['C-1', 'C-2']"), which a shell consumer cannot
+                    # read. Render collections as JSON so the consumer gets
+                    # ["C-1", "C-2"] -- and so a comma-separated consumer
+                    # can still split it.
+                    if isinstance(val, (list, dict)):
+                        return json.dumps(val, separators=(",", ":"))
+                    return val
+                return ""
             m = re.fullmatch(r"\$\{params\.([^}]+)\.default\}", value)
             if m:
                 return (self.args.params or {}).get(m.group(1), "")
@@ -544,7 +561,16 @@ class FlowRunner:
                 "tier": tier,
                 "gates": step.get("gates", []),
                 "timeout": step.get("timeout", 120),
-                "params": self.resolve_params(step),
+                # Keep the RAW params here. They are resolved again at
+                # execution time (run_step -> resolve_params), which is what
+                # makes ${steps.<id>.<field>} work.
+                #
+                # Resolving them HERE consumed the template before any step
+                # had run, so a step referencing an earlier step's output
+                # always got the empty string. Measured 2026-11-03 with a
+                # two-step probe: the consumer received "" for a producer
+                # that had output "HELLO_FROM_PRODUCER".
+                "params": step.get("params") or {},
                 "command": step.get("command", ""),
                 "purpose": step.get("purpose", ""),
                 "output": step.get("output", {}),

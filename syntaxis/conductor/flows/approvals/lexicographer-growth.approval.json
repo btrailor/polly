@@ -1,0 +1,10 @@
+{
+  "flowId": "lexicographer-growth",
+  "specPath": "conductor/flows/live/lexicographer-growth.flow.json",
+  "specSha256": "cd09436bd2c8d456078b3f492ef0d01d23eaa3803a17441de73642074e8e4b7a",
+  "approvedBy": "gateway-owner",
+  "approvedAt": "2026-11-03T16:10:39.779Z",
+  "note": null,
+  "stepCount": 7,
+  "modelCalls": 1
+}
