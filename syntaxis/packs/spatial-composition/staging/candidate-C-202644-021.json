@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-021",
+  "name": "Asymmetric Study",
+  "description": "Blended: Columnar Division + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "rhythmic-stripes"
+    ],
+    "seed": 507713114,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "columnar-division",
+    "rhythmic-stripes"
+  ],
+  "score": 0.825,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

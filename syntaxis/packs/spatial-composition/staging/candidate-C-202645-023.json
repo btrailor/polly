@@ -1,0 +1,25 @@
+{
+  "id": "C-202645-023",
+  "name": "Rhythmic Mass",
+  "description": "Blended: Modular Grid + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "rhythmic-stripes"
+    ],
+    "seed": 3734360599,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027"
+  ],
+  "parents": [
+    "modular-grid",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7109259961948051,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

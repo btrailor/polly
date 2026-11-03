@@ -1,0 +1,92 @@
+{
+  "updatedAt": "2026-10-29T13:34:33Z",
+  "completedSteps": [
+    {
+      "step": "inventory_packs",
+      "kind": "script",
+      "passed": true,
+      "gates": [
+        {
+          "name": "exit_zero",
+          "passed": true
+        }
+      ],
+      "output": {
+        "stdout": "[{\"pack\": \"creative-prose\", \"type\": \"pattern\", \"entries\": 7}, {\"pack\": \"norns-lua\", \"type\": \"pattern\", \"entries\": 5}, {\"pack\": \"spatial-composition\", \"type\": \"technique\", \"entries\": 15}]\n"
+      }
+    },
+    {
+      "step": "inventory_hooks",
+      "kind": "script",
+      "passed": true,
+      "gates": [
+        {
+          "name": "exit_zero",
+          "passed": true
+        }
+      ],
+      "output": {
+        "stdout": "format-check.sh\nhook-chain.sh\nhook-retry-loop.sh\nimport-resolution-check.sh\nintegration-test-retry-loop.sh\njs-lint-check.sh\nlua-syntax-check.sh\nstatement-detection-check.sh\ntest-retry-loop.sh\nts-type-check.sh\n"
+      }
+    },
+    {
+      "step": "inventory_codemaps",
+      "kind": "script",
+      "passed": true,
+      "gates": [
+        {
+          "name": "exit_zero",
+          "passed": true
+        }
+      ],
+      "output": {
+        "stdout": "total 256\ndrwx------@   8 brettgershon  staff    256 Sep 25 14:14 .\ndrwx------@ 134 brettgershon  staff   4288 Oct 28 20:26 ..\n-rw-------@   1 brettgershon  staff  25651 Aug 13 06:41 aleph.md\n-rw-------@   1 brettgershon  staff  15154 Sep 16 08:55 norns-lua.md\n-rw-------@   1 brettgershon  staff   6278 Sep 16 08:55 norns-matron.md\n-rw-------@   1 brettgershon  staff  53424 Sep 16 09:45 norns-scripts.md\n-rw-------@   1 brettgershon  staff   2235 Sep 25 14:14 registry.json\n-rw-------@   1 brettgershon  staff  16035 Sep 25 14:14 syntaxis.md\n"
+      }
+    },
+    {
+      "step": "inventory_domains",
+      "kind": "script",
+      "passed": true,
+      "gates": [
+        {
+          "name": "exit_zero",
+          "passed": true
+        }
+      ],
+      "output": {
+        "stdout": "[{\"domain\": \"loom\", \"actions\": 7}, {\"domain\": \"norns\", \"actions\": 3}, {\"domain\": \"story-idea\", \"actions\": 7}]\n"
+      }
+    },
+    {
+      "step": "census_costs",
+      "kind": "script",
+      "passed": true,
+      "gates": [
+        {
+          "name": "exit_zero",
+          "passed": true
+        }
+      ],
+      "output": {
+        "stdout": "domain      action               script                   internal\n----------------------------------------------------------------------------\nloom        review_state         story-tracker.py         none\nloom        generate_scene       scene-dispatcher.py      generative\nloom        validate_arc         arc-validator.py         none\nloom        search_corpus        incisive.py              embed\nloom        list_projects        (inline)                 none\nloom        revise_quality       revision-pipeline.py     generative\nloom        revise_scene         scene-dispatcher.py      generative\nstory-idea  capture_idea         idea-init.py             generative\nstory-idea  scaffold_project     scaffold_project.py      none\nstory-idea  build_world_domain   worldbuild.py            generative\nstory-idea  list_world_domains   worldbuild.py            none\nstory-idea  review_world_bible   world-bible-index.py     none\nstory-idea  list_ideas           list_ideas.py            none\nnorns       generate_script      (inline)                 none\nnorns       validate_script      (inline)                 none\nnorns       list_projects        (inline)                 none\n\nINTERNAL INFERENCE (what the step's script costs):\n  none         10\n  embed        1\n  generative   5\n  TOTAL        16\n\nsteps costing NO generative model: 11 of 16\nsteps costing generative inference: 5\nsteps costing embedding inference : 1\n\n=== Does the generative script let the CALLER choose the model? ===\n  scene-dispatcher.py      --model flag: NO \n      GEN_MODEL = _cfg.get(\"generation_model\", \"muse-glimmer-30b\")\n  revision-pipeline.py     --model flag: NO \n      OLLAMA_MODEL = \"qwen2.5-coder:32b\"\n  worldbuild.py            --model flag: YES  (--model)\n      GEN_MODEL = _cfg.get(\"generation_model\", \"qwen2.5-coder:32b\")\n  idea-init.py             --model flag: YES  (--model)\n      GEN_MODEL = _cfg.get(\"generation_model\", \"qwen2.5-coder:32b\")\n"
+      }
+    },
+    {
+      "step": "report",
+      "kind": "infer",
+      "passed": true,
+      "gates": [],
+      "output": {
+        "summary": "All inventory steps have been successfully completed.",
+        "gaps": "",
+        "next": "Evaluate and integrate performance metrics or user feedback mechanisms."
+      }
+    }
+  ],
+  "artifacts": {
+    "value": ""
+  },
+  "modelCalls": 1,
+  "embeddingCalls": 0,
+  "flowId": "syntaxis-self-audit"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-033-014",
+  "name": "Broken Asymmetry",
+  "description": "Blended: Layered Overlay + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "divergent-fan"
+    ],
+    "seed": 273488805,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "031"
+  ],
+  "parents": [
+    "layered-overlay",
+    "divergent-fan"
+  ],
+  "score": 0.8058204918032787,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

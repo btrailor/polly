@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-017",
+  "name": "Divergent Balance",
+  "description": "Blended: Asymmetric Balance + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "nested-inset"
+    ],
+    "seed": 1909534338,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "nested-inset"
+  ],
+  "score": 0.767234980166243,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

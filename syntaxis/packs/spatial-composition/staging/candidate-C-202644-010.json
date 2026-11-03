@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-010",
+  "name": "Marginal Tension",
+  "description": "Blended: Columnar Division + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "tension-line"
+    ],
+    "seed": 87384909,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "tension-line"
+  ],
+  "score": 0.7344992486338797,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

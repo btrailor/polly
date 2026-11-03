@@ -1,0 +1,27 @@
+{
+  "id": "C-033-017",
+  "name": "Divergent Sequence",
+  "description": "Blended: Tension Line + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "nested-inset"
+    ],
+    "seed": 129132885,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "nested-inset"
+  ],
+  "score": 0.7767325419788706,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

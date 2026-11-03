@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-026",
+  "name": "Line Expansion",
+  "description": "Blended: Tension Line + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "nested-inset"
+    ],
+    "seed": 2544420938,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "nested-inset"
+  ],
+  "score": 0.7767325419788706,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

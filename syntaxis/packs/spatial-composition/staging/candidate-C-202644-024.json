@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-024",
+  "name": "Voided Margin",
+  "description": "Blended: Asymmetric Balance + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "margin-breakout"
+    ],
+    "seed": 3353719914,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "margin-breakout"
+  ],
+  "score": 0.7867939560454977,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

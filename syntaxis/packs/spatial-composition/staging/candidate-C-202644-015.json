@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-015",
+  "name": "Broken Grid",
+  "description": "Blended: Rhythmic Division + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-002",
+      "tension-line"
+    ],
+    "seed": 1514789355,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "C-007-002",
+    "tension-line"
+  ],
+  "score": 0.7440118731918998,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

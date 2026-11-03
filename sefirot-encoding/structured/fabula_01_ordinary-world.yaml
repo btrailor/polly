@@ -1,0 +1,10 @@
+id: fabula_01
+deck: fabula
+category: HERO'S STEPS
+position: 1
+title: Ordinary World
+original_prompt: "Who is the hero? What is his world like at the beginning?"
+lens: 
+constraint: 
+objective: 
+rewritten_prompt: 

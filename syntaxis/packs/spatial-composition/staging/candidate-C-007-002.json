@@ -1,0 +1,27 @@
+{
+  "id": "C-007-002",
+  "name": "Rhythmic Division",
+  "description": "Blended: Tension Line + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "margin-breakout"
+    ],
+    "seed": 3922519133,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "margin-breakout"
+  ],
+  "score": 0.7080237463837995,
+  "approved": true,
+  "stagedAt": "2026-07-28T23:46:49.976Z",
+  "approvedAt": "2026-08-10T10:22:53.286Z"
+}

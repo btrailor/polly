@@ -1,0 +1,28 @@
+{
+  "id": "C-202644-014",
+  "name": "Divergent Breakout",
+  "description": "Blended: Rhythmic Division + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-002",
+      "dominant-void"
+    ],
+    "seed": 2937213488,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "C-007-002",
+    "dominant-void"
+  ],
+  "score": 0.7220428396358544,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

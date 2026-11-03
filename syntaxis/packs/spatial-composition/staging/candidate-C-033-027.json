@@ -1,0 +1,26 @@
+{
+  "id": "C-033-027",
+  "name": "Cellular Lattice",
+  "description": "Blended: Tension Line + Rhythmic Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-007-002"
+    ],
+    "seed": 3303044900,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "C-007-002"
+  ],
+  "score": 0.7440118731918998,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.260Z"
+}

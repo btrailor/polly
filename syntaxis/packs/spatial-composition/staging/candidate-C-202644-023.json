@@ -1,0 +1,28 @@
+{
+  "id": "C-202644-023",
+  "name": "Division Stripes",
+  "description": "Blended: Rhythmic Division + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-002",
+      "radial-expansion"
+    ],
+    "seed": 1202263221,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "007",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-007-002",
+    "radial-expansion"
+  ],
+  "score": 0.7112286319497061,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

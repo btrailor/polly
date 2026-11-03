@@ -1,0 +1,4463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: letter; margin: 0.75in; }
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10pt;
+    line-height: 1.4;
+    color: #1a1a1a;
+    max-width: 100%;
+}
+h1 {
+    font-size: 22pt;
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-top: 30px;
+    page-break-before: always;
+}
+h1:first-of-type {
+    page-break-before: avoid;
+}
+#table-of-contents + ul h1,
+#table-of-contents + ul h2,
+#table-of-contents + ul h3 {
+    page-break-before: avoid;
+}
+.toc h1, .toc h2, .toc h3 {
+    page-break-before: avoid;
+}
+h2 {
+    font-size: 16pt;
+    color: #004080;
+    margin-top: 24px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+}
+h3 {
+    font-size: 13pt;
+    color: #333;
+    margin-top: 18px;
+}
+h4 {
+    font-size: 11pt;
+    color: #444;
+    margin-top: 14px;
+}
+p {
+    margin: 8px 0;
+    text-align: justify;
+}
+blockquote {
+    margin: 12px 20px;
+    padding: 10px 15px;
+    border-left: 4px solid #d4af37;
+    background: #faf8f0;
+    font-style: italic;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 9pt;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 5px 8px;
+    text-align: left;
+}
+th {
+    background: #f0f0f0;
+    font-weight: bold;
+    color: #003366;
+}
+tr:nth-child(even) {
+    background: #fafafa;
+}
+ul, ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+li {
+    margin: 3px 0;
+}
+code {
+    background: #f4f4f4;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-family: "Courier New", monospace;
+    font-size: 9pt;
+}
+pre {
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 8pt;
+}
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 15px 0;
+}
+.belt-header {
+    background: #f5f5f5;
+    border: 1px solid #333;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+.checkbox {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #333;
+    margin-right: 4px;
+}
+.toc {
+    page-break-after: always;
+}
+.toc a {
+    text-decoration: none;
+    color: #003366;
+}
+.toc ul {
+    list-style: none;
+    padding-left: 15px;
+}
+.toc li {
+    margin: 2px 0;
+}
+.cover {
+    text-align: center;
+    padding-top: 100px;
+    page-break-after: always;
+}
+.cover h1 {
+    font-size: 32pt;
+    color: #1a1a1a;
+    border: none;
+    page-break-before: avoid;
+}
+.cover .subtitle {
+    font-size: 16pt;
+    font-style: italic;
+    color: #555;
+    margin: 20px 0;
+}
+.cover .quote {
+    font-size: 11pt;
+    font-style: italic;
+    color: #666;
+    margin: 30px auto;
+    max-width: 80%;
+    border-left: 3px solid #d4af37;
+    padding-left: 15px;
+    background: #faf8f0;
+    text-align: left;
+}
+</style>
+</head>
+<body>
+<hr />
+<p>title: |
+  \vspace<em>{2cm}
+  {\Huge\bfseries The Complete Kenpo Student Handbook}\[0.5cm]
+  {\Large\itshape A Guide to Ed Parker's American Kenpo}\[1.5cm]
+  {\large Compiled for the Student}\[0.3cm]
+  {\small\itshape "The seed of Kenpo is planted. With patience and perseverance, the student will grow."}
+  \vspace{2cm}
+author: |
+  Ed Parker's American Kenpo Curriculum\
+  Compiled for Study and Reference
+date: "\today"
+geometry: margin=0.75in
+papersize: letter
+fontsize: 10pt
+linestretch: 1.15
+header-includes:
+  - \usepackage{graphicx}
+  - \usepackage{xcolor}
+  - \usepackage{fancyhdr}
+  - \usepackage{titlesec}
+  - \usepackage{enumitem}
+  - \usepackage{tcolorbox}
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{multirow}
+  - \usepackage{colortbl}
+  - \usepackage{tabularx}
+  - \usepackage{hyperref}
+  - \usepackage{amssymb}
+  - \usepackage{pifont}
+  - \definecolor{kenpoblack}{RGB}{30,30,30}
+  - \definecolor{kenpowhite}{RGB}{250,250,250}
+  - \definecolor{kenpoyellow}{RGB}{255,215,0}
+  - \definecolor{kenpoorange}{RGB}{255,140,0}
+  - \definecolor{kenpopurple}{RGB}{128,0,128}
+  - \definecolor{kenpoblue}{RGB}{0,0,180}
+  - \definecolor{kenpogreen}{RGB}{0,128,0}
+  - \definecolor{kenpobrown}{RGB}{139,69,19}
+  - \definecolor{kenpored}{RGB}{180,0,0}
+  - \definecolor{sectionbg}{RGB}{245,245,245}
+  - \pagestyle{fancy}
+  - \fancyhf{}
+  - \fancyfoot[C]{\thepage}
+  - \renewcommand{\headrulewidth}{0.4pt}
+  - \renewcommand{\footrulewidth}{0pt}
+  - \tcbuselibrary{skins,breakable}
+  - \newtcolorbox{beltbox}[1][]{colback=sectionbg,colframe=kenpoblack,fonttitle=\bfseries,title=#1,breakable}
+  - \newtcolorbox{techniquebox}{colback=white,colframe=gray!50,boxrule=0.5pt,left=3pt,right=3pt,top=3pt,bottom=3pt,breakable}
+  - \newtcolorbox{principlebox}{colback=blue!5,colframe=kenpoblue!60,boxrule=0.5pt,breakable}
+  - \newtcolorbox{notebox}{colback=yellow!10,colframe=kenpoyellow!80,boxrule=0.5pt,breakable}
+  - \newcommand{\checkbox}{$\square$}
+  - \titleformat{\part}[display]{\Huge\bfseries\color{kenpoblack}}{\thepart}{1em}{}
+  - \titleformat{\chapter}[display]{\LARGE\bfseries}{\thechapter}{1em}{}
+  - \titleformat{\section}{\Large\bfseries\color{kenpoblack}}{\thesection}{1em}{}
+  - \titleformat{\subsection}{\large\bfseries\color{kenpoblack!80}}{\thesubsection}{1em}{}
+  - \titleformat{\subsubsection}{\normalsize\bfseries\color{kenpoblack!70}}{\thesubsubsection}{1em}{}
+  - \setlist[itemize]{leftmargin=</em>}
+  - \setlist[enumerate]{leftmargin=*}
+  - \hypersetup{colorlinks=true,linkcolor=kenpoblue,urlcolor=kenpoblue,citecolor=kenpogreen}</p>
+<hr />
+<p>\thispagestyle{empty}
+\vspace*{3cm}
+\begin{center}
+{\fontsize{36}{40}\selectfont\bfseries THE COMPLETE}\[0.3cm]
+{\fontsize{42}{46}\selectfont\bfseries KENPO STUDENT}\[0.3cm]
+{\fontsize{42}{46}\selectfont\bfseries HANDBOOK}\[1.5cm]
+\rule{0.6\textwidth}{1.5pt}\[0.8cm]
+{\Large\itshape A Guide to Ed Parker's American Kenpo}\[2cm]
+{\large Compiled for the Student}\[0.5cm]
+{\normalsize Ed Parker's American Kenpo Curriculum}\[3cm]
+\begin{tcolorbox}[colback=sectionbg,colframe=kenpoblack,width=0.8\textwidth,halign=center]
+\textit{\"I come to you with only Karate, empty hands.\
+I have no weapons, but should I be forced to defend myself,\
+my principles or my honor; should it be a matter of life or death,\
+of right or wrong; then here are my weapons, Karate, my empty hands.\"}\[0.3cm]
+--- Ed Parker
+\end{tcolorbox}
+\end{center}
+\vfill
+\begin{center}
+{\small Student Name: \underline{\\hspace{5cm}}}\[0.3cm]
+{\small Date Started: \underline{\\hspace{5cm}} \quad Date: \underline{\\hspace{5cm}}}
+\end{center}
+\newpage</p>
+<h1 id="table-of-contents">Table of Contents</h1>
+<ul>
+<li>[Volume I: Foundations (White -- Yellow Belt)]{#volume-i-foundations}</li>
+<li><a href="#introduction">1. Introduction</a></li>
+<li><a href="#history-of-kenpo">2. History of Kenpo</a></li>
+<li><a href="#the-kenpo-creed">3. The Kenpo Creed</a></li>
+<li><a href="#the-kenpo-patch">4. The Kenpo Patch</a></li>
+<li><a href="#universal-design">5. Universal Design</a></li>
+<li><a href="#anatomy--vital-targets">6. Anatomy &amp; Vital Targets</a></li>
+<li><a href="#terminology">7. Terminology</a></li>
+<li><a href="#exercise-science">8. Exercise Science</a></li>
+<li><a href="#yellow-belt">9. Yellow Belt</a></li>
+<li>[Volume II: Intermediate (Orange -- Green Belt)]{#volume-ii-intermediate}</li>
+<li><a href="#orange-belt">10. Orange Belt</a></li>
+<li><a href="#purple-belt">11. Purple Belt</a></li>
+<li><a href="#blue-belt">12. Blue Belt</a></li>
+<li><a href="#green-belt">13. Green Belt</a></li>
+<li>[Volume III: Advanced (Brown -- Black Belt)]{#volume-iii-advanced}</li>
+<li><a href="#3rd-brown-belt">14. 3rd Brown Belt</a></li>
+<li><a href="#2nd-brown-belt">15. 2nd Brown Belt</a></li>
+<li><a href="#1st-brown-belt">16. 1st Brown Belt</a></li>
+<li><a href="#1st-black-belt">17. 1st Black Belt</a></li>
+<li><a href="#2nd-black-belt">18. 2nd Black Belt</a></li>
+<li><a href="#3rd-black-belt">19. 3rd Black Belt</a></li>
+<li><a href="#appendices">Appendices</a></li>
+<li><a href="#a-forms--sets-complete-reference">A. Forms &amp; Sets Complete Reference</a></li>
+<li><a href="#b-family-groups">B. Family Groups</a></li>
+<li><a href="#c-web-of-knowledge">C. Web of Knowledge</a></li>
+<li><a href="#d-principles-of-technique-movement">D. Principles of Technique Movement</a></li>
+<li><a href="#e-written-test-questions">E. Written Test Questions</a></li>
+<li><a href="#f-glossary-of-terms">F. Glossary of Terms</a></li>
+</ul>
+<p>\newpage</p>
+<p>\part{Volume I: Foundations}
+\thispagestyle{fancy}
+\fancyhead[C]{\textit{Volume I: Foundations --- White to Yellow Belt}}</p>
+<h1 id="introduction">Introduction</h1>
+<h2 id="welcome-to-kenpo">Welcome to Kenpo</h2>
+<p>Welcome to the journey of American Kenpo Karate. This handbook is your companion --- a reference, a study guide, and a record of your progress through one of the most comprehensive martial arts systems ever developed.</p>
+<h2 id="how-to-use-this-handbook">How to Use This Handbook</h2>
+<p>\begin{notebox}
+\textbf{Tips for Success}
+\begin{itemize}
+  \item Use the checkboxes to track your progress through techniques, forms, and basic moves
+  \item Review the principles section regularly --- understanding \textit{why} is as important as knowing \textit{how}
+  \item Practice the Creed and your belt pledge daily
+  \item Use the notes sections to record insights from your training
+  \item Cross-reference techniques with the Family Groups and Web of Knowledge
+\end{itemize}
+\end{notebox}</p>
+<h2 id="training-philosophy">Training Philosophy</h2>
+<p>Ed Parker's American Kenpo is built on several core beliefs:</p>
+<ol>
+<li><strong>Every student is unique</strong> --- techniques are tailored to the individual's body type, strength, and ability</li>
+<li><strong>Science over mysticism</strong> --- techniques are analyzed biomechanically, not accepted on faith</li>
+<li><strong>Adaptation is essential</strong> --- no technique works in every situation; the student must learn to modify</li>
+<li><strong>Character before technique</strong> --- the Creed and pledges are not empty words; they are the foundation of the art</li>
+<li><strong>Perpetual learning</strong> --- even the highest rank continues to grow</li>
+</ol>
+<h2 id="the-three-stages-of-learning">The Three Stages of Learning</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Description</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primitive / Embryonic</strong></td>
+<td>Learning movements without full understanding</td>
+<td>Memorization and repetition</td>
+</tr>
+<tr>
+<td><strong>Mechanical</strong></td>
+<td>Understanding mechanics of execution</td>
+<td>Defined, repeatable movements</td>
+</tr>
+<tr>
+<td><strong>Spontaneous</strong></td>
+<td>Techniques merge seamlessly</td>
+<td>React without conscious thought</td>
+</tr>
+</tbody>
+</table>
+<p>\begin{principlebox}
+\textbf{Remember:} The goal is not to collect techniques --- it is to develop the ability to respond appropriately to any situation. Techniques are simply the vocabulary; spontaneity is fluency.
+\end{principlebox}</p>
+<p>\newpage</p>
+<h1 id="history-of-kenpo">History of Kenpo</h1>
+<h2 id="origins">Origins</h2>
+<p>The exact history of Kenpo has been lost in the antiquity of time. Evidence suggests Kenpo may have been practiced in India and China as long as <strong>five thousand years ago</strong>. Writings on turtle shells confirm the Chinese practiced the art as far back as <strong>21 B.C.</strong></p>
+<h3 id="bodhidharma-and-the-shaolin-connection">Bodhidharma and the Shaolin Connection</h3>
+<p>A popular story gives credit to the Indian priest <strong>Daruma</strong> (also known as <strong>Bodhidharma</strong>) in approximately <strong>525 A.D.</strong> for bringing martial arts to the Shaolin Temple. Other forefathers include:</p>
+<ul>
+<li><strong>Hu'a To</strong> (190--265 A.D.) --- a brilliant doctor who developed exercises for health</li>
+<li><strong>Yuen Fei</strong> --- a popular general who lived during the Sung Dynasty (960--1279 A.D.)</li>
+</ul>
+<h2 id="development-in-china">Development in China</h2>
+<p>Kenpo means <strong>\"fist law\"</strong> --- a term used by the Okinawans to describe the Chinese systems.</p>
+<h3 id="the-five-families">The Five Families</h3>
+<p>Among the systems of Southern China stemming from the Shaolin Temple:</p>
+<ol>
+<li><strong>Hung</strong></li>
+<li><strong>Liu</strong></li>
+<li><strong>Ts'ai</strong> (or Choy)</li>
+<li><strong>Li</strong></li>
+<li><strong>Mo</strong></li>
+</ol>
+<h3 id="regional-characteristics">Regional Characteristics</h3>
+<p><strong>Northern Systems:</strong>
+- Placed great emphasis on floor rolling, use of the foot, and jumping movements
+- Less emphasis on strong stances</p>
+<p><strong>Southern Styles:</strong>
+- Placed great emphasis on stance work as well as hand work</p>
+<h2 id="journey-to-okinawa">Journey to Okinawa</h2>
+<p>From China, Kenpo crossed over to Okinawa where it became known as <strong>\"te\"</strong> (hand). It consisted primarily of:
+- Blows with the hands
+- Chops
+- Rips with the hands and fingers</p>
+<p>This formed the foundation of what became the <strong>Karate method of Kenpo</strong>.</p>
+<h2 id="evolution-in-japan">Evolution in Japan</h2>
+<h3 id="the-name-change-1923">The Name Change (1923)</h3>
+<p>In 1923, the Okinawans changed the character of Karate from Chinese to Japanese:
+- From: <strong>\"hands of China\"</strong>
+- To: <strong>\"empty hand\"</strong></p>
+<p>This change brought a deeper meaning where the spiritual overcame the physical.</p>
+<h3 id="introduction-to-japan-1915">Introduction to Japan (1915)</h3>
+<p>Two experts lifted the veil of secrecy:
+- <strong>Kenwa Mabuni</strong>
+- <strong>Gichen Funakoshi</strong></p>
+<p>Their aim was to promote Karate as a sport throughout Japan.</p>
+<h3 id="the-four-oriental-systems-today">The Four Oriental Systems Today</h3>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chinese</strong></td>
+<td>Graceful, flowing, circular, flexible</td>
+</tr>
+<tr>
+<td><strong>Japanese</strong></td>
+<td>Powerful punches and kicks, rigid</td>
+</tr>
+<tr>
+<td><strong>Okinawan</strong></td>
+<td>Stress breathing exercises</td>
+</tr>
+<tr>
+<td><strong>Korean</strong></td>
+<td>Specialize in high kicks and breaking boards/bricks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-american-system">The American System</h2>
+<h3 id="ed-parker-and-william-chow">Ed Parker and William Chow</h3>
+<p>These arts were brought to the <strong>Hawaiian Islands</strong>. It was here that <strong>Mr. Parker</strong>, a native of Hawaii, learned these arts under one of the world's leading Black Belt holders: the late <strong>Professor William K. S. Chow</strong>.</p>
+<h3 id="the-need-for-change">The Need for Change</h3>
+<p>Mr. Parker realized the need to revise the old methods to cope with modern day fighting. Thus the system he teaches is:
+- <strong>Unique</strong>
+- <strong>Practical</strong>
+- <strong>Realistic</strong>
+- <strong>Applicable</strong></p>
+<h3 id="the-fifth-system">The Fifth System</h3>
+<p>Through Mr. Parker's innovations, a fifth system has emerged: <strong>\"The Parker System of Kenpo\"</strong> --- The American System.</p>
+<p>\begin{notebox}
+\textbf{For the Student:} We should be grateful for Mr. Parker's unending contributions and proud and privileged that we have his creative knowledge to guide us in keeping abreast with updated developments.
+\end{notebox}</p>
+<p>\newpage</p>
+<h1 id="the-kenpo-creed">The Kenpo Creed</h1>
+<blockquote>
+<p>\"I come to you with only Karate, empty hands. I have no weapons, but should I be forced to defend myself, my principles or my honor; should it be a matter of life or death, of right or wrong; then here are my weapons, Karate, my empty hands."</p>
+<p>--- <strong>Ed Parker</strong>, Founder and Senior Grandmaster of American Kenpo Karate</p>
+</blockquote>
+<h2 id="the-creed-as-a-living-principle">The Creed as a Living Principle</h2>
+<p>The Kenpo Creed is not merely a recitation --- it is the philosophical foundation upon which all American Kenpo training is built.</p>
+<h3 id="key-themes">Key Themes</h3>
+<ol>
+<li><strong>Empty Hands as Weapons</strong> --- The practitioner has no external weapons; the body itself is the only tool</li>
+<li><strong>Defense, Not Aggression</strong> --- Force is only justified when <em>forced</em> to defend oneself, one's principles, or one's honor</li>
+<li><strong>Moral Stakes</strong> --- \"Life or death, of right or wrong\" establishes that Kenpo is not for trivial disputes</li>
+<li><strong>Humility</strong> --- The practitioner comes with \"only\" Karate --- no boasting, no threat</li>
+</ol>
+<h2 id="practical-application">Practical Application</h2>
+<h3 id="for-the-student">For the Student</h3>
+<ul>
+<li>[ ] Recite the Creed at the beginning and end of class</li>
+<li>[ ] Reflect on its meaning before making decisions in or out of the dojo</li>
+<li>[ ] Use it as a check when anger or ego arise</li>
+</ul>
+<h3 id="for-daily-life">For Daily Life</h3>
+<p>The Creed applies beyond self-defense:
+- Choosing when to engage in conflict
+- Maintaining integrity under pressure
+- Accepting responsibility for one's actions</p>
+<h2 id="relationship-to-belt-pledges">Relationship to Belt Pledges</h2>
+<p>The belt pledges are <strong>extensions of the Creed</strong>, designed to promulgate spiritual character at each stage of development.</p>
+<p>\newpage</p>
+<h1 id="the-kenpo-patch">The Kenpo Patch</h1>
+<h2 id="description">Description</h2>
+<p>The System Patch (also called the Association Patch) is the emblem worn on the uniform that represents the principles and structure of Ed Parker's American Kenpo.</p>
+<h2 id="elements-of-the-patch">Elements of the Patch</h2>
+<h3 id="1-the-shape">1. The Shape</h3>
+<p>The top of the crest is like a <strong>roof</strong> which gives shelter to all who come under it.</p>
+<h3 id="2-the-tiger">2. The Tiger</h3>
+<ul>
+<li>Represents <strong>earthly strength</strong> derived through the early stages of learning</li>
+<li>The stage where the individual is more impressed with their own <strong>physical prowess</strong></li>
+<li>Symbolizes the raw power and energy of the beginner</li>
+</ul>
+<h3 id="3-the-dragon">3. The Dragon</h3>
+<ul>
+<li>Represents <strong>spiritual strength</strong> and the higher levels of learning</li>
+<li>Symbolizes wisdom, control, and internal development</li>
+<li>The goal is to cultivate the dragon as physical skills mature</li>
+</ul>
+<p>\begin{principlebox}
+\textbf{Dragon Above Tiger:} The Dragon placed above the Tiger symbolizes the importance of mental and spiritual strength over physical prowess --- the very message of the Creed.
+\end{principlebox}</p>
+<h3 id="4-the-circle">4. The Circle</h3>
+<ul>
+<li>Depicts <strong>life itself</strong>, as a continuous cycle with no beginning or end</li>
+<li>The art of Kenpo is a cycle of unending and perpetual movement</li>
+<li>Techniques follow a cycle; movements are part of a cycle</li>
+<li><strong>The circle is the base from which our alphabet stems</strong></li>
+</ul>
+<h3 id="5-the-oriental-writing">5. The Oriental Writing</h3>
+<ul>
+<li>A reminder of the <strong>originators of our art, the Chinese</strong></li>
+<li>In respect to them, not that we serve them</li>
+<li>Means <strong>Kenpo Karate</strong> --- Law of the Fist and the Empty Hand</li>
+</ul>
+<h3 id="6-the-k">6. The \"K\"</h3>
+<ul>
+<li>Stands for <strong>Kenpo</strong>, the art that we practice</li>
+</ul>
+<h3 id="7-the-colors">7. The Colors</h3>
+<ul>
+<li><strong>White background</strong> --- the many beginners who form the base of the art</li>
+<li><strong>Yellow or orange</strong> --- the first level of proficiency, the mechanical stage</li>
+</ul>
+<h2 id="additional-patches">Additional Patches</h2>
+<table>
+<thead>
+<tr>
+<th>Patch</th>
+<th>Placement</th>
+<th>Who Wears It</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Universal Pattern</strong></td>
+<td>Left arm, 1/2\" below shoulder seam</td>
+<td>Optional for all</td>
+</tr>
+<tr>
+<td><strong>Personal Name</strong></td>
+<td>3/4\" above System Patch</td>
+<td>Instructors, Brown, and Black Belts (last name); others (first name)</td>
+</tr>
+<tr>
+<td><strong>International Flame</strong></td>
+<td>Right front, level with Dragon</td>
+<td>Those who earned it at International Championships</td>
+</tr>
+<tr>
+<td><strong>Studio Name</strong></td>
+<td>Right shoulder</td>
+<td>All students</td>
+</tr>
+</tbody>
+</table>
+<p>\newpage</p>
+<h1 id="universal-design">Universal Design</h1>
+<h2 id="the-universal-pattern">The Universal Pattern</h2>
+<p>The Universal Pattern is one of the most distinctive innovations in Ed Parker's American Kenpo. It represents a geometric framework that systematizes all possible human movement.</p>
+<h3 id="origin">Origin</h3>
+<p>Ed Parker conceived of the Universal Pattern while watching himself perform techniques in reverse on film. He realized that all martial movement could be mapped onto a geometric pattern.</p>
+<h2 id="structure">Structure</h2>
+<p>The Universal Pattern is drawn as an <strong>eight-pointed star</strong> (octogram) superimposed on a circle.</p>
+<h3 id="the-circle">The Circle</h3>
+<ul>
+<li>Represents continuous motion</li>
+<li>All techniques evolve from circular paths</li>
+<li>The base from which the Kenpo \"alphabet\" of movement stems</li>
+</ul>
+<h3 id="the-dividing-lines">The Dividing Lines</h3>
+<ul>
+<li>Represent the original 18 hand movements</li>
+<li>Show the angles from which an opponent can attack or defend</li>
+<li>Form the pattern in which the feet travel</li>
+</ul>
+<h3 id="the-eight-points">The Eight Points</h3>
+<ul>
+<li>Correspond to the eight major angles of attack and defense</li>
+<li>Used to visualize and practice movement at all angles</li>
+</ul>
+<h3 id="height-zones">Height Zones</h3>
+<ul>
+<li>Divided into upper, middle, and lower height zones</li>
+<li>Ensures defense and attack coverage at all levels</li>
+</ul>
+<h2 id="purpose-and-application">Purpose and Application</h2>
+<h3 id="for-technique-analysis">For Technique Analysis</h3>
+<ul>
+<li>Any technique can be broken down into linear and circular components</li>
+<li>The Universal Pattern reveals hidden relationships between techniques</li>
+<li>Extensions and variations become logical progressions</li>
+</ul>
+<h3 id="for-spontaneous-application">For Spontaneous Application</h3>
+<ul>
+<li>Training with the Universal Pattern develops the ability to move effectively at any angle</li>
+<li>Emergency responses become natural because all angles have been practiced</li>
+</ul>
+<h2 id="practical-exercise">Practical Exercise</h2>
+<ol>
+<li>Draw a circle on the floor or paper</li>
+<li>Add eight radiating lines at 45° intervals (like compass points)</li>
+<li>Practice moving along the lines (linear) and around the circle (circular)</li>
+<li>Combine both: move out along a line, then circle around an opponent</li>
+</ol>
+<p>\newpage</p>
+<h1 id="anatomy-vital-targets">Anatomy &amp; Vital Targets</h1>
+<h2 id="introduction_1">Introduction</h2>
+<p>Having a thorough knowledge of target areas serves a dual purpose:
+1. You will know <strong>where to strike</strong> to obtain maximum results
+2. You will know <strong>which areas of your own body to protect</strong></p>
+<h2 id="front-view-vital-targets">Front View Vital Targets</h2>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Location</th>
+<th>Natural Weapons</th>
+<th>Result/Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Eyeballs</strong></td>
+<td>Eyes</td>
+<td>Finger Thrusts, Hooks, Claws</td>
+<td>Rupture, Loss of Eyesight</td>
+</tr>
+<tr>
+<td><strong>Nasal Bone</strong></td>
+<td>Bridge of Nose</td>
+<td>Heel of Palm, Hammerfist, Handsword</td>
+<td>Severe Pain, Dislocation, Hampered Vision</td>
+</tr>
+<tr>
+<td><strong>Mandible</strong></td>
+<td>Chin</td>
+<td>Heel of Palm, Normal Fist, Knee</td>
+<td>Unconsciousness, Possible Fracture</td>
+</tr>
+<tr>
+<td><strong>1st Thoracic Vertebra</strong></td>
+<td>Adam's Apple</td>
+<td>Half Fist, Handsword, Two Finger Chop</td>
+<td>Severe Pain, Paralysis, Loss of Speech</td>
+</tr>
+<tr>
+<td><strong>Temporal</strong></td>
+<td>Temple Cavity</td>
+<td>Back Fist, Hammerfist, Heel of Palm</td>
+<td>Pain, Headache, Possible Unconsciousness</td>
+</tr>
+<tr>
+<td><strong>External Jugular Vein</strong></td>
+<td>Side of Neck</td>
+<td>Handsword, Hammerfist, Elbow</td>
+<td>Possible Unconsciousness or Death</td>
+</tr>
+<tr>
+<td><strong>Sternum</strong></td>
+<td>Upper/Middle/Lower Chest</td>
+<td>Normal Fist, Back Fist, Heel of Palm</td>
+<td>Pain, Loss of Breath, Possible Fracture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sideback-view-vital-targets">Side/Back View Vital Targets</h2>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Location</th>
+<th>Natural Weapons</th>
+<th>Result/Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brachial Plexus</strong></td>
+<td>Side of Neck</td>
+<td>Handsword, Hammerfist, Elbow</td>
+<td>Temporary Paralysis of Arm, Unconsciousness</td>
+</tr>
+<tr>
+<td><strong>Solar Plexus</strong></td>
+<td>Center of chest, below sternum</td>
+<td>Normal Fist, Heel of Palm, Elbow, Knee</td>
+<td>Loss of Breath, Physical Collapse</td>
+</tr>
+<tr>
+<td><strong>Floating Ribs</strong></td>
+<td>Lower ribs (10th--12th)</td>
+<td>Normal Fist, Hammerfist, Elbow, Knee</td>
+<td>Fracture, Internal Bleeding</td>
+</tr>
+<tr>
+<td><strong>Kidneys</strong></td>
+<td>Lower back, either side of spine</td>
+<td>Back Fist, Hammerfist, Elbow, Knee</td>
+<td>Severe Pain, Internal Bleeding</td>
+</tr>
+<tr>
+<td><strong>Coccyx</strong></td>
+<td>Tailbone</td>
+<td>Knee, Heel of Foot</td>
+<td>Severe Pain, Temporary Paralysis</td>
+</tr>
+<tr>
+<td><strong>Knee</strong></td>
+<td>Knee joint (all angles)</td>
+<td>Ball of Foot, Heel of Foot, Knee</td>
+<td>Dislocation, Fracture, Immobility</td>
+</tr>
+<tr>
+<td><strong>Shin</strong></td>
+<td>Front of lower leg</td>
+<td>Ball of Foot, Heel of Foot, Knee</td>
+<td>Pain, Fracture, Immobility</td>
+</tr>
+<tr>
+<td><strong>Groin</strong></td>
+<td>Genital area</td>
+<td>Knee, Ball of Foot, Heel of Foot</td>
+<td>Severe Pain, Physical Collapse</td>
+</tr>
+<tr>
+<td><strong>Bladder</strong></td>
+<td>Lower abdomen</td>
+<td>Knee, Ball of Foot, Normal Fist</td>
+<td>Severe Pain, Urinary Dysfunction</td>
+</tr>
+<tr>
+<td><strong>Spine/Vertebrae</strong></td>
+<td>Spinal column</td>
+<td>Elbow, Knee, Heel of Foot</td>
+<td>Paralysis, Physical Collapse</td>
+</tr>
+<tr>
+<td><strong>Collarbone</strong></td>
+<td>Clavicle</td>
+<td>Heel of Palm, Hammerfist, Elbow</td>
+<td>Fracture, Loss of Arm Use</td>
+</tr>
+<tr>
+<td><strong>Elbow Joint</strong></td>
+<td>Elbow (all angles)</td>
+<td>Normal Fist, Hammerfist, Knee</td>
+<td>Dislocation, Fracture, Immobility</td>
+</tr>
+</tbody>
+</table>
+<h2 id="natural-weapons-reference">Natural Weapons Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Weapon</th>
+<th>Target Suitability</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Finger Thrusts</strong></td>
+<td>Eyes, Throat, Pressure Points</td>
+<td>Precision attacks</td>
+</tr>
+<tr>
+<td><strong>Heel of Palm</strong></td>
+<td>Chin, Nose, Sternum, Collarbone</td>
+<td>Powerful thrusting strikes</td>
+</tr>
+<tr>
+<td><strong>Hammerfist</strong></td>
+<td>Nose, Collarbone, Temple, Floating Ribs</td>
+<td>Downward and side strikes</td>
+</tr>
+<tr>
+<td><strong>Handsword</strong></td>
+<td>Neck (all angles), Nose, Temple</td>
+<td>Edge-of-hand strikes</td>
+</tr>
+<tr>
+<td><strong>Normal Fist</strong></td>
+<td>Solar Plexus, Sternum, Floating Ribs, Jaw</td>
+<td>Standard punching</td>
+</tr>
+<tr>
+<td><strong>Back Fist</strong></td>
+<td>Temple, Face, Floating Ribs, Kidneys</td>
+<td>Snap strikes</td>
+</tr>
+<tr>
+<td><strong>Elbow</strong></td>
+<td>Face, Solar Plexus, Ribs, Kidneys, Knee</td>
+<td>Close-range power</td>
+</tr>
+<tr>
+<td><strong>Knee</strong></td>
+<td>Groin, Thigh, Ribs, Face (clinch)</td>
+<td>Close-range strikes</td>
+</tr>
+<tr>
+<td><strong>Ball of Foot</strong></td>
+<td>Knee, Shin, Groin, Ribs, Solar Plexus</td>
+<td>Kicking</td>
+</tr>
+<tr>
+<td><strong>Heel of Foot</strong></td>
+<td>Knee, Shin, Instep, Kidneys, Floating Ribs</td>
+<td>Stomping, kicking</td>
+</tr>
+</tbody>
+</table>
+<p>\newpage</p>
+<h1 id="terminology">Terminology</h1>
+<h2 id="a">A</h2>
+<ul>
+<li><strong>ADD</strong> --- The inclusion of a move prior to or after a base move has been executed</li>
+<li><strong>AIMING</strong> --- Pointing a weapon so it follows a direct course toward the selected target</li>
+<li><strong>ALTER</strong> --- To vary a weapon and/or target within a technique sequence</li>
+<li><strong>ANCHOR</strong> --- To weigh down the elbow or buttocks for better leverage</li>
+<li><strong>ANGLE OF EXECUTION</strong> --- Any angle which produces maximum results</li>
+</ul>
+<h2 id="b">B</h2>
+<ul>
+<li><strong>BACK-UP-MASS</strong> --- The use of body weight directly behind the action</li>
+<li><strong>BLACK-DOT-FOCUS</strong> --- Visualize a black dot on white background; total awareness</li>
+<li><strong>BODY ALIGNMENT</strong> --- Gets mass into proper perspective for maximum force transfer</li>
+<li><strong>BUCKLE</strong> --- Methods used to force an opponent's leg to bend</li>
+</ul>
+<h2 id="c">C</h2>
+<ul>
+<li><strong>CHECK</strong> --- To restrain, hinder, or prevent an opponent from taking action</li>
+<li><strong>COMPLEMENTARY ANGLE</strong> --- A strike/block that parallels an attacking weapon</li>
+<li><strong>CONTROL</strong> --- Regulation of force to produce accuracy; ability to curtail opponent's actions</li>
+<li><strong>COORDINATION</strong> --- Synchronization of body parts for continuity, timing, and dexterity</li>
+<li><strong>CONTOUR GUIDANCE</strong> --- Using natural curves of the body to improve accuracy</li>
+</ul>
+<h2 id="d">D</h2>
+<ul>
+<li><strong>DEFENSE</strong> --- Protective moves designed to safeguard against injury</li>
+<li><strong>DELETE</strong> --- The elimination of a weapon and/or target within a technique sequence</li>
+<li><strong>DIRECTIONAL HARMONY</strong> --- Channeling weight and energy while traveling in the same direction</li>
+<li><strong>DIVERSIFIED TARGETS</strong> --- Striking various targets to insure multiple effects</li>
+</ul>
+<h2 id="e">E</h2>
+<ul>
+<li><strong>ECONOMY OF MOTION</strong> --- Choosing the best weapon for the best angle to reach the best target in the least time</li>
+</ul>
+<h2 id="f">F</h2>
+<ul>
+<li><strong>FEEL</strong> --- The foot or hand as it slides from one point to another</li>
+<li><strong>FIGHTING POSITION</strong> --- A defensive posture used prior to or during combat</li>
+<li><strong>FOCUS</strong> --- The result of the entire body working as a unit at the instant a target is struck</li>
+</ul>
+<h2 id="g">G</h2>
+<ul>
+<li><strong>GAUGING OF DISTANCE</strong> --- Systematically regulating distance for defense or attack</li>
+<li><strong>GRAVITATIONAL MARRIAGE</strong> --- Uniting mind, breath and strength while dropping body weight with execution</li>
+</ul>
+<h2 id="h">H</h2>
+<ul>
+<li><strong>HARD</strong> --- Moves executed with total power; major moves that cause devastation</li>
+<li><strong>HIDDEN MOVES</strong> --- Moves not immediately visible in a technique sequence</li>
+</ul>
+<h2 id="l">L</h2>
+<ul>
+<li><strong>LINEAR MOVES</strong> --- Movements that are direct, following a straight line or path</li>
+<li><strong>LINE OF SIGHT</strong> --- Imaginary line used to visualize the angle of concentration</li>
+</ul>
+<h2 id="m">M</h2>
+<ul>
+<li><strong>MAJOR MOVES</strong> --- Hard-hitting moves that cause devastation</li>
+<li><strong>MINOR MOVES</strong> --- Soft, flexible moves that sting but do not injure; setups for major moves</li>
+</ul>
+<h2 id="o">O</h2>
+<ul>
+<li><strong>OFFENSE</strong> --- Moves employed against an opponent to injure or defeat</li>
+<li><strong>OUTER RIM CONCEPT</strong> --- Imaginary egg-shaped circle from eyebrow to slightly below groin</li>
+</ul>
+<h2 id="p">P</h2>
+<ul>
+<li><strong>POSITIONAL CHECK</strong> --- A check that uses body positioning to prevent opponent action</li>
+<li><strong>PRE-FIX</strong> --- A move added before a base move</li>
+<li><strong>PRONOUNCE A MOVE</strong> --- Analogy for learning basic moves in stages</li>
+</ul>
+<h2 id="r">R</h2>
+<ul>
+<li><strong>RANGE</strong> --- The distance between you and your opponent</li>
+<li><strong>RECOIL</strong> --- To spring back after a blow or kick</li>
+<li><strong>REDIRECT</strong> --- To alter the direction of an attacking weapon</li>
+<li><strong>RESIDUAL TORQUE</strong> --- Remaining rotational force from a previous movement</li>
+</ul>
+<h2 id="s">S</h2>
+<ul>
+<li><strong>SLOW MOVES</strong> --- Moves taught slowly for learning precision</li>
+<li><strong>SOFT</strong> --- Moves applied with little force; flexible moves that sting but do not injure</li>
+<li><strong>SUFFIX</strong> --- A move added after a base move</li>
+</ul>
+<h2 id="w">W</h2>
+<ul>
+<li><strong>WASTED MOTION</strong> --- Motion which has no appreciable effect</li>
+<li><strong>WHITE-DOT-FOCUS</strong> --- Visualize white dot on black background; linear motion focus</li>
+<li><strong>WITH</strong> --- Crucial term for dual movements; eliminates the word \"and\"</li>
+</ul>
+<h2 id="additional-key-terms">Additional Key Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Angle of Cancellation</strong></td>
+<td>Neutralizing an attack by moving to a position where it cannot reach you</td>
+</tr>
+<tr>
+<td><strong>Borrowed Force</strong></td>
+<td>Utilizing opponent's forward momentum against them</td>
+</tr>
+<tr>
+<td><strong>Contouring</strong></td>
+<td>Following natural curves of the body for efficient strike delivery</td>
+</tr>
+<tr>
+<td><strong>Grafting</strong></td>
+<td>Merging defensive block with immediate offensive strike</td>
+</tr>
+<tr>
+<td><strong>Marriage of Gravity</strong></td>
+<td>Coordinating body drop with strike delivery</td>
+</tr>
+<tr>
+<td><strong>Point of Origin</strong></td>
+<td>Returning the hand or foot to its starting position after a strike</td>
+</tr>
+<tr>
+<td><strong>Torque</strong></td>
+<td>Rotational power generated from the hips</td>
+</tr>
+</tbody>
+</table>
+<p>\newpage</p>
+<h1 id="exercise-science">Exercise Science</h1>
+<h2 id="principles-of-force-power-principles">Principles of Force / Power Principles</h2>
+<h3 id="back-up-mass">Back-Up Mass</h3>
+<p>The use of body weight directly behind the action. A punch delivered with the elbow directly behind the fist has the entire mass of the arm and shoulder driving it.</p>
+<h3 id="directional-harmony">Directional Harmony</h3>
+<p>Channeling weight and energy while traveling in the same direction. When the body moves forward and the strike also moves forward, force is multiplied.</p>
+<h3 id="gravitational-marriage">Gravitational Marriage</h3>
+<p>The uniting of mind, breath, and strength while simultaneously dropping body weight along with execution of natural weapons.</p>
+<h3 id="torque">Torque</h3>
+<p>Rotational force generated from the hips. The twisting motion of the torso multiplies the force of strikes.</p>
+<h3 id="body-alignment">Body Alignment</h3>
+<p>Gets mass into proper perspective and allows the body to take full advantage of channeling weight and energy.</p>
+<h3 id="focus">Focus</h3>
+<p>The result of the entire body working as a unit at the instant a target is struck.</p>
+<h2 id="methods-of-execution">Methods of Execution</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thrusting</strong></td>
+<td>Follow-through motion; weapon continues past impact</td>
+</tr>
+<tr>
+<td><strong>Snapping</strong></td>
+<td>Whip-like motion; weapon returns immediately after impact</td>
+</tr>
+<tr>
+<td><strong>Hard</strong></td>
+<td>Total power; major moves that cause devastation</td>
+</tr>
+<tr>
+<td><strong>Soft</strong></td>
+<td>Little force; stings but does not injure; setups for major moves</td>
+</tr>
+</tbody>
+</table>
+<h2 id="types-of-speed">Types of Speed</h2>
+<ol>
+<li>[ ] <strong>Eye Speed</strong> --- The ability to perceive an attack quickly</li>
+<li>[ ] <strong>Mental Speed</strong> --- The ability to process and select a response</li>
+<li>[ ] <strong>Physical Speed</strong> --- The actual velocity of movement</li>
+<li>[ ] <strong>Reaction Speed</strong> --- The time between stimulus and response</li>
+<li>[ ] <strong>Adaptation Speed</strong> --- The ability to modify a technique mid-execution</li>
+</ol>
+<h2 id="biomechanical-principles">Biomechanical Principles</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Economy of Motion</strong></td>
+<td>Best weapon, best angle, best target, least time</td>
+</tr>
+<tr>
+<td><strong>Contouring</strong></td>
+<td>Following natural curves for efficient delivery</td>
+</tr>
+<tr>
+<td><strong>Borrowed Force</strong></td>
+<td>Using opponent's momentum against them</td>
+</tr>
+<tr>
+<td><strong>Opposing Forces</strong></td>
+<td>Countering rotation with opposing movements</td>
+</tr>
+<tr>
+<td><strong>Body Fusion</strong></td>
+<td>Coordination of hip and shoulder rotation</td>
+</tr>
+<tr>
+<td><strong>Pivoting</strong></td>
+<td>Rotational transitions between stances</td>
+</tr>
+</tbody>
+</table>
+<h2 id="warm-up-structure">Warm-Up Structure</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Duration</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General Cardiovascular</td>
+<td>3--5 min</td>
+<td>Light jogging, jumping jacks</td>
+</tr>
+<tr>
+<td>Dynamic Stretching</td>
+<td>5--7 min</td>
+<td>Arm circles, leg swings, hip rotations</td>
+</tr>
+<tr>
+<td>Joint Mobilization</td>
+<td>3--5 min</td>
+<td>Neck rolls, shoulder shrugs, wrist circles</td>
+</tr>
+<tr>
+<td>Sport-Specific Movement</td>
+<td>5--7 min</td>
+<td>Shadow boxing, stance transitions</td>
+</tr>
+<tr>
+<td>Progressive Intensity</td>
+<td>3--5 min</td>
+<td>Gradually increase speed and power</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total warm-up: approximately 20--30 minutes</strong></p>
+<h2 id="conditioning-components">Conditioning Components</h2>
+<ul>
+<li>[ ] <strong>Strength</strong> --- Upper body, lower body, core</li>
+<li>[ ] <strong>Flexibility</strong> --- Dynamic before class, static after</li>
+<li>[ ] <strong>Endurance</strong> --- Cardiovascular and muscular</li>
+<li>[ ] <strong>Balance</strong> --- Static and dynamic</li>
+<li>[ ] <strong>Coordination</strong> --- Hand-eye, foot-eye, whole-body</li>
+</ul>
+<p>\newpage</p>
+<p>\part{Volume II: Intermediate}
+\thispagestyle{fancy}
+\fancyhead[C]{\textit{Volume II: Intermediate --- Orange to Green Belt}}</p>
+<h1 id="yellow-belt">Yellow Belt</h1>
+<p>\begin{beltbox}[Yellow Belt --- Foundation]
+\textbf{Saying:} \"The student learns the basics and begins to understand the mechanics of motion.\"\[0.2cm]
+\textbf{Theme:} Mechanical stage. The student moves from primitive movements to clarified, defined technique.
+\end{beltbox}</p>
+<h2 id="yellow-belt-pledge">Yellow Belt Pledge</h2>
+<p>There is no formal pledge at Yellow Belt in the standard Ed Parker curriculum. The student is expected to internalize the Kenpo Creed and demonstrate basic discipline and respect.</p>
+<h2 id="yellow-belt-saying">Yellow Belt Saying</h2>
+<blockquote>
+<p>"The student learns the basics and begins to understand the mechanics of motion."</p>
+</blockquote>
+<p><strong>Theme:</strong> Mechanical stage. The student moves from primitive (embryonic) movements to clarified, defined technique.</p>
+<h2 id="basic-moves-checklist">Basic Moves Checklist</h2>
+<h3 id="stances">Stances</h3>
+<ul>
+<li>[ ] Attention Stance</li>
+<li>[ ] Horse Stance</li>
+<li>[ ] Left Neutral Bow</li>
+<li>[ ] Forward Bow</li>
+<li>[ ] Reverse Bow</li>
+<li>[ ] 90-Degree Cat Stance</li>
+<li>[ ] 45-Degree Cat Stance</li>
+<li>[ ] Right Neutral Bow</li>
+</ul>
+<h3 id="blocks">Blocks</h3>
+<ul>
+<li>[ ] Inward Block</li>
+<li>[ ] Vertical Outward Block</li>
+<li>[ ] Upward Block</li>
+<li>[ ] Downward Block</li>
+<li>[ ] Extended Outward Block</li>
+<li>[ ] Push Down</li>
+<li>[ ] Inward Parry</li>
+<li>[ ] Outward Parry</li>
+<li>[ ] Downward Parry</li>
+<li>[ ] Inside Downward Parry</li>
+</ul>
+<h3 id="punches">Punches</h3>
+<ul>
+<li>[ ] Straight Snap Punch</li>
+<li>[ ] Straight Thrust Punch</li>
+<li>[ ] Vertical Snap Punch</li>
+<li>[ ] Vertical Thrust Punch</li>
+<li>[ ] Uppercut</li>
+</ul>
+<h3 id="strikes">Strikes</h3>
+<ul>
+<li>[ ] Vertical Back Knuckle Snap</li>
+<li>[ ] Vertical Back Knuckle Thrust</li>
+<li>[ ] Back Knuckle</li>
+<li>[ ] Inward Elbow</li>
+<li>[ ] Outward Elbow</li>
+<li>[ ] Back Elbow</li>
+</ul>
+<h3 id="thrusts">Thrusts</h3>
+<ul>
+<li>[ ] Straight Thrust</li>
+<li>[ ] Vertical Thrust</li>
+<li>[ ] Upward Thrust</li>
+<li>[ ] Overhead Claw</li>
+<li>[ ] Outward Grip</li>
+</ul>
+<h3 id="kicks">Kicks</h3>
+<ul>
+<li>[ ] Front Snap Kick</li>
+<li>[ ] Front Thrust Kick</li>
+<li>[ ] Side Snap Kick</li>
+<li>[ ] Side Thrust Kick</li>
+<li>[ ] Back Snap Kick</li>
+<li>[ ] Back Thrust Kick</li>
+</ul>
+<h3 id="foot-maneuvers">Foot Maneuvers</h3>
+<ul>
+<li>[ ] Step Through</li>
+<li>[ ] Step Through Reverse</li>
+<li>[ ] Step Drag</li>
+<li>[ ] Step Drag and Reverse</li>
+<li>[ ] Drag Step</li>
+<li>[ ] Drag Step and Reverse</li>
+<li>[ ] Push Drag</li>
+<li>[ ] Push Drag and Reverse</li>
+<li>[ ] Up Switch</li>
+</ul>
+<h2 id="forms">Forms</h2>
+<h3 id="short-form-1">Short Form 1</h3>
+<ul>
+<li><strong>Belt Level</strong>: Yellow Belt (Right Side Only)</li>
+<li><strong>Purpose</strong>: Basic block-strike combinations, foundation of Kenpo forms</li>
+<li><strong>Stance</strong>: Neutral Bow, Forward Bow, Horse Stance</li>
+</ul>
+<h4 id="opening">Opening</h4>
+<ol>
+<li>Stand in attention stance</li>
+<li>Step back with left foot to form <strong>right neutral bow</strong> facing 12:00</li>
+</ol>
+<h4 id="sequence">Sequence</h4>
+<ol>
+<li><strong>Right inward block</strong> --- from point of origin, block across body</li>
+<li><strong>Right reverse punch</strong> to solar plexus</li>
+<li><strong>Right outward block</strong> --- from point of origin</li>
+<li><strong>Right reverse punch</strong> to solar plexus</li>
+<li><strong>Right upward block</strong> --- from point of origin</li>
+<li><strong>Right reverse punch</strong> to solar plexus</li>
+<li><strong>Right downward block</strong> --- from point of origin</li>
+<li><strong>Right reverse punch</strong> to solar plexus</li>
+<li><strong>Right extended outward block</strong> --- from point of origin</li>
+<li><strong>Right reverse punch</strong> to solar plexus</li>
+</ol>
+<h4 id="closing">Closing</h4>
+<ol>
+<li>Step forward with left foot to attention stance</li>
+<li>Return to natural position</li>
+</ol>
+<h4 id="key-principles">Key Principles</h4>
+<ul>
+<li><strong>Point of Origin</strong>: All blocks and strikes start from wherever the hand is</li>
+<li><strong>Straight Lines</strong>: Blocks move in straight lines to intercept attacks</li>
+<li><strong>Economy of Motion</strong>: No wasted movement</li>
+<li><strong>Anchoring Elbow</strong>: Keep elbow anchored during blocks for power</li>
+</ul>
+<h4 id="applications">Applications</h4>
+<ul>
+<li>Inward block → roundhouse punch</li>
+<li>Outward block → straight punch</li>
+<li>Upward block → uppercut</li>
+<li>Downward block → overhead strike</li>
+<li>
+<p>Extended outward block → hook punch</p>
+</li>
+<li>
+<p>[ ] Short Form 1 --- Right Side Only</p>
+</li>
+</ul>
+<h3 id="blocking-set-1">Blocking Set 1</h3>
+<ul>
+<li><strong>Belt Level</strong>: Yellow Belt</li>
+<li><strong>Purpose</strong>: Practice all basic blocks in sequence</li>
+</ul>
+<h4 id="opening_1">Opening</h4>
+<ol>
+<li>Stand in attention stance</li>
+<li>Step back with left foot to form <strong>right neutral bow</strong></li>
+</ol>
+<h4 id="sequence_1">Sequence</h4>
+<ol>
+<li><strong>Inward Block</strong> → Reverse punch to solar plexus</li>
+<li><strong>Outward Block</strong> → Reverse punch to solar plexus</li>
+<li><strong>Upward Block</strong> → Reverse punch to solar plexus</li>
+<li><strong>Downward Block</strong> → Reverse punch to solar plexus</li>
+<li><strong>Extended Outward Block</strong> → Reverse punch to solar plexus</li>
+</ol>
+<h4 id="closing_1">Closing</h4>
+<ol>
+<li>Step forward with left foot to attention stance</li>
+<li>Return to natural position</li>
+</ol>
+<h4 id="key-principles_1">Key Principles</h4>
+<ul>
+<li>All blocks start from <strong>point of origin</strong></li>
+<li>Blocks move in <strong>straight lines</strong> to intercept</li>
+<li><strong>Anchor the elbow</strong> for power and stability</li>
+<li>
+<p>Rotate hips and shoulders into each block</p>
+</li>
+<li>
+<p>[ ] Blocking Set 1 --- Complete</p>
+</li>
+</ul>
+<h2 id="self-defense-techniques-10">Self-Defense Techniques (10)</h2>
+<h3 id="1-alternating-maces">1. Alternating Maces</h3>
+<ul>
+<li><strong>Attack</strong>: Front Two Hand Push (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step back with left foot to right neutral bow, deliver right inward block to opponent's left arm, left hand checks at solar plexus</li>
+<li>Right outward handsword to opponent's neck</li>
+<li>Left inward handsword to opponent's neck</li>
+<li>Right inward elbow to opponent's face</li>
+<li>Cover out toward 6:00</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Angle of cancellation, alternating weapons, economy of motion</li>
+<li><strong>Targets</strong>: Arms, neck (both sides), face</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Pushes</p>
+</li>
+<li>
+<p>[ ] Alternating Maces --- Learned</p>
+</li>
+<li>[ ] Alternating Maces --- Practiced</li>
+<li>[ ] Alternating Maces --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="2-attacking-mace">2. Attacking Mace</h3>
+<ul>
+<li><strong>Attack</strong>: Right Step Through Punch (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step back to left neutral bow, deliver left inward block to opponent's right arm</li>
+<li>Right straight punch to opponent's solar plexus or ribs</li>
+<li>Left upward elbow to opponent's chin</li>
+<li>Cover out toward 7:30</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Back-up mass, body alignment, torque</li>
+<li><strong>Targets</strong>: Right arm, solar plexus, chin</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Punches</p>
+</li>
+<li>
+<p>[ ] Attacking Mace --- Learned</p>
+</li>
+<li>[ ] Attacking Mace --- Practiced</li>
+<li>[ ] Attacking Mace --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="3-captured-twigs">3. Captured Twigs</h3>
+<ul>
+<li><strong>Attack</strong>: Rear Bear Hug with Arms Pinned (6:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Drop body weight, stomp opponent's foot with left heel</li>
+<li>Pinch opponent's inner thigh</li>
+<li>Grab opponent's left wrist, pull down while stepping left to 9:00</li>
+<li>Right back elbow to opponent's ribs or solar plexus</li>
+<li>Cover out toward 9:00</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Mariage of gravity, borrowed reach, torque</li>
+<li><strong>Targets</strong>: Foot, thigh, ribs, solar plexus</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Holds and Hugs / Bear Hug</p>
+</li>
+<li>
+<p>[ ] Captured Twigs --- Learned</p>
+</li>
+<li>[ ] Captured Twigs --- Practiced</li>
+<li>[ ] Captured Twigs --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="4-checking-the-storm">4. Checking the Storm</h3>
+<ul>
+<li><strong>Attack</strong>: Right Step Through Overhead Club Attack (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step to left to 10:30, deliver right extended outward block to opponent's right arm</li>
+<li>Left inward block under opponent's right arm</li>
+<li>Right reverse punch to opponent's ribs</li>
+<li>Left outward handsword to opponent's neck</li>
+<li>Cover out toward 4:30</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Angle of deflection, borrowed force, diversified targets</li>
+<li><strong>Targets</strong>: Right arm, ribs, neck</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Weapons / Club</p>
+</li>
+<li>
+<p>[ ] Checking the Storm --- Learned</p>
+</li>
+<li>[ ] Checking the Storm --- Practiced</li>
+<li>[ ] Checking the Storm --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="5-deflecting-hammer">5. Deflecting Hammer</h3>
+<ul>
+<li><strong>Attack</strong>: Right Front Thrust Kick (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step back to left cat stance, deliver left downward block to opponent's right leg</li>
+<li>Right step-through punch to opponent's solar plexus</li>
+<li>Left inward block to opponent's right arm (if punch follows)</li>
+<li>Cover out toward 7:30</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Gauging of distance, angle of cancellation, economy of motion</li>
+<li><strong>Targets</strong>: Right leg, solar plexus</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Kicks</p>
+</li>
+<li>
+<p>[ ] Deflecting Hammer --- Learned</p>
+</li>
+<li>[ ] Deflecting Hammer --- Practiced</li>
+<li>[ ] Deflecting Hammer --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="6-delayed-sword">6. Delayed Sword</h3>
+<ul>
+<li><strong>Attack</strong>: Front Right Hand Lapel Grab (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step back with left foot to right neutral bow, right inward block to opponent's right inner wrist, left hand checks at solar plexus</li>
+<li>Slide right foot back into cat stance</li>
+<li>Right front snap ball kick to opponent's groin</li>
+<li>Plant right foot forward into right neutral bow, right outward handsword to right side of opponent's neck</li>
+<li>Cover toward 6:00</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Angle of cancellation, borrowed reach, contouring, marriage of gravity</li>
+<li><strong>Targets</strong>: Right inner wrist, groin/bladder, right side of neck</li>
+<li><strong>Categories</strong>: Web of Knowledge: Grabs &amp; Tackles / Shoulder/Lapel Grab</li>
+</ul>
+<p>\begin{principlebox}
+\textbf{Key Insight:} The handsword is \"delayed\" until after the kick. The kick gauges distance for the handsword. The left hand maintains a positional check throughout.
+\end{principlebox}</p>
+<ul>
+<li>[ ] Delayed Sword --- Learned</li>
+<li>[ ] Delayed Sword --- Practiced</li>
+<li>[ ] Delayed Sword --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="7-the-grasp-of-death">7. The Grasp of Death</h3>
+<ul>
+<li><strong>Attack</strong>: Right Arm Headlock from Left Flank (9:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step forward to 10:30, grab opponent's right wrist with left hand</li>
+<li>Right hand strikes opponent's groin</li>
+<li>Right hand grabs opponent's right ankle, pull up while pushing down on wrist</li>
+<li>Right knee to opponent's face or ribs</li>
+<li>Cover out toward 4:30</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Borrowed force, marriage of gravity, body alignment</li>
+<li><strong>Targets</strong>: Wrist, groin, ankle, face/ribs</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Holds and Hugs / Headlock</p>
+</li>
+<li>
+<p>[ ] Grasp of Death --- Learned</p>
+</li>
+<li>[ ] Grasp of Death --- Practiced</li>
+<li>[ ] Grasp of Death --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="8-mace-of-aggression">8. Mace of Aggression</h3>
+<ul>
+<li><strong>Attack</strong>: Two Hand Lapel Grab, Pulling In (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step back to right neutral bow, both hands push down on opponent's arms</li>
+<li>Right rising punch to opponent's face</li>
+<li>Left inward block to opponent's right arm</li>
+<li>Right outward handsword to opponent's neck</li>
+<li>Cover out toward 6:00</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Back-up mass, angle of cancellation, economy of motion</li>
+<li><strong>Targets</strong>: Arms, face, neck</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Grabs &amp; Tackles</p>
+</li>
+<li>
+<p>[ ] Mace of Aggression --- Learned</p>
+</li>
+<li>[ ] Mace of Aggression --- Practiced</li>
+<li>[ ] Mace of Aggression --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="9-sword-and-hammer">9. Sword and Hammer</h3>
+<ul>
+<li><strong>Attack</strong>: Right Flank Left Hand Shoulder Grab (3:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step to right to 3:00, deliver right outward handsword to opponent's left arm</li>
+<li>Left inward hammerfist to opponent's right kidney</li>
+<li>Right inward elbow to opponent's face</li>
+<li>Cover out toward 1:30</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Torque, body alignment, back-up mass</li>
+<li><strong>Targets</strong>: Left arm, right kidney, face</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Grabs &amp; Tackles / Shoulder Grab</p>
+</li>
+<li>
+<p>[ ] Sword and Hammer --- Learned</p>
+</li>
+<li>[ ] Sword and Hammer --- Practiced</li>
+<li>[ ] Sword and Hammer --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<h3 id="10-sword-of-destruction">10. Sword of Destruction</h3>
+<ul>
+<li><strong>Attack</strong>: Left Roundhouse Punch (Hook Punch) (12:00)</li>
+<li><strong>Defense</strong>:<ol>
+<li>Step to left to 10:30, deliver right inward block to opponent's left arm</li>
+<li>Left straight punch to opponent's ribs</li>
+<li>Right outward handsword to opponent's neck</li>
+<li>Cover out toward 4:30</li>
+</ol>
+</li>
+<li><strong>Principles</strong>: Angle of cancellation, back-up mass, diversified targets</li>
+<li><strong>Targets</strong>: Left arm, ribs, neck</li>
+<li>
+<p><strong>Categories</strong>: Web of Knowledge: Punches</p>
+</li>
+<li>
+<p>[ ] Sword of Destruction --- Learned</p>
+</li>
+<li>[ ] Sword of Destruction --- Practiced</li>
+<li>[ ] Sword of Destruction --- Proficient</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<p>\vspace{2cm}
+\hrule</p>
+<p>\newpage</p>
+<h1 id="orange-belt">Orange Belt</h1>
+<p>\begin{beltbox}[Orange Belt --- Expansion]
+\textbf{Saying:} \"The student begins to understand the principles of motion and learns to coordinate the mind and body.\"\[0.2cm]
+\textbf{Theme:} Coordination and principle awareness. Moving beyond rote memorization into understanding <em>why</em> techniques work.
+\end{beltbox}</p>
+<h2 id="orange-belt-pledge">Orange Belt Pledge</h2>
+<blockquote>
+<p>"I understand that I am but a beginner in a new and fascinating art which will direct me to greater obligations and responsibilities. To honor my obligations and responsibilities, I pledge myself to serve my instructor, fellow students, and fellow men."</p>
+</blockquote>
+<p><strong>Theme:</strong> Humility and service.</p>
+<h2 id="orange-belt-saying">Orange Belt Saying</h2>
+<blockquote>
+<p>"The student begins to understand the principles of motion and learns to coordinate the mind and body."</p>
+</blockquote>
+<h2 id="basic-moves">Basic Moves</h2>
+<h3 id="stances_1">Stances</h3>
+<ul>
+<li>[ ] Front Twist Stance</li>
+<li>[ ] Rear Twist Stance</li>
+<li>[ ] Wide Kneel Stance</li>
+</ul>
+<h3 id="blocks_1">Blocks</h3>
+<ul>
+<li>[ ] Inside Downward Palm Up Block</li>
+<li>[ ] Inside Downward Palm Down Block</li>
+<li>[ ] Crescent Down Block</li>
+<li>[ ] Vertical Inside Block</li>
+<li>[ ] Vertical Outside Block</li>
+</ul>
+<h3 id="parries">Parries</h3>
+<ul>
+<li>[ ] Upper Parry</li>
+<li>[ ] Crescent On Inward Palm Heel Parry</li>
+<li>[ ] Crescent On Outward Palm Heel Parry</li>
+</ul>
+<h3 id="punches_1">Punches</h3>
+<ul>
+<li>[ ] Roundhouse Punch</li>
+<li>[ ] Vertical Roundhouse Punch</li>
+</ul>
+<h3 id="kicks_1">Kicks</h3>
+<ul>
+<li>[ ] Shovel Kick</li>
+<li>[ ] Inside Crescent Kick</li>
+<li>[ ] Outside Crescent Kick</li>
+<li>[ ] Spin Back Kick</li>
+<li>[ ] Inside Wrist Kick</li>
+</ul>
+<h3 id="finger-techniques">Finger Techniques</h3>
+<ul>
+<li>[ ] Overhead Weapon (Finger Thrust)</li>
+<li>[ ] Side Thrust (Finger Thrust)</li>
+<li>[ ] Crossback Thrust (Finger Thrust)</li>
+<li>[ ] Crossback Claw (Finger Technique)</li>
+<li>[ ] Underhand Claw (Finger Technique)</li>
+<li>[ ] Underhand Weapon (Finger Technique)</li>
+</ul>
+<h3 id="elbow-strikes">Elbow Strikes</h3>
+<ul>
+<li>[ ] Inward Overhead Elbow</li>
+<li>[ ] Outward Overhead Elbow</li>
+<li>[ ] Upward Elbow</li>
+<li>[ ] Back Elbow (on the floor)</li>
+<li>[ ] Underhand Elbow</li>
+<li>[ ] Underhand Claw Elbow</li>
+</ul>
+<h3 id="foot-maneuvers_1">Foot Maneuvers</h3>
+<ul>
+<li>[ ] Left/Right Neutral Switch</li>
+<li>[ ] Cover</li>
+<li>[ ] Hop</li>
+<li>[ ] Jump</li>
+</ul>
+<h2 id="forms_1">Forms</h2>
+<h3 id="short-form-1-both-sides">Short Form 1 (Both Sides)</h3>
+<ul>
+<li>[ ] Short Form 1 --- Left Side</li>
+<li>[ ] Short Form 1 --- Right Side</li>
+<li>[ ] Short Form 1 --- Both Sides Fluid</li>
+</ul>
+<h3 id="long-form-1">Long Form 1</h3>
+<ul>
+<li>[ ] Long Form 1 --- Learned</li>
+<li>[ ] Long Form 1 --- Practiced</li>
+<li>[ ] Long Form 1 --- Proficient</li>
+</ul>
+<h3 id="kicking-set-1">Kicking Set 1</h3>
+<ul>
+<li>[ ] Kicking Set 1 --- Learned</li>
+<li>[ ] Kicking Set 1 --- Practiced</li>
+<li>[ ] Kicking Set 1 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24">Self-Defense Techniques (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Buckling Branch</strong></td>
+<td>Left Step Through Thrust Kick</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Clutching Feathers</strong></td>
+<td>Left Hand Hair Grab</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Crashing Wings</strong></td>
+<td>Rear Bear Hug, Arms Free</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Crossing Talon</strong></td>
+<td>Front Right Hand Cross Wrist Grab</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Dance of Death</strong></td>
+<td>Front Straight Right Punch</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Five Swords</strong></td>
+<td>Front Right Hook Punch</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Gift of Destruction</strong></td>
+<td>Right Front Handshake</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Glancing Salute</strong></td>
+<td>Front Right Hand Cross Push</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Grip of Death</strong></td>
+<td>Right Arm Side Headlock from Left Flank</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Locked Wing</strong></td>
+<td>Rear Right Arm Hammerlock</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Locking Horns</strong></td>
+<td>Front Headlock</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Lone Kimono</strong></td>
+<td>Left Hand Lapel Grab</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Obscure Sword</strong></td>
+<td>Right Flank Left Hand Rear Shoulder Grab</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Obscure Wing</strong></td>
+<td>Right Flank Left Hand Shoulder Grab</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Raining Claw</strong></td>
+<td>Front Right Hand Direct Push</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Repeating Mace</strong></td>
+<td>Front Left Hand Step-Through Push</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Reversing Mace</strong></td>
+<td>Front Left Step Through Punch</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Scraping Hoof</strong></td>
+<td>Attempted Full Nelson</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Shielding Hammer</strong></td>
+<td>Front Left Roundhouse Punch</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Striking Serpent's Head</strong></td>
+<td>Front Bear Hug, Arms Free</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Thrusting Prongs</strong></td>
+<td>Front Bear Hug, Arms Pinned</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Thrusting Salute</strong></td>
+<td>Right Front Thrusting Ball Kick</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Triggered Salute</strong></td>
+<td>Front Right Hand Direct Push</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Twisted Twig</strong></td>
+<td>Front Wrist Lock to Right Wrist</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] Buckling Branch --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Clutching Feathers --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Crashing Wings --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Crossing Talon --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Dance of Death --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Five Swords --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Gift of Destruction --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Glancing Salute --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Grip of Death --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Locked Wing --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Locking Horns --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Lone Kimono --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Obscure Sword --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Obscure Wing --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Raining Claw --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Repeating Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Reversing Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Scraping Hoof --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Shielding Hammer --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Striking Serpent's Head --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Thrusting Prongs --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Thrusting Salute --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Triggered Salute --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twisted Twig --- Learned --- Practiced --- Proficient</li>
+</ul>
+<p>\newpage</p>
+<h1 id="purple-belt">Purple Belt</h1>
+<p>\begin{beltbox}[Purple Belt --- Seizing Control]
+\textbf{Saying:} \"The student learns to flow from one technique to another and begins to understand the concept of tailoring.\"\[0.2cm]
+\textbf{Theme:} Fluidity and adaptation. Techniques are no longer isolated; they become connected and customizable.
+\end{beltbox}</p>
+<h2 id="purple-belt-pledge">Purple Belt Pledge</h2>
+<blockquote>
+<p>"I hold the art of Kenpo sacred, and freely take upon myself the obligation and responsibility that I shall never misuse my skill to hurt or make afraid. I shall fight only if forced to defend myself, and shall be slow to anger, loath to take offense, quick to forgive and to forget personal affront."</p>
+</blockquote>
+<p><strong>Theme:</strong> Restraint and moral discipline.</p>
+<h2 id="purple-belt-saying">Purple Belt Saying</h2>
+<blockquote>
+<p>"The student learns to flow from one technique to another and begins to understand the concept of tailoring."</p>
+</blockquote>
+<h2 id="basic-moves_1">Basic Moves</h2>
+<h3 id="stances_2">Stances</h3>
+<ul>
+<li>[ ] Concave Stance</li>
+<li>[ ] Rear Bow Stance</li>
+<li>[ ] Rotating Twist Stance</li>
+<li>[ ] One Leg Stance</li>
+<li>[ ] One Leg Stance with Back Bow</li>
+</ul>
+<h3 id="blocks_2">Blocks</h3>
+<ul>
+<li>[ ] Inward Elbow Block</li>
+<li>[ ] Outward Elbow Block</li>
+<li>[ ] Upward Elbow Block</li>
+<li>[ ] Downward Elbow Block</li>
+<li>[ ] Inside Downward Elbow Block</li>
+</ul>
+<h3 id="palm-heel-techniques">Palm Heel Techniques</h3>
+<ul>
+<li>[ ] Vertical Upward Palm Heel</li>
+<li>[ ] Vertical Downward Palm Heel</li>
+</ul>
+<h3 id="punches_2">Punches</h3>
+<ul>
+<li>[ ] Overhead Punch</li>
+<li>[ ] Hook Punch</li>
+<li>[ ] Walking Punch</li>
+</ul>
+<h3 id="kicks_2">Kicks</h3>
+<ul>
+<li>[ ] Front Chicken Kick</li>
+<li>[ ] Rotating Heel Kick</li>
+<li>[ ] Front Palm Kick</li>
+<li>[ ] Side Palm Kick</li>
+<li>[ ] Back Stone Kick</li>
+<li>[ ] Front Cross Side Stop Kick</li>
+<li>[ ] Recover Side Stop Kick</li>
+<li>[ ] Front Roundhouse Sweep</li>
+<li>[ ] Reverse Roundhouse Sweep</li>
+<li>[ ] Reverse Roundhouse Kick</li>
+</ul>
+<h3 id="strikes_1">Strikes</h3>
+<ul>
+<li>[ ] Forward Back Knuckle</li>
+<li>[ ] Inside Critical Four Strike</li>
+<li>[ ] Overhead Heel Palm Strike</li>
+<li>[ ] Upscrew Vertical Elbow Strike</li>
+</ul>
+<h2 id="forms_2">Forms</h2>
+<h3 id="short-form-2">Short Form 2</h3>
+<ul>
+<li>[ ] Short Form 2 --- Learned</li>
+<li>[ ] Short Form 2 --- Practiced</li>
+<li>[ ] Short Form 2 --- Proficient</li>
+</ul>
+<h3 id="coordination-set-1">Coordination Set 1</h3>
+<ul>
+<li>[ ] Coordination Set 1 --- Learned</li>
+<li>[ ] Coordination Set 1 --- Practiced</li>
+<li>[ ] Coordination Set 1 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24_1">Self-Defense Techniques (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Bow of Compulsion</strong></td>
+<td>Front Wrist Lock</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Calming the Storm</strong></td>
+<td>Right Step Through Roundhouse Club</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Captured Leaves</strong></td>
+<td>Right Flank Left Hand Finger Lock</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Charging Ram</strong></td>
+<td>Front Tackle with Arms Extended Wide</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Circling Wing</strong></td>
+<td>Rear Two-Hand Choke</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Cross of Destruction</strong></td>
+<td>Two-Hand Choke from Behind</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Crushing Hammer</strong></td>
+<td>Rear Bear Hug, Arms Pinned</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Darting Mace</strong></td>
+<td>Two-Hand Grab to Right Wrist</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Evading the Storm</strong></td>
+<td>Right Step Through Overhead Club Attack</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Flight to Freedom</strong></td>
+<td>Right Hammerlock from Behind</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Gift in Return</strong></td>
+<td>Handshake</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Hooking Wings</strong></td>
+<td>Low Two-Hand Push</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Leaping Crane</strong></td>
+<td>Right Step Through Punch</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Obstructing the Storm</strong></td>
+<td>Overhead Downward Club</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Parting Wings</strong></td>
+<td>Two-Handed Push from Front</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Shield and Sword</strong></td>
+<td>Left Straight Step Through Punch</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Sleeper</strong></td>
+<td>Right Step Through Straight Punch</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Snapping Twig</strong></td>
+<td>Front Left Hand Direct Push</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Spiraling Twig</strong></td>
+<td>Bear Hug from Behind with Arms Free</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Squeezing the Peach</strong></td>
+<td>Rear Bear Hug</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Swinging Pendulum</strong></td>
+<td>Right Roundhouse Kick</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Thundering Hammers</strong></td>
+<td>Straight Step Through Right Punch</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Twin Kimono</strong></td>
+<td>Front Two-Hand Lapel Grab</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Twirling Wings</strong></td>
+<td>Rear Two-Hand Stiff-Arm Shoulder Grab</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_1">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] Bow of Compulsion --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Calming the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Captured Leaves --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Charging Ram --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circling Wing --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Cross of Destruction --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Crushing Hammer --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Darting Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Evading the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Flight to Freedom --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Gift in Return --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Hooking Wings --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Leaping Crane --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Obstructing the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Parting Wings --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Shield and Sword --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Sleeper --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Snapping Twig --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Spiraling Twig --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Squeezing the Peach --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Swinging Pendulum --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Thundering Hammers --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twin Kimono --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twirling Wings --- Learned --- Practiced --- Proficient</li>
+</ul>
+<p>\newpage</p>
+<h1 id="blue-belt">Blue Belt</h1>
+<p>\begin{beltbox}[Blue Belt --- Mastering Movement]
+\textbf{Saying:} \"The student learns to use the body as a weapon and understands the importance of balance and timing.\"\[0.2cm]
+\textbf{Theme:} Body-as-weapon integration. Developing whole-body power and mastering timing.
+\end{beltbox}</p>
+<h2 id="blue-belt-pledge">Blue Belt Pledge</h2>
+<blockquote>
+<p>"I shall never let pride rule my passions, and will defend with all the skill I possess: the weak, the helpless, and the oppressed. I pledge an unswerving loyalty to the association and my instructor. In addition, I pledge an unending effort to earn the self-same loyalty from those who look to me for training."</p>
+</blockquote>
+<p><strong>Theme:</strong> Protection of others and loyalty.</p>
+<h2 id="blue-belt-saying">Blue Belt Saying</h2>
+<blockquote>
+<p>"The student learns to use the body as a weapon and understands the importance of balance and timing."</p>
+</blockquote>
+<h2 id="basic-moves_2">Basic Moves</h2>
+<p>Blue Belt builds on all previous basic moves, adding increased precision and power.</p>
+<ul>
+<li>[ ] All Yellow Belt basics --- Reviewed</li>
+<li>[ ] All Orange Belt basics --- Reviewed</li>
+<li>[ ] All Purple Belt basics --- Reviewed</li>
+</ul>
+<h2 id="forms_3">Forms</h2>
+<h3 id="long-form-1_1">Long Form 1</h3>
+<ul>
+<li>[ ] Long Form 1 --- Learned</li>
+<li>[ ] Long Form 1 --- Practiced</li>
+<li>[ ] Long Form 1 --- Proficient</li>
+</ul>
+<h3 id="long-form-2">Long Form 2</h3>
+<ul>
+<li>[ ] Long Form 2 --- Learned</li>
+<li>[ ] Long Form 2 --- Practiced</li>
+<li>[ ] Long Form 2 --- Proficient</li>
+</ul>
+<h3 id="striking-set-1">Striking Set 1</h3>
+<ul>
+<li>[ ] Striking Set 1 --- Learned</li>
+<li>[ ] Striking Set 1 --- Practiced</li>
+<li>[ ] Striking Set 1 --- Proficient</li>
+</ul>
+<h3 id="stance-set-1">Stance Set 1</h3>
+<ul>
+<li>[ ] Stance Set 1 --- Learned</li>
+<li>[ ] Stance Set 1 --- Practiced</li>
+<li>[ ] Stance Set 1 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24_2">Self-Defense Techniques (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Begging Hands</strong></td>
+<td>Two-Hand Grab from Front</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Broken Ram</strong></td>
+<td>Front Tackle or Low Grab</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Circling the Horizon</strong></td>
+<td>Step-Through Right Punch</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Crossed Twigs</strong></td>
+<td>Two-Hand Wrist Grab</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Defying the Storm</strong></td>
+<td>Right Step Through Roundhouse Club</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Destructive Twins</strong></td>
+<td>Two-Hand Choke --- Pull In</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Entangled Wing</strong></td>
+<td>Figure-Four Arm Lock</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Fallen Cross</strong></td>
+<td>Two-Hand Choke from Behind</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Flashing Mace</strong></td>
+<td>Step-Through Straight Right Punch</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Flashing Wings</strong></td>
+<td>Right Step Through Punch</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Gathering Clouds</strong></td>
+<td>Step-Through Straight Right Punch</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Gift of Destiny</strong></td>
+<td>Handshake</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Gripping Talon</strong></td>
+<td>Left Hand Grab to Right Wrist</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Hugging Pendulum</strong></td>
+<td>Right Knife-Edge Kick</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Raking Mace</strong></td>
+<td>Two-Hand Lapel Grab, Pulling In</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Repeated Devastation</strong></td>
+<td>Full Nelson</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Retreating Pendulum</strong></td>
+<td>Right Thrusting Rear Heel Kick</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Returning Storm</strong></td>
+<td>Right Inward Horizontal Club</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Shield and Mace</strong></td>
+<td>Right Step Through Punch</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Snaking Talon</strong></td>
+<td>Front Two-Hand Push</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Thrusting Wedge</strong></td>
+<td>High Two-Hand Push from Front</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Tripping Arrow</strong></td>
+<td>Front Bear Hug with Arms Free</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Twist of Fate</strong></td>
+<td>Two-Hand Push from Front</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Wings of Silk</strong></td>
+<td>Two-Arm Elbow Pin from Behind</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_2">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] Begging Hands --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Broken Ram --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circling the Horizon --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Crossed Twigs --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Defying the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Destructive Twins --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Entangled Wing --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Fallen Cross --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Flashing Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Flashing Wings --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Gathering Clouds --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Gift of Destiny --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Gripping Talon --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Hugging Pendulum --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Raking Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Repeated Devastation --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Retreating Pendulum --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Returning Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Shield and Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Snaking Talon --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Thrusting Wedge --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Tripping Arrow --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twist of Fate --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Wings of Silk --- Learned --- Practiced --- Proficient</li>
+</ul>
+<p>\newpage</p>
+<h1 id="green-belt">Green Belt</h1>
+<p>\begin{beltbox}[Green Belt --- Finding the Flow]
+\textbf{Saying:} \"The student learns to control their emotions and use their knowledge to help others.\"\[0.2cm]
+\textbf{Theme:} Emotional control and teaching. The student becomes a model for others.
+\end{beltbox}</p>
+<h2 id="green-belt-pledge">Green Belt Pledge</h2>
+<blockquote>
+<p>"I pledge a continued effort to sharpen my skills, to increase my knowledge, and broaden my horizons. I shall obligate myself under the direction of my instructor to teach my skills in the prescribed manner outlined by Mr. Ed Parker."</p>
+</blockquote>
+<p><strong>Theme:</strong> Continued growth and teaching responsibility.</p>
+<h2 id="green-belt-saying">Green Belt Saying</h2>
+<blockquote>
+<p>"The student learns to control their emotions and use their knowledge to help others."</p>
+</blockquote>
+<h2 id="basic-moves_3">Basic Moves</h2>
+<ul>
+<li>[ ] All previous basics --- Reviewed</li>
+<li>[ ] Advanced combinations and transitions</li>
+</ul>
+<h2 id="forms_4">Forms</h2>
+<h3 id="long-form-2_1">Long Form 2</h3>
+<ul>
+<li>[ ] Long Form 2 --- Reviewed and Proficient</li>
+</ul>
+<h3 id="short-form-3">Short Form 3</h3>
+<ul>
+<li>[ ] Short Form 3 --- Learned</li>
+<li>[ ] Short Form 3 --- Practiced</li>
+<li>[ ] Short Form 3 --- Proficient</li>
+</ul>
+<h3 id="coordination-set-2">Coordination Set 2</h3>
+<ul>
+<li>[ ] Coordination Set 2 --- Learned</li>
+<li>[ ] Coordination Set 2 --- Practiced</li>
+<li>[ ] Coordination Set 2 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24_3">Self-Defense Techniques (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Obscure Claws</strong></td>
+<td>Left Hand Grab to Right Shoulder</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Encounter With Danger</strong></td>
+<td>Front Two-Handed Push</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Circling Destruction</strong></td>
+<td>Straight Left Punch</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Detour From Doom</strong></td>
+<td>Right Roundhouse Kick</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Squatting Sacrifice</strong></td>
+<td>Rear Bear Hug with Arms Free</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Escape From Death</strong></td>
+<td>Rear Forearm Choke</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Brushing the Storm</strong></td>
+<td>Right Flank Overhead Club Strike</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Menacing Twirl</strong></td>
+<td>Left Hand Grab to Belt from Rear</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Leap from Danger</strong></td>
+<td>Rear Two-Handed Push</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Circles of Protection</strong></td>
+<td>Right Overhead Punch</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Circle of Doom</strong></td>
+<td>Right Front Kick</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Broken Gift</strong></td>
+<td>Handshake</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Heavenly Ascent</strong></td>
+<td>Front Two-Handed Choke</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Capturing the Storm</strong></td>
+<td>Front Overhead Club Strike</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Conquering Shield</strong></td>
+<td>Left Grab to Right Shoulder</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Taming the Mace</strong></td>
+<td>Straight Right Punch</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Twirling Sacrifice</strong></td>
+<td>Full Nelson Hold</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Cross of Death</strong></td>
+<td>Front Cross-Hand Choke</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Securing the Storm</strong></td>
+<td>Right Inward Roundhouse Club</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Intercepting the Ram</strong></td>
+<td>Front Tackle</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Kneel of Compulsion</strong></td>
+<td>Right Flank Straight Right Punch</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Clipping the Storm</strong></td>
+<td>Front Club Thrust</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Glancing Wing</strong></td>
+<td>Left Uppercut Punch</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>The Back Breaker</strong></td>
+<td>Right Flank Straight Right Punch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_3">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] Obscure Claws --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Encounter With Danger --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circling Destruction --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Detour From Doom --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Squatting Sacrifice --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Escape From Death --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Brushing the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Menacing Twirl --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Leap from Danger --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circles of Protection --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circle of Doom --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Broken Gift --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Heavenly Ascent --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Capturing the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Conquering Shield --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Taming the Mace --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twirling Sacrifice --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Cross of Death --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Securing the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Intercepting the Ram --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Kneel of Compulsion --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Clipping the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Glancing Wing --- Learned --- Practiced --- Proficient</li>
+<li>[ ] The Back Breaker --- Learned --- Practiced --- Proficient
+\part{Volume III: Advanced}
+\thispagestyle{fancy}
+\fancyhead[C]{\textit{Volume III: Advanced --- Brown to Black Belt}}</li>
+</ul>
+<h1 id="3rd-brown-belt">3rd Brown Belt</h1>
+<p>\begin{beltbox}[3rd Brown Belt --- Power &amp; Precision]
+\textbf{Saying:} \"The student learns to analyze motion and understand the science behind the art.\"\[0.2cm]
+\textbf{Theme:} Scientific analysis. Deconstruct techniques and understand underlying physics and biomechanics.
+\end{beltbox}</p>
+<h2 id="3rd-brown-belt-pledge">3rd Brown Belt Pledge</h2>
+<blockquote>
+<p>"I pledge that as my skill as a teacher progresses, I will never condemn, ridicule, embarrass, or shame any student or fellow instructor in the presence of a class or group. All grievances or disputes shall be conducted in private, away from group observation."</p>
+</blockquote>
+<p><strong>Theme:</strong> Professional conduct as an instructor.</p>
+<h2 id="3rd-brown-belt-saying">3rd Brown Belt Saying</h2>
+<blockquote>
+<p>"The student learns to analyze motion and understand the science behind the art."</p>
+</blockquote>
+<h2 id="forms_5">Forms</h2>
+<h3 id="long-form-3">Long Form 3</h3>
+<ul>
+<li>[ ] Long Form 3 --- Learned</li>
+<li>[ ] Long Form 3 --- Practiced</li>
+<li>[ ] Long Form 3 --- Proficient</li>
+</ul>
+<h3 id="striking-set-2">Striking Set 2</h3>
+<ul>
+<li>[ ] Striking Set 2 --- Learned</li>
+<li>[ ] Striking Set 2 --- Practiced</li>
+<li>[ ] Striking Set 2 --- Proficient</li>
+</ul>
+<h3 id="stance-set-2">Stance Set 2</h3>
+<ul>
+<li>[ ] Stance Set 2 --- Learned</li>
+<li>[ ] Stance Set 2 --- Practiced</li>
+<li>[ ] Stance Set 2 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24_4">Self-Defense Techniques (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Glancing Spear</strong></td>
+<td>Right Hand Grab to Left Wrist</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Thrust Into Darkness</strong></td>
+<td>Attempted Attack from Left</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Circling Fans</strong></td>
+<td>Left-Right Punch Combination</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Rotating Destruction</strong></td>
+<td>Right Front Kick and Left Spinning Kick</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Falcons of Force</strong></td>
+<td>Two-Man Shoulder Grab</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>The Bear and the Ram</strong></td>
+<td>Rear Bear Hug with Arms Free</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Raining Lance</strong></td>
+<td>Overhead Downward Knife Attack</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Desperate Falcons</strong></td>
+<td>Double Wrist Grab from Front</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Leap of Death</strong></td>
+<td>Right Step Through Punch</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Protecting Fans</strong></td>
+<td>Left-Right Punch Combination</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Deceptive Panther</strong></td>
+<td>Right Front Kick and Right Punch</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Courting the Tiger</strong></td>
+<td>Two-Hand Wrist Grab on Both Sides</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Gathering of the Snakes</strong></td>
+<td>Left Step Through Punch</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Glancing Lance</strong></td>
+<td>Right Hand Knife Thrust</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Dominating Circles</strong></td>
+<td>Offset Shoulder Grab</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Destructive Fans</strong></td>
+<td>Right Step Through Punch from Left</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Unfurling Crane</strong></td>
+<td>Left-Right Punch Combination</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Grasping Eagles</strong></td>
+<td>Two-Hand Grab to Right Bicep</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Parting of the Snakes</strong></td>
+<td>Punch from Front While Grabbed</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Thrusting Lance</strong></td>
+<td>Low Knife Thrust from Front</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Blinding Sacrifice</strong></td>
+<td>Two-Hand Lapel Grab or Choke</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Snakes of Wisdom</strong></td>
+<td>Shoulder Grab on Each Side by Two Men</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Entwined Lance</strong></td>
+<td>High Knife Thrust</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Falling Falcon</strong></td>
+<td>Right Hand Grab to Left Shoulder</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_4">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] Glancing Spear --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Thrust Into Darkness --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circling Fans --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Rotating Destruction --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Falcons of Force --- Learned --- Practiced --- Proficient</li>
+<li>[ ] The Bear and the Ram --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Raining Lance --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Desperate Falcons --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Leap of Death --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Protecting Fans --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Deceptive Panther --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Courting the Tiger --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Gathering of the Snakes --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Glancing Lance --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Dominating Circles --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Destructive Fans --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Unfurling Crane --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Grasping Eagles --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Parting of the Snakes --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Thrusting Lance --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Blinding Sacrifice --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Snakes of Wisdom --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Entwined Lance --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Falling Falcon --- Learned --- Practiced --- Proficient</li>
+</ul>
+<p>\newpage</p>
+<h1 id="2nd-brown-belt">2nd Brown Belt</h1>
+<p>\begin{beltbox}[2nd Brown Belt --- Teaching &amp; Sharing]
+\textbf{Saying:} \"The student learns to teach and share their knowledge with others.\"\[0.2cm]
+\textbf{Theme:} Pedagogy. Teaching is a deliberate skill to be cultivated.
+\end{beltbox}</p>
+<h2 id="2nd-brown-belt-pledge">2nd Brown Belt Pledge</h2>
+<blockquote>
+<p>"I understand that like a doctor, the private affairs of students and fellow instructors that come to my attention during the exercising of my responsibilities are privileged communications and must never be discussed with any living soul. I vow that I will never violate this pledge nor any other for the sake of personal benefit."</p>
+</blockquote>
+<p><strong>Theme:</strong> Confidentiality and integrity.</p>
+<h2 id="2nd-brown-belt-saying">2nd Brown Belt Saying</h2>
+<blockquote>
+<p>"The student learns to teach and share their knowledge with others."</p>
+</blockquote>
+<h2 id="forms_6">Forms</h2>
+<h3 id="long-form-4">Long Form 4</h3>
+<ul>
+<li>[ ] Long Form 4 --- Learned</li>
+<li>[ ] Long Form 4 --- Practiced</li>
+<li>[ ] Long Form 4 --- Proficient</li>
+</ul>
+<h3 id="two-man-set">Two-Man Set</h3>
+<ul>
+<li>[ ] Two-Man Set --- Learned</li>
+<li>[ ] Two-Man Set --- Practiced</li>
+<li>[ ] Two-Man Set --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24_5">Self-Defense Techniques (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Fatal Cross</strong></td>
+<td>Low Two-Hand Push</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Twirling Hammers</strong></td>
+<td>Left Step Through Punch</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Defensive Cross</strong></td>
+<td>Right Front Kick</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Dance of Darkness</strong></td>
+<td>Right Step Through Ball Kick Followed by Punch</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Marriage of the Rams</strong></td>
+<td>Shoulder Grab on Each Side</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>The Ram and the Eagle</strong></td>
+<td>Attack by Two Men</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Escape From the Storm</strong></td>
+<td>Overhead Club Attack from Rear</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Circling Windmills</strong></td>
+<td>Right Step Through Downward Looping Punch</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Destructive Kneel</strong></td>
+<td>Right Step Through Punch</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Bowing to Buddha</strong></td>
+<td>Right Roundhouse Kick</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Reversing Circles</strong></td>
+<td>Left Roundhouse Kick Followed by Left Punch</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Repremaanding the Bears</strong></td>
+<td>Rear Bear Hug with Arms Free</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Circling the Storm</strong></td>
+<td>Club Thrust to Midsection</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Unfolding the Dark</strong></td>
+<td>Attempted Attack from Right</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Unwinding Pendulum</strong></td>
+<td>Right Front Step Through Kick</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Piercing Lance</strong></td>
+<td>Knife Thrust with Hands in Defense</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Escape From Darkness</strong></td>
+<td>Attempted Attack from Left</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Capturing the Rod</strong></td>
+<td>Pistol Hold-Up from Front</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Prance of the Tiger</strong></td>
+<td>Right Uppercut from Right Front Flank</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Broken Rod</strong></td>
+<td>Pistol Hold-Up from Behind</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Entwined Maces</strong></td>
+<td>Left-Right Punch Combination</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Defying the Rod</strong></td>
+<td>Pistol Hold-Up from Front</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Fatal Deviation</strong></td>
+<td>Right-Left Punch Combination</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Twisted Rod</strong></td>
+<td>Pistol Hold-Up from Front</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_5">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] Fatal Cross --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twirling Hammers --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Defensive Cross --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Dance of Darkness --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Marriage of the Rams --- Learned --- Practiced --- Proficient</li>
+<li>[ ] The Ram and the Eagle --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Escape From the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circling Windmills --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Destructive Kneel --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Bowing to Buddha --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Reversing Circles --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Repremaanding the Bears --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Circling the Storm --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Unfolding the Dark --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Unwinding Pendulum --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Piercing Lance --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Escape From Darkness --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Capturing the Rod --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Prance of the Tiger --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Broken Rod --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Entwined Maces --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Defying the Rod --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Fatal Deviation --- Learned --- Practiced --- Proficient</li>
+<li>[ ] Twisted Rod --- Learned --- Practiced --- Proficient</li>
+</ul>
+<p>\newpage</p>
+<h1 id="1st-brown-belt">1st Brown Belt</h1>
+<p>\begin{beltbox}[1st Brown Belt --- Readiness]
+\textbf{Saying:} \"The student prepares for the ultimate test and learns to apply their knowledge in any situation.\"\[0.2cm]
+\textbf{Theme:} Readiness and universal application. Prepared to demonstrate skill under any conditions.
+\end{beltbox}</p>
+<h2 id="1st-brown-belt-pledge">1st Brown Belt Pledge</h2>
+<blockquote>
+<p>"I honor and hold sacred the right of all men to protect themselves. I further hold that as a trained Martial Artist in Kenpo, I will take upon myself all obligations and responsibilities deemed sacred to my God, Family, Country, and Association."</p>
+</blockquote>
+<p><strong>Theme:</strong> Sacred duty.</p>
+<h2 id="1st-brown-belt-saying">1st Brown Belt Saying</h2>
+<blockquote>
+<p>"The student prepares for the ultimate test and learns to apply their knowledge in any situation."</p>
+</blockquote>
+<h2 id="forms_7">Forms</h2>
+<h3 id="long-form-5">Long Form 5</h3>
+<ul>
+<li>[ ] Long Form 5 --- Learned</li>
+<li>[ ] Long Form 5 --- Practiced</li>
+<li>[ ] Long Form 5 --- Proficient</li>
+</ul>
+<h3 id="kicking-set-2">Kicking Set 2</h3>
+<ul>
+<li>[ ] Kicking Set 2 --- Learned</li>
+<li>[ ] Kicking Set 2 --- Practiced</li>
+<li>[ ] Kicking Set 2 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24-extensions">Self-Defense Techniques (24 + Extensions)</h2>
+<p>The 1st Brown Belt curriculum focuses on <strong>extensions</strong> of Orange Belt techniques, adding new concepts and principles to previously learned material.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+<th>Base Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Clutching Feathers</strong></td>
+<td>Left Hand Hair Grab</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Triggered Salute</strong></td>
+<td>Direct Hand Push</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Dance of Death</strong></td>
+<td>Right Punch from Front</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Thrusting Salute</strong></td>
+<td>Right Step Through Front Kick</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Gift of Destruction</strong></td>
+<td>Handshake</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Locking Horns</strong></td>
+<td>Front Headlock</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Lone Kimono</strong></td>
+<td>Left Hand Lapel Grab</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Glancing Salute</strong></td>
+<td>Right Hand Cross Push</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Five Swords</strong></td>
+<td>Right Step Through Roundhouse Punch</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Buckling Branch</strong></td>
+<td>Left Step Through Front Kick</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Scraping Hoof</strong></td>
+<td>Full Nelson from Behind</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Grip of Death</strong></td>
+<td>Right Arm Headlock from Left Side</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Crossing Talon</strong></td>
+<td>Right Hand Cross Wrist Grab</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Repeating Mace</strong></td>
+<td>Left Hand Push to Chest</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Shielding Hammer</strong></td>
+<td>Left Step Through Hooking Punch</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Locked Wing</strong></td>
+<td>Right Arm Hammerlock from Behind</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Obscure Wing</strong></td>
+<td>Left Hand Shoulder Grab</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Reversing Mace</strong></td>
+<td>Left Step Through Straight Punch</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Thrusting Prongs</strong></td>
+<td>Bear Hug from Front with Arms Pinned</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Twisted Twig</strong></td>
+<td>Front Wrist Lock to Right Wrist</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Obscure Sword</strong></td>
+<td>Left Hand Shoulder Grab to Right</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Raining Claw</strong></td>
+<td>Right Front Uppercut to Abdomen</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Crashing Wings</strong></td>
+<td>Bear Hug from Rear with Arms Free</td>
+<td>Orange Belt</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>(Extension Techniques)</strong></td>
+<td>Various</td>
+<td>Orange Belt Base</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extension-focus">Extension Focus</h3>
+<p>At 1st Brown Belt, each technique is extended with:
+- New angles of entry
+- Additional strikes and controls
+- Alternative follow-ups
+- Environmental adaptations</p>
+<ul>
+<li>[ ] All 24 techniques reviewed with extensions --- Complete</li>
+</ul>
+<p>\newpage</p>
+<h1 id="1st-black-belt">1st Black Belt</h1>
+<p>\begin{beltbox}[1st Black Belt --- Mastery Begins]
+\textbf{Pledge:} \"I hold that my time and my skill are the assets to my profession... It shall also be my responsibility to protect any student from ravenous individuals... To preserve the sacred things, family, God, and Country, I pledge my all.\"\[0.2cm]
+\textbf{Theme:} Professional mastery and guardianship.
+\end{beltbox}</p>
+<h2 id="1st-black-belt-saying">1st Black Belt Saying</h2>
+<blockquote>
+<p>"The student becomes a master of the art and learns to pass on the tradition to future generations."</p>
+</blockquote>
+<h2 id="forms_8">Forms</h2>
+<h3 id="long-form-6">Long Form 6</h3>
+<ul>
+<li>[ ] Long Form 6 --- Learned</li>
+<li>[ ] Long Form 6 --- Practiced</li>
+<li>[ ] Long Form 6 --- Proficient</li>
+</ul>
+<h3 id="staff-set-1">Staff Set 1</h3>
+<ul>
+<li>[ ] Staff Set 1 --- Learned</li>
+<li>[ ] Staff Set 1 --- Practiced</li>
+<li>[ ] Staff Set 1 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24-thesis-form">Self-Defense Techniques (24 + Thesis Form)</h2>
+<p>The 1st Black Belt curriculum focuses on <strong>extensions</strong> of Purple Belt techniques.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+<th>Base Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Twirling Wings</strong></td>
+<td>Rear Two-Hand Stiff Arm Shoulder Grab</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Snapping Twig</strong></td>
+<td>Opponent Pushing at Chest</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Leaping Crane</strong></td>
+<td>Right Step Through Punch</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Swinging Pendulum</strong></td>
+<td>Right Roundhouse Kick</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Crushing Hammer</strong></td>
+<td>Rear Bear-Hug, Arms Pinned</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Captured Leaves</strong></td>
+<td>Left Hand Finger Lock to Right Hand</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Evading the Storm</strong></td>
+<td>Right Step Through Overhead Club</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Charging Ram</strong></td>
+<td>Attempted Tackle from Front</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Parting Wings</strong></td>
+<td>Two-Handed Push from Front</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Thundering Hammers</strong></td>
+<td>Straight Step Through Right Punch</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Squeezing the Peach</strong></td>
+<td>Rear Bear Hug</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Circling Wing</strong></td>
+<td>Two-Handed Choke from Behind</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Calming the Storm</strong></td>
+<td>Right Step Through Roundhouse Club</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Darting Mace</strong></td>
+<td>Two-Handed Grab to Right Wrist</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Hooking Wings</strong></td>
+<td>Low Two-Hand Push</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Shield and Sword</strong></td>
+<td>Left Straight Step Through Punch</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Gift in Return</strong></td>
+<td>Handshake</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Bow of Compulsion</strong></td>
+<td>Front Wrist Lock Pinned Against Body</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Obstructing the Storm</strong></td>
+<td>Overhead Downward Club</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Twin Kimono</strong></td>
+<td>Front Two-Hand Lapel Grab</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Sleeper</strong></td>
+<td>Right Step Through Straight Punch</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Spiraling Twig</strong></td>
+<td>Bear Hug from Behind, Arms Free</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Cross of Destruction</strong></td>
+<td>Two-Hand Choke from Behind</td>
+<td>Purple Belt</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Flight to Freedom</strong></td>
+<td>Right Hammerlock from Behind</td>
+<td>Purple Belt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_6">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] All 24 1st Black Belt techniques --- Complete</li>
+</ul>
+<h2 id="thesis-form">Thesis Form</h2>
+<p>At 1st Black Belt, the student must develop and demonstrate a <strong>Thesis Form</strong> --- a personal form that demonstrates mastery of the system's principles.</p>
+<ul>
+<li>[ ] Thesis Form Concept --- Developed</li>
+<li>[ ] Thesis Form --- Choreographed</li>
+<li>[ ] Thesis Form --- Demonstrated</li>
+<li>[ ] Thesis Form --- Approved</li>
+</ul>
+<p><strong>Thesis Form Notes:</strong></p>
+<p>\vspace{3cm}
+\hrule</p>
+<p>\newpage</p>
+<h1 id="2nd-black-belt">2nd Black Belt</h1>
+<p>\begin{beltbox}[2nd Black Belt --- Deepening]
+\textbf{Saying:} Continued mastery and deepening of understanding.\[0.2cm]
+\textbf{Theme:} Advanced application and teaching mastery.
+\end{beltbox}</p>
+<h2 id="forms_9">Forms</h2>
+<h3 id="long-form-6-advanced">Long Form 6 (Advanced)</h3>
+<ul>
+<li>[ ] Long Form 6 --- Advanced Proficiency</li>
+</ul>
+<h3 id="finger-set-2">Finger Set 2</h3>
+<ul>
+<li>[ ] Finger Set 2 --- Learned</li>
+<li>[ ] Finger Set 2 --- Practiced</li>
+<li>[ ] Finger Set 2 --- Proficient</li>
+</ul>
+<h2 id="self-defense-techniques-24_6">Self-Defense Techniques (24)</h2>
+<p>The 2nd Black Belt curriculum focuses on <strong>extensions</strong> of Blue Belt techniques.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Attack</th>
+<th>Base Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Begging Hands</strong></td>
+<td>Two-Hand Grab from Front</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Thrusting Wedge</strong></td>
+<td>High Two-Hand Push</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Flashing Wings</strong></td>
+<td>Right Step Through Punch</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Hugging Pendulum</strong></td>
+<td>Right Knife-Edge Kick</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Repeated Devastation</strong></td>
+<td>Full Nelson</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Entangled Wing</strong></td>
+<td>Figure-Four Arm Lock</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Defying the Storm</strong></td>
+<td>Right Step Through Roundhouse Club</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Raking Mace</strong></td>
+<td>Two-Hand Lapel Grab, Pulling In</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Snaking Talon</strong></td>
+<td>Front Two-Hand Push</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Shield and Mace</strong></td>
+<td>Right Step Through Punch</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Retreating Pendulum</strong></td>
+<td>Right Thrusting Rear Heel Kick</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Tripping Arrow</strong></td>
+<td>Front Bear Hug, Arms Free</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Fallen Cross</strong></td>
+<td>Two-Hand Choke from Behind</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Returning Storm</strong></td>
+<td>Right Inward Horizontal Club</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Crossed Twigs</strong></td>
+<td>Two-Hand Wrist Grab to Both Wrists</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Twist of Fate</strong></td>
+<td>Two-Hand Push from Front</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Flashing Mace</strong></td>
+<td>Right Hand Step Through Punch</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Gift of Destiny</strong></td>
+<td>Handshake</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Wings of Silk</strong></td>
+<td>Two-Arm Elbow Pin from Behind</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Gripping Talon</strong></td>
+<td>Left Hand Grab to Right Wrist</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Gathering Clouds</strong></td>
+<td>Right Step Through Punch</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Destructive Twins</strong></td>
+<td>Two-Hand Choke from Front</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Broken Ram</strong></td>
+<td>Tackle from Front</td>
+<td>Blue Belt</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Circling the Horizon</strong></td>
+<td>Right Step Through Punch</td>
+<td>Blue Belt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technique-progress-tracker_7">Technique Progress Tracker</h3>
+<ul>
+<li>[ ] All 24 2nd Black Belt techniques --- Complete</li>
+</ul>
+<p>\newpage</p>
+<h1 id="3rd-black-belt">3rd Black Belt</h1>
+<p>\begin{beltbox}[3rd Black Belt --- Complete Integration]
+\textbf{Saying:} The quest begins.\[0.2cm]
+\textbf{Theme:} Extensions philosophy. Every technique asks \"What If?\"
+\end{beltbox}</p>
+<h2 id="philosophy">Philosophy</h2>
+<blockquote>
+<p>"Every quest begins with a question."</p>
+</blockquote>
+<p>Third Degree Black Belt completes the Ideal Phase of all self-defense techniques. However, the 3rd Degree Black Belt is <strong>not the end</strong> of your Kenpo education. It is at this phase that your quest <strong>begins</strong>.</p>
+<p>The question you should ask of each technique is, <strong>\"What If?\"</strong> so that you may formulate answers to always be prepared.</p>
+<h2 id="the-ultimate-quest-survival">The Ultimate Quest: Survival</h2>
+<p>The ultimate quest stressed in American Kenpo is <strong>survival</strong>. Survival can only be attained by:
+- Following through with your actions
+- Never giving up
+- Always remembering to hope for a safe outcome</p>
+<h2 id="extension-methodology">Extension Methodology</h2>
+<p>For each Green Belt technique, the 3rd Degree Black Belt explores:</p>
+<ol>
+<li><strong>Video Reference</strong> --- Specific methods of attack</li>
+<li><strong>Defense Steps</strong> --- Detailed step-by-step extensions</li>
+<li><strong>Basics Used</strong> --- Fundamental movements applied</li>
+<li><strong>Concepts &amp; Principles</strong> --- New concepts unique to each extension</li>
+</ol>
+<h2 id="green-belt-technique-extensions-24">Green Belt Technique Extensions (24)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Extension Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Obscure Claws</strong></td>
+<td>Circular claws, elbow break, advanced finishing</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Encounter With Danger</strong></td>
+<td>Advanced redirect and control</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Circling Destruction</strong></td>
+<td>Circular flow, multiple strikes</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Detour From Doom</strong></td>
+<td>Advanced kick defense, redirect</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Squatting Sacrifice</strong></td>
+<td>Sacrifice throw, ankle break</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Escape From Death</strong></td>
+<td>Choke escape, knee strikes</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Brushing the Storm</strong></td>
+<td>Club defense, close kneel</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Menacing Twirl</strong></td>
+<td>Twirl throw, advanced control</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Leap From Danger</strong></td>
+<td>Leap escape, counter attack</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Circles of Protection</strong></td>
+<td>Circular defense, multiple strikes</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Circle of Doom</strong></td>
+<td>Advanced kick defense</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Broken Gift</strong></td>
+<td>Handshake defense, arm break</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Heavenly Ascent</strong></td>
+<td>Choke escape, ascent</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Capturing the Storm</strong></td>
+<td>Club capture, throw</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Conquering Shield</strong></td>
+<td>Shield defense, control</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Taming the Mace</strong></td>
+<td>Wall defense, taming</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Twirling Sacrifice</strong></td>
+<td>Sacrifice throw, twirl</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Cross of Death</strong></td>
+<td>Cross choke escape</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Securing the Storm</strong></td>
+<td>Club secure, disarm</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Intercepting the Ram</strong></td>
+<td>Tackle intercept, throw</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Kneel of Compulsion</strong></td>
+<td>Kneel takedown</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Clipping the Storm</strong></td>
+<td>Club clip, disarm</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Glancing Wing</strong></td>
+<td>Wing defense, glancing</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>The Back Breaker</strong></td>
+<td>Back break, throw</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extension-progress-tracker">Extension Progress Tracker</h3>
+<ul>
+<li>[ ] All 24 Green Belt extensions --- Complete</li>
+</ul>
+<h2 id="key-principles-for-3rd-degree-black-belt">Key Principles for 3rd Degree Black Belt</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What If?</strong></td>
+<td>Always ask what could go wrong and prepare alternatives</td>
+</tr>
+<tr>
+<td><strong>Survival</strong></td>
+<td>The ultimate goal is survival, not victory</td>
+</tr>
+<tr>
+<td><strong>Follow Through</strong></td>
+<td>Never give up on your action</td>
+</tr>
+<tr>
+<td><strong>Hope</strong></td>
+<td>Always remember to hope for a safe outcome</td>
+</tr>
+<tr>
+<td><strong>Extensions</strong></td>
+<td>Build upon base techniques with new principles</td>
+</tr>
+</tbody>
+</table>
+<p>\begin{principlebox}
+\textbf{Final Thought:} The Black Belt is not an endpoint but a new beginning as a guardian and transmitter of the art. The true mastery of Kenpo is not in the number of techniques known, but in the depth of understanding and the ability to adapt to any situation.
+\end{principlebox}
+\part{Appendices}
+\thispagestyle{fancy}
+\fancyhead[C]{\textit{Appendices --- Reference Materials}}</p>
+<h1 id="a-forms-sets-complete-reference">A. Forms &amp; Sets Complete Reference</h1>
+<h2 id="short-forms">Short Forms</h2>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Belt Level</th>
+<th>Sides</th>
+<th>Key Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Short Form 1</strong></td>
+<td>Yellow / Orange</td>
+<td>Right only (Yellow), Both (Orange)</td>
+<td>Basic block-strike combinations</td>
+</tr>
+<tr>
+<td><strong>Short Form 2</strong></td>
+<td>Purple</td>
+<td>Both</td>
+<td>Intermediate combinations, stances</td>
+</tr>
+<tr>
+<td><strong>Short Form 3</strong></td>
+<td>Green</td>
+<td>Both</td>
+<td>Advanced short form patterns</td>
+</tr>
+<tr>
+<td><strong>Short Form 4</strong></td>
+<td>Green+</td>
+<td>Both</td>
+<td>Advanced combinations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="long-forms">Long Forms</h2>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Belt Level</th>
+<th>Status</th>
+<th>Key Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Long Form 1</strong></td>
+<td>Orange</td>
+<td>Verified</td>
+<td>Extended block-strike sequences</td>
+</tr>
+<tr>
+<td><strong>Long Form 2</strong></td>
+<td>Blue / Green</td>
+<td>Verified</td>
+<td>Complex movement patterns</td>
+</tr>
+<tr>
+<td><strong>Long Form 3</strong></td>
+<td>3rd Brown</td>
+<td>In Vault</td>
+<td>Advanced combinations</td>
+</tr>
+<tr>
+<td><strong>Long Form 4</strong></td>
+<td>2nd Brown</td>
+<td>Not in Vault</td>
+<td>Complex scenarios</td>
+</tr>
+<tr>
+<td><strong>Long Form 5</strong></td>
+<td>1st Brown</td>
+<td>Not in Vault</td>
+<td>Extensions focus</td>
+</tr>
+<tr>
+<td><strong>Long Form 6</strong></td>
+<td>1st / 2nd Black</td>
+<td>Not in Vault</td>
+<td>Mastery form</td>
+</tr>
+<tr>
+<td><strong>Long Form 7</strong></td>
+<td>3rd Black</td>
+<td>Not in Vault</td>
+<td>Complete integration</td>
+</tr>
+<tr>
+<td><strong>Long Form 8</strong></td>
+<td>Higher Black</td>
+<td>Not Found</td>
+<td>Advanced mastery</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sets">Sets</h2>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Belt Level</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blocking Set 1</strong></td>
+<td>Yellow</td>
+<td>Practice all basic blocks</td>
+</tr>
+<tr>
+<td><strong>Kicking Set 1</strong></td>
+<td>Orange</td>
+<td>Practice basic kicks</td>
+</tr>
+<tr>
+<td><strong>Finger Set 1</strong></td>
+<td>Purple</td>
+<td>Finger thrust techniques</td>
+</tr>
+<tr>
+<td><strong>Coordination Set 1</strong></td>
+<td>Purple</td>
+<td>Hand-eye coordination</td>
+</tr>
+<tr>
+<td><strong>Striking Set 1</strong></td>
+<td>Blue</td>
+<td>Advanced striking</td>
+</tr>
+<tr>
+<td><strong>Stance Set 1</strong></td>
+<td>Blue</td>
+<td>Stance transitions</td>
+</tr>
+<tr>
+<td><strong>Coordination Set 2</strong></td>
+<td>Green</td>
+<td>Advanced coordination</td>
+</tr>
+<tr>
+<td><strong>Striking Set 2</strong></td>
+<td>3rd Brown</td>
+<td>Power striking</td>
+</tr>
+<tr>
+<td><strong>Stance Set 2</strong></td>
+<td>3rd Brown</td>
+<td>Advanced stances</td>
+</tr>
+<tr>
+<td><strong>Two-Man Set</strong></td>
+<td>2nd Brown</td>
+<td>Partner drills</td>
+</tr>
+<tr>
+<td><strong>Kicking Set 2</strong></td>
+<td>1st Brown</td>
+<td>Advanced kicks</td>
+</tr>
+<tr>
+<td><strong>Staff Set 1</strong></td>
+<td>1st Black</td>
+<td>Weapon training</td>
+</tr>
+<tr>
+<td><strong>Finger Set 2</strong></td>
+<td>2nd Black</td>
+<td>Advanced finger techniques</td>
+</tr>
+</tbody>
+</table>
+<h2 id="form-practice-tracker">Form Practice Tracker</h2>
+<h3 id="short-forms_1">Short Forms</h3>
+<ul>
+<li>[ ] Short Form 1 --- Right Side</li>
+<li>[ ] Short Form 1 --- Left Side</li>
+<li>[ ] Short Form 1 --- Both Sides Fluid</li>
+<li>[ ] Short Form 2 --- Complete</li>
+<li>[ ] Short Form 3 --- Complete</li>
+<li>[ ] Short Form 4 --- Complete</li>
+</ul>
+<h3 id="long-forms_1">Long Forms</h3>
+<ul>
+<li>[ ] Long Form 1 --- Complete</li>
+<li>[ ] Long Form 2 --- Complete</li>
+<li>[ ] Long Form 3 --- Complete</li>
+<li>[ ] Long Form 4 --- Complete</li>
+<li>[ ] Long Form 5 --- Complete</li>
+<li>[ ] Long Form 6 --- Complete</li>
+<li>[ ] Long Form 7 --- Complete</li>
+<li>[ ] Long Form 8 --- Complete</li>
+</ul>
+<h3 id="sets_1">Sets</h3>
+<ul>
+<li>[ ] Blocking Set 1 --- Complete</li>
+<li>[ ] Kicking Set 1 --- Complete</li>
+<li>[ ] Finger Set 1 --- Complete</li>
+<li>[ ] Coordination Set 1 --- Complete</li>
+<li>[ ] Striking Set 1 --- Complete</li>
+<li>[ ] Stance Set 1 --- Complete</li>
+<li>[ ] Coordination Set 2 --- Complete</li>
+<li>[ ] Striking Set 2 --- Complete</li>
+<li>[ ] Stance Set 2 --- Complete</li>
+<li>[ ] Two-Man Set --- Complete</li>
+<li>[ ] Kicking Set 2 --- Complete</li>
+<li>[ ] Staff Set 1 --- Complete</li>
+<li>[ ] Finger Set 2 --- Complete</li>
+</ul>
+<p>\newpage</p>
+<h1 id="b-family-groups">B. Family Groups</h1>
+<h2 id="overview">Overview</h2>
+<p>The Eighteen Family Groups are the organizational backbone of American Kenpo. They reduce the seemingly vast number of techniques (156+) down to 18 fundamental response patterns organized by the <strong>nature of the attack</strong>.</p>
+<blockquote>
+<p>"Family Groups gives us a means of 'reducing' the number of techniques from 156 down to 18."</p>
+</blockquote>
+<h2 id="three-divisions-of-attack">Three Divisions of Attack</h2>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Description</th>
+<th>When Defense Begins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Striking</strong></td>
+<td>Pushes, punches, kicks, weapons</td>
+<td>Before bodily contact</td>
+</tr>
+<tr>
+<td><strong>Grappling</strong></td>
+<td>Tackles, grabs, holds, chokes, locks</td>
+<td>During bodily contact</td>
+</tr>
+<tr>
+<td><strong>Multiple Attacks</strong></td>
+<td>Combinations of the above</td>
+<td>Varies</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-18-family-groups">The 18 Family Groups</h2>
+<h3 id="striking-division-6-families">Striking Division (6 Families)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Family</th>
+<th>Attack Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Pushes</strong></td>
+<td>All push attacks</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Punches</strong></td>
+<td>All punch attacks</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Kicks</strong></td>
+<td>All kick attacks</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Gun</strong></td>
+<td>Firearm attacks</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Knife</strong></td>
+<td>Knife attacks</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Club/Stick</strong></td>
+<td>Blunt weapon attacks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grappling-division-10-families">Grappling Division (10 Families)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Family</th>
+<th>Attack Type</th>
+<th>Nickname</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td><strong>Tackles</strong></td>
+<td>Waist-level tackles</td>
+<td>Ram Family</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Wrist Grabs</strong></td>
+<td>All wrist grabs</td>
+<td>---</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Shoulder/Lapel Grabs</strong></td>
+<td>Single and double shoulder/lapel grabs</td>
+<td>---</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Belt Grabs</strong></td>
+<td>Low rear grabs</td>
+<td>---</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Hair Grabs</strong></td>
+<td>Frontal hair grabs</td>
+<td>---</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Hand Holds</strong></td>
+<td>Handshake-based attacks</td>
+<td>Gift Family</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Full Nelsons</strong></td>
+<td>Full and half nelsons</td>
+<td>---</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Bear Hugs</strong></td>
+<td>Front, rear, and side bear hugs</td>
+<td>---</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Chokes</strong></td>
+<td>Front and rear chokes</td>
+<td>---</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Locks</strong></td>
+<td>Finger, wrist, arm, head locks</td>
+<td>---</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multiple-attack-division-2-families">Multiple Attack Division (2 Families)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Family</th>
+<th>Attack Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td><strong>One-Man Multiple</strong></td>
+<td>Multiple attacks from a single opponent</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Two-Man Multiple</strong></td>
+<td>Attacks from two opponents simultaneously</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-principles_2">Key Principles</h2>
+<ul>
+<li>There is actually <strong>one defense for any push, punch, or kick</strong> at the advanced level</li>
+<li>Weapons require <strong>three defenses</strong> (gun, knife, club)</li>
+<li>Multiple attacks divide into <strong>one-man and two-man</strong></li>
+<li>Tackles have <strong>one defense</strong> at waist level (the Ram Family)</li>
+<li>Grabs have <strong>four families</strong> (wrist, shoulder/lapel, belt, hair)</li>
+<li>Holds and Hugs have <strong>three families</strong> (hand hold, full nelson, bear hug)</li>
+<li>Chokes and Locks have <strong>two families</strong></li>
+</ul>
+<h2 id="common-misconception">Common Misconception</h2>
+<blockquote>
+<p>"At times, you may hear that there are nine Family Groups. This is wrong. There are nine general attack categories and eighteen family groups."</p>
+</blockquote>
+<p>\newpage</p>
+<h1 id="c-web-of-knowledge">C. Web of Knowledge</h1>
+<h2 id="overview_1">Overview</h2>
+<p>The Web of Knowledge is the categorical breakdown of all possible attacks, organized by the <em>nature of the attack</em>. Every technique in the Kenpo curriculum belongs to one of these categories.</p>
+<h2 id="the-nine-categories">The Nine Categories</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Category</th>
+<th>Description</th>
+<th>Belt Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Grabs &amp; Tackles</strong></td>
+<td>Wrist grabs, lapel grabs, hair grabs, shoulder grabs, tackles</td>
+<td>Yellow--Black</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Pushes</strong></td>
+<td>Front pushes, rear pushes, two-handed pushes</td>
+<td>Yellow--Black</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Punches</strong></td>
+<td>Straight punches, hooks, uppercuts, combinations</td>
+<td>Yellow--Black</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Kicks</strong></td>
+<td>Front kicks, roundhouse kicks, side kicks, combinations</td>
+<td>Yellow--Black</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Hugs &amp; Holds</strong></td>
+<td>Bearhugs, body grabs, restraint holds</td>
+<td>Yellow--Black</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Locks &amp; Chokes</strong></td>
+<td>Chokes from front/rear, headlocks, full nelsons</td>
+<td>Orange--Black</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Weapons</strong></td>
+<td>Knife, club, gun attacks</td>
+<td>Green--Black</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Multiple Attacks</strong></td>
+<td>Multiple opponents, simultaneous attacks</td>
+<td>3rd Brown--Black</td>
+</tr>
+</tbody>
+</table>
+<h2 id="technique-distribution-by-category">Technique Distribution by Category</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Yellow</th>
+<th>Orange</th>
+<th>Purple</th>
+<th>Blue</th>
+<th>Green</th>
+<th>Brown</th>
+<th>Black</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grabs &amp; Tackles</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Pushes</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Punches</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Kicks</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hugs &amp; Holds</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Locks &amp; Chokes</td>
+<td>1</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Weapons</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Multiple Attacks</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>\newpage</p>
+<h1 id="d-principles-of-technique-movement">D. Principles of Technique Movement</h1>
+<h2 id="power-principles">Power Principles</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Description</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Back-Up Mass</strong></td>
+<td>Body weight directly behind the action</td>
+<td>Punch with elbow behind fist</td>
+</tr>
+<tr>
+<td><strong>Directional Harmony</strong></td>
+<td>Weight and energy moving same direction</td>
+<td>Forward step with forward strike</td>
+</tr>
+<tr>
+<td><strong>Gravitational Marriage</strong></td>
+<td>Dropping body weight with strike</td>
+<td>Snap kick land with punch</td>
+</tr>
+<tr>
+<td><strong>Torque</strong></td>
+<td>Rotational force from hips</td>
+<td>Hip rotation into every strike</td>
+</tr>
+<tr>
+<td><strong>Body Alignment</strong></td>
+<td>Proper structure for force transfer</td>
+<td>Stance supports strike</td>
+</tr>
+<tr>
+<td><strong>Focus</strong></td>
+<td>Complete unification at impact</td>
+<td>Mind, breath, body as one</td>
+</tr>
+</tbody>
+</table>
+<h2 id="methods-of-execution_1">Methods of Execution</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thrusting</strong></td>
+<td>Follow-through past impact</td>
+<td>Maximum damage</td>
+</tr>
+<tr>
+<td><strong>Snapping</strong></td>
+<td>Whip-like, immediate return</td>
+<td>Speed combinations</td>
+</tr>
+<tr>
+<td><strong>Hard</strong></td>
+<td>Total power</td>
+<td>Finishing moves</td>
+</tr>
+<tr>
+<td><strong>Soft</strong></td>
+<td>Minimal force, stinging</td>
+<td>Setups, distractions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="types-of-speed_1">Types of Speed</h2>
+<ol>
+<li><strong>Eye Speed</strong> --- Perceiving the attack</li>
+<li><strong>Mental Speed</strong> --- Selecting the response</li>
+<li><strong>Physical Speed</strong> --- Velocity of movement</li>
+<li><strong>Reaction Speed</strong> --- Stimulus to response time</li>
+<li><strong>Adaptation Speed</strong> --- Modifying mid-execution</li>
+</ol>
+<h2 id="biomechanical-principles_1">Biomechanical Principles</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Economy of Motion</strong></td>
+<td>Best weapon, angle, target, time</td>
+</tr>
+<tr>
+<td><strong>Contouring</strong></td>
+<td>Follow body curves for accuracy</td>
+</tr>
+<tr>
+<td><strong>Borrowed Force</strong></td>
+<td>Use opponent's momentum</td>
+</tr>
+<tr>
+<td><strong>Opposing Forces</strong></td>
+<td>Counter-rotation for balance</td>
+</tr>
+<tr>
+<td><strong>Body Fusion</strong></td>
+<td>Hip and shoulder rotation together</td>
+</tr>
+<tr>
+<td><strong>Pivoting</strong></td>
+<td>Rotational stance transitions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="zone-theory">Zone Theory</h2>
+<h3 id="height-zones_1">Height Zones</h3>
+<ul>
+<li><strong>Upper</strong> --- Head, neck, face</li>
+<li><strong>Middle</strong> --- Chest, solar plexus, ribs</li>
+<li><strong>Lower</strong> --- Groin, knees, shins, feet</li>
+</ul>
+<h3 id="width-zones">Width Zones</h3>
+<ul>
+<li><strong>Center</strong> --- Direct line attacks</li>
+<li><strong>Inside</strong> --- Attacks to inner body</li>
+<li><strong>Outside</strong> --- Attacks to outer body</li>
+</ul>
+<h3 id="depth-zones">Depth Zones</h3>
+<ul>
+<li><strong>Close</strong> --- Clinch range</li>
+<li><strong>Medium</strong> --- Punching/kicking range</li>
+<li><strong>Far</strong> --- Out of immediate reach</li>
+</ul>
+<p>\newpage</p>
+<h1 id="e-written-test-questions">E. Written Test Questions</h1>
+<h2 id="yellow-belt-test-questions">Yellow Belt Test Questions</h2>
+<h3 id="history">History</h3>
+<ul>
+<li>[ ] Who is credited with bringing martial arts to the Shaolin Temple?</li>
+<li>[ ] What does "Kenpo" mean?</li>
+<li>[ ] What are the Five Families of Southern China?</li>
+<li>[ ] What was the original meaning of "Karate" and what did it change to?</li>
+<li>[ ] Who was Ed Parker's instructor?</li>
+</ul>
+<h3 id="creed-and-philosophy">Creed and Philosophy</h3>
+<ul>
+<li>[ ] Recite the Kenpo Creed from memory</li>
+<li>[ ] What are the four key themes of the Creed?</li>
+<li>[ ] What does "empty hands" mean in the context of the Creed?</li>
+</ul>
+<h3 id="anatomy">Anatomy</h3>
+<ul>
+<li>[ ] Name 5 vital targets on the front of the body</li>
+<li>[ ] What natural weapon is best for striking the temple?</li>
+<li>[ ] What is the effect of striking the solar plexus?</li>
+<li>[ ] What is the brachial plexus and where is it located?</li>
+</ul>
+<h3 id="terminology_1">Terminology</h3>
+<ul>
+<li>[ ] Define "Economy of Motion"</li>
+<li>[ ] What is "Back-Up Mass"?</li>
+<li>[ ] What is the difference between "Hard" and "Soft" moves?</li>
+<li>[ ] Define "Focus" in Kenpo terms</li>
+</ul>
+<h3 id="techniques">Techniques</h3>
+<ul>
+<li>[ ] Name all 10 Yellow Belt techniques</li>
+<li>[ ] What is the attack for Delayed Sword?</li>
+<li>[ ] What family group does Captured Twigs belong to?</li>
+<li>[ ] What principle does Checking the Storm demonstrate?</li>
+</ul>
+<h2 id="orange-belt-test-questions">Orange Belt Test Questions</h2>
+<h3 id="history-and-philosophy">History and Philosophy</h3>
+<ul>
+<li>[ ] What are the four Oriental systems and their characteristics?</li>
+<li>[ ] What is the Orange Belt Pledge?</li>
+<li>[ ] What is the theme of the Orange Belt saying?</li>
+</ul>
+<h3 id="techniques_1">Techniques</h3>
+<ul>
+<li>[ ] Name all 24 Orange Belt techniques</li>
+<li>[ ] What attack does Gift of Destruction defend against?</li>
+<li>[ ] What is the synonym for "Gift" in technique naming?</li>
+<li>[ ] What family group does Five Swords belong to?</li>
+</ul>
+<h3 id="forms_10">Forms</h3>
+<ul>
+<li>[ ] What is the difference between Short Form 1 at Yellow and Orange Belt?</li>
+<li>[ ] What is Long Form 1 and at what belt is it learned?</li>
+</ul>
+<h2 id="purple-belt-test-questions">Purple Belt Test Questions</h2>
+<h3 id="philosophy_1">Philosophy</h3>
+<ul>
+<li>[ ] What is the Purple Belt Pledge?</li>
+<li>[ ] What does "tailoring" mean in Kenpo?</li>
+<li>[ ] What is the concept of Family Groups?</li>
+</ul>
+<h3 id="techniques_2">Techniques</h3>
+<ul>
+<li>[ ] Name all 24 Purple Belt techniques</li>
+<li>[ ] What attack does Charging Ram defend against?</li>
+<li>[ ] What is the difference between Twin Kimono and Lone Kimono?</li>
+</ul>
+<h2 id="blue-belt-test-questions">Blue Belt Test Questions</h2>
+<h3 id="philosophy_2">Philosophy</h3>
+<ul>
+<li>[ ] What is the Blue Belt Pledge?</li>
+<li>[ ] What does the Blue Belt saying emphasize?</li>
+</ul>
+<h3 id="techniques_3">Techniques</h3>
+<ul>
+<li>[ ] Name all 24 Blue Belt techniques</li>
+<li>[ ] What is the attack for Destructive Twins?</li>
+<li>[ ] What family group does Flashing Mace belong to?</li>
+</ul>
+<h2 id="green-belt-test-questions">Green Belt Test Questions</h2>
+<h3 id="philosophy_3">Philosophy</h3>
+<ul>
+<li>[ ] What is the Green Belt Pledge?</li>
+<li>[ ] What does the Green Belt saying teach about emotions?</li>
+</ul>
+<h3 id="techniques_4">Techniques</h3>
+<ul>
+<li>[ ] Name all 24 Green Belt techniques</li>
+<li>[ ] What is the attack for Circle of Doom?</li>
+<li>[ ] What family group does Intercepting the Ram belong to?</li>
+</ul>
+<h2 id="brown-belt-test-questions">Brown Belt Test Questions</h2>
+<h3 id="philosophy_4">Philosophy</h3>
+<ul>
+<li>[ ] What is the 3rd Brown Belt Pledge?</li>
+<li>[ ] What is the 2nd Brown Belt Pledge?</li>
+<li>[ ] What is the 1st Brown Belt Pledge?</li>
+<li>[ ] What does each pledge teach?</li>
+</ul>
+<h3 id="techniques_5">Techniques</h3>
+<ul>
+<li>[ ] Name all 24 techniques for each Brown Belt level</li>
+<li>[ ] What is the difference between base techniques and extensions?</li>
+<li>[ ] What does "What If?" mean at Brown Belt?</li>
+</ul>
+<h2 id="black-belt-test-questions">Black Belt Test Questions</h2>
+<h3 id="philosophy_5">Philosophy</h3>
+<ul>
+<li>[ ] What is the Black Belt Pledge?</li>
+<li>[ ] What does the Black Belt saying teach about legacy?</li>
+<li>[ ] What is the ultimate quest in Kenpo?</li>
+</ul>
+<h3 id="mastery">Mastery</h3>
+<ul>
+<li>[ ] What are the three stages of learning?</li>
+<li>[ ] What is the Universal Pattern?</li>
+<li>[ ] What are the 18 Family Groups?</li>
+<li>[ ] What is the Web of Knowledge?</li>
+</ul>
+<p>\newpage</p>
+<h1 id="f-glossary-of-terms">F. Glossary of Terms</h1>
+<h2 id="a_1">A</h2>
+<ul>
+<li><strong>ADD</strong> --- Inclusion of a move prior to or after a base move</li>
+<li><strong>AIMING</strong> --- Pointing a weapon for direct course to target</li>
+<li><strong>ALTER</strong> --- To vary a weapon and/or target</li>
+<li><strong>ANCHOR</strong> --- Weigh down elbow or buttocks for leverage</li>
+<li><strong>ANGLE OF EXECUTION</strong> --- Angle producing maximum results</li>
+<li><strong>ANGLE OF CANCELLATION</strong> --- Neutralizing attack by moving out of range</li>
+<li><strong>ANGLE OF DEFLECTION</strong> --- Redirecting force of incoming attack</li>
+<li><strong>ANGLE OF DISTURBANCE</strong> --- Disruption of opponent's balance</li>
+<li><strong>ANGLE OF ENTRY</strong> --- Moving into interior space of attacker</li>
+<li><strong>ANGLE OF INCIDENCE</strong> --- Point and angle of impact for initial block</li>
+</ul>
+<h2 id="b_1">B</h2>
+<ul>
+<li><strong>BACK-UP-MASS</strong> --- Body weight directly behind action</li>
+<li><strong>BLACK-DOT-FOCUS</strong> --- Total awareness; black dot on white background</li>
+<li><strong>BODY ALIGNMENT</strong> --- Proper structure for force transfer</li>
+<li><strong>BODY FUSION</strong> --- Coordination of hip and shoulder rotation</li>
+<li><strong>BORROWED FORCE</strong> --- Utilizing opponent's momentum</li>
+<li><strong>BORROWED REACH</strong> --- Extending range to reach targets</li>
+<li><strong>BUCKLE</strong> --- Force opponent's leg to bend</li>
+</ul>
+<h2 id="c_1">C</h2>
+<ul>
+<li><strong>CHECK</strong> --- Restrain or prevent opponent action</li>
+<li><strong>COMPLEMENTARY ANGLE</strong> --- Strike/block paralleling attack</li>
+<li><strong>CONTROL</strong> --- Regulation of force; curtailing opponent</li>
+<li><strong>COORDINATION</strong> --- Synchronization of body parts</li>
+<li><strong>CONTOUR GUIDANCE</strong> --- Using body curves for accuracy</li>
+<li><strong>CONTOURING</strong> --- Following natural curves for delivery</li>
+</ul>
+<h2 id="d_1">D</h2>
+<ul>
+<li><strong>DEFENSE</strong> --- Protective moves</li>
+<li><strong>DELETE</strong> --- Elimination of weapon/target</li>
+<li><strong>DETAINING CHECK</strong> --- Holding wrist to prevent follow-up</li>
+<li><strong>DIRECTIONAL HARMONY</strong> --- Weight and energy same direction</li>
+<li><strong>DIVERSIFIED TARGETS</strong> --- Striking various targets</li>
+</ul>
+<h2 id="e_1">E</h2>
+<ul>
+<li><strong>ECONOMY OF MOTION</strong> --- Best weapon, angle, target, time</li>
+<li><strong>ELONGATED CIRCLE</strong> --- Circular path of handsword strikes</li>
+<li><strong>EMBRYONIC BASICS</strong> --- Primitive, singular-purpose movements</li>
+</ul>
+<h2 id="f_1">F</h2>
+<ul>
+<li><strong>FEEL</strong> --- Light foot/hand contact with ground</li>
+<li><strong>FIGHTING POSITION</strong> --- Defensive posture for combat</li>
+<li><strong>FOCUS</strong> --- Body working as unit at impact</li>
+</ul>
+<h2 id="g_1">G</h2>
+<ul>
+<li><strong>GAUGING OF DISTANCE</strong> --- Regulating distance systematically</li>
+<li><strong>GRAFTING</strong> --- Merging block with immediate strike</li>
+<li><strong>GRAVITATIONAL MARRIAGE</strong> --- Mind, breath, strength with body drop</li>
+</ul>
+<h2 id="h_1">H</h2>
+<ul>
+<li><strong>HARD</strong> --- Total power moves</li>
+<li><strong>HIDDEN MOVES</strong> --- Moves not immediately visible</li>
+<li><strong>HOOKING</strong> --- Controlling neck/limb by bending wrist</li>
+</ul>
+<h2 id="i">I</h2>
+<ul>
+<li><strong>INSERT</strong> --- Place move within technique sequence</li>
+<li><strong>INTENTIONAL MOVES</strong> --- Planned move execution</li>
+</ul>
+<h2 id="l_1">L</h2>
+<ul>
+<li><strong>LEFT TO LEFT</strong> --- Fighting with left foot forward</li>
+<li><strong>LINEAR MOVES</strong> --- Direct, straight-line movements</li>
+<li><strong>LINE OF SIGHT</strong> --- Imaginary line for angle visualization</li>
+</ul>
+<h2 id="m_1">M</h2>
+<ul>
+<li><strong>MAJOR MOVES</strong> --- Hard-hitting, devastating moves</li>
+<li><strong>MINOR MOVES</strong> --- Soft, flexible setup moves</li>
+<li><strong>MARRIAGE OF GRAVITY</strong> --- Coordinating body drop with strike</li>
+</ul>
+<h2 id="o_1">O</h2>
+<ul>
+<li><strong>OFFENSE</strong> --- Moves to injure or defeat</li>
+<li><strong>OPPOSING FORCES</strong> --- Countering rotation</li>
+<li><strong>OUTER RIM CONCEPT</strong> --- Egg-shaped circle for arm confinement</li>
+</ul>
+<h2 id="p_1">P</h2>
+<ul>
+<li><strong>PIVOTING</strong> --- Rotational stance transitions</li>
+<li><strong>POINT OF ORIGIN</strong> --- Returning hand/foot to start position</li>
+<li><strong>POSITIONAL CHECK</strong> --- Body positioning to prevent action</li>
+<li><strong>PRE-FIX</strong> --- Move added before base move</li>
+<li><strong>PRIMITIVE</strong> --- Singular-purpose embryonic moves</li>
+<li><strong>PRONOUNCE A MOVE</strong> --- Learning basics in stages</li>
+</ul>
+<h2 id="r_1">R</h2>
+<ul>
+<li><strong>RANGE</strong> --- Distance between opponents</li>
+<li><strong>RECOIL</strong> --- Spring back after blow</li>
+<li><strong>REDIRECT</strong> --- Alter direction of attack</li>
+<li><strong>RESIDUAL TORQUE</strong> --- Remaining rotational force</li>
+</ul>
+<h2 id="s_1">S</h2>
+<ul>
+<li><strong>SLIDING CHECK</strong> --- Moving base for stability while striking</li>
+<li><strong>SLOW MOVES</strong> --- Taught slowly for precision</li>
+<li><strong>SOFT</strong> --- Minimal force, stinging moves</li>
+<li><strong>SOLIDIFY YOUR BASE</strong> --- Strengthen stance</li>
+<li><strong>SUFFIX</strong> --- Move added after base move</li>
+</ul>
+<h2 id="t">T</h2>
+<ul>
+<li><strong>TORQUING</strong> --- Rotational power from hips</li>
+<li><strong>TORQUE</strong> --- Rotational force from hips</li>
+</ul>
+<h2 id="u">U</h2>
+<ul>
+<li><strong>UPSIDE OF THE CIRCLE</strong> --- Position relative to attack arc</li>
+</ul>
+<h2 id="w_1">W</h2>
+<ul>
+<li><strong>WASTED MOTION</strong> --- Motion with no appreciable effect</li>
+<li><strong>WHITE-DOT-FOCUS</strong> --- Linear motion focus; white dot on black</li>
+<li><strong>WITH</strong> --- Dual movements; eliminates "and"</li>
+</ul>
+<h2 id="z">Z</h2>
+<ul>
+<li><strong>ZONE THEORY</strong> --- Dividing body/space into zones for planning</li>
+<li><strong>NEUTRAL ZONE</strong> --- Area between combatants with no advantage</li>
+</ul>
+</body>
+</html>

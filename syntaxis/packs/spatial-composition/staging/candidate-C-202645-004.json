@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-004",
+  "name": "Tension Lattice",
+  "description": "Blended: Convergent Composition + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "modular-grid"
+    ],
+    "seed": 39901234,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "C-007-003",
+    "modular-grid"
+  ],
+  "score": 0.6725000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.233Z"
+}

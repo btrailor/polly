@@ -1,0 +1,41 @@
+Thanks both — and yes, there's overlap, but in a good way: my CDC work was
+a fork of libavr32 that I've now retired in favour of tracking upstream
+`main`.
+
+For reference on what I ended up with, in case it's useful when you dig out
+where your Aleph CDC work got to:
+
+- The Aleph firmware now builds against upstream `monome/libavr32` `main`
+  (`5eca040`, your PR #82) and **works on hardware** with a 2021+ USB-CDC
+  grid — enumeration, LEDs, and key input all verified.
+- The Aleph-side changes to move to upstream's API were small: the CDC
+  connect handler calls `monome_setup_mext()` directly, the poll calls
+  `serial_read()`, and I removed a stale local `cdc.h` that was shadowing
+  upstream's.
+- My fork did have some CDC deltas that upstream `main` doesn't: line
+  coding, an explicit VID `0x0483` check, `"cdc"` serial-prefix detection
+  with ASCII/UTF-16 descriptor handling, and an FTDI RX-callback guard. I
+  suspect most of that is redundant with what you've since built — in
+  particular your `8141cdd` "open ACM" looks like it does the line coding
+  properly, which mine never actually transmitted.
+- I did keep the FTDI path working, since the Aleph still has users on
+  classic FTDI grids.
+
+Two things I'd be glad to help with:
+
+1. Have you been able to get your CDC branch running on the Aleph with a
+   modern grid? If it's useful I can flash and test it — I've got a 2021+
+   grid and the Aleph set up for it, and it'd be good to know whether it
+   holds up before it lands.
+2. The HID keyboard work you mention — I'd like to port that to the Aleph
+   side too. It's the same file (`src/usb/hid/uhi_hid.c`) my fork touched,
+   though in my case the net change was small: my fork's
+   add-then-remove of a monome-VID rejection cancelled out, and the only
+   real difference from upstream is a debug print and the older form of
+   the error check you already fixed in #80. So I'd be porting your work
+   rather than merging mine.
+
+Separately, I've opened a small PR against libavr32 for an unrelated
+NULL-pointer dispatch in the event handler table — it reproduces on teletype
+when a USB mass-storage device is unplugged. Happy to split it up or drop
+it if you'd rather handle it separately.

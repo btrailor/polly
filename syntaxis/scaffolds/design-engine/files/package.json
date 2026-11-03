@@ -1,0 +1,14 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "version": "1.0.0",
+  "description": "Design engine project generated from Syntaxis scaffold.",
+  "main": "src/engine.js",
+  "scripts": {
+    "start": "node src/engine.js",
+    "render": "node src/engine.js --render",
+    "export": "node src/engine.js --export"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "license": "MIT"
+}

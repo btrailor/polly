@@ -1,0 +1,28 @@
+{
+  "id": "C-202645-028",
+  "name": "Convergent Drift",
+  "description": "Blended: Rhythmic Division + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-002",
+      "convergent-stream"
+    ],
+    "seed": 918348662,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-007-002",
+    "convergent-stream"
+  ],
+  "score": 0.6939072931734169,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.235Z"
+}

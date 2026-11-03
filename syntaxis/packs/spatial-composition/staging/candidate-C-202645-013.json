@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-013",
+  "name": "Convergent Void",
+  "description": "Blended: Convergent Composition + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "radial-expansion"
+    ],
+    "seed": 3725604251,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "C-007-003",
+    "radial-expansion"
+  ],
+  "score": 0.7643736830644143,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

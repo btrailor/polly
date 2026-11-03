@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-016",
+  "name": "Layered Margin",
+  "description": "Blended: Tension Line + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "margin-breakout"
+    ],
+    "seed": 2430116873,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "margin-breakout"
+  ],
+  "score": 0.7080237463837995,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

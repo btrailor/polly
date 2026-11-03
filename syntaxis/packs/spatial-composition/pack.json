@@ -1,0 +1,231 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "packId": "spatial-composition",
+  "name": "Spatial Composition",
+  "description": "Self-growing spatial composition technique repertoire. The flagship technique pack of the Syntaxis framework; used by design engines and other deterministic consumers.",
+  "version": "1.0.0",
+  "type": "technique",
+  "license": "MIT",
+  "author": "The Lexicographer",
+  "steward": "Brett Gershon / The Lexicographer",
+  "governance": {
+    "reviewPolicy": "human-gated",
+    "promotionThreshold": 0.65,
+    "deprecationPolicy": "deprecated entries remain readable for one major version and are excluded from mutation pools unless explicitly allowed",
+    "checksumAlgorithm": "sha256"
+  },
+  "distribution": {
+    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition/",
+    "installedCopies": [],
+    "registry": "https://github.com/openclaw/syntaxis-packs"
+  },
+  "runtime": {
+    "moduleLoader": "node"
+  },
+  "entries": [
+    {
+      "id": "asymmetric-balance",
+      "name": "Asymmetric Balance",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "003",
+        "034"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "triangulation",
+      "name": "Triangulation",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "011",
+        "028"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "radial-expansion",
+      "name": "Radial Expansion",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "006",
+        "028"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "columnar-division",
+      "name": "Columnar Division",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "023",
+        "002"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "modular-grid",
+      "name": "Modular Grid",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "002",
+        "027"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "dominant-void",
+      "name": "Dominant Void",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "035",
+        "012"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "layered-overlay",
+      "name": "Layered Overlay",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "016",
+        "007"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "nested-inset",
+      "name": "Nested Inset",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "012",
+        "028"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "margin-breakout",
+      "name": "Margin Breakout",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "007",
+        "034"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "convergent-stream",
+      "name": "Convergent Stream",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "028",
+        "027"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "divergent-fan",
+      "name": "Divergent Fan",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "031",
+        "007"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "rhythmic-stripes",
+      "name": "Rhythmic Stripes",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "027",
+        "002"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "tension-line",
+      "name": "Tension Line",
+      "type": "technique",
+      "module": "./moves/index.js",
+      "techniqueIds": [
+        "034",
+        "003"
+      ],
+      "parents": [],
+      "deprecated": false
+    },
+    {
+      "id": "C-007-003",
+      "name": "Convergent Composition",
+      "description": "Blended: Layered Overlay + Modular Grid.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "layered-overlay",
+          "modular-grid"
+        ],
+        "seed": 2979133387,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "002",
+        "016",
+        "027"
+      ],
+      "parents": [
+        "layered-overlay",
+        "modular-grid"
+      ],
+      "deprecated": false
+    },
+    {
+      "id": "C-007-002",
+      "name": "Rhythmic Division",
+      "description": "Blended: Tension Line + Margin Breakout.",
+      "type": "derived",
+      "derivation": {
+        "parents": [
+          "tension-line",
+          "margin-breakout"
+        ],
+        "seed": 3922519133,
+        "mode": "pairwise-interleave"
+      },
+      "techniqueIds": [
+        "003",
+        "007",
+        "034"
+      ],
+      "parents": [
+        "tension-line",
+        "margin-breakout"
+      ],
+      "deprecated": false
+    }
+  ]
+}

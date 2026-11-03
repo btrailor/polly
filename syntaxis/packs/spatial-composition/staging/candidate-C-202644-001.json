@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-001",
+  "name": "Layered Study",
+  "description": "Blended: Nested Inset + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "dominant-void"
+    ],
+    "seed": 694683606,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "nested-inset",
+    "dominant-void"
+  ],
+  "score": 0.783008311987705,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.033Z"
+}

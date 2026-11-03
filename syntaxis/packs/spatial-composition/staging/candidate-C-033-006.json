@@ -1,0 +1,26 @@
+{
+  "id": "C-033-006",
+  "name": "Woven Triangulation",
+  "description": "Blended: Modular Grid + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "tension-line"
+    ],
+    "seed": 3995853376,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027"
+  ],
+  "parents": [
+    "modular-grid",
+    "tension-line"
+  ],
+  "score": 0.7647225229026038,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

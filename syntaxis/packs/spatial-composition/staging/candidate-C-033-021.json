@@ -1,0 +1,27 @@
+{
+  "id": "C-033-021",
+  "name": "Nested Void",
+  "description": "Blended: Dominant Void + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "columnar-division"
+    ],
+    "seed": 2159010989,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "columnar-division"
+  ],
+  "score": 0.766232710876713,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

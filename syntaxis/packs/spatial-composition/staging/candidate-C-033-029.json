@@ -1,0 +1,26 @@
+{
+  "id": "C-033-029",
+  "name": "Asymmetric Inset",
+  "description": "Blended: Divergent Fan + Rhythmic Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-007-002"
+    ],
+    "seed": 248828891,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-007-002"
+  ],
+  "score": 0.7131399469623916,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.260Z"
+}

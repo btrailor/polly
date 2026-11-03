@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-027",
+  "name": "Shifted Asymmetry",
+  "description": "Blended: Triangulation + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "nested-inset"
+    ],
+    "seed": 1185672569,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "nested-inset"
+  ],
+  "score": 0.7962595591685583,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.235Z"
+}

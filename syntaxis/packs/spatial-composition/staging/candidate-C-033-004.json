@@ -1,0 +1,26 @@
+{
+  "id": "C-033-004",
+  "name": "Fragmented Expansion",
+  "description": "Blended: Columnar Division + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "convergent-stream"
+    ],
+    "seed": 735240203,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "023",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "columnar-division",
+    "convergent-stream"
+  ],
+  "score": 0.772784409380487,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

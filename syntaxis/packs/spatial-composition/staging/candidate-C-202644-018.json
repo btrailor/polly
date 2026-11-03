@@ -1,0 +1,25 @@
+{
+  "id": "C-202644-018",
+  "name": "Stacked Sequence",
+  "description": "Blended: Tension Line + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "asymmetric-balance"
+    ],
+    "seed": 897881091,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "asymmetric-balance"
+  ],
+  "score": 0.7355810916118497,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

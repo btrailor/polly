@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-019",
+  "name": "Mirrored Grid",
+  "description": "Blended: Modular Grid + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "divergent-fan"
+    ],
+    "seed": 2755446355,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "modular-grid",
+    "divergent-fan"
+  ],
+  "score": 0.7889990341730955,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

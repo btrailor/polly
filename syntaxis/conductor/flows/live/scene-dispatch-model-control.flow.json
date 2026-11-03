@@ -1,0 +1,72 @@
+{
+  "syntaxisVersion": "3.1.0-draft",
+  "description": "Demonstrates the D16 fix on scene-dispatcher.py: the flow pins the generation model via --model, so the step's declared model is CONTROLLING, not advisory. Runs in --dry-run so nothing is overwritten.",
+  "domain": "story-idea",
+  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/the-loom/scripts",
+  "defaultTier": "light",
+  "budgetHint": {
+    "maxContextTokens": 8192,
+    "reserveOutputTokens": 256,
+    "epitomeAllocation": 1024
+  },
+  "steps": [
+    {
+      "id": "generate_scene_1",
+      "kind": "script",
+      "description": "Generate scene 1 with a flow-controlled model. --model pins the model class, so this step's declared model is CONTROLLING (the D16 fix).",
+      "command": "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3 scene-dispatcher.py --project \"{{slug}}\" --scene \"{{scene}}\" --model \"{{model}}\" --dry-run",
+      "params": {
+        "slug": "${params.slug}",
+        "scene": "${params.scene}",
+        "model": "qwen2.5:7b"
+      },
+      "model": "qwen2.5:7b",
+      "tier": "light",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 900,
+      "on_fail": "abort",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "report",
+      "kind": "infer",
+      "tier": "light",
+      "purpose": "One sentence stating which scene was generated and with which model.",
+      "context": [
+        "epitome"
+      ],
+      "output": {
+        "summary": "string"
+      },
+      "budget": {
+        "maxTokens": 120,
+        "expectChars": 220
+      },
+      "on_fail": {
+        "policy": "fallback",
+        "value": "Scene generated."
+      }
+    }
+  ],
+  "epitome": {
+    "maxChars": 1200,
+    "include": [
+      "state_delta",
+      "gate_results",
+      "artifact_paths",
+      "failure_class"
+    ],
+    "exclude": [
+      "raw_stdout",
+      "file_bodies",
+      "full_state",
+      "full_logs",
+      "prose"
+    ]
+  },
+  "flowId": "scene-dispatch-model-control"
+}

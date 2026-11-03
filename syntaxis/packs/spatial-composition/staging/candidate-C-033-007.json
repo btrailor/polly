@@ -1,0 +1,26 @@
+{
+  "id": "C-033-007",
+  "name": "Diagonal Division",
+  "description": "Blended: Columnar Division + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "tension-line"
+    ],
+    "seed": 713809583,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "tension-line"
+  ],
+  "score": 0.7344992486338797,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.258Z"
+}

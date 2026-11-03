@@ -1,0 +1,121 @@
+{
+  "syntaxisVersion": "3.1.0-draft",
+  "description": "Capture a story idea and scaffold a Loom project, then summarise \u2014 with exactly ONE model call instead of one after every step.",
+  "domain": "story-idea",
+  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/conductor/domains/story-idea",
+  "defaultTier": "light",
+  "budgetHint": {
+    "maxContextTokens": 8192,
+    "reserveOutputTokens": 256,
+    "epitomeAllocation": 1024
+  },
+  "steps": [
+    {
+      "id": "capture_idea",
+      "kind": "script",
+      "description": "Capture the raw idea as a structured premise brief. Writes idea/brief.md and idea/idea.json.",
+      "command": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 idea-init.py --idea-file \"${SYNTAXIS_IDEA_FILE}\" --form \"${SYNTAXIS_PARAM_FORM}\"",
+      "params": {
+        "form": "novel"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 300,
+      "on_fail": "abort",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "scaffold_project",
+      "kind": "script",
+      "description": "Scaffold the Loom project tree and the world-bible skeleton from the captured idea.",
+      "command": "cd ~/.openclaw/workspace/projects/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/scaffold_project.py --title \"${SYNTAXIS_PARAM_TITLE}\" --slug \"${SYNTAXIS_PARAM_SLUG}\" --form \"${SYNTAXIS_PARAM_FORM}\"",
+      "params": {
+        "title": "${params.title}",
+        "slug": "${params.slug}",
+        "form": "novel"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "abort",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "list_world_domains",
+      "kind": "script",
+      "description": "List the available world-bible domain keys for the project.",
+      "command": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 worldbuild.py --project \"${SYNTAXIS_PARAM_SLUG}\" --list-domains",
+      "params": {
+        "slug": "${params.slug}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "review_world_bible",
+      "kind": "script",
+      "description": "Report world-bible population state for the project as JSON.",
+      "command": "cd ~/.openclaw/workspace/projects/the-loom/scripts && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 world-bible-index.py --project \"${SYNTAXIS_PARAM_SLUG}\" --json",
+      "params": {
+        "slug": "${params.slug}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "summarize",
+      "kind": "infer",
+      "tier": "light",
+      "purpose": "One short sentence describing what was captured and what state the project is in.",
+      "context": [
+        "epitome"
+      ],
+      "output": {
+        "summary": "string"
+      },
+      "budget": {
+        "maxTokens": 120,
+        "expectChars": 220
+      },
+      "on_fail": {
+        "policy": "fallback",
+        "value": "Story idea captured and project scaffolded."
+      }
+    }
+  ],
+  "epitome": {
+    "maxChars": 1200,
+    "include": [
+      "state_delta",
+      "gate_results",
+      "artifact_paths",
+      "failure_class"
+    ],
+    "exclude": [
+      "raw_stdout",
+      "file_bodies",
+      "full_state",
+      "full_logs",
+      "prose"
+    ]
+  },
+  "flowId": "story-idea-capture"
+}

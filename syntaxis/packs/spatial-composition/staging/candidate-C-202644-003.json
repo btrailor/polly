@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-003",
+  "name": "Diagonal Stripes",
+  "description": "Blended: Layered Overlay + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "asymmetric-balance"
+    ],
+    "seed": 1724202562,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016"
+  ],
+  "parents": [
+    "layered-overlay",
+    "asymmetric-balance"
+  ],
+  "score": 0.896645974931981,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.033Z"
+}

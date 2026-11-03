@@ -1,0 +1,27 @@
+{
+  "id": "C-033-003",
+  "name": "Modular Sequence",
+  "description": "Blended: Layered Overlay + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "tension-line"
+    ],
+    "seed": 519473227,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "tension-line"
+  ],
+  "score": 0.8203889460983577,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.254Z"
+}

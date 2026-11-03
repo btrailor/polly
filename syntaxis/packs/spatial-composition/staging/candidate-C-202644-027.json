@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-027",
+  "name": "Fragmented Convergent",
+  "description": "Blended: Convergent Stream + Convergent Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-007-003"
+    ],
+    "seed": 1714408317,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "016",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-007-003"
+  ],
+  "score": 0.739864580976078,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

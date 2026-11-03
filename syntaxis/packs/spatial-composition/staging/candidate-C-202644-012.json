@@ -1,0 +1,28 @@
+{
+  "id": "C-202644-012",
+  "name": "Modular Grid",
+  "description": "Blended: Convergent Composition + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "nested-inset"
+    ],
+    "seed": 1006979735,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "016",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-007-003",
+    "nested-inset"
+  ],
+  "score": 0.7966871299306897,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

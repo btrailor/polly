@@ -1,0 +1,27 @@
+{
+  "id": "C-033-030",
+  "name": "Orbital Study",
+  "description": "Blended: Convergent Composition + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "triangulation"
+    ],
+    "seed": 3432051580,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "016",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-007-003",
+    "triangulation"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.260Z"
+}

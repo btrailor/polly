@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-004",
+  "name": "Convergent Mass",
+  "description": "Blended: Margin Breakout + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "tension-line"
+    ],
+    "seed": 641658716,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "tension-line"
+  ],
+  "score": 0.7080237463837995,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

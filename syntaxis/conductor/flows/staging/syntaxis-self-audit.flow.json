@@ -1,0 +1,128 @@
+{
+  "syntaxisVersion": "3.1.0-draft",
+  "description": "Run a target project through a Syntaxis integration analysis: codemap, hooks, pack inventory, confidence, then a summarised report.",
+  "domain": null,
+  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "defaultTier": "light",
+  "budgetHint": {
+    "maxContextTokens": 8192,
+    "reserveOutputTokens": 256,
+    "epitomeAllocation": 1024
+  },
+  "steps": [
+    {
+      "id": "inventory_packs",
+      "kind": "script",
+      "description": "List every Syntaxis pack with its type and entry count.",
+      "command": "/usr/bin/python3 -c \"import json,glob,os; out=[]; [out.append({'pack':os.path.basename(os.path.dirname(p)),'type':json.load(open(p)).get('type'),'entries':len(json.load(open(p)).get('entries',[]))}) for p in sorted(glob.glob('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/*/pack.json'))]; print(json.dumps(out))\"",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "inventory_hooks",
+      "kind": "script",
+      "description": "List the shared pre-validation hook library.",
+      "command": "/bin/ls -1 /Users/brettgershon/.openclaw/workspace/hooks",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 30,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "inventory_codemaps",
+      "kind": "script",
+      "description": "List registered codemaps with their sizes.",
+      "command": "/bin/ls -la /Users/brettgershon/.openclaw/codemaps",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 30,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "inventory_domains",
+      "kind": "script",
+      "description": "List the conductor domains and their action counts.",
+      "command": "/usr/bin/python3 -c \"import json,glob,os; out=[]; [out.append({'domain':os.path.basename(os.path.dirname(m)),'actions':len(json.load(open(m)).get('actions',[]))}) for m in sorted(glob.glob('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/conductor/domains/*/manifest.json'))]; print(json.dumps(out))\"",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "census_costs",
+      "kind": "script",
+      "description": "Census the inference cost of every conductor action (the flow-vs-cost axis split).",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/conductor/census_costs.py",
+      "params": {},
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "warn",
+      "emits": {
+        "value": "stdout"
+      }
+    },
+    {
+      "id": "report",
+      "kind": "infer",
+      "tier": "light",
+      "purpose": "Summarise the Syntaxis integration surface of the target in three short fields: what exists, what is missing, and the single highest-value next integration.",
+      "context": [
+        "epitome"
+      ],
+      "output": {
+        "summary": "string",
+        "gaps": "string",
+        "next": "string"
+      },
+      "budget": {
+        "maxTokens": 300,
+        "expectChars": 600
+      },
+      "on_fail": {
+        "policy": "fallback",
+        "value": "Syntaxis surface inventoried; report generation unavailable."
+      }
+    }
+  ],
+  "epitome": {
+    "maxChars": 2000,
+    "include": [
+      "state_delta",
+      "gate_results",
+      "artifact_paths",
+      "failure_class"
+    ],
+    "exclude": [
+      "raw_stdout",
+      "file_bodies",
+      "full_state",
+      "full_logs",
+      "prose"
+    ]
+  },
+  "flowId": "syntaxis-self-audit"
+}

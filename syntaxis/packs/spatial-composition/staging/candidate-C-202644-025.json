@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-025",
+  "name": "Stacked Overlay",
+  "description": "Blended: Triangulation + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "divergent-fan"
+    ],
+    "seed": 3965478759,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "divergent-fan"
+  ],
+  "score": 0.7965220588235296,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

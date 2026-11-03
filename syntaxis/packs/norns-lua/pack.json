@@ -1,0 +1,92 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "packId": "norns-lua",
+  "name": "Norns Lua",
+  "description": "Pattern pack of norns Lua coding skills extracted from real model failures. Covers script lifecycle, params, engine interface, screen drawing, and clock/timing.",
+  "version": "1.0.0",
+  "type": "pattern",
+  "license": "MIT",
+  "author": "The Lexicographer",
+  "steward": "Brett Gershon / The Lexicographer",
+  "governance": {
+    "reviewPolicy": "human-gated",
+    "promotionThreshold": 0.0,
+    "deprecationPolicy": "deprecated entries remain readable for one major version",
+    "checksumAlgorithm": "sha256",
+    "growthMechanism": "extraction-from-failures"
+  },
+  "distribution": {
+    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/norns-lua/",
+    "installedCopies": [],
+    "registry": "https://github.com/openclaw/syntaxis-packs"
+  },
+  "runtime": {
+    "moduleLoader": "node"
+  },
+  "entries": [
+    {
+      "id": "norns-script-lifecycle",
+      "name": "Norns Script Lifecycle",
+      "type": "pattern",
+      "techniqueIds": [
+        "lifecycle"
+      ],
+      "requires": [],
+      "file": "./patterns/norns-script-lifecycle.json",
+      "deprecated": false
+    },
+    {
+      "id": "norns-params",
+      "name": "Norns Params",
+      "type": "pattern",
+      "techniqueIds": [
+        "params"
+      ],
+      "requires": [
+        "norns-script-lifecycle"
+      ],
+      "file": "./patterns/norns-params.json",
+      "deprecated": false
+    },
+    {
+      "id": "norns-engine-interface",
+      "name": "Norns Engine Interface",
+      "type": "pattern",
+      "techniqueIds": [
+        "engine"
+      ],
+      "requires": [
+        "norns-script-lifecycle",
+        "norns-params"
+      ],
+      "file": "./patterns/norns-engine-interface.json",
+      "deprecated": false
+    },
+    {
+      "id": "norns-screen",
+      "name": "Norns Screen",
+      "type": "pattern",
+      "techniqueIds": [
+        "screen"
+      ],
+      "requires": [
+        "norns-script-lifecycle"
+      ],
+      "file": "./patterns/norns-screen.json",
+      "deprecated": false
+    },
+    {
+      "id": "norns-clock",
+      "name": "Norns Clock",
+      "type": "pattern",
+      "techniqueIds": [
+        "clock"
+      ],
+      "requires": [
+        "norns-script-lifecycle"
+      ],
+      "file": "./patterns/norns-clock.json",
+      "deprecated": false
+    }
+  ]
+}

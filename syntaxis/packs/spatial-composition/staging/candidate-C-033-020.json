@@ -1,0 +1,28 @@
+{
+  "id": "C-033-020",
+  "name": "Woven Composition",
+  "description": "Blended: Convergent Composition + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "tension-line"
+    ],
+    "seed": 1396305076,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "016",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-007-003",
+    "tension-line"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

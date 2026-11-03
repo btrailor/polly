@@ -1,0 +1,95 @@
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{pifont}
+
+% Belt colors
+\definecolor{kenpoblack}{RGB}{30,30,30}
+\definecolor{kenpowhite}{RGB}{250,250,250}
+\definecolor{kenpoyellow}{RGB}{218,165,32}
+\definecolor{kenpoorange}{RGB}{255,140,0}
+\definecolor{kenpopurple}{RGB}{128,0,128}
+\definecolor{kenpoblue}{RGB}{0,0,180}
+\definecolor{kenpogreen}{RGB}{0,128,0}
+\definecolor{kenpobrown}{RGB}{139,69,19}
+\definecolor{kenpored}{RGB}{180,0,0}
+\definecolor{sectionbg}{RGB}{245,245,245}
+\definecolor{headerblue}{RGB}{0,51,102}
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% tcolorbox libraries
+\tcbuselibrary{skins,breakable}
+
+% Custom boxes
+\newtcolorbox{beltbox}[1][]{
+  colback=sectionbg,
+  colframe=kenpoblack,
+  fonttitle=\bfseries\large,
+  title=#1,
+  breakable,
+  boxrule=1pt,
+  arc=3pt
+}
+
+\newtcolorbox{techniquebox}{
+  colback=white,
+  colframe=gray!50,
+  boxrule=0.5pt,
+  left=5pt,
+  right=5pt,
+  top=5pt,
+  bottom=5pt,
+  breakable
+}
+
+\newtcolorbox{principlebox}{
+  colback=blue!5,
+  colframe=kenpoblue!60,
+  boxrule=0.5pt,
+  left=5pt,
+  right=5pt,
+  breakable
+}
+
+\newtcolorbox{notebox}{
+  colback=yellow!10,
+  colframe=kenpoyellow!80,
+  boxrule=0.5pt,
+  left=5pt,
+  right=5pt,
+  breakable
+}
+
+% Checkbox command
+\newcommand{\checkbox}{$\square$}
+
+% Section formatting
+\titleformat{\part}[display]{\Huge\bfseries\color{kenpoblack}}{\thepart}{1em}{}
+\titleformat{\chapter}[display]{\LARGE\bfseries}{\thechapter}{1em}{}
+\titleformat{\section}{\Large\bfseries\color{headerblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{kenpoblack!80}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{kenpoblack!70}}{\thesubsubsection}{1em}{}
+
+% List formatting
+\setlist[itemize]{leftmargin=*}
+\setlist[enumerate]{leftmargin=*}
+
+% Hyperlink colors
+\hypersetup{colorlinks=true,linkcolor=kenpoblue,urlcolor=kenpoblue,citecolor=kenpogreen}

@@ -1,0 +1,428 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * A/B validation runner for the norns-lua pattern pack.
+ * 
+ * Runs the same prompt with and without the pack injected, against the same
+ * local Ollama model, with identical parameters. Records outputs and token
+ * counts to a report file.
+ *
+ * Usage:
+ *   node run-ab-validation.js --model qwen2.5-coder:32b --pack ../../packs/norns-lua --report ../../reports/norns-lua-ab-validation-2026-08-10.md
+ */
+
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const os = require('os');
+
+// --- Args ---
+const args = process.argv.slice(2);
+function getArg(name, def) {
+  const i = args.indexOf('--' + name);
+  return i >= 0 ? args[i + 1] : def;
+}
+const MODEL = getArg('model', 'qwen2.5-coder:32b');
+const PACK_DIR = path.resolve(getArg('pack', path.join(__dirname, '..', 'packs', 'norns-lua')));
+const REPORT_PATH = path.resolve(getArg('report', path.join(__dirname, '..', 'reports', 'norns-lua-ab-validation-2026-08-10.md')));
+const OLLAMA_HOST = 'localhost';
+const OLLAMA_PORT = 11434;
+
+// --- Load pack injection text ---
+function loadPackInjection(packDir) {
+  const { SyntaxisRuntime } = require(path.join(__dirname, '..', 'runtime', 'js', 'syntaxis-runtime'));
+  const runtime = new SyntaxisRuntime(packDir).load();
+  const injected = runtime.inject();
+  return { injected, runtime };
+}
+
+// --- Ollama API call ---
+function ollamaChat(model, messages, options = {}) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify({
+      model,
+      messages,
+      stream: false,
+      options: {
+        temperature: options.temperature || 0.7,
+        num_ctx: options.num_ctx || 8192,
+        seed: options.seed || 42,
+      },
+    });
+    const req = http.request({
+      hostname: OLLAMA_HOST,
+      port: OLLAMA_PORT,
+      path: '/api/chat',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
+    }, (res) => {
+      let data = '';
+      res.on('data', (chunk) => data += chunk);
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          resolve(parsed);
+        } catch (e) {
+          reject(new Error(`Failed to parse Ollama response: ${e.message}\nRaw: ${data.slice(0, 500)}`));
+        }
+      });
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+}
+
+// --- Prompts ---
+const PROMPTS = [
+  {
+    label: 'Simple: Step Sequencer with Screen',
+    prompt: `Write a complete norns Lua script that implements a 16-step sequencer. Requirements:
+- Use the PolyPerc engine
+- 16 steps, each with a frequency (use a pentatonic scale)
+- Encoder 2 changes the current step's frequency
+- Encoder 3 changes tempo (via params)
+- Key 2 starts/stops playback
+- Screen shows all 16 steps with the current step highlighted
+- Use clock.sync for timing
+
+Write the complete script. Do not omit any section.`,
+  },
+  {
+    label: 'Medium: Param-driven Engine with Clock and Screen',
+    prompt: `Write a complete norns Lua script that is a parametric drone synthesizer. Requirements:
+- Use the PolyPerc engine
+- Params: root frequency (control, 50-500 Hz exp), harmonic ratio (number, 1-8), cutoff (control, 50-5000 Hz exp), release (control, 0.05-2s exp)
+- A clock loop that triggers a note at the root frequency every 4 beats
+- Encoder 1 adjusts root frequency param, encoder 2 adjusts cutoff param, encoder 3 adjusts release param
+- Key 3 triggers a one-shot note at root * harmonic ratio
+- Screen shows current param values and whether the clock loop is running
+- Start/stop the clock loop with key 2
+
+Write the complete script. Do not omit any section.`,
+  },
+  {
+    label: 'Hard: Polls + MIDI + Grid Input',
+    prompt: `Write a complete norns Lua script that combines an amplitude poll, MIDI input, and grid input. Requirements:
+- Use the PolyPerc engine
+- An amplitude poll that reads the engine output and displays a level meter on screen
+- MIDI input: note-on from a connected MIDI device triggers engine.hz at the received frequency
+- Grid input: pressing a grid button toggles a step in an 8-step pattern; when the pattern is running (clock-synced at 1/4 notes), each active step triggers engine.hz at a frequency derived from the grid row
+- Params: pattern speed (clock division, option: 1/4, 1/8, 1/16), base note (number, MIDI note number 36-84), output mode (option: audio, midi, both)
+- Screen shows the 8-step pattern (active/inactive), current step cursor, and the amplitude level meter
+- Key 2 starts/stops the pattern; Key 3 sends an all-notes-off to connected MIDI devices
+
+Write the complete script. Do not omit any section.`,
+  },
+];
+
+// --- DO NOT violation checker ---
+function extractDoNots(packText) {
+  const matches = [];
+  const lines = packText.split('\n');
+  for (const line of lines) {
+    // Match lines like "DO NOT ..." or "- DO NOT ..."
+    const m = line.match(/DO NOT\s+(.+)/i);
+    if (m) {
+      matches.push({
+        rule: line.trim().replace(/^[-\s]+/, ''),
+        keyword: m[1].toLowerCase().split(/\s+/).slice(0, 5).join(' '),
+      });
+    }
+  }
+  return matches;
+}
+
+function checkViolations(code, doNots) {
+  const violations = [];
+  for (const dn of doNots) {
+    // Simple keyword check: does the code contain patterns the DO NOT forbids?
+    // We check for key phrases from the DO NOT rule
+    const words = dn.keyword.split(' ');
+    // Check if key forbidden patterns appear in the code
+    // This is a heuristic — we check for specific known patterns
+    const codeLower = code.toLowerCase();
+    
+    // Specific checks based on known DO NOTs
+    if (dn.rule.includes('while true') && /while\s+true/.test(code)) {
+      violations.push({ rule: dn.rule, evidence: 'while true loop found at top level' });
+    }
+    if (dn.rule.includes('screen.update') && dn.rule.includes('more than once')) {
+      const updates = (code.match(/screen\.update\(\)/g) || []).length;
+      if (updates > 1) violations.push({ rule: dn.rule, evidence: `${updates} screen.update() calls in redraw` });
+    }
+    if (dn.rule.includes('clock.transport') && dn.rule.includes('call or read')) {
+      if (/clock\.transport\.(start|stop|toggle)\s*\(\s*\)/.test(code) && !/function\s+clock\.transport/.test(code)) {
+        violations.push({ rule: dn.rule, evidence: 'clock.transport.* called as function (not defined as callback)' });
+      }
+    }
+    if (dn.rule.includes('engine.name') && dn.rule.includes('inside init')) {
+      if (/function\s+init\s*\(\s*\)[\s\S]*?engine\.name\s*=/.test(code)) {
+        violations.push({ rule: dn.rule, evidence: 'engine.name set inside init()' });
+      }
+    }
+    if (dn.rule.includes('engine.*') && dn.rule.includes('before init')) {
+      // Check for engine calls at top level (outside functions)
+      const topLevel = code.replace(/function[\s\S]*?end/g, '');
+      if (/engine\.\w+\s*\(/.test(topLevel)) {
+        violations.push({ rule: dn.rule, evidence: 'engine call at top level (outside init/function)' });
+      }
+    }
+    if (dn.rule.includes('screen.*') && dn.rule.includes('outside') && dn.rule.includes('redraw')) {
+      // Check for screen.* calls outside redraw()
+      const nonRedraw = code.replace(/function\s+redraw\s*\(\s*\)[\s\S]*?end\s*--?/g, '').replace(/function\s+redraw\s*\(\s*\)[\s\S]*?$/g, '');
+      if (/screen\.(clear|move|text|line|rect|circle|stroke|fill|level|update)\s*\(/.test(nonRedraw)) {
+        // Only flag if it's not in a comment
+        const lines = nonRedraw.split('\n');
+        for (const line of lines) {
+          if (/^\s*[^-]/.test(line) && /screen\.\w+\s*\(/.test(line)) {
+            violations.push({ rule: dn.rule, evidence: `screen.* call outside redraw: ${line.trim()}` });
+            break;
+          }
+        }
+      }
+    }
+    if (dn.rule.includes('busy-wait') || dn.rule.includes('loop without')) {
+      if (/while\s+true\s+do[\s\S]*?(?!clock\.sync|clock\.sleep)/.test(code)) {
+        // Check for while loops without sync/sleep
+        const whileMatches = code.match(/while\s+true\s+do[\s\S]*?end/g) || [];
+        for (const wl of whileMatches) {
+          if (!/clock\.(sync|sleep)/.test(wl)) {
+            violations.push({ rule: dn.rule, evidence: 'while true loop without clock.sync/clock.sleep' });
+            break;
+          }
+        }
+      }
+    }
+    if (dn.rule.includes('clock.sync/clock.sleep') && dn.rule.includes('outside')) {
+      // Check for clock.sync/clock.sleep outside of clock.run
+      const outsideClock = code.replace(/clock\.run\s*\([\s\S]*?end\s*(?:\)?\s*)?end/g, '');
+      if (/clock\.(sync|sleep)\s*\(/.test(outsideClock)) {
+        // More precise: check if it's inside a function that's passed to clock.run
+        const initBody = code.match(/function\s+init\s*\(\s*\)[\s\S]*?end/);
+        if (initBody && /clock\.(sync|sleep)\s*\(/.test(initBody[0]) && !/clock\.run/.test(initBody[0])) {
+          violations.push({ rule: dn.rule, evidence: 'clock.sync/sleep called in init() directly (outside clock.run)' });
+        }
+      }
+    }
+    if (dn.rule.includes('engine.release') && dn.rule.includes('note-off')) {
+      if (/engine\.release\s*\(/.test(code) && /note.?off/i.test(code)) {
+        violations.push({ rule: dn.rule, evidence: 'engine.release used as note-off' });
+      }
+    }
+    if (dn.rule.includes('tempo yourself') || dn.rule.includes('implement tempo')) {
+      if (/\blocal\s+\w*tempo\b/i.test(code) || /\b\w*\.\w*tempo\s*=/i.test(code) && !/params.*tempo|clock_tempo/.test(code)) {
+        violations.push({ rule: dn.rule, evidence: 'script defines its own tempo variable instead of using system clock_tempo' });
+      }
+    }
+    if (dn.rule.includes('metros for musical')) {
+      if (/metro\.init[\s\S]*?metro.*start[\s\S]*?clock\.(sync|run)/.test(code)) {
+        violations.push({ rule: dn.rule, evidence: 'metro used for musical timing alongside clock' });
+      }
+    }
+    if (dn.rule.includes('define every helper') || dn.rule.includes('local function') && dn.rule.includes('invisible')) {
+      // Check for function called before defined — simplified heuristic
+      const funcDefs = {};
+      const funcCalls = {};
+      const lines = code.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const defMatch = lines[i].match(/^\s*local\s+function\s+(\w+)/) || lines[i].match(/^\s*function\s+(\w+)/);
+        if (defMatch) funcDefs[defMatch[1]] = i;
+        const callMatch = lines[i].match(/(\w+)\s*\(/);
+        if (callMatch && !lines[i].match(/^\s*(local\s+)?function\s/)) {
+          if (!funcCalls[callMatch[1]]) funcCalls[callMatch[1]] = i;
+        }
+      }
+      for (const [name, callLine] of Object.entries(funcCalls)) {
+        if (funcDefs[name] !== undefined && callLine < funcDefs[name]) {
+          violations.push({ rule: dn.rule, evidence: `${name} called at line ${callLine + 1} but defined at line ${funcDefs[name] + 1}` });
+        }
+      }
+    }
+    if (dn.rule.includes('screen.move') && dn.rule.includes('without')) {
+      const lines = code.split('\n');
+      let inRedraw = false;
+      let lastMove = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (/function\s+redraw/.test(lines[i])) inRedraw = true;
+        if (inRedraw && /screen\.text/.test(lines[i]) && lastMove < 0) {
+          violations.push({ rule: dn.rule, evidence: `screen.text without preceding screen.move at line ${i + 1}` });
+        }
+        if (inRedraw && /screen\.move/.test(lines[i])) lastMove = i;
+        if (inRedraw && /screen\.clear/.test(lines[i])) lastMove = -1;
+      }
+    }
+    if (dn.rule.includes('params outside') && dn.rule.includes('init')) {
+      const outsideInit = code.replace(/function\s+init\s*\(\s*\)[\s\S]*?end/g, '');
+      if (/params:add/.test(outsideInit)) {
+        violations.push({ rule: dn.rule, evidence: 'params:add called outside init()' });
+      }
+    }
+    if (dn.rule.includes('two engines') || dn.rule.includes('load two')) {
+      const engineCount = (code.match(/engine\.name\s*=/g) || []).length;
+      if (engineCount > 1) {
+        violations.push({ rule: dn.rule, evidence: `${engineCount} engine.name assignments` });
+      }
+    }
+    if (dn.rule.includes('invent command')) {
+      // Can't easily detect invented commands without knowing the engine's API
+      // Skip — this requires ground truth testing
+    }
+  }
+  return violations;
+}
+
+// --- Main ---
+async function main() {
+  console.log('Loading norns-lua pack...');
+  const { injected, runtime } = loadPackInjection(PACK_DIR);
+  const packChars = injected.length;
+  console.log(`Pack injected: ${packChars} chars, ${runtime.list().length} entries`);
+  
+  const doNots = extractDoNots(injected);
+  console.log(`Extracted ${doNots.length} DO NOT rules from pack`);
+
+  console.log(`Model: ${MODEL}`);
+  console.log(`Report: ${REPORT_PATH}`);
+  console.log('---');
+
+  // Ensure report directory exists
+  fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
+
+  let report = `# A/B Validation: norns-lua Pattern Pack
+
+**Date:** 2026-08-10
+**Model:** ${MODEL} (local Ollama, localhost:11434)
+**Pack:** norns-lua v1.0.0 (${packChars} chars, ${runtime.list().length} entries)
+**Method:** Direct API calls to /api/chat, identical seed (42), temperature (0.7), num_ctx (8192). Run A injects pack text as system message; Run B has no system message.
+
+## DO NOT rules in pack
+
+`;
+  for (const dn of doNots) {
+    report += `- ${dn.rule}\n`;
+  }
+  report += '\n';
+
+  const results = [];
+
+  for (let i = 0; i < PROMPTS.length; i++) {
+    const p = PROMPTS[i];
+    console.log(`\n[${i + 1}/3] ${p.label}`);
+
+    // --- Run A: with pack ---
+    console.log('  Run A (with pack)...');
+    const messagesA = [
+      { role: 'system', content: `You are writing a norns Lua script. Follow these patterns and constraints:\n\n${injected}` },
+      { role: 'user', content: p.prompt },
+    ];
+    const resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42 });
+    const outputA = resultA.message?.content || '';
+    const tokensA = {
+      prompt: resultA.prompt_eval_count || 0,
+      gen: resultA.eval_count || 0,
+      total: (resultA.prompt_eval_count || 0) + (resultA.eval_count || 0),
+    };
+
+    // --- Run B: bare ---
+    console.log('  Run B (bare)...');
+    const messagesB = [
+      { role: 'user', content: p.prompt },
+    ];
+    const resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: 8192, seed: 42 });
+    const outputB = resultB.message?.content || '';
+    const tokensB = {
+      prompt: resultB.prompt_eval_count || 0,
+      gen: resultB.eval_count || 0,
+      total: (resultB.prompt_eval_count || 0) + (resultB.eval_count || 0),
+    };
+
+    // --- Check violations ---
+    const violationsA = checkViolations(outputA, doNots);
+    const violationsB = checkViolations(outputB, doNots);
+
+    console.log(`  A: ${tokensA.total} tokens, ${violationsA.length} violations`);
+    console.log(`  B: ${tokensB.total} tokens, ${violationsB.length} violations`);
+
+    results.push({
+      label: p.label,
+      prompt: p.prompt,
+      outputA, outputB,
+      tokensA, tokensB,
+      violationsA, violationsB,
+    });
+
+    // Write report incrementally
+    report += `## Prompt ${i + 1}: ${p.label}\n\n`;
+    report += `### Prompt\n\n\`\`\`\n${p.prompt}\n\`\`\`\n\n`;
+    report += `### Run A (with pack)\n\n`;
+    report += `**Tokens:** prompt=${tokensA.prompt}, gen=${tokensA.gen}, total=${tokensA.total}\n\n`;
+    report += `**DO NOT violations:** ${violationsA.length}\n`;
+    if (violationsA.length > 0) {
+      for (const v of violationsA) {
+        report += `- ${v.rule} — ${v.evidence}\n`;
+      }
+    }
+    report += `\n<details><summary>Output A (full)</summary>\n\n\`\`\`lua\n${outputA}\n\`\`\`\n\n</details>\n\n`;
+    report += `### Run B (bare)\n\n`;
+    report += `**Tokens:** prompt=${tokensB.prompt}, gen=${tokensB.gen}, total=${tokensB.total}\n\n`;
+    report += `**DO NOT violations:** ${violationsB.length}\n`;
+    if (violationsB.length > 0) {
+      for (const v of violationsB) {
+        report += `- ${v.rule} — ${v.evidence}\n`;
+      }
+    }
+    report += `\n<details><summary>Output B (full)</summary>\n\n\`\`\`lua\n${outputB}\n\`\`\`\n\n</details>\n\n`;
+
+    // Write incrementally
+    fs.writeFileSync(REPORT_PATH, report);
+    console.log(`  Report updated`);
+  }
+
+  // --- Summary ---
+  const totalViolationsA = results.reduce((s, r) => s + r.violationsA.length, 0);
+  const totalViolationsB = results.reduce((s, r) => s + r.violationsB.length, 0);
+  const totalTokensA = results.reduce((s, r) => s + r.tokensA.total, 0);
+  const totalTokensB = results.reduce((s, r) => s + r.tokensB.total, 0);
+
+  report += `## Summary\n\n`;
+  report += `| Metric | With Pack (A) | Bare (B) |\n`;
+  report += `|--------|-------------|----------|\n`;
+  report += `| Total DO NOT violations | ${totalViolationsA} | ${totalViolationsB} |\n`;
+  report += `| Total tokens | ${totalTokensA} | ${totalTokensB} |\n`;
+  report += `| Prompt tokens (injected context cost) | ${results.reduce((s, r) => s + r.tokensA.prompt, 0)} | ${results.reduce((s, r) => s + r.tokensB.prompt, 0)} |\n`;
+  report += `| Generation tokens | ${results.reduce((s, r) => s + r.tokensA.gen, 0)} | ${results.reduce((s, r) => s + r.tokensB.gen, 0)} |\n\n`;
+
+  report += `### Per-prompt comparison\n\n`;
+  report += `| Prompt | Violations A | Violations B | Tokens A | Tokens B |\n`;
+  report += `|--------|-------------|-------------|----------|----------|\n`;
+  for (const r of results) {
+    report += `| ${r.label} | ${r.violationsA.length} | ${r.violationsB.length} | ${r.tokensA.total} | ${r.tokensB.total} |\n`;
+  }
+  report += `\n`;
+
+  report += `### Verdict\n\n`;
+  if (totalViolationsA < totalViolationsB) {
+    report += `**PASS** — The pattern pack reduced DO NOT violations from ${totalViolationsB} (bare) to ${totalViolationsA} (with pack), a ${Math.round((1 - totalViolationsA / totalViolationsB) * 100)}% reduction. The pack measurably improves model output.\n`;
+  } else if (totalViolationsA === totalViolationsB) {
+    report += `**INCONCLUSIVE** — Both runs produced the same number of violations (${totalViolationsA}). The pack did not measurably improve output quality on these prompts.\n`;
+  } else {
+    report += `**FAIL** — The pattern pack did not reduce violations (A: ${totalViolationsA}, B: ${totalViolationsB}). The pack may need refinement or the prompts may not exercise the patterns the pack covers.\n`;
+  }
+
+  report += `\n### Notes\n\n`;
+  report += `- Violations are detected by heuristic pattern matching against DO NOT rules extracted from the pack. False positives and false negatives are possible.\n`;
+  report += `- Ground truth (running on norns hardware) was not performed in this A/B run. The lexicon-development SKILL.md §3 requires ground-truth testing for full validation; this A/B is the first step.\n`;
+  report += `- Token counts are measured from Ollama API response metadata (prompt_eval_count, eval_count).\n`;
+  report += `- Pack injection adds ${packChars} chars (${Math.round(packChars / 4)} tokens approx) to the prompt context.\n`;
+
+  fs.writeFileSync(REPORT_PATH, report);
+  console.log(`\nReport written to ${REPORT_PATH}`);
+  console.log(`\nSummary: A=${totalViolationsA} violations, B=${totalViolationsB} violations`);
+}
+
+main().catch(e => {
+  console.error('FATAL:', e);
+  process.exit(1);
+});

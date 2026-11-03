@@ -1,0 +1,19 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "canvas": {
+    "width": {{CANVAS_WIDTH}},
+    "height": {{CANVAS_HEIGHT}},
+    "safeMargin": { "x": 56, "y": 48, "right": 56, "bottom": 52 }
+  },
+  "output": {
+    "format": "png",
+    "dir": "./output"
+  },
+  "textures": {
+    "dir": "./textures"
+  },
+  "syntaxis": {
+    "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+    "autoInject": true
+  }
+}

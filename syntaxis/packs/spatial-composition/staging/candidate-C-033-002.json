@@ -1,0 +1,27 @@
+{
+  "id": "C-033-002",
+  "name": "Asymmetric Stripes",
+  "description": "Blended: Convergent Stream + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "asymmetric-balance"
+    ],
+    "seed": 2780769899,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "asymmetric-balance"
+  ],
+  "score": 0.8447747359349643,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.254Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202644-026",
+  "name": "Voided Expansion",
+  "description": "Blended: Convergent Stream + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "layered-overlay"
+    ],
+    "seed": 875189412,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "layered-overlay"
+  ],
+  "score": 0.8620768980748037,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

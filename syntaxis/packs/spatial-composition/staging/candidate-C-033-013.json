@@ -1,0 +1,26 @@
+{
+  "id": "C-033-013",
+  "name": "Woven Composition",
+  "description": "Blended: Tension Line + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "convergent-stream"
+    ],
+    "seed": 777200656,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "convergent-stream"
+  ],
+  "score": 0.8199399565418906,
+  "approved": false,
+  "stagedAt": "2026-08-10T13:00:00.259Z"
+}

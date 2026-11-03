@@ -1,0 +1,116 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "packId": "creative-prose",
+  "name": "Creative Prose",
+  "description": "Pattern pack of creative-writing craft techniques drawn from the Loom corpus — 314 books of literary fiction, craft essays, and writing manuals. Covers narrative voice, scene construction, prose style, dialogue, pacing, thematic resonance, and character interiority.",
+  "version": "1.0.0",
+  "type": "pattern",
+  "license": "MIT",
+  "author": "The Ward",
+  "steward": "Brett Gershon / The Ward",
+  "governance": {
+    "reviewPolicy": "human-gated",
+    "promotionThreshold": 0.0,
+    "deprecationPolicy": "deprecated entries remain readable for one major version",
+    "checksumAlgorithm": "sha256",
+    "growthMechanism": "extraction-from-corpus"
+  },
+  "distribution": {
+    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/creative-prose/",
+    "installedCopies": [],
+    "registry": "local"
+  },
+  "runtime": {
+    "moduleLoader": "node"
+  },
+  "entries": [
+    {
+      "id": "narrative-voice",
+      "name": "Narrative Voice",
+      "type": "pattern",
+      "techniqueIds": [
+        "voice"
+      ],
+      "requires": [],
+      "file": "./patterns/narrative-voice.json",
+      "deprecated": false
+    },
+    {
+      "id": "scene-construction",
+      "name": "Scene Construction",
+      "type": "pattern",
+      "techniqueIds": [
+        "scene"
+      ],
+      "requires": [
+        "narrative-voice"
+      ],
+      "file": "./patterns/scene-construction.json",
+      "deprecated": false
+    },
+    {
+      "id": "prose-style",
+      "name": "Prose Style",
+      "type": "pattern",
+      "techniqueIds": [
+        "style"
+      ],
+      "requires": [],
+      "file": "./patterns/prose-style.json",
+      "deprecated": false
+    },
+    {
+      "id": "dialogue-craft",
+      "name": "Dialogue Craft",
+      "type": "pattern",
+      "techniqueIds": [
+        "dialogue"
+      ],
+      "requires": [
+        "scene-construction",
+        "character-interiority"
+      ],
+      "file": "./patterns/dialogue-craft.json",
+      "deprecated": false
+    },
+    {
+      "id": "pacing-tension",
+      "name": "Pacing and Tension",
+      "type": "pattern",
+      "techniqueIds": [
+        "pacing"
+      ],
+      "requires": [
+        "scene-construction"
+      ],
+      "file": "./patterns/pacing-tension.json",
+      "deprecated": false
+    },
+    {
+      "id": "thematic-resonance",
+      "name": "Thematic Resonance",
+      "type": "pattern",
+      "techniqueIds": [
+        "theme"
+      ],
+      "requires": [
+        "narrative-voice"
+      ],
+      "file": "./patterns/thematic-resonance.json",
+      "deprecated": false
+    },
+    {
+      "id": "character-interiority",
+      "name": "Character Interiority",
+      "type": "pattern",
+      "techniqueIds": [
+        "interiority"
+      ],
+      "requires": [
+        "narrative-voice"
+      ],
+      "file": "./patterns/character-interiority.json",
+      "deprecated": false
+    }
+  ]
+}

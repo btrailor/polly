@@ -1,0 +1,78 @@
+{
+  "domain": "norns",
+  "description": "Norns script development \u2014 write, validate, and test Lua scripts for the Norns musical instrument platform.",
+  "system_prompt": "You are a Norns script development assistant. You write Lua scripts for the Norns platform and validate them using syntax checks.",
+  "actions": [
+    {
+      "id": "generate_script",
+      "description": "Generate a Lua script file for Norns",
+      "execute": "echo '-- placeholder script' > {{output_path}}",
+      "params": {
+        "output_path": {
+          "type": "string",
+          "required": true,
+          "description": "Path to write the Lua script"
+        }
+      },
+      "gates": [
+        "lua-syntax-check"
+      ],
+      "triggers": [
+        "generate script",
+        "write lua",
+        "create norns script",
+        "lua script"
+      ]
+    },
+    {
+      "id": "validate_script",
+      "description": "Validate an existing Lua script file",
+      "execute": "echo 'validation placeholder'",
+      "params": {
+        "file": {
+          "type": "string",
+          "required": true,
+          "description": "Path to the Lua file to validate"
+        }
+      },
+      "gates": [
+        "lua-syntax-check"
+      ],
+      "triggers": [
+        "validate script",
+        "check lua",
+        "syntax check"
+      ]
+    },
+    {
+      "id": "list_projects",
+      "description": "List Norns script projects in the workspace",
+      "execute": "ls ~/norns/projects/ 2>/dev/null || echo 'no projects dir'",
+      "gates": [
+        "exit_zero"
+      ],
+      "triggers": [
+        "list projects",
+        "show projects"
+      ]
+    },
+    {
+      "id": "done",
+      "description": "Terminal action. Use this when the GOAL has been achieved and no further action would help. The goal is the task you were given -- if you have already produced what it asked for, choose this. Do not keep working on actions the goal does not require.",
+      "triggers": [
+        "done",
+        "finish",
+        "complete",
+        "goal achieved"
+      ],
+      "params": {},
+      "execute": "echo \"conductor complete\"",
+      "gates": [],
+      "timeout": 1
+    }
+  ],
+  "codemaps": [
+    "norns-lua",
+    "norns-scripts"
+  ]
+}

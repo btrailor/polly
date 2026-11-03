@@ -1,0 +1,200 @@
+
+=== ID  0 eOpSwitch (op_sw) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID  1 eOpEnc (op_enc) ===
+  bees-0.7.1: 10 bytes (pickle_io × 5 (=pickle_16, 2 bytes))
+  develop: 10 bytes (pickle_io × 5 (=pickle_16, 2 bytes))
+
+=== ID  2 eOpAdd (op_add) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID  3 eOpMul (op_mul) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID  4 eOpGate (op_gate) ===
+  bees-0.7.1: NO_PICKLE_FUNC  pickle_null=False bytes=0
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID  5 eOpMonomeGridRaw (op_monome_grid_raw) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: None bytes (pickle_io × 3 (=pickle_16, 2 bytes) + for loops × 1 (variable))
+
+=== ID  6 eOpMidiNote (op_midi_note) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+
+=== ID  7 eOpAdc (op_adc) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID  8 eOpMetro (op_metro) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID  9 eOpPreset (op_preset) ===
+  bees-0.7.1: 0 bytes (no pickle calls)
+  develop: 0 bytes (no pickle calls)
+
+=== ID 10 eOpTog (op_tog) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 11 eOpAccum (op_accum) ===
+  bees-0.7.1: 8 bytes (pickle_io × 4 (=pickle_16, 2 bytes))
+  develop: 8 bytes (pickle_io × 4 (=pickle_16, 2 bytes))
+
+=== ID 12 eOpSplit (op_split) ===
+  bees-0.7.1: 0 bytes (no pickle calls)
+  develop: 0 bytes (no pickle calls)
+
+=== ID 13 eOpDiv (op_div) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 14 eOpSub (op_sub) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 15 eOpTimer (op_timer) ===
+  bees-0.7.1: 0 bytes (no pickle calls)
+  develop: 0 bytes (no pickle calls)
+
+=== ID 16 eOpRandom (op_random) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 8 bytes (pickle_io × 4 (=pickle_16, 2 bytes))
+
+=== ID 17 eOpList8 (op_list8) ===
+  bees-0.7.1: 18 bytes (pickle_io × 9 (=pickle_16, 2 bytes))
+  develop: 18 bytes (pickle_io × 9 (=pickle_16, 2 bytes))
+
+=== ID 18 eOpThresh (op_thresh) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 19 eOpMod (op_mod) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 20 eOpBits (op_bits) ===
+  bees-0.7.1: 18 bytes (pickle_io × 9 (=pickle_16, 2 bytes))
+  develop: 18 bytes (pickle_io × 9 (=pickle_16, 2 bytes))
+
+=== ID 21 eOpIs (op_is) ===
+  bees-0.7.1: 8 bytes (pickle_io × 4 (=pickle_16, 2 bytes))
+  develop: 8 bytes (pickle_io × 4 (=pickle_16, 2 bytes))
+
+=== ID 22 eOpLogic (op_logic) ===
+  bees-0.7.1: 10 bytes (pickle_io × 5 (=pickle_16, 2 bytes))
+  develop: 10 bytes (pickle_io × 5 (=pickle_16, 2 bytes))
+
+=== ID 23 eOpList2 (op_list2) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 24 eOpLife (op_life) ===
+  bees-0.7.1: 12 bytes (pickle_io × 6 (=pickle_16, 2 bytes))
+  develop: 12 bytes (pickle_io × 6 (=pickle_16, 2 bytes))
+
+=== ID 25 eOpHistory (op_history) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+
+=== ID 26 eOpBignum (op_bignum) ===
+  bees-0.7.1: 10 bytes (pickle_io × 5 (=pickle_16, 2 bytes))
+  develop: 10 bytes (pickle_io × 5 (=pickle_16, 2 bytes))
+
+=== ID 27 eOpScreen (op_screen) ===
+  bees-0.7.1: 12 bytes (pickle_io × 6 (=pickle_16, 2 bytes))
+  develop: 12 bytes (pickle_io × 6 (=pickle_16, 2 bytes))
+
+=== ID 28 eOpSplit4 (op_split4) ===
+  bees-0.7.1: 0 bytes (no pickle calls)
+  develop: 0 bytes (no pickle calls)
+
+=== ID 29 eOpDelay (op_delay) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+
+=== ID 30 eOpRoute (op_route) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+
+=== ID 31 eOpMidiCC (op_midi_cc) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 32 eOpMidiOutNote (op_midi_out_note) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 33 eOpList16 (op_list16) ===
+  bees-0.7.1: 34 bytes (pickle_io × 17 (=pickle_16, 2 bytes))
+  develop: 34 bytes (pickle_io × 17 (=pickle_16, 2 bytes))
+
+=== ID 34 eOpStep (op_step) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: None bytes (pickle_io × 2 (=pickle_16, 2 bytes) + pickle_32 × 1 (4 bytes) + for loops × 1 (variable) + while loops × 1 (variable))
+
+=== ID 35 eOpRoute8 (op_route8) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+
+=== ID 36 eOpCascades (op_cascades) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: None bytes (pickle_io × 2 (=pickle_16, 2 bytes) + pickle_32 × 1 (4 bytes) + while loops × 1 (variable))
+
+=== ID 37 eOpBars (op_bars) ===
+  bees-0.7.1: 14 bytes (pickle_io × 7 (=pickle_16, 2 bytes))
+  develop: 14 bytes (pickle_io × 7 (=pickle_16, 2 bytes))
+
+=== ID 38 eOpSerial (op_serial) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 39 eOpHid (op_hid_word) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 40 eOpWW (op_ww) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: None bytes (pickle_io × 2 (=pickle_16, 2 bytes) + pickle_32 × 1 (4 bytes) + while loops × 1 (variable))
+
+=== ID 41 eOpMonomeArc (op_monome_arc) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 42 eOpFade (op_fade) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 43 eOpDivr (op_divr) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 44 eOpShl (op_shl) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 45 eOpShr (op_shr) ===
+  bees-0.7.1: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))
+
+=== ID 46 eOpChange (op_change) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+
+=== ID 47 eOpRoute16 (op_route16) ===
+  bees-0.7.1: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+  develop: 2 bytes (pickle_io × 1 (=pickle_16, 2 bytes))
+
+=== ID 48 eOpBars8 (op_bars8) ===
+  bees-0.7.1: 22 bytes (pickle_io × 11 (=pickle_16, 2 bytes))
+  develop: 22 bytes (pickle_io × 11 (=pickle_16, 2 bytes))
+
+=== ID 49 eOpMidiOutCC (op_midi_out_cc) ===
+  bees-0.7.1: 4 bytes (pickle_io × 2 (=pickle_16, 2 bytes))
+  develop: 6 bytes (pickle_io × 3 (=pickle_16, 2 bytes))

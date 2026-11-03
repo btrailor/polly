@@ -1,0 +1,22 @@
+{
+  "WFWorkflowClientVersion": "1092.0.2",
+  "WFWorkflowClientRelease": "4.0",
+  "WFWorkflowMinimumClientVersion": 0,
+  "WFWorkflowMinimumClientRelease": 0,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconStartColor": 4292093695,
+    "WFWorkflowIconGlyphNumber": 61456
+  },
+  "WFWorkflowImportQuestions": [],
+  "WFWorkflowTypes": [],
+  "WFWorkflowInputContentItemClasses": [],
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.reminders.setrecurrence",
+      "WFWorkflowActionParameters": {
+        "WFReminderRecurrence": "Every 2 Weeks"
+      }
+    }
+  ],
+  "WFWorkflowName": "Set Trash Recurrence"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202645-008",
+  "name": "Diagonal Composition",
+  "description": "Blended: Tension Line + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "divergent-fan"
+    ],
+    "seed": 1161763783,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "divergent-fan"
+  ],
+  "score": 0.8411043273866924,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.234Z"
+}

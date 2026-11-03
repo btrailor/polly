@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-005",
+  "name": "Modular Asymmetry",
+  "description": "Blended: Divergent Fan + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "columnar-division"
+    ],
+    "seed": 3082868696,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023"
+  ],
+  "parents": [
+    "divergent-fan",
+    "columnar-division"
+  ],
+  "score": 0.7098325483164577,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.233Z"
+}

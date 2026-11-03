@@ -1,0 +1,26 @@
+{
+  "id": "C-202644-029",
+  "name": "Tension Fan",
+  "description": "Blended: Rhythmic Division + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-002",
+      "divergent-fan"
+    ],
+    "seed": 249031502,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-007-002",
+    "divergent-fan"
+  ],
+  "score": 0.7131399469623916,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.035Z"
+}

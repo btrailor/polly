@@ -1,0 +1,28 @@
+{
+  "id": "C-202644-020",
+  "name": "Convergent Stripes",
+  "description": "Blended: Convergent Composition + Rhythmic Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-007-003",
+      "C-007-002"
+    ],
+    "seed": 1870448888,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-007-003",
+    "C-007-002"
+  ],
+  "score": 0.7625,
+  "approved": false,
+  "stagedAt": "2026-10-29T15:41:58.034Z"
+}

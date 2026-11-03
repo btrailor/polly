@@ -1,0 +1,26 @@
+{
+  "id": "C-202645-030",
+  "name": "Asymmetric Lattice",
+  "description": "Blended: Tension Line + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "convergent-stream"
+    ],
+    "seed": 2953138381,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "convergent-stream"
+  ],
+  "score": 0.8199399565418906,
+  "approved": false,
+  "stagedAt": "2026-11-02T14:00:00.235Z"
+}
