@@ -1,0 +1,118 @@
+# 2026-11-03 — The creative-prose A/B audit: a pack can teach its own rule through ANY channel
+
+<!-- project: path:/Users/brettgershon/.openclaw/workspace/main -->
+
+## What happened
+
+Working the open item "length-matched prompts for the creative-prose A/B", the
+audit turned into three findings, each of which changed the verdict.
+
+## 1. The A/B was measuring the wrong thing
+
+**Determinism first.** Same prompt, seed 42, temperature 0.7, four runs against
+`qwen2.5-coder:32b` → **1 distinct output**. The comparison is repeatable, so
+before/after differences are signal.
+
+**The length confound.** The with-pack arm receives ~40K chars of extra context
+and writes proportionally more prose, so raw violation counts penalised it for
+writing more. Measured per 100 sentences:
+
+| run | with pack | bare |
+|-----|-----------|------|
+| BEFORE (no cap) | 25.95 adverbs | 11.90 |
+| AFTER (no cap) | 13.57 | 11.90 |
+| CAPPED (per-prompt) | 13.21 | 12.20 |
+
+**Correction to an earlier claim of mine:** I had said the with-pack output was
+"~36% longer". True in magnitude, wrong in sign for some prompts — prompt 1's
+with-pack arm was actually *shorter* (323 vs 368 words). It's a per-prompt
+distribution. That is why the fix is **per-prompt caps**, not one global cap:
+the prompts target 250/350/450 words, so a single cap truncates the longer ones.
+
+## 2. Rule coverage could not be inferred from prose
+
+Prose matching failed in **both** directions:
+- "DO NOT end with a moral" reported UNCOVERED though a check covers it (the
+  keyword fallback demanded 3 shared words; that rule's keyword is 2).
+- "DO NOT pad with low-tension scenes" reported COVERED by the wrong check
+  (both contain "with").
+- 3 of 4 exact-prefix misses were **line-wrap artifacts** — the injected text
+  holds only the first 71 chars of an 85-char rule.
+
+Fix: a **sidecar** `packs/<pack>/rules.json` with a stable id per rule, and
+every check names the rule it verifies. Coverage is a lookup.
+
+**The sidecar, not inline markers.** I tried putting `[R-prose-style-02]` inline
+in the pack body first, then reverted it: ~490 chars of a 40582-char injection
+for zero model benefit, and inline markers are fragile under re-wrapping. The
+sidecar is framework bookkeeping the model never sees.
+
+## 3. Two broken checks — one of them masked the original regression
+
+**The phantom check.** `check 11` verified "DO NOT reach for a stock comparison"
+— a rule that **does not exist in the pack**. It marked the bare arm down for a
+rule the pack never states, while the pack got no benefit from it.
+
+| check set | with pack | bare | verdict |
+|-----------|-----------|------|---------|
+| as-is | 2.29 | 3.57 | **pack wins 1.6x** |
+| phantom removed | 2.29 | 1.19 | **pack LOSES 0.5x** |
+
+The phantom was **masking the regression I had just fixed**. The rule was worth
+having — the *pack* was missing it, not the check.
+
+**Double counting.** Two checks targeted the adverb rule (a pattern + a
+max-count). Two adverb tags → 3 violations for one problem. Fix: merge into one
+pattern with the **union** of both verb lists — deleting either would have lost
+three verbs (`answered`, `added`, `continued`).
+
+## 4. The real finding: the pack taught its own rule AGAIN
+
+With the checks corrected, the verdict **flipped to FAIL** (with-pack 3.00 vs
+bare 2.44 per 100 sentences). The with-pack arm violated the adverb rule on
+**3 of 3** prompts; the bare arm — never told the rule — violated it on 1 of 3.
+
+The earlier fix had changed the pack's **instructions** and never checked its
+**examples**:
+
+> `- "she said quietly" — volume matters to the scene.` (as GOOD advice)
+> `"Whispered" over "said quietly" — but only when the manner IS the point.`
+
+**A rule is abstract. An example is concrete. The model copies the example.**
+That is the whole lesson, and the first fix missed it because it only corrected
+one channel.
+
+Fixed in dialogue-craft, prose-style, and character-interiority (whose
+"Direct thought" example was itself an unquoted thought tag).
+
+## Generalisable lesson
+
+**A pack can teach the thing it forbids through any channel — instruction,
+example, comparison, rhetorical pattern. Fixing one channel is not fixing the
+pack.** The check has to run against the *whole injected text*, classified by
+whether the hit sits in a prohibition (fine — the pack is naming what to avoid)
+or in an example offered as good practice (the bug).
+
+`scripts/check_pack_self_consistency.js` does that classification.
+
+**The line-wrap trap bit twice.** Once when measuring coverage, once when
+writing the regression test (a line carrying the tail of a prohibition, while
+its negation marker sat on the previous line). Normalise before you match.
+
+## Final result
+
+With-pack **0.95** vs bare **2.44** violations per 100 sentences — a 61%
+relative reduction, both arms length-capped, checks verified, and all 3
+remaining violations read and real.
+
+All 17 test suites pass. Commits `a38e14d`, `8a11042`, `fef4015`, `458f450`,
+`5a7f4d0`, `61bce55`. Report:
+`projects/syntaxis/reports/creative-prose-ab-validation-2026-11-03-audit.md`.
+
+## Still open
+
+- 3 prompts is 3 prompts.
+- Coverage is 30.6% — 25 of 36 rules are human-auditable (structural,
+  interiority, pacing).
+- The bare arm is not a control for everything: it never sees the rules. A
+  stricter comparison is pre-fix pack vs post-fix pack.

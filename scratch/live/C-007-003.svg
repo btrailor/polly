@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Convergent Composition</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">LIVE PACK ENTRY · id=C-007-003</text>
+  <rect x="56" y="48" width="688" height="500" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.47"/>
+  <text x="60" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">field</text>
+  <rect x="63" y="48" width="222" height="117" fill="rgba(255, 255, 255, 0.02)" stroke="#d1d5db" stroke-width="1.5" opacity="0.42"/>
+  <text x="67" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af" opacity="0.7">cell</text>
+  <rect x="312" y="263" width="425" height="194" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.52"/>
+  <text x="316" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">overlay</text>
+  <rect x="289" y="48" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.69"/>
+  <text x="293" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="369" y="201" width="332" height="187" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.53"/>
+  <text x="373" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">overlay</text>
+  <rect x="150" y="72" width="476" height="255" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.48"/>
+  <text x="154" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">overlay</text>
+  <rect x="522" y="53" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+  <text x="526" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="56" y="176" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.61"/>
+  <text x="60" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="370" y="201" width="325" height="255" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.52"/>
+  <text x="374" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">overlay</text>
+  <rect x="280" y="181" width="222" height="117" fill="rgba(255, 255, 255, 0.02)" stroke="#d1d5db" stroke-width="1.5" opacity="0.42"/>
+  <text x="284" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af" opacity="0.7">cell</text>
+  <rect x="522" y="176" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+  <text x="526" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="56" y="303" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.56"/>
+  <text x="60" y="315" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="271" y="289" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.72"/>
+  <text x="275" y="301" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="514" y="299" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.69"/>
+  <text x="518" y="311" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="64" y="431" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.63"/>
+  <text x="68" y="443" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="289" y="431" width="222" height="117" fill="rgba(255, 255, 255, 0.02)" stroke="#d1d5db" stroke-width="1.5" opacity="0.42"/>
+  <text x="293" y="443" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af" opacity="0.7">cell</text>
+  <rect x="522" y="431" width="222" height="117" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.66"/>
+  <text x="526" y="443" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">17 zones</text>
+</svg>
