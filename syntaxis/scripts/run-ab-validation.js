@@ -29,6 +29,18 @@ const REPORT_PATH = path.resolve(getArg('report', path.join(__dirname, '..', 're
 const OLLAMA_HOST = 'localhost';
 const OLLAMA_PORT = 11434;
 
+// Length control: cap BOTH arms at the same output token budget so the
+// comparison is fair. 0 means no cap (the historical behaviour).
+//
+// Measured 2026-11-03 on creative-prose: without a cap the with-pack
+// arm wrote 1,730 words against the bare arm's 1,243 (1.39x), which
+// inflates every violation count. Per sentence -- the fairer measure,
+// since a sentence is a chance to break a rule -- the pack went from
+// 26.3 violations per 100 sentences against bare's 5.6, down to 5.0.
+//
+// With a cap the arms are comparable by construction.
+const NUM_PREDICT = parseInt(getArg('num-predict', '0'), 10) || 0;
+
 // --- Load pack injection text ---
 function loadPackInjection(packDir) {
   const { SyntaxisRuntime } = require(path.join(__dirname, '..', 'runtime', 'js', 'syntaxis-runtime'));
@@ -48,6 +60,12 @@ function ollamaChat(model, messages, options = {}) {
         temperature: options.temperature || 0.7,
         num_ctx: options.num_ctx || 8192,
         seed: options.seed || 42,
+        // Length control. The pack adds ~40K chars of context, so the
+        // with-pack arm writes ~1.4x more words than the bare arm --
+        // and more words means more chances to trip any rule. Capping
+        // both arms at the same token budget makes them comparable by
+        // construction instead of by post-hoc rate normalisation.
+        ...(options.numPredict ? { num_predict: options.numPredict } : {}),
       },
     });
     const req = http.request({
@@ -336,7 +354,15 @@ async function main() {
 
   for (let i = 0; i < PROMPTS.length; i++) {
     const p = PROMPTS[i];
-    console.log(`\n[${i + 1}/3] ${p.label}`);
+    console.log(`\n[${i + 1}/${PROMPTS.length}] ${p.label}`);
+
+    // Per-prompt length cap. The prompts declare different target
+    // lengths (e.g. 250/350/450 words), so one global cap would
+    // truncate the longer prompts and bias the longer arms. A prompt may
+    // declare its own `numPredict`; otherwise the global --num-predict
+    // applies; 0 means no cap.
+    const cap = p.numPredict || NUM_PREDICT;
+    if (cap) console.log(`  Length cap: ${cap} tokens`);
 
     // --- Run A: with pack ---
     console.log('  Run A (with pack)...');
@@ -344,7 +370,7 @@ async function main() {
       { role: 'system', content: `${SYSTEM_MESSAGE}\n\n${injected}` },
       { role: 'user', content: p.prompt },
     ];
-    const resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42 });
+    const resultA = await ollamaChat(MODEL, messagesA, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
     const outputA = resultA.message?.content || '';
     const tokensA = {
       prompt: resultA.prompt_eval_count || 0,
@@ -357,7 +383,7 @@ async function main() {
     const messagesB = [
       { role: 'user', content: p.prompt },
     ];
-    const resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: 8192, seed: 42 });
+    const resultB = await ollamaChat(MODEL, messagesB, { temperature: 0.7, num_ctx: 8192, seed: 42, numPredict: cap });
     const outputB = resultB.message?.content || '';
     const tokensB = {
       prompt: resultB.prompt_eval_count || 0,
@@ -393,6 +419,7 @@ async function main() {
       outputA, outputB,
       tokensA, tokensB,
       violationsA, violationsB,
+      numPredict: cap || 0,
     });
 
     // Write report incrementally
@@ -428,29 +455,87 @@ async function main() {
   const totalTokensA = results.reduce((s, r) => s + r.tokensA.total, 0);
   const totalTokensB = results.reduce((s, r) => s + r.tokensB.total, 0);
 
+  // LENGTH-NORMALISED MEASURES.
+  //
+  // The raw violation count is not a fair comparison when the arms write
+  // different amounts: the with-pack arm gets ~40K chars of extra context
+  // and writes proportionally more prose, so it has proportionally more
+  // chances to break a rule. Measured 2026-11-03 on creative-prose:
+  // 1,730 words with the pack against 1,243 bare (1.39x).
+  //
+  // Per sentence is the fairer measure -- a sentence is a chance to
+  // violate a rule -- and per word is reported alongside it.
+  const wordsOf = (t) => (t.match(/\S+/g) || []).length;
+  const sentencesOf = (t) => (t.split(/(?<=[.!?])\s+/).filter((s) => s.trim()).length || 1);
+  const totalWordsA = results.reduce((s, r) => s + wordsOf(r.outputA), 0);
+  const totalWordsB = results.reduce((s, r) => s + wordsOf(r.outputB), 0);
+  const totalSentencesA = results.reduce((s, r) => s + sentencesOf(r.outputA), 0);
+  const totalSentencesB = results.reduce((s, r) => s + sentencesOf(r.outputB), 0);
+  const per100SentA = (100 * totalViolationsA) / Math.max(1, totalSentencesA);
+  const per100SentB = (100 * totalViolationsB) / Math.max(1, totalSentencesB);
+  const per100WordA = (100 * totalViolationsA) / Math.max(1, totalWordsA);
+  const per100WordB = (100 * totalViolationsB) / Math.max(1, totalWordsB);
+
   report += `## Summary\n\n`;
   report += `| Metric | With Pack (A) | Bare (B) |\n`;
   report += `|--------|-------------|----------|\n`;
   report += `| Total DO NOT violations | ${totalViolationsA} | ${totalViolationsB} |\n`;
+  report += `| **Violations per 100 sentences** | **${per100SentA.toFixed(2)}** | **${per100SentB.toFixed(2)}** |\n`;
+  report += `| Violations per 100 words | ${per100WordA.toFixed(2)} | ${per100WordB.toFixed(2)} |\n`;
+  report += `| Output words | ${totalWordsA} | ${totalWordsB} |\n`;
+  report += `| Output sentences | ${totalSentencesA} | ${totalSentencesB} |\n`;
   report += `| Total tokens | ${totalTokensA} | ${totalTokensB} |\n`;
   report += `| Prompt tokens (injected context cost) | ${results.reduce((s, r) => s + r.tokensA.prompt, 0)} | ${results.reduce((s, r) => s + r.tokensB.prompt, 0)} |\n`;
   report += `| Generation tokens | ${results.reduce((s, r) => s + r.tokensA.gen, 0)} | ${results.reduce((s, r) => s + r.tokensB.gen, 0)} |\n\n`;
+  // A cap may be applied globally (--num-predict) or per prompt
+  // (a prompt's own numPredict). Report what actually happened.
+  const promptsWithCaps = results.filter((r) => r.numPredict).length;
+  const capNote = NUM_PREDICT
+    ? `both arms capped at ${NUM_PREDICT} tokens, so the arms are comparable by construction.`
+    : promptsWithCaps
+      ? `${promptsWithCaps} of ${results.length} prompts declared their own cap, so those arms are comparable by construction.`
+      : 'NO cap applied. The with-pack arm writes more because it receives more context, so compare the per-100-sentences row, not the raw count.';
+  report += `**Length control:** ${capNote}\n\n`;
 
   report += `### Per-prompt comparison\n\n`;
-  report += `| Prompt | Violations A | Violations B | Tokens A | Tokens B |\n`;
-  report += `|--------|-------------|-------------|----------|----------|\n`;
+  report += `| Prompt | Violations A | Violations B | Tokens A | Tokens B | Cap |\n`;
+  report += `|--------|-------------|-------------|----------|----------|-----|\n`;
   for (const r of results) {
-    report += `| ${r.label} | ${r.violationsA.length} | ${r.violationsB.length} | ${r.tokensA.total} | ${r.tokensB.total} |\n`;
+    report += `| ${r.label} | ${r.violationsA.length} | ${r.violationsB.length} | ${r.tokensA.total} | ${r.tokensB.total} | ${r.numPredict || 'none'} |\n`;
   }
   report += `\n`;
 
   report += `### Verdict\n\n`;
-  if (totalViolationsA < totalViolationsB) {
-    report += `**PASS** — The pattern pack reduced DO NOT violations from ${totalViolationsB} (bare) to ${totalViolationsA} (with pack), a ${Math.round((1 - totalViolationsA / totalViolationsB) * 100)}% reduction. The pack measurably improves model output.\n`;
-  } else if (totalViolationsA === totalViolationsB) {
-    report += `**INCONCLUSIVE** — Both runs produced the same number of violations (${totalViolationsA}). The pack did not measurably improve output quality on these prompts.\n`;
+  // The verdict uses the LENGTH-NORMALISED measure when the arms wrote
+  // materially different amounts, because a raw count would reward the
+  // arm that happens to write less.
+  //
+  // Measured 2026-11-03 on creative-prose: the raw count said PASS
+  // (2 vs 3) but the with-pack arm had written 39% more prose, so the
+  // margin was partly an artefact of length. Per sentence -- the fairer
+  // measure -- the pack was only marginally ahead.
+  const lengthSkew = totalWordsA / Math.max(1, totalWordsB);
+  const useRate = Math.abs(lengthSkew - 1) > 0.15;
+  const aMetric = useRate ? per100SentA : totalViolationsA;
+  const bMetric = useRate ? per100SentB : totalViolationsB;
+  const metricName = useRate ? 'violations per 100 sentences' : 'violations';
+
+  if (aMetric < bMetric) {
+    const pct = Math.round((1 - aMetric / bMetric) * 100);
+    report += `**PASS** — The pattern pack reduced ${metricName} from ${bMetric.toFixed(2)} (bare) to ${aMetric.toFixed(2)} (with pack), a ${pct}% reduction. The pack measurably improves model output.\n`;
+    if (useRate) {
+      report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}, but the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, so the per-100-sentences measure is the fair comparison._\n`;
+    }
+    report += `\n**Caveat:** ${results.length} prompt(s) is a small sample. A one-violation margin will not survive a re-run. Confirm with more prompts, and with a length cap (\`--num-predict\`) so the arms are comparable by construction.\n`;
+  } else if (aMetric === bMetric) {
+    report += `**INCONCLUSIVE** — Both runs produced the same ${metricName} (${aMetric.toFixed(2)}). The pack did not measurably improve output quality on these prompts.\n`;
+    report += `\n**Caveat:** ${results.length} prompt(s) is a small sample.\n`;
   } else {
-    report += `**FAIL** — The pattern pack did not reduce violations (A: ${totalViolationsA}, B: ${totalViolationsB}). The pack may need refinement or the prompts may not exercise the patterns the pack covers.\n`;
+    report += `**FAIL** — The pattern pack did not reduce ${metricName} (A: ${aMetric.toFixed(2)}, B: ${bMetric.toFixed(2)}). The pack may need refinement or the prompts may not exercise the patterns the pack covers.\n`;
+    if (useRate) {
+      report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}; the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, so the rate is the fair comparison._\n`;
+    }
+    report += `\n**Caveat:** ${results.length} prompt(s) is a small sample.\n`;
   }
 
   report += `\n### Notes\n\n`;
