@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Shifted Stream</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Score: 0.784 · Parents: C-033-002 + nested-inset · Seed: 2212916704</text>
+  <rect x="112" y="77" width="585" height="425" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.50"/>
+  <text x="116" y="89" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">inset</text>
+  <rect x="56" y="48" width="688" height="500" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.38"/>
+  <text x="60" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">field</text>
+  <rect x="168" y="124" width="482" height="350" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.49"/>
+  <text x="172" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">inset</text>
+  <rect x="86" y="93" width="75" height="75" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.53"/>
+  <text x="90" y="105" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">stream-node</text>
+  <rect x="175" y="184" width="68" height="68" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.53"/>
+  <text x="179" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">stream-node</text>
+  <rect x="249" y="283" width="51" height="51" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.57"/>
+  <text x="253" y="295" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">stream-node</text>
+  <rect x="372" y="414" width="46" height="46" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" opacity="0.57"/>
+  <text x="376" y="426" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">stream-node</text>
+  <rect x="319" y="377" width="187" height="129" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.72"/>
+  <text x="323" y="389" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">focal</text>
+  <rect x="301" y="88" width="418" height="278" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.62"/>
+  <text x="305" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">mass</text>
+  <rect x="116" y="189" width="150" height="185" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.54"/>
+  <text x="120" y="201" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">column</text>
+  <rect x="194" y="273" width="413" height="30" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.47"/>
+  <text x="198" y="285" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">bridge</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">11 zones</text>
+</svg>
