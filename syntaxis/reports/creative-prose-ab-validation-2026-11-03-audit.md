@@ -208,3 +208,80 @@ All three remaining violations were read and are real:
   rules, so it measures only what a model does unprompted. A stricter
   comparison would be pack-vs-pack: the pre-fix pack against the
   post-fix pack.
+
+---
+
+## 8. The measurement was invalid: the pack did not fit the context
+
+Found while running the expanded 13-prompt A/B, when the run hung.
+
+**The runner hardcoded `num_ctx: 8192`.** The creative-prose pack injects
+41,425 chars, which ollama counts at **9,220 tokens**. The request was
+larger than the context, so ollama truncated it — **from the front, which
+is where the pack sits.**
+
+Measured, directly against the model:
+
+| `num_ctx` | `prompt_eval_count` | meaning |
+|-----------|---------------------|---------|
+| 8192 | **8192** | truncated — the count is exactly the context |
+| 16384 | 9220 | the whole pack |
+| 32768 | 9220 | the whole pack |
+
+A `prompt_eval_count` exactly equal to `num_ctx` is the signature of
+truncation.
+
+**What was lost: 1,028 tokens, ~4,112 chars, from the front of the pack —
+which is the entire `character-interiority` pattern file.** All 5 of its
+DO NOT rules were missing from the context the model actually saw:
+
+- R-character-interiority-01 — thought tags
+- R-character-interiority-02 — naming emotions
+- R-character-interiority-03 — unequal interior depth
+- R-character-interiority-04 — interiority that stalls the scene
+- R-character-interiority-05 — essay-sounding interior monologue
+
+**So every A/B result reported above was measured on a pack missing 5 of
+its 36 rules — 14% of the pack's prohibitions — and the report said
+nothing.** That is a silent truncation: worse than a failure, because it
+produces a number that looks like a measurement and is not.
+
+**The fix:**
+
+- `num_ctx` is now `--num-ctx`, defaulting to 32768. The model supports
+  32768 (`qwen2.context_length`); the runner was asking for a quarter of
+  what it could have had.
+- **A guard**: the runner measures pack + longest prompt + response budget
+  against the context and **exits** if it does not fit, rather than
+  silently truncating.
+- The report states the context window used.
+
+### Which earlier findings survive?
+
+The context defect invalidates the *measurements*, but not the *reasoning*
+that produced the fixes. Each of these was found by reading text, not by
+counting violations:
+
+- the pack's examples teaching "she said quietly" as good advice — visible
+  in the source;
+- the phantom check verifying a rule the pack never states — visible in
+  the check list;
+- the double-counted rule — visible in the check list;
+- the over-broad patterns — visible in the patterns;
+- the length skew — visible in the word counts.
+
+**But the headline numbers are superseded and are re-measured below with
+the full 9,220-token pack.** In particular the "with-pack 0.95 vs bare 2.44"
+result was obtained with the model missing the whole interiority file.
+
+### The general lesson
+
+**A measurement harness must assert its own preconditions.** The harness
+checked that the model existed, that the pack loaded, that the checks
+ran. It never checked that the model could *see* what it was being
+tested on. A guard that refuses to run when the input does not fit is
+part of the instrument, not an extra.
+
+This is the same shape as the rule-coverage lesson: **"we think it is
+covered" and "it is measured" are different claims, and both need to be
+checked rather than assumed.**

@@ -285,3 +285,69 @@ She looked up at him, the stars reflecting in his eyes, and felt something shift
 
 </details>
 
+## Prompt 4: Unequal interior depth: two people, one seen from inside
+
+### Prompt
+
+```
+Write a scene (about 300 words) in which two people meet. The scene should be told entirely from inside ONE of them — the other person is only ever seen from outside, through the first person's eyes. Give the first person rich, specific private thoughts. Leave the other person opaque: we should not know what they are thinking. Do not explain either person's feelings directly; show them through what they do and notice.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=8192, gen=475, total=8667
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+### The Meeting
+
+The door creaked open, a sound that sent my heart leaping into my throat. I hadn't seen her in almost two years, and here she was—standing just inside the narrow entryway, framed by the dim light of the hallway.
+
+Her silhouette was unmistakable: tall, with broad shoulders that seemed to hold up the weight of the world on their own. She moved slowly, almost deliberately, as if each step were a carefully measured decision. Her hand reached out for the handle of her bag, fingers fumbling slightly before she grasped it tightly. 
+
+I watched her profile, the curve of her cheekbones sharp against the pale light. A single strand of hair had fallen from its bun, catching in the corner of her eye. She blinked, and I saw a flash of something—something that flickered away as quickly as it appeared.
+
+She turned towards me, and I felt an overwhelming surge of anticipation mixed with dread. Her movements were stiff, almost robotic, like she was working through a series of programmed actions. The light caught the edge of her lip, and I wondered if she would smile, or if that too was another mask she'd worn over time.
+
+She stopped in front of me, the air between us heavy with unspoken words. Her eyes met mine, but I couldn't read anything there—not joy, not sorrow, not even recognition. They were pools of mystery, reflecting nothing back to me.
+
+The silence stretched, each second an eternity. I wanted to reach out, to touch her cheek, to feel the texture of her skin under my fingers. But I stood still, rooted to the spot, as if afraid that any movement might shatter this fragile moment.
+
+She opened her mouth, and I braced myself for whatever words she would say. They came out in a soft murmur, barely audible: "Hi."
+
+The word echoed through my mind, each syllable carrying a weight of its own. "Hi," it repeated, over and over again, each time with a different meaning.
+
+And then, just as quickly as she had appeared, she turned and walked away, the door closing behind her with a soft thud. The hallway returned to its usual quiet, but I stood there, her image lingering in my mind like a ghostly echo of something that once was.
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=118, gen=480, total=598
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+The dim glow of the streetlamp cast long shadows across the alleyway, each flicker sending a series of disjointed images dancing on the cobblestones. My breath misted in front of my face like tiny, ephemeral spirits, disappearing into the night air before I could fully appreciate them. The silence was almost palpable, broken only by the occasional rustle of leaves or a distant car horn.
+
+From afar, I noticed her first—a silhouette against the backdrop of an old brick wall. Her movements were graceful yet purposeful, each step deliberate and sure-footed. She wore a dark, form-fitting coat that seemed to hug her frame like a second skin, its texture almost liquid in the moonlight. Her head was tilted slightly downward, as if she were scanning the ground for something specific.
+
+My heart began to race, an unfamiliar fluttering sensation that I couldn't quite place. Was it anticipation? Nervousness? Or maybe just plain curiosity about this mysterious figure who seemed to embody both strength and vulnerability at once?
+
+As she approached closer, her form resolved into more defined details: the sleek line of her jawline, the way her hair, dark as midnight, cascaded in loose waves down her back. Each inch of ground she covered brought with it an inexplicable tension, like a thread being pulled taut until I feared it might snap.
+
+She reached out a hand to steady herself against the wall, her fingers brushing against a patch of damp moss that clung stubbornly to the brick. The light caught a glint on something small she wore—a necklace? A locket? Whatever it was, it seemed to hold a piece of her soul, reflecting back the shadows and lights of this alleyway in a way that spoke of secrets untold.
+
+Her eyes, hidden behind dark lashes, flickered upward briefly, catching mine. In that instant, something passed between us—a shared moment of recognition or perhaps a fleeting acknowledgment of our mutual presence in this narrow space. And then she was gone, her footsteps echoing softly away down the alley as if she had never been there at all.
+
+I stood rooted to the spot, my mind racing with images and questions that seemed to swirl around me like the leaves carried by the breeze. What was it about her that captured me so? Who was this woman who moved through the night with such confidence, leaving behind only
+```
+
+</details>
+
