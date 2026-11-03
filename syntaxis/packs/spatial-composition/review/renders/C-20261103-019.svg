@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Rhythmic Expansion</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Score: 0.763 · Parents: columnar-division + margin-breakout · Seed: 2960971478</text>
+  <rect x="63" y="94" width="335" height="379" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.62"/>
+  <text x="67" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">column</text>
+  <rect x="409" y="70" width="335" height="438" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.59"/>
+  <text x="413" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">column</text>
+  <rect x="56" y="99" width="688" height="1" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" opacity="0.40"/>
+  <rect x="194" y="148" width="413" height="300" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.71"/>
+  <text x="198" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="211" y="48" width="378" height="90" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6,2" opacity="0.62"/>
+  <text x="215" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">breakout</text>
+  <rect x="56" y="48" width="688" height="500" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="2,4" opacity="0.40"/>
+  <text x="60" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">bleed-rule</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">6 zones</text>
+</svg>
