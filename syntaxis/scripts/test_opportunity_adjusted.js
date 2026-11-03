@@ -71,13 +71,22 @@ console.log('');
 console.log('=== the opportunity measure counts the right thing ===');
 {
   const adj = fs.readFileSync(path.join(SYN, 'scripts', 'opportunity_adjusted.py'), 'utf8');
-  check('there is an opportunity measure for the dialogue rules',
-    /R-prose-style-02/.test(adj) && /dialogue tag/i.test(adj));
+  // The measures are keyed by a FRAGMENT OF THE RULE'S TEXT, not by an
+  // id. Ids changed once already (positional -> derived from the rule
+  // text) and a script that hardcoded one broke silently. Resolving by
+  // text means an id change cannot break this again.
+  check('the opportunity measures are keyed by rule text, not by id',
+    /opportunity_for/.test(adj) && /use adverbs to carry emotional weight/.test(adj));
+  check('the dialogue rules have a dialogue-tag opportunity measure',
+    /'use adverbs to carry emotional weight':\s*\('dialogue tags'/.test(adj));
   check('the POV proxy counts DISTINCT subjects, not occurrences',
     /distinct_subjects/.test(fs.readFileSync(path.join(SYN, 'scripts', 'validate_proxies.py'), 'utf8')),
     'a subject repeated in one scene is not a POV shift');
   check('the measurement records both the violations and the opportunities',
     /opp\[/.test(adj) && /viol\[/.test(adj));
+  check('the denominator counts EVERY rule with a measure, not only violated ones',
+    /for rid, \(unit, rx\) in RULE_MEASURE\.items\(\)/.test(adj),
+    'a rule with many opportunities and no violations must still count');
 }
 
 console.log('');

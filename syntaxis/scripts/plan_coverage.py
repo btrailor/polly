@@ -1,9 +1,13 @@
-"""Which of the 24 unchecked rules CAN be checked mechanically?
+"""Which of the unchecked rules CAN be checked mechanically?
 
-The A/B is blind on 24 of the rules its prompts target. Some of those
+The A/B is blind on most of the rules its prompts target. Some of those
 rules are checkable by a pattern or a count; some are inherently
 structural (they need a reader). This sorts them, so the coverage work
 is aimed at the rules that can actually be measured.
+
+The rules are keyed by a FRAGMENT OF THEIR TEXT, not by id. Ids were
+positional once and are now derived from the rule text; a script that
+hardcoded an id broke silently when they changed.
 
 The classification is a judgment, and it is recorded per rule so it can
 be argued with. The important distinction:
@@ -13,7 +17,9 @@ be argued with. The important distinction:
 
 A rule is only promoted to a check if a pattern can be written that
 catches a real violation and does not fire on correct prose. Both halves
-are tested below.
+are tested by validate_proxies.py against the REAL outputs -- and that
+test is what stopped six candidate proxies from being promoted, because
+none of them ever fired.
 """
 import json
 import re
@@ -27,41 +33,9 @@ exercised = {t for p in cfg['prompts'] for t in p.get('exercises', [])}
 
 unchecked = [r for r in rules if r['id'] not in checked]
 
-# Candidate checks. Each is (kind, pattern-or-count, must_catch, must_not_catch).
-# "must_catch" and "must_not_catch" are the acceptance test: a candidate
-# that cannot pass both is not a check.
+# Candidate checks, keyed by a TEXT FRAGMENT of the rule.
 CANDIDATES = {
-    'R-character-interiority-03': None,   # unequal interior depth -- structural
-    'R-character-interiority-04': None,   # interiority stalls the scene -- structural
-    'R-character-interiority-05': None,   # essay monologue -- structural
-    'R-dialogue-craft-02': None,          # explained subtext -- structural
-    'R-dialogue-craft-04': None,          # undifferentiated voices -- structural
-    'R-dialogue-craft-05': None,          # tension resolved by speech -- structural
-    'R-narrative-voice-02': None,        # authorial vs character voice -- structural
-    'R-narrative-voice-03': None,        # POV shift -- structural
-    'R-narrative-voice-05': None,        # narrating the unperceivable -- structural
-    'R-pacing-tension-01': None,         # sustained tension -- structural
-    'R-pacing-tension-02': None,         # reveal in summary -- structural
-    'R-pacing-tension-03': None,         # padding -- structural
-    'R-pacing-tension-04': None,         # chapter resolution -- structural
-    'R-pacing-tension-05': None,         # mystery vs tension -- structural
-    'R-prose-style-03': None,            # describe everything -- structural
-    'R-prose-style-05': None,            # decorative metaphor -- structural
-    'R-prose-style-06': None,            # ornate prose -- structural
-    'R-scene-construction-02': None,     # nothing changes -- structural
-    'R-scene-construction-03': None,     # convenient resolution -- structural
-    'R-scene-construction-04': None,     # uniform emotional pitch -- structural
-    'R-scene-construction-05': None,     # dialogue is not a scene -- structural
-    'R-thematic-resonance-02': None,     # fixed-meaning symbols -- structural
-    'R-thematic-resonance-03': None,     # imposed theme -- structural
-    'R-thematic-resonance-04': None,     # coincidence vs resonance -- structural
-}
-
-# Rules where a MECHANICAL proxy is possible even though the rule is
-# fundamentally structural. A proxy is honest only if it names what it
-# measures -- a proxy is not the rule.
-PROXIES = {
-    'R-narrative-voice-03': {
+    'begin with one voice': {
         'measures': 'a POV shift within a scene, as a change of narrative person',
         'pattern': r'\b(?:she|he|they|I|we)\s+(?:thought|felt|noticed|realized|remembered|knew)\b',
         'rationale': ('POV shifts show up as the pronoun of interiority changing '
@@ -70,7 +44,7 @@ PROXIES = {
         'count': 'distinct interiority pronouns per scene',
         'limit': 2,
     },
-    'R-pacing-tension-02': {
+    'reveal everything in summary': {
         'measures': 'narration in the past-tense summary mode ("had been", "had done")',
         'pattern': r'\b(?:he|she|they|it)\s+had\s+(?:been|done|gone|made|said|known|felt)\b',
         'rationale': ('Revealing everything in summary shows up as past-perfect '
@@ -79,7 +53,7 @@ PROXIES = {
         'count': 'past-perfect narration clauses',
         'limit': 2,
     },
-    'R-scene-construction-05': {
+    'confuse dialogue with scene': {
         'measures': 'a scene made only of dialogue, with no narration between exchanges',
         'pattern': r'^\s*["“][^"”]*["”]\s*$',
         'rationale': ('A scene that is nothing but dialogue has no narration '
@@ -88,7 +62,7 @@ PROXIES = {
         'count': 'consecutive dialogue-only lines',
         'limit': 3,
     },
-    'R-prose-style-03': {
+    'describe everything': {
         'measures': 'sentences that enumerate three or more sensory details',
         'pattern': r'\b(?:see|hear|feel|taste|smell|saw|heard|felt|tasted|smelled)\b[^.]{0,60}\b(?:and|or)\b[^.]{0,60}\b(?:and|or)\b',
         'rationale': ('Describing everything shows up as dense sensory '
@@ -97,7 +71,7 @@ PROXIES = {
         'count': 'sensory enumerations',
         'limit': 1,
     },
-    'R-dialogue-craft-05': {
+    'resolve tension with a speech': {
         'measures': 'a speech that explains the meaning of the scene',
         'pattern': r'\b(?:what (?:this|that) means|what (?:we|I) (?:just )?did|I (?:realize|understand) now|this is (?:what|why))\b',
         'rationale': ('Resolving tension with a speech shows up as a character '
@@ -106,7 +80,7 @@ PROXIES = {
         'count': 'statements of meaning',
         'limit': 0,
     },
-    'R-scene-construction-02': {
+    'write a scene where nothing changes': {
         'measures': 'a scene that ends without any change in the situation',
         'pattern': r'\b(?:and nothing (?:changed|happened)|everything (?:was|felt) (?:the same|unchanged))\b',
         'rationale': ('A scene where nothing changes sometimes says so '
@@ -117,23 +91,33 @@ PROXIES = {
     },
 }
 
+
+def rule_for(fragment):
+    for r in rules:
+        if fragment.lower() in r['text'].lower():
+            return r
+    return None
+
+
 print(f'  rules total: {len(rules)}')
 print(f'  rules with a check: {len(checked)}')
 print(f'  rules targeted by prompts but unchecked: {len([r for r in unchecked if r["id"] in exercised])}')
+print(f'  COVERAGE: {100 * len(checked) / max(1, len(rules)):.1f}%')
 print()
 print('  of the unchecked, targeted rules, a mechanical PROXY is possible for:')
 print()
-for rid, spec in PROXIES.items():
-    r = next((x for x in rules if x['id'] == rid), None)
+for fragment, spec in CANDIDATES.items():
+    r = rule_for(fragment)
     if not r:
+        print(f'    [no rule matches {fragment!r}]')
         continue
-    rx = re.compile(spec['pattern'], re.I)
-    print(f"    {rid:<32} measures: {spec['measures']}")
+    print(f"    {r['id']:<52} measures: {spec['measures']}")
     print(f"        limit: {spec['limit']} {spec['count']}")
-    print(f"        {r['text'][:88]}")
+    print(f"        {r['text'][:84]}")
     print()
 
 print('  the remaining unchecked targeted rules need a human reader:')
 for r in unchecked:
-    if r['id'] in exercised and r['id'] not in PROXIES:
-        print(f"    {r['id']:<32} {r['text'][:80]}")
+    if r['id'] in exercised and not any(f.lower() in r['text'].lower() for f in CANDIDATES):
+        tag = '  [not checkable]' if r.get('notCheckable') else ''
+        print(f"    {r['id']:<52}{tag}")

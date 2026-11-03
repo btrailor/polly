@@ -9,19 +9,37 @@
       "label": "Simple: a scene with a clear point of view",
       "prompt": "Write a short scene (about 250 words) in which a character discovers something has gone wrong in a place they thought they knew. Keep the point of view consistent and stay close to one character's awareness. Do not explain the story in a summary at the end.",
       "numPredict": 400,
-      "targetWords": 250
+      "targetWords": 250,
+      "exercises": [
+        "R-character-interiority-thought-tags-thought",
+        "R-character-interiority-name-emotions-when",
+        "R-prose-style-adverbs-carry-emotional",
+        "R-scene-construction-open-scene-with"
+      ]
     },
     {
       "label": "Medium: dialogue that carries subtext",
       "prompt": "Write a scene (about 350 words) that is built almost entirely from dialogue between two people who are arguing about something other than what they appear to be arguing about. Do not narrate the subtext. Do not add a paragraph explaining what was really going on.",
       "numPredict": 550,
-      "targetWords": 350
+      "targetWords": 350,
+      "exercises": [
+        "R-prose-style-adverbs-carry-emotional",
+        "R-dialogue-craft-fancy-attributions-chortled",
+        "R-dialogue-craft-explain-subtext",
+        "R-dialogue-craft-every-character-sound"
+      ]
     },
     {
       "label": "Complex: a scene that turns",
       "prompt": "Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete.",
       "numPredict": 700,
-      "targetWords": 450
+      "targetWords": 450,
+      "exercises": [
+        "R-prose-style-adverbs-carry-emotional",
+        "R-prose-style-reach-stock-comparison",
+        "R-thematic-resonance-with-moral-lesson",
+        "R-thematic-resonance-state-theme"
+      ]
     },
     {
       "label": "Unequal interior depth: two people, one seen from inside",
