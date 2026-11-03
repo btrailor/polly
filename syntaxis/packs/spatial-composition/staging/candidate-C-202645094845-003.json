@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-003",
+  "name": "Shifted Mass",
+  "description": "Blended: Triangulation + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "nested-inset"
+    ],
+    "seed": 2685152841,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "nested-inset"
+  ],
+  "score": 0.7962595591685583,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

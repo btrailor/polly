@@ -1,0 +1,28 @@
+{
+  "id": "C-202645094845-026",
+  "name": "Layered Study",
+  "description": "Blended: Rhythmic Stripes + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "C-033-002"
+    ],
+    "seed": 2231119848,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "C-033-002"
+  ],
+  "score": 0.7674174145529112,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-026",
+  "name": "Convergent Columnar",
+  "description": "Blended: Columnar Division + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "rhythmic-stripes"
+    ],
+    "seed": 915048530,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "columnar-division",
+    "rhythmic-stripes"
+  ],
+  "score": 0.825,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

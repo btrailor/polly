@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-001",
+  "name": "Fragmented Dominant",
+  "description": "Blended: Dominant Void + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "margin-breakout"
+    ],
+    "seed": 3604094864,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "margin-breakout"
+  ],
+  "score": 0.8832486197091541,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.905Z"
+}

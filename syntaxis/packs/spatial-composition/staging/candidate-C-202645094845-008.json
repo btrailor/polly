@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-008",
+  "name": "Voided Divergent",
+  "description": "Blended: Convergent Stream + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "divergent-fan"
+    ],
+    "seed": 1104012672,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "convergent-stream",
+    "divergent-fan"
+  ],
+  "score": 0.8205980306774349,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

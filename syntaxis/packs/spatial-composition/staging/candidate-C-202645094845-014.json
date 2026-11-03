@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-014",
+  "name": "Layered Void",
+  "description": "Blended: Layered Overlay + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "tension-line"
+    ],
+    "seed": 435127514,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "tension-line"
+  ],
+  "score": 0.8203889460983577,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

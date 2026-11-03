@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-007",
+  "name": "Radial Composition",
+  "description": "Blended: Rhythmic Stripes + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "dominant-void"
+    ],
+    "seed": 2822485815,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "035"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "dominant-void"
+  ],
+  "score": 0.7886770833335505,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

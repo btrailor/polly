@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-006",
+  "name": "Layered Asymmetry",
+  "description": "Blended: Asymmetric Balance + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "radial-expansion"
+    ],
+    "seed": 3341268994,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "radial-expansion"
+  ],
+  "score": 0.69084716546975,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

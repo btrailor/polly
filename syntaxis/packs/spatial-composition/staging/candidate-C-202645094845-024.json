@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-024",
+  "name": "Convergent Mass",
+  "description": "Blended: Dominant Void + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "triangulation"
+    ],
+    "seed": 3300190416,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "triangulation"
+  ],
+  "score": 0.7366500398886534,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

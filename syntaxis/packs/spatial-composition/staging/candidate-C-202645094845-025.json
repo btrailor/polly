@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-025",
+  "name": "Convergent Stream",
+  "description": "Blended: Convergent Stream + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "triangulation"
+    ],
+    "seed": 2300982896,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "triangulation"
+  ],
+  "score": 0.6514463385058786,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

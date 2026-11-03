@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-017",
+  "name": "Asymmetric Modular",
+  "description": "Blended: Modular Grid + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "radial-expansion"
+    ],
+    "seed": 3896606545,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027"
+  ],
+  "parents": [
+    "modular-grid",
+    "radial-expansion"
+  ],
+  "score": 0.8543009675502627,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

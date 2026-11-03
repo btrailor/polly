@@ -1,0 +1,27 @@
+{
+  "id": "C-20261103-012",
+  "name": "Asymmetric Stream",
+  "description": "Blended: Rhythmic Stripes + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "asymmetric-balance"
+    ],
+    "seed": 3199081506,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "asymmetric-balance"
+  ],
+  "score": 0.7331504521326974,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

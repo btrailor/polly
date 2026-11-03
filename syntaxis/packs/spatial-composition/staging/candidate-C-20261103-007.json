@@ -1,0 +1,28 @@
+{
+  "id": "C-20261103-007",
+  "name": "Nested Breakout",
+  "description": "Blended: Nested Inset + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "C-202644-021"
+    ],
+    "seed": 310790234,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "C-202644-021"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}

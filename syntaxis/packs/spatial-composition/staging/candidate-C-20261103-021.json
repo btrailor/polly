@@ -1,0 +1,25 @@
+{
+  "id": "C-20261103-021",
+  "name": "Orbital Triangulation",
+  "description": "Blended: Asymmetric Balance + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "tension-line"
+    ],
+    "seed": 291312265,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "tension-line"
+  ],
+  "score": 0.7705619359492432,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

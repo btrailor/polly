@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-016",
+  "name": "Woven Inset",
+  "description": "Blended: Rhythmic Stripes + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "tension-line"
+    ],
+    "seed": 1559724054,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "tension-line"
+  ],
+  "score": 0.6911889523796505,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

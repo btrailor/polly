@@ -1,0 +1,27 @@
+{
+  "id": "C-20261103-022",
+  "name": "Layered Stripes",
+  "description": "Blended: Fragmented Void + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "convergent-stream"
+    ],
+    "seed": 951113882,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "convergent-stream"
+  ],
+  "score": 0.8620984717378009,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.051Z"
+}

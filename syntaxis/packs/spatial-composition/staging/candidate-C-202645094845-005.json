@@ -1,0 +1,26 @@
+{
+  "id": "C-202645094845-005",
+  "name": "Modular Void",
+  "description": "Blended: Fragmented Void + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "tension-line"
+    ],
+    "seed": 464367802,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "tension-line"
+  ],
+  "score": 0.734187194093826,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

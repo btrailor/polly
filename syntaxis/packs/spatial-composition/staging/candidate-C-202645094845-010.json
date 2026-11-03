@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-010",
+  "name": "Convergent Composition",
+  "description": "Blended: Columnar Division + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "radial-expansion"
+    ],
+    "seed": 282682104,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "columnar-division",
+    "radial-expansion"
+  ],
+  "score": 0.8166182976074083,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

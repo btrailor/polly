@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-013",
+  "name": "Convergent Void",
+  "description": "Blended: Dominant Void + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "layered-overlay"
+    ],
+    "seed": 3671611969,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "layered-overlay"
+  ],
+  "score": 0.8257554259152431,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

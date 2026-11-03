@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-030",
+  "name": "Cellular Composition",
+  "description": "Blended: Layered Overlay + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "triangulation"
+    ],
+    "seed": 768640874,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "triangulation"
+  ],
+  "score": 0.767110149469624,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.052Z"
+}

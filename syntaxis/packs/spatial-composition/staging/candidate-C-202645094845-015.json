@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-015",
+  "name": "Woven Overlay",
+  "description": "Blended: Margin Breakout + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "C-202645-008"
+    ],
+    "seed": 830808389,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "C-202645-008"
+  ],
+  "score": 0.7131399469623916,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.907Z"
+}

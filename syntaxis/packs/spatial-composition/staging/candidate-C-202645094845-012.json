@@ -1,0 +1,27 @@
+{
+  "id": "C-202645094845-012",
+  "name": "Nested Stripes",
+  "description": "Blended: Triangulation + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "modular-grid"
+    ],
+    "seed": 3633986988,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "011",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "modular-grid"
+  ],
+  "score": 0.6804292916948644,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:48:45.906Z"
+}

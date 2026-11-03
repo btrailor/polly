@@ -1,0 +1,26 @@
+{
+  "id": "C-20261103-011",
+  "name": "Asymmetric Mass",
+  "description": "Blended: Nested Inset + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "dominant-void"
+    ],
+    "seed": 1489295979,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "nested-inset",
+    "dominant-void"
+  ],
+  "score": 0.783008311987705,
+  "approved": false,
+  "stagedAt": "2026-11-03T14:46:53.050Z"
+}
