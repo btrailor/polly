@@ -89,13 +89,19 @@ console.log('=== the checks that would catch the regression are declared ===');
   const cfg = JSON.parse(fs.readFileSync(
     path.join(__dirname, '..', 'packs', 'creative-prose', 'validation.json'), 'utf8'));
   const rules = cfg.checks.map((c) => c.rule).join(' | ');
-  // Two rules cover adverbs: the original single-offence pattern and the
-  // max-count that catches a scene FULL of mannered dialogue tags.
+  // The adverb rule is covered by ONE pattern check whose verb list is
+  // the union of what used to be two checks (a pattern and a max-count).
+  // Two checks on one rule double-counted: two adverb tags tripped the
+  // pattern twice AND the max-count once, which is 3 violations for one
+  // problem in the pack's terms.
   check('adverbs are checked',
     /adverb/i.test(rules), rules);
-  check('a mannered dialogue tag is counted against a limit',
-    cfg.checks.some((c) => c.kind === 'max-count' && /adverb/i.test(c.rule)),
-    JSON.stringify(cfg.checks.filter((c) => c.kind === 'max-count').map((c) => c.rule)));
+  check('a mannered dialogue tag is caught by one check',
+    cfg.checks.some((c) => /adverb/i.test(c.rule) && /\\s\+\\w\+ly/.test(c.pattern)),
+    JSON.stringify(cfg.checks.filter((c) => /adverb/i.test(c.rule)).map((c) => ({ kind: c.kind, pattern: c.pattern }))));
+  check('the adverb check is not duplicated across two checks',
+    cfg.checks.filter((c) => /adverb/i.test(c.rule)).length === 1,
+    JSON.stringify(cfg.checks.filter((c) => /adverb/i.test(c.rule)).map((c) => c.kind)));
   check('a stock phrase is checked',
     /stock comparison|stock phrase/i.test(rules), rules);
   check('a directly-named emotion is checked',
