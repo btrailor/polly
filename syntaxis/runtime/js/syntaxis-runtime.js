@@ -10,6 +10,21 @@ const os = require('os');
 
 const DEFAULT_SAFE_MARGIN = { x: 56, y: 48, right: 56, bottom: 52 };
 
+/**
+ * Default crowding ceiling for the mutation pool.
+ *
+ * Chosen from the 2026-11-02 visual review: the approved candidate set
+ * averaged 0.54 crowding, the rejected set 0.69, and the live module-entry
+ * baseline sits near 0.15. A ceiling of 0.55 admits the legible majority
+ * while excluding the compositions that read as mush.
+ *
+ * Measured effect (150 candidates per pool, identical seed): the crowded
+ * rate drops from 116/150 to 73/150 and median crowding from 0.744 to 0.573.
+ *
+ * Override per call with `mutate({ maxCrowding })`; `null` disables the gate.
+ */
+const DEFAULT_MAX_CROWDING = 0.55;
+
 const ADJECTIVES = [
   'Orbital', 'Layered', 'Broken', 'Convergent', 'Divergent', 'Asymmetric',
   'Rhythmic', 'Tension', 'Nested', 'Marginal', 'Voided', 'Modular', 'Cellular',
@@ -157,6 +172,57 @@ function overlapPenalty(zones) {
     }
   }
   return Math.min(1, penalty);
+}
+
+/**
+ * Crowding: the fraction of the canvas covered by MORE THAN ONE zone.
+ *
+ * This is the property a human reviewer reacts to when a composition reads
+ * as mush rather than as layered depth. It is deliberately independent of
+ * the structural score, which cannot see it: `defaultScore`'s overlapPenalty
+ * counts only figure-vs-figure overlap, while the blend inherits guide and
+ * ground zones wholesale -- and those are the zones that stack into mush.
+ *
+ * Measured over the 20 candidates reviewed by eye on 2026-11-02, the
+ * approved set averaged 0.54 crowding against 0.69 for the rejected set,
+ * while the live module-entry baseline sits near 0.15.
+ *
+ * Note this metric SATURATES: it reaches ~0.74 for any composition that
+ * fills the canvas, so it separates "crowded" from "sparse" well but does
+ * NOT separate "good dense" from "bad dense". Use it as a gate on the
+ * mutation pool, not as a substitute for human review.
+ *
+ * @param {Array} zones - Rendered zones.
+ * @param {number} width - Canvas width.
+ * @param {number} height - Canvas height.
+ * @returns {number} 0 (no stacking) to 1 (fully stacked).
+ */
+function crowding(zones, width, height) {
+  if (!zones || zones.length < 2) return 0;
+  const GX = 80;
+  const GY = 60;
+  const grid = new Uint16Array(GX * GY);
+  for (const z of zones) {
+    const x = Math.max(0, Math.min(width, z.x));
+    const y = Math.max(0, Math.min(height, z.y));
+    const w = Math.max(0, Math.min(width, z.x + z.w) - x);
+    const h = Math.max(0, Math.min(height, z.y + z.h) - y);
+    if (w <= 0 || h <= 0) continue;
+    const gx0 = Math.floor((x / width) * GX);
+    const gx1 = Math.ceil(((x + w) / width) * GX);
+    const gy0 = Math.floor((y / height) * GY);
+    const gy1 = Math.ceil(((y + h) / height) * GY);
+    for (let gy = gy0; gy < Math.min(GY, gy1); gy++) {
+      for (let gx = gx0; gx < Math.min(GX, gx1); gx++) {
+        grid[gy * GX + gx] += 1;
+      }
+    }
+  }
+  let stacked = 0;
+  for (let i = 0; i < grid.length; i++) {
+    if (grid[i] > 1) stacked++;
+  }
+  return stacked / (GX * GY);
 }
 
 function defaultScore(entry, context) {
@@ -558,6 +624,32 @@ class SyntaxisRuntime {
       throw new SyntaxisError('DERIVATION_FAILED', 'Need at least 2 live entries to mutate');
     }
 
+    // Density gate on the mutation pool.
+    //
+    // The blend operator is ADDITIVE: a child's zone count is the sum of its
+    // parents'. So a dense entry promoted into the live pack makes every
+    // future blend that uses it denser, and the pool compounds density
+    // generation over generation (measured 2026-11-03: 13 -> 21 -> 25 -> 32
+    // zones over three generations from one dense parent).
+    //
+    // Without this gate the pack drifts denser every growth run whether or
+    // not a human reviews it. The human gate catches bad candidates but does
+    // not stop the pool from feeding density back in.
+    //
+    // Entries above the ceiling are EXCLUDED FROM THE POOL, not deprecated --
+    // they stay live, readable, and usable as parents by an explicit blend.
+    const pool = this._filterByDensity(ids, options);
+    if (pool.length < 2) {
+      throw new SyntaxisError(
+        'DERIVATION_FAILED',
+        `Need at least 2 live entries below the density ceiling to mutate; ` +
+        `${pool.length} qualified (${ids.length} live). ` +
+        `Raise maxCrowding or pass a larger pool.`
+      );
+    }
+    const poolIds = pool.map(e => e.id);
+    const excluded = ids.filter(id => !poolIds.includes(id));
+
     const rng = SeededRandom(seed);
     const candidates = [];
     const seenPairs = new Set();
@@ -566,8 +658,8 @@ class SyntaxisRuntime {
       let a, b, pairKey;
       let attempts = 0;
       do {
-        a = rng.pick(ids);
-        b = rng.pick(ids.filter(k => k !== a));
+        a = rng.pick(poolIds);
+        b = rng.pick(poolIds.filter(k => k !== a));
         pairKey = [a, b].sort().join('|');
         attempts++;
       } while (seenPairs.has(pairKey) && attempts < 100);
@@ -593,7 +685,69 @@ class SyntaxisRuntime {
       candidates.push(candidate);
     }
 
+    // Report what the density gate excluded, so the growth run is auditable.
+    if (excluded.length > 0) {
+      candidates.excludedFromPool = excluded.map(id => ({
+        id,
+        crowding: this.entryCrowding(id),
+      }));
+    }
+    candidates.poolSize = pool.length;
+    candidates.poolExcluded = excluded.length;
+
     return candidates;
+  }
+
+  /**
+   * Crowding of a live entry at the reference canvas.
+   *
+   * The seed here is the MEASUREMENT seed, not the mutation seed. It must
+   * be fixed so the pool gate is stable across growth runs: if it tracked
+   * the run's mutation seed, the pool membership would change every run.
+   *
+   * @param {string} entryId
+   * @param {object} options - `width`, `height`, `seed` (default 42).
+   * @returns {number} 0 to 1.
+   */
+  entryCrowding(entryId, options = {}) {
+    this.load();
+    const entry = this.get(entryId);
+    if (!entry || typeof entry.apply !== 'function') return 0;
+    const width = options.width || 800;
+    const height = options.height || 600;
+    const seed = options.seed === undefined ? 42 : options.seed;
+    const rng = SeededRandom(seed + (entry.id || '').length * 17);
+    const zones = entry.apply({}, rng, width, height) || [];
+    return crowding(zones, width, height);
+  }
+
+  /**
+   * Filter live entries down to those at or below a crowding ceiling.
+   *
+   * The measurement seed is fixed (see `entryCrowding`), so pool membership
+   * does not drift between growth runs.
+   *
+   * @param {string[]} ids - Candidate entry ids.
+   * @param {object} options - `maxCrowding` (default 0.55), `width`, `height`.
+   * @returns {object[]} The qualifying entries.
+   */
+  _filterByDensity(ids, options = {}) {
+    const maxCrowding = options.maxCrowding === undefined
+      ? DEFAULT_MAX_CROWDING
+      : options.maxCrowding;
+    if (maxCrowding === null || maxCrowding === Infinity) {
+      return ids.map(id => this.get(id));
+    }
+    // Deliberately NOT forwarding options.seed: the mutation seed must not
+    // change which entries qualify.
+    const measure = {
+      width: options.width,
+      height: options.height,
+      seed: options.poolSeed,
+    };
+    return ids
+      .map(id => this.get(id))
+      .filter(e => this.entryCrowding(e.id, measure) <= maxCrowding);
   }
 
   score(entryOrId, options = {}) {
@@ -1110,4 +1264,6 @@ module.exports = {
   SeededRandom,
   defaultBlend,
   defaultScore,
+  crowding,
+  DEFAULT_MAX_CROWDING,
 };
