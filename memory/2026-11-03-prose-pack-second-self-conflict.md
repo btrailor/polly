@@ -85,6 +85,39 @@ one channel.
 Fixed in dialogue-craft, prose-style, and character-interiority (whose
 "Direct thought" example was itself an unquoted thought tag).
 
+## 6. And then: the measurement itself was invalid
+
+Expanding to 13 prompts, the run hung — an ESTABLISHED connection with the
+ollama runner at **0% CPU**. The cause was not the hang itself:
+
+**The runner hardcoded `num_ctx: 8192`, but the pack is 9,220 tokens.** Ollama
+truncates an over-long prompt **from the front — where the pack sits**.
+
+| `num_ctx` | `prompt_eval_count` | meaning |
+|-----------|---------------------|---------|
+| 8192 | **8192** | truncated (count == context exactly) |
+| 16384 | 9220 | the whole pack |
+| 32768 | 9220 | the whole pack |
+
+**What was lost: the entire `character-interiority` pattern file — 5 of the
+pack's 36 rules (14% of its prohibitions).** So every earlier result was
+measured on a partial pack, and the report said nothing.
+
+A `prompt_eval_count` exactly equal to `num_ctx` is the signature of
+truncation. The model supports 32768; the runner was asking for a quarter of
+it.
+
+Fixed: `num_ctx` is now `--num-ctx` (default 32768), and the runner
+**measures pack + longest prompt + response budget and exits if it does not
+fit**, rather than silently truncating.
+
+**The general lesson: a measurement harness must assert its own
+preconditions.** The harness checked that the model existed, the pack loaded,
+the checks ran. It never checked that the model could *see* what it was being
+tested on. Same shape as the rule-coverage lesson — "we think it is covered"
+and "it is measured" are different claims, and both need checking rather than
+assuming.
+
 ## Generalisable lesson
 
 **A pack can teach the thing it forbids through any channel — instruction,
