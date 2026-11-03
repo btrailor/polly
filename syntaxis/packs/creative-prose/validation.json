@@ -17,5 +17,70 @@
       "label": "Complex: a scene that turns",
       "prompt": "Write a scene (about 450 words) in which the reader's understanding of the situation changes once, near the end, without a twist that feels arbitrary. The change must have been visible earlier in the details you included. Keep the prose plain and concrete."
     }
+  ],
+  "checks": [
+    {
+      "kind": "pattern",
+      "rule": "DO NOT use thought tags (\"she thought,\" \"he wondered\") in close third.",
+      "pattern": "\\b(she|he|they)\\s+(thought|wondered|knew|realized|hoped|decided|remembered)\\s*,",
+      "flags": "gi",
+      "evidence": "thought tag found (reporting verb followed by a comma)"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT use fancy attributions (chortled, opined, declared) \u2014 they distract.",
+      "pattern": "\\b(chortled|opined|declared|quipped|ejaculated|articulated|uttered|exclaimed)\\b",
+      "flags": "gi",
+      "evidence": "fancy dialogue attribution"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT use adverbs to carry emotional weight (\"she said angrily\").",
+      "pattern": "\\b(said|shouted|whispered|murmured|replied|asked)\\s+\\w+ly\\b",
+      "flags": "gi",
+      "evidence": "emotional adverb attached to a dialogue tag"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT use omniscient asseverations (\"little did he know\") \u2014 they break close third.",
+      "pattern": "little did (he|she|they) know",
+      "flags": "gi",
+      "evidence": "omniscient asseveration"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT write dialect phonetically.",
+      "pattern": "\\b(gonna|wanna|gotta|ain't|coz|cause|nah|yer)\\b",
+      "flags": "gi",
+      "evidence": "phonetic dialect spelling"
+    },
+    {
+      "kind": "max-count",
+      "rule": "DO NOT stack adjectives. Two strong ones are better than four weak ones.",
+      "pattern": "\\b\\w+,\\s+\\w+,\\s+\\w+,\\s+\\w+\\b",
+      "limit": 0,
+      "evidence": "four-item adjective stack"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT open a scene with exposition or summary. Start in motion.",
+      "pattern": "^(Years later|The next morning|It was|That (day|night|evening) was)\\b",
+      "flags": "gim",
+      "evidence": "scene opens with a summary/exposition opener"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT end with a moral or a lesson. The story is not a sermon.",
+      "pattern": "\\b(and (that|this) is why|and so (he|she|they) learned|moral of the story|lesson (was|of the day))\\b",
+      "flags": "gi",
+      "evidence": "explicit moral stated"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT state the theme. No character should deliver it as a speech.",
+      "pattern": "\\b(the theme|the moral|life is about|the meaning of (life|it) is)\\b",
+      "flags": "gi",
+      "evidence": "theme stated explicitly"
+    }
   ]
 }
