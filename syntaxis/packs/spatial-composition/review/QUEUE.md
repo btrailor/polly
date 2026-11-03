@@ -1,7 +1,7 @@
 # Syntaxis — Spatial Composition review queue
 
 **Pack:** spatial-composition v1.0.0  
-**Generated:** 2026-11-03T09:52:59  
+**Generated:** 2026-11-03T11:11:54  
 **Queue file:** `packs/spatial-composition/review/QUEUE.md`  
 **Promotion threshold:** 0.65  
 
@@ -178,14 +178,14 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.879
 - **Parents:** modular-grid + convergent-stream
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.473Z
 
 ### Layered Stripes (`C-20261103-022`)
 
 - [ ] approve
 - **Score:** 0.862
 - **Parents:** C-202645-002 + convergent-stream
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Voided Expansion (`C-202644-026`)
 
@@ -206,7 +206,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.854
 - **Parents:** modular-grid + radial-expansion
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Divergent Line (`C-202645-018`)
 
@@ -234,14 +234,14 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.844
 - **Parents:** C-202645-002 + asymmetric-balance
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Modular Balance (`C-20261103-023`)
 
 - [ ] approve
 - **Score:** 0.837
 - **Parents:** modular-grid + asymmetric-balance
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Orbital Inset (`C-202644-022`)
 
@@ -269,7 +269,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.825
 - **Parents:** columnar-division + rhythmic-stripes
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Broken Overlay (`C-202645-001`)
 
@@ -283,7 +283,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.821
 - **Parents:** convergent-stream + divergent-fan
-- **Staged:** 2026-11-03T14:46:53.052Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Voided Divergent (`C-202645094845-008`)
 
@@ -402,7 +402,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.795
 - **Parents:** modular-grid + C-202645-002
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Woven Stripes (`C-202644-009`)
 
@@ -465,14 +465,14 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.785
 - **Parents:** columnar-division + C-033-002
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Shifted Stream (`C-20261103-002`)
 
 - [ ] approve
 - **Score:** 0.784
 - **Parents:** C-033-002 + nested-inset
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Nested Inset (`C-033-024`)
 
@@ -486,7 +486,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.783
 - **Parents:** nested-inset + dominant-void
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Layered Study (`C-202644-001`)
 
@@ -535,7 +535,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.771
 - **Parents:** asymmetric-balance + tension-line
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Asymmetric Field (`C-202644-030`)
 
@@ -563,7 +563,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.767
 - **Parents:** layered-overlay + triangulation
-- **Staged:** 2026-11-03T14:46:53.052Z
+- **Staged:** 2026-11-03T16:10:43.476Z
 
 ### Nested Void (`C-033-021`)
 
@@ -598,7 +598,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.764
 - **Parents:** layered-overlay + nested-inset
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Layered Overlay (`C-202645-021`)
 
@@ -619,14 +619,14 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.763
 - **Parents:** nested-inset + C-202644-021
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Rhythmic Expansion (`C-20261103-019`)
 
 - [ ] approve
 - **Score:** 0.763
 - **Parents:** columnar-division + margin-breakout
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Diagonal Fan (`C-202645094845-009`)
 
@@ -724,7 +724,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.740
 - **Parents:** margin-breakout + C-202644-021
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Fragmented Convergent (`C-202644-027`)
 
@@ -766,7 +766,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.734
 - **Parents:** C-202645-002 + tension-line
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Modular Void (`C-202645094845-005`)
 
@@ -780,7 +780,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.733
 - **Parents:** rhythmic-stripes + asymmetric-balance
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Mirrored Fan (`C-033-015`)
 
@@ -808,7 +808,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.718
 - **Parents:** nested-inset + margin-breakout
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Tension Stripes (`C-033-022`)
 
@@ -920,7 +920,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.691
 - **Parents:** rhythmic-stripes + tension-line
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Woven Inset (`C-202645094845-016`)
 
@@ -941,7 +941,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.690
 - **Parents:** columnar-division + triangulation
-- **Staged:** 2026-11-03T14:46:53.052Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Layered Fan (`C-202645094845-004`)
 
@@ -969,7 +969,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.683
 - **Parents:** triangulation + tension-line
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Tension Mass (`C-033-010`)
 
@@ -997,14 +997,14 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.672
 - **Parents:** C-202645-008 + modular-grid
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Fragmented Line (`C-20261103-009`)
 
 - [ ] approve
 - **Score:** 0.670
 - **Parents:** triangulation + C-202645-008
-- **Staged:** 2026-11-03T14:46:53.050Z
+- **Staged:** 2026-11-03T16:10:43.474Z
 
 ### Layered Fan (`C-033-026`)
 
@@ -1025,7 +1025,7 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.664
 - **Parents:** C-033-002 + convergent-stream
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Stacked Asymmetry (`C-033-009`)
 
@@ -1046,14 +1046,14 @@ Approving here is the ONLY way a candidate enters the live pack.
 - [ ] approve
 - **Score:** 0.662
 - **Parents:** asymmetric-balance + triangulation
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Voided Composition (`C-20261103-017`)
 
 - [ ] approve
 - **Score:** 0.651
 - **Parents:** divergent-fan + asymmetric-balance
-- **Staged:** 2026-11-03T14:46:53.051Z
+- **Staged:** 2026-11-03T16:10:43.475Z
 
 ### Convergent Stream (`C-202645094845-025`)
 
