@@ -1,0 +1,10 @@
+{
+  "flowId": "lexicographer-review",
+  "specPath": "conductor/flows/live/lexicographer-review.flow.json",
+  "specSha256": "3a705baa5b45240bd2ff9a4d7df586598e3caecc0ecf644acf9ad91d1422846b",
+  "approvedBy": "gateway-owner",
+  "approvedAt": "2026-11-03T20:04:16.230Z",
+  "note": "Approved by gateway-owner 2026-11-03",
+  "stepCount": 5,
+  "modelCalls": 1
+}
