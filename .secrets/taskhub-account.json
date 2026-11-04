@@ -1,0 +1,8 @@
+{
+  "base_url": "http://localhost:8080",
+  "web_username": "brett",
+  "web_password": "unWzGoncR9KYRl6tSx8_uJqn",
+  "radicale_username": "brett",
+  "radicale_password": "HCLeYbxzzIPiQqF3wPCV-Rvx",
+  "note": "Task Hub local service credentials. Google OAuth secret is NOT stored here - it is entered in the web UI."
+}

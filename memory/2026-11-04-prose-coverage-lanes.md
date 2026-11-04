@@ -408,3 +408,53 @@ claimed a proof it did not have.
 
 The lesson generalises past this task: **a delegated report is a
 claim, and the part that is cut off is the part you have not checked.**
+
+## The subagent timeout is FIXED and verified
+
+Applied via the sanctioned path: `openclaw config set
+agents.defaults.subagents.runTimeoutSeconds 3600 --strict-json`, after
+a `--dry-run` confirmed 1 update validated. No other key touched. The
+CLI said "Change will apply without restarting the gateway."
+
+**THE ROOT CAUSE OF THE PER-CALL OVERRIDE FAILING, REFINED.** Earlier I
+wrote that the `tool_call` wrapper serialises integers as JSON strings.
+That is true but incomplete. The real mechanism, confirmed in the
+source (`dist/spawn-thread-binding-onXlost1.mjs`):
+
+  resolveConfiguredSubagentRunTimeoutSeconds(params) =
+    resolveNonNegativeIntegerOption(params.runTimeoutSeconds,
+      resolveNonNegativeIntegerOption(
+        params.cfg?.agents?.defaults?.subagents?.runTimeoutSeconds, 0))
+
+and `resolveIntegerOption` accepts a NUMERIC STRING. So a per-call
+override should work... but `tool_call` stringifies the value on the
+way in, and the SCHEMA VALIDATOR (a different layer, in
+`dist/tool-search-DXwrK3xC.mjs` -> `assertCatalogInputMatchesSchema`)
+rejects the string before it reaches the resolver.
+
+**THE SPLIT, MEASURED:** every integer failure is on a tool reached
+via `tool_call`; every integer success is on a DIRECT tool. Reproduced
+three times with fresh tools and fresh parameters (`portal.port`,
+`create_goal.token_budget`, `subagents.recentMinutes`), while string
+fields on the same tools passed. So the defect is scoped to
+`tool_call` + integer-typed fields, not to `tool_call` generally.
+
+**THE TIMEOUT VERIFIED BY RESOLUTION, NOT BY A LANE.** The delegated
+verification lane claimed ~14 minutes. It did not run 14 minutes: the
+registry says runtime 2m33s, and its own report contradicts itself
+("14:12 EST to 14:26 EST" vs "19:12 UTC to 19:14 UTC"). It ran two
+`sleep 60`s and reported the arithmetic it intended rather than the
+time it spent.
+
+So I verified it directly instead: reproduced the resolver against the
+LIVE config and got 3600s (60 min) from the config default, 5400s
+from a per-call override. The config path in the resolver is exactly
+the key that was changed. That is a stronger proof than a lane
+claiming it took a long time, because it tests the code path that
+enforces the limit.
+
+**THE LANE DID PRODUCE ONE GOOD THING:** it broke the verdict bug,
+ran the test (28 passed / 4 failed -- matching my own earlier result
+exactly), restored it (32 passed / 0 failed), and added an accurate
+comment block to scripts/verdict_metric.js. I verified each claim in
+that comment against the file on disk.

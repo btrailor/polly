@@ -1,0 +1,59 @@
+2026-11-04T16:00:06Z INF Starting tunnel tunnelID=6552f16a-35c7-4205-9697-177c52a9663b
+2026-11-04T16:00:06Z INF Version 2026.10.3 (Checksum 358de494a58fded4d18a5627a7bbdf27d514071329e2b35467a90004f8d7e5b0)
+2026-11-04T16:00:06Z INF GOOS: darwin, GOVersion: go1.27.3, GoArch: arm64
+2026-11-04T16:00:06Z INF Settings: map[config:/Users/brettgershon/.cloudflared/config-taskhub.yml cred-file:/Users/brettgershon/.cloudflared/6552f16a-35c7-4205-9697-177c52a9663b.json credentials-file:/Users/brettgershon/.cloudflared/6552f16a-35c7-4205-9697-177c52a9663b.json no-autoupdate:true]
+2026-11-04T16:00:06Z INF cloudflared will not automatically update if installed by a package manager.
+2026-11-04T16:00:06Z INF Generated Connector ID: 11e85f32-7d42-47c7-8ea1-a46d829d7e6b
+2026-11-04T16:00:06Z INF Initial protocol quic
+2026-11-04T16:00:06Z INF ICMP proxy will use 192.168.1.216 as source for IPv4
+2026-11-04T16:00:06Z INF ICMP proxy will use fe80::e9:8b87:ba3f:561c in zone en1 as source for IPv6
+2026-11-04T16:00:06Z INF Created ICMP proxy listening on 192.168.1.216:0
+2026-11-04T16:00:06Z INF ICMP proxy will use 192.168.1.216 as source for IPv4
+2026-11-04T16:00:06Z INF ICMP proxy will use fe80::e9:8b87:ba3f:561c in zone en1 as source for IPv6
+2026-11-04T16:00:06Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-11-04T16:00:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=2606:4700:a0::5
+2026-11-04T16:00:06Z INF +-------------------------------------------------------------------------------------+
+2026-11-04T16:00:06Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-11-04T16:00:06Z INF +-------------------------------------------------------------------------------------+
+2026-11-04T16:00:06Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-11-04T16:00:06Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-11-04T16:00:06Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-11-04T16:00:06Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-11-04T16:00:06Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-11-04T16:00:06Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-11-04T16:00:06Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-11-04T16:00:06Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-11-04T16:00:06Z INF |                                                                                     |
+2026-11-04T16:00:06Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-11-04T16:00:06Z INF +-------------------------------------------------------------------------------------+
+2026-11-04T16:00:06Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=region1.v2.argotunnel.com
+2026-11-04T16:00:06Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=region2.v2.argotunnel.com
+2026-11-04T16:00:06Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=region1.v2.argotunnel.com
+2026-11-04T16:00:06Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=region2.v2.argotunnel.com
+2026-11-04T16:00:06Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=region1.v2.argotunnel.com
+2026-11-04T16:00:06Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=region2.v2.argotunnel.com
+2026-11-04T16:00:06Z INF precheck component="Cloudflare API" details="API is reachable" run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf status=pass target=api.cloudflare.com:443
+2026-11-04T16:00:06Z INF precheck complete hard_fail=false run_id=b32f4f00-5774-43a0-bd0a-8a811fb739cf suggested_protocol=quic
+2026-11-04T16:00:06Z INF Registered tunnel connection connIndex=0 connection=94dbbdd9-b548-4907-a837-910323aad8a9 event=0 ip=2606:4700:a0::5 location=cle01 protocol=quic
+2026-11-04T16:00:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=2606:4700:a8::2
+2026-11-04T16:00:07Z INF Registered tunnel connection connIndex=1 connection=b40e92ea-2924-470a-81f2-e406022b9e06 event=0 ip=2606:4700:a8::2 location=ord11 protocol=quic
+2026-11-04T16:00:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:00:08Z INF Registered tunnel connection connIndex=2 connection=70a6f93a-e13d-4c5f-8ba0-e98f25e39564 event=0 ip=2606:4700:a8::7 location=ord12 protocol=quic
+2026-11-04T16:00:08Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=2606:4700:a0::10
+2026-11-04T16:00:09Z INF Registered tunnel connection connIndex=3 connection=773dc489-8538-4fb6-93a3-3033992f0a42 event=0 ip=2606:4700:a0::10 location=cle01 protocol=quic
+2026-11-04T16:01:31Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=1 event=0 ip=2606:4700:a8::2
+2026-11-04T16:01:31Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=2606:4700:a8::2
+2026-11-04T16:01:32Z WRN Connection terminated error="datagram manager error: Application error 0x0 (remote)" connIndex=1
+2026-11-04T16:01:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=2606:4700:a8::2
+2026-11-04T16:01:36Z INF Registered tunnel connection connIndex=1 connection=e87bd255-d04d-417e-b96d-98e141e9d857 event=0 ip=2606:4700:a8::2 location=ord11 protocol=quic
+2026-11-04T16:12:47Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:12:47Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:12:49Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2
+2026-11-04T16:13:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:13:06Z INF Registered tunnel connection connIndex=2 connection=5a5427ea-0897-4e54-b912-5e432cfafa5e event=0 ip=2606:4700:a8::7 location=ord12 protocol=quic
+2026-11-04T16:19:22Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:19:22Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:19:23Z WRN Connection terminated error="datagram manager error: Application error 0x0 (remote)" connIndex=2
+2026-11-04T16:19:30Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=2606:4700:a8::7
+2026-11-04T16:19:30Z INF Registered tunnel connection connIndex=2 connection=dfe03b0d-83fd-4f1e-b302-5b67cf24423b event=0 ip=2606:4700:a8::7 location=ord12 protocol=quic
+2026/11/04 11:33:07 Unsolicited response received on idle HTTP channel starting with "0\r\n\r\n"; err=<nil>
