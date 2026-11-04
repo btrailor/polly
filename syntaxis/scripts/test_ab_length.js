@@ -33,25 +33,23 @@ const RUNNER = path.join(__dirname, 'run-ab-validation.js');
 const SRC = fs.readFileSync(RUNNER, 'utf8');
 
 /**
- * Reconstruct the runner's headline-measure arithmetic and verdict.
- * Because the runner does not export this, we mirror it here. If the
- * runner source drifts from this model, the source-check tests in the
- * wiring section fail, telling us the model is stale rather than silently
- * testing a fiction.
+ * The verdict logic is IMPORTED, not reconstructed.
+ *
+ * MEASURED 2026-11-04: an earlier version of this test RECONSTRUCTED
+ * the runner's verdict logic inside the test file, with a comment
+ * saying the source-check assertions would catch the drift.
+ *
+ * They did not. Deliberately reintroducing the original bug -- the
+ * verdict gating its metric on the arms' length skew -- left every
+ * BEHAVIOURAL assertion passing, because the test was exercising its
+ * own copy of the logic, not the runner's. A mirror of the logic is
+ * not the logic.
+ *
+ * The fix: the logic lives ONCE, in scripts/verdict_metric.js, and both
+ * the runner and this test import it. Breaking it breaks both, which is
+ * the property the source-text assertion was standing in for.
  */
-function computeVerdict({ vA, vB, sA, sB, wA, wB }) {
-  const per100SentA = (100 * vA) / Math.max(1, sA);
-  const per100SentB = (100 * vB) / Math.max(1, sB);
-  const lengthSkew = wA / Math.max(1, wB);
-  const aMetric = per100SentA;
-  const bMetric = per100SentB;
-  const metricName = 'violations per 100 sentences';
-  let label;
-  if (aMetric < bMetric) label = 'PASS';
-  else if (aMetric === bMetric) label = 'INCONCLUSIVE';
-  else label = 'FAIL';
-  return { label, aMetric, bMetric, lengthSkew, metricName, totalViolationsA: vA, totalViolationsB: vB };
-}
+const { computeVerdict } = require('./verdict_metric');
 
 console.log('=== the report computes a length-normalised measure ===');
 {
@@ -131,8 +129,15 @@ check('the length skew is computed',
   SRC.includes('lengthSkew'));
 check('the verdict no longer switches metric on length skew',
   !SRC.includes('Math.abs(lengthSkew - 1) > 0.15') && !/const useRate/.test(SRC));
-check('the verdict names which measure it used',
-  SRC.includes("const metricName = 'violations per 100 sentences'"));
+// The metric name lives in the shared module now (scripts/verdict_metric.js)
+// and the runner reads it from the verdict object. Asserting it in the
+// runner would be asserting an implementation detail that the shared
+// module exists to remove.
+const VERDICT_SRC = fs.readFileSync(path.join(__dirname, 'verdict_metric.js'), 'utf8');
+check('the shared verdict module names the measure it uses',
+  VERDICT_SRC.includes("const metricName = 'violations per 100 sentences'"));
+check('the runner takes the metric name from the shared verdict',
+  SRC.includes('verdict.metricName'));
 check('the verdict states the sample-size caveat',
   SRC.includes('is a small sample'));
 check('the verdict reports the raw count too, since humans quote it',
