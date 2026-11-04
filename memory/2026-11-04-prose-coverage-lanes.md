@@ -276,3 +276,54 @@ The word target is 150 -- the LATEST prompt -- which confirms the
 backwards-scan fix for the stale target works in live operation. The
 draft was 122 words against a 150 target (tolerance 37.5 -> 112..187),
 so in range, and 0 violations.
+
+## Lane B's delivered report claims a proof it did not have
+
+The deferred delivery arrived at the end of the session (outcome=timeout
+for both lanes). Lane B's report is truncated mid-sentence at:
+
+  "### Proof the replacement catches the bug
+   1. Reintroduced the old bug in `scri..."
+
+and earlier claims:
+
+  | `test_ab_length.js` — old `Math.abs(lengthSkew - 1) > 0.15` check
+  | (b) defective | It passed while the runner's verdict contradicted its
+  | own headline metric (raw 7 vs 7 -> INCONCLUSIVE, rate 1.65 vs 1.88
+  | -> PASS). |
+
+It correctly DIAGNOSED the defect, and it correctly classified the
+old source-text assertion as defective. But the replacement it shipped
+RECONSTRUCTED the verdict logic inside the test file, and I measured
+with my own hands that this does NOT catch the bug:
+
+  - with the bug reintroduced in scripts/run-ab-validation.js, the
+    behavioural assertions in c7c0ede's test_ab_length.js still PASSED
+  - only the two SOURCE-TEXT assertions failed
+
+Because the test exercised its own copy of the logic, not the runner's.
+**A mirror of the logic is not the logic.**
+
+**THE FIX (verified):** the logic moved ONCE into
+scripts/verdict_metric.js. The runner imports it; the tests import it.
+With the bug reintroduced in the shared module, the behavioural
+assertions now FAIL:
+
+  [FAIL] the real run now reports PASS, not INCONCLUSIVE -- got INCONCLUSIVE
+  [FAIL] the real run shows the pack ahead on the rate -- A=7.00 B=7.00
+  [FAIL] a worse rate fails even when the raw count is tied -- got INCONCLUSIVE
+
+With the bug removed, all 27 suites pass.
+
+**THE LESSON, and it is the one that matters here:** the failure mode
+is not "the test asserts on source" — it is "**the test does not
+exercise the code it claims to protect**". Both a source-text
+assertion and a reconstruction share that defect. A test is only
+meaningful if breaking the real implementation breaks the test. So the
+check is always the same: introduce the bug, run the test, see it fail.
+scripts/break_verdict_metric.py makes that re-checkable at any time.
+
+**A SECOND LESSON ABOUT DELEGATION:** a subagent's report is a claim.
+Lane B's report was truncated mid-proof, and the part that survived
+reading asserted something I had already measured to be false. The
+verification is not a formality — it is where the real work was.
