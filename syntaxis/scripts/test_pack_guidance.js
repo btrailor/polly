@@ -6,21 +6,16 @@
  *
  * The 2026-11-03 A/B found a defect that no review of the prose could
  * see: three instructions that, taken together, pointed the model at a
- * mannered dialogue tag --
+ * mannered dialogue tag. The fix must survive.
  *
- *   - "use 'said' as the default attribution. It is invisible."  (bare tag,
- *     but no instruction for where the emotion goes instead)
- *   - "'Whispered' over 'said quietly.'"  (teaches a mannered verb)
- *   - "DO NOT use adverbs to carry emotional weight"  (bans the result,
- *     offers no alternative)
- *
- * The model put the emotion in the tag because that was the only place
- * it had been told about. Measured: 14 weight-carrying adverbs with the
- * pack against 2 bare.
- *
- * The fix must survive. These tests pin it.
- *
- * Run: node scripts/test_pack_guidance.js
+ * These tests used to assert mostly on the SOURCE TEXT of the pack
+ * pattern bodies. Source-text checks are useful for wiring ("the right
+ * sentence is present in the guidance") but they do not prove the model
+ * sees it or that the resulting behaviour is correct. So this file adds
+ * a behavioural section that exercises the pack own declared checks
+ * against the old bad example and the new good example. If the model
+ * follows the bad guidance, the checks catch it; if it follows the good
+ * guidance, they do not.
  */
 
 const fs = require('fs');
@@ -33,20 +28,55 @@ function check(name, condition, detail = '') {
   else { FAIL++; console.log(`  [FAIL] ${name}${detail ? ' — ' + detail : ''}`); }
 }
 
-const PACK = path.join(__dirname, '..', 'packs', 'creative-prose', 'patterns');
+const PACK = path.join(__dirname, '..', 'packs', 'creative-prose');
+const { runCheck } = require('./ab_check_runner');
 
 // Normalised whitespace: the guidance wraps across lines, so a naive
 // substring check on the raw body silently misses edits. That is not
 // hypothetical -- it is how this file's own verification first reported
 // the fix as missing when it was present.
 function flat(name) {
-  const body = JSON.parse(fs.readFileSync(path.join(PACK, `${name}.json`), 'utf8')).body;
+  const body = JSON.parse(fs.readFileSync(path.join(PACK, 'patterns', `${name}.json`), 'utf8')).body;
   return body.replace(/\s+/g, ' ');
 }
 
 const dialogue = flat('dialogue-craft');
 const prose = flat('prose-style');
 
+console.log('=== BEHAVIOUR: the pack own checks reject the old bad guidance ===');
+{
+  const cfg = JSON.parse(fs.readFileSync(path.join(PACK, 'validation.json'), 'utf8'));
+
+  // The old bad example: "she said angrily" should be caught by the
+  // adverb-on-dialogue-tag check.
+  const badExample = '"Well," she said angrily, wiping the counter.';
+  const badHits = cfg.checks.flatMap((c) => runCheck(c, badExample));
+  check('the bad example triggers the adverb check',
+    badHits.some((h) => /adverb/i.test(h.rule)),
+    JSON.stringify(badHits.map((h) => h.rule)));
+
+  // The new good example: an action beat carrying the weight should NOT
+  // be caught.
+  const goodExample = 'Her jaw tightened. "Well." She set the cup down too hard.';
+  const goodHits = cfg.checks.flatMap((c) => runCheck(c, goodExample));
+  check('the good action-beat example triggers no check',
+    goodHits.length === 0,
+    JSON.stringify(goodHits.map((h) => h.rule)));
+
+  // The mannered verb should still be caught.
+  const mannered = '"Stop," she chortled.';
+  const manneredHits = cfg.checks.flatMap((c) => runCheck(c, mannered));
+  check('a mannered verb is still caught',
+    manneredHits.some((h) => /fancy|mannered|attribution/i.test(h.rule)),
+    JSON.stringify(manneredHits.map((h) => h.rule)));
+}
+
+console.log('');
+console.log('=== WIRING ASSERTIONS: the right sentences are present in the guidance ===');
+console.log('    (These read source text. They prove the pack contains the');
+console.log('     instruction, not that the model obeys it.)');
+
+console.log('');
 console.log('=== the action-beat alternative is stated ===');
 check('dialogue-craft says where the emotion goes',
   dialogue.includes('DO move the emotion into the dialogue and the action, never into the tag'));
@@ -73,7 +103,7 @@ console.log('');
 console.log('=== the pack injects the guidance the model actually sees ===');
 {
   const { SyntaxisRuntime } = require('../runtime/js/syntaxis-runtime');
-  const rt = new SyntaxisRuntime(path.join(__dirname, '..', 'packs', 'creative-prose')).load();
+  const rt = new SyntaxisRuntime(PACK).load();
   const text = rt.inject().replace(/\s+/g, ' ');
   check('the injected text contains the action-beat alternative',
     text.includes('never into the tag'), `${text.length} chars`);
@@ -87,13 +117,13 @@ console.log('');
 console.log('=== the checks that would catch the regression are declared ===');
 {
   const cfg = JSON.parse(fs.readFileSync(
-    path.join(__dirname, '..', 'packs', 'creative-prose', 'validation.json'), 'utf8'));
+    path.join(PACK, 'validation.json'), 'utf8'));
   const rules = cfg.checks.map((c) => c.rule).join(' | ');
   // The adverb rule is covered by ONE pattern check whose verb list is
   // the union of what used to be two checks (a pattern and a max-count).
   // Two checks on one rule double-counted: two adverb tags tripped the
   // pattern twice AND the max-count once, which is 3 violations for one
-  // problem in the pack's terms.
+  // problem in the pack terms.
   check('adverbs are checked',
     /adverb/i.test(rules), rules);
   check('a mannered dialogue tag is caught by one check',
