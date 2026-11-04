@@ -62,6 +62,19 @@ const CLEAN_PROSE = [
   ['interiority, shown not named', 'She left the letter on the table and walked out into the rain.'],
   ['description, place', 'The market ran downhill toward the river, and the smell of fish came up to meet it.'],
   ['sentence rhythm', 'Rain. Then wind. Then nothing for a long time.'],
+
+  // Samples that exercise the SUBJECT MATTER of the other rules without
+  // breaking them. A check for "let every character sound the same" must
+  // not fire on a scene with two distinct voices; a check for "resolve
+  // tension with a speech" must not fire on tension held by gesture.
+  ['dialogue, two speakers', '"We should go," Marcus said. "They will be waiting."'],
+  ['dialogue, distinct voices', '"You think that works?" Ana\'s voice was flat. "It never works."'],
+  ['tension held without a speech', 'He reached for the door. She put her hand over his. He stopped.'],
+  ['a scene where something changes', 'The letter was still sealed. He broke it.'],
+  ['interiority, free indirect', 'She could not believe he had said it, in front of everyone, and said nothing at all.'],
+  ['no moral at the end', 'He locked the door and went home.'],
+  ['sustained tension, short', 'The rope moved. She held it. It pulled.'],
+  ['plain prose, no ornament', 'The truck came up the road at four. It stopped at the gate.'],
 ];
 
 let PASS = 0;
