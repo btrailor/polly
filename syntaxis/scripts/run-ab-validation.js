@@ -196,6 +196,7 @@ const DECLARED_CHECKS = (VALIDATION && VALIDATION.checks) || [];
 // The declared-check runner lives in its own module so the A/B runner and
 // the tests share exactly one implementation.
 const { runCheck: runDeclaredCheck } = require('./ab_check_runner');
+const { computeVerdict } = require('./verdict_metric');
 
 function runDeclaredChecks(text) {
   const out = [];
@@ -639,16 +640,42 @@ async function main() {
   // run. A rate is a rate: use it always. The raw count is still
   // reported, because it is the number a human will quote.
   const lengthSkew = totalWordsA / Math.max(1, totalWordsB);
-  const aMetric = per100SentA;
-  const bMetric = per100SentB;
-  const metricName = 'violations per 100 sentences';
+  //
+  // THE VERDICT ITSELF lives in scripts/verdict_metric.js, which the
+  // test imports too.
+  //
+  // MEASURED 2026-11-04: the metric choice was the subject of a bug
+  // that a test passed straight through. The verdict used to switch
+  // between the raw count and the rate based on the arms' length skew,
+  // so a report could print "1.65 vs 1.88 violations per 100
+  // sentences" in its own headline and then say INCONCLUSIVE because
+  // the raw counts tied at 7 vs 7.
+  //
+  // The test guarding it asserted the SOURCE CONTAINED a string -- so
+  // it passed while the behaviour was wrong. The replacement that
+  // reconstructed the logic inside the test file was no better: it
+  // exercised its own copy, so deliberately reintroducing the bug left
+  // the behavioural assertions passing.
+  //
+  // One implementation, imported by both. Breaking it breaks both.
+  const verdict = computeVerdict({
+    vA: totalViolationsA,
+    vB: totalViolationsB,
+    sA: totalSentencesA,
+    sB: totalSentencesB,
+    wA: totalWordsA,
+    wB: totalWordsB,
+  });
+  const aMetric = verdict.aMetric;
+  const bMetric = verdict.bMetric;
+  const metricName = verdict.metricName;
 
-  if (aMetric < bMetric) {
-    const pct = Math.round((1 - aMetric / bMetric) * 100);
+  if (verdict.label === 'PASS') {
+    const pct = verdict.pct;
     report += `**PASS** — The pattern pack reduced ${metricName} from ${bMetric.toFixed(2)} (bare) to ${aMetric.toFixed(2)} (with pack), a ${pct}% reduction. The pack measurably improves model output.\n`;
     report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}; the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, and the per-100-sentences measure is the fair comparison because a sentence is a chance to break a rule._\n`;
     report += `\n**Caveat:** ${results.length} prompt(s) is a small sample. A one-violation margin will not survive a re-run. Confirm with more prompts, and with a length cap (\`--num-predict\`) so the arms are comparable by construction.\n`;
-  } else if (aMetric === bMetric) {
+  } else if (verdict.label === 'INCONCLUSIVE') {
     report += `**INCONCLUSIVE** — Both runs produced the same ${metricName} (${aMetric.toFixed(2)}). The pack did not measurably improve output quality on these prompts.\n`;
     report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}, and the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose._\n`;
     report += `\n**Caveat:** ${results.length} prompt(s) is a small sample.\n`;
