@@ -45,7 +45,11 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pack_resolver import resolve_pack  # noqa: E402
 
 SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
 
@@ -147,7 +151,7 @@ def main():
     ap.add_argument('--report', action='store_true')
     args = ap.parse_args()
 
-    pack_dir = (SYN / args.pack).resolve() if not Path(args.pack).is_absolute() else Path(args.pack)
+    pack_dir = resolve_pack(args.pack)
     records = collect_rules(pack_dir)
     val_file = pack_dir / 'validation.json'
     cfg = json.loads(val_file.read_text())

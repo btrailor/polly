@@ -11,6 +11,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pack_resolver import resolve_pack  # noqa: E402
+
 SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
 
 
@@ -20,7 +23,7 @@ def main():
     ap.add_argument('--report', required=True)
     args = ap.parse_args()
 
-    pack_dir = (SYN / args.pack).resolve() if not Path(args.pack).is_absolute() else Path(args.pack)
+    pack_dir = resolve_pack(args.pack)
     report = (SYN / args.report).resolve() if not Path(args.report).is_absolute() else Path(args.report)
 
     if not pack_dir.is_dir():

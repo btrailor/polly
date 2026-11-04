@@ -52,6 +52,7 @@ histories, or hardware.
 | USB host | FTDI + CDC + HID + MIDI | `UHI_HID, UHI_FTDI, UHI_MIDI, UHI_MCDC` |
 | USB hub | **no** — but the ASF code exists, unenabled | upstream #67 + #68. `USB_HOST_HUB_SUPPORT` is implemented in the ASF but **not defined** in the Aleph's config; `uhi_ftdi.c` has an explicit `#error` guard against it |
 | USB device limit | **1 per device class**, not 1 total | each of the 4 UHI drivers has a singleton slot → CDC grid **+** MIDI **+** HID can coexist; two grids cannot |
+| **Monome device limit** | **1 monome device total, regardless of class** | `libavr32/src/monome.c` keeps **global** state: one `mdesc` descriptor (which is how grid-vs-arc is distinguished), one `monomeLedBuffer`, and one set of `serial_*` function pointers. A grid and an arc are both monome devices and **cannot coexist**. Upstream #68 |
 | USB power budget | **500 mA** (`USB_HOST_POWER_MAX`) | the ASF overcurrent check is per-device only today (`uhc_power_running` is 0 without hub support). A powered hub is effectively mandatory for m128 + arc4 |
 | Grid | classic FTDI + CDC | arc operator exists but has issues |
 
@@ -250,6 +251,8 @@ still open and the operator has never been validated on hardware.
 | A2 | Land/track upstream's `monome_mext_identify()` so arcs enumerate over CDC |
 | A3 | Close upstream #97 with hardware evidence |
 | A4 | The `cols == 0` detection path (upstream `db219e1`) needs the **grid size query** — which upstream has and we now inherit for free |
+| **A5** | **Arc + grid concurrently is blocked by the monome layer's global state, not by USB.** The arc is an **FTDI** device; a 2021+ grid is **CDC**. Different USB classes, so the USB layer could host both — but `libavr32/src/monome.c` keeps **one** `mdesc` (which is precisely how grid-vs-arc is decided) and **one** LED buffer, so the two collide. This is upstream **#68**, and it is the same work the USB track needs. See §4.4. |
+| **A6** | **The FTDI arc path is the one to validate first.** The arc connects over FTDI, so `setup_mext()`'s `*prx == 5` branch (`monome.c:633`) is what detects it — and that is the path that does **not** need ngwese's CDC work. A1 can proceed without waiting on A2. |
 
 ---
 
@@ -345,7 +348,102 @@ estimated *"maxing out around 1.5A for the total draw on the aleph+peripherals"*
 and recommended a **powered** hub. The Aleph also has `USB_OVERCURRENT_DETECT_PIN`
 (`AVR32_PIN_PX33`) defined but unused in `usb.c` — the hook for this exists.
 
-### 4.3 What this changes in the plan
+### 4.3 The priority case: grid + arc + keyboard concurrently
+
+**Brett's actual priority (2026-11-03):** *"I'm more interested in grid,
+arc, and his keyboard all working concurrently than 2 grids."*
+
+This reframes the track, and — importantly — **the good news is that this
+specific combination is the one that is architecturally achievable**, for a
+subtle reason:
+
+**The grid and the arc are different USB device classes.**
+
+| Device | USB class | Transport |
+|---|---|---|
+| Classic grid (m64/m128/m256) | **FTDI** (vendor class) | `uhi_ftdi` |
+| **Arc** | **FTDI** (vendor class) | `uhi_ftdi` |
+| 2021+ grid (USB-C) | **CDC** (comm class) | `uhi_cdc` |
+| Keyboard / MIDI controller | **HID** | `uhi_hid` |
+
+So "grid + arc + keyboard" is really **two FTDI devices + one HID
+device** — and that is *exactly* the case the per-driver singleton
+structure cannot express, because **both monome devices land in the same
+`uhi_ftdi` slot.**
+
+**⇒ The blocking constraint is not USB hub support. It is that the
+monome protocol layer is a single global instance.**
+
+### 4.4 The real constraint: the monome layer is global, not per-device
+
+This is the finding that outranks everything else in this track. The
+`libavr32/src/monome.c` layer holds **one** device's state in **globals**:
+
+```c
+extern void (*serial_read)(void);          // one function pointer set
+extern void (*serial_write)(u8*,u32);      // re-pointed per transport
+extern volatile u8 (*serial_connected)(void);
+extern u8* (*rx_buf)(void);
+
+extern u8 *monomeLedBuffer;                // one LED buffer
+extern grid_map_t   monome_grid_map;       // one grid mapper
+extern ring_map_t   monome_ring_map;       // one arc mapper
+extern refresh_t    monome_refresh;
+```
+
+plus one descriptor:
+
+```c
+static monomeDesc mdesc = { .protocol, .device, .cols, .rows, .encs, .tilt };
+```
+
+**`mdesc` is the killer.** The grid and the arc are distinguished *by
+fields in that same struct*:
+
+- FTDI path (`monome.c:633`): `*prx == 5` → `mdesc.device = eDeviceArc`
+- CDC path (`monome.c:996`): `if (mdesc.cols == 0) mdesc.device = eDeviceArc`
+
+So the current design can describe **one grid OR one arc — never both**.
+Two FTDI monome devices would fight over the same `mdesc`, the same LED
+buffer, and the same `serial_*` function pointers.
+
+**This is upstream issue #68 exactly** — *"eventually will want to
+abstract/extend interface in avr32/src/monome.h to support multiple
+devices."* It is a **bigger** job than the hub work, and the hub work is
+**upstream of it**: without a hub you cannot even *plug in* two FTDI
+devices.
+
+**⇒ The dependency order is: hub (#67) → monome multi-device (#68) → the
+grid+arc+keyboard use case.**
+
+This is the opposite of what the earlier draft of this roadmap assumed,
+which deferred #67 as "mostly for two grids." It is not mostly for that —
+it is the **enabling step** for the configuration Brett actually wants.
+
+### 4.5 What grid + arc + keyboard needs, concretely
+
+| Layer | Work | Size |
+|---|---|---|
+| **USB host** | Enable `USB_HOST_HUB_SUPPORT`; remove the `uhi_ftdi.c` `#error` guard; get enumeration of 2 FTDI + 1 HID | Medium — ASF code exists |
+| **FTDI driver** | `uhi_ftdi_dev` singleton → **array**; per-device endpoint and buffer state | Mechanical |
+| **HID driver** | `uhi_hid_dev` singleton → array (a keyboard is one device, but the slot should be an array for symmetry) | Mechanical |
+| **monome layer** | **The big one.** `mdesc` → array of descriptors; `monomeLedBuffer` → per-device; `serial_*` function pointers → per-device (or pass a device context into every call); `monome_grid_map`/`monome_ring_map`/`monome_refresh` → per-device | **Large** |
+| **BEES layer** | `net_monome_connect()` currently hard-assumes one device (`if(monomeConnect != 1) ... else "already connected? oops"`). `op_monome_t` becomes per-device. The **ARC op and GRID op must coexist on distinct devices** | Medium |
+| **Ops** | `op_monome_arc` already exists but reads the *global* arc state. It must address a specific device. Same for the grid op. | Medium |
+
+**The BEES layer is where it becomes interesting for the roadmap.** Upstream
+#257 already did the groundwork here — its checklist includes *"create glue
+operators (or refactor GRID, ARC) to talk to the monome driver. this way,
+for example, two apps can share one device."* So the *operator* abstraction
+already anticipates multiple devices; it is the **driver** layer that has
+not caught up.
+
+**Recommended approach: give each op an explicit device target.** An op
+instance carries a device index; the grid op and arc op can then each point
+at a different device, and two grid ops can point at two different grids.
+This is a modest extension of #257's design, not a rewrite.
+
+### 4.6 What this changes in the plan
 
 - **The spike is done — it was the wrong thing to defer.** The ASF hub
   support is present; the honest spike now is *"how much of it works when
@@ -353,28 +451,36 @@ and recommended a **powered** hub. The Aleph also has `USB_OVERCURRENT_DETECT_PI
   *"does a hub driver exist?"* It can be answered by defining
   `USB_HOST_HUB_SUPPORT`, removing the FTDI `#error` guard, and seeing how
   far enumeration gets with a cheap hub and two devices.
-- **#67 and #68 should be planned as one unit.** #68's body says so
-  explicitly.
-- **"Aleph as a Eurorack hub master" is partly achievable TODAY** with
-  *different device classes* (grid + MIDI controller + keyboard). That
-  covers a real chunk of the use case without any hub work. Only
-  *same-class* multiplicity (two grids) needs #67.
+- **#67 and #68 must be planned as one unit** — #68's body says so — and
+  **#68 is now the dominant half.** The monome-layer refactor is the real
+  work; the hub is what makes it reachable.
+- **Grid + arc + keyboard is the target use case, not two grids.** Two
+  grids need only #67 (a second CDC slot). Grid + arc additionally needs
+  #68, because both are monome devices sharing one global `mdesc`.
+- **"Aleph as a Eurorack hub master" with different classes (grid + MIDI +
+  keyboard) still works today** — as long as they are different device
+  classes. Only *monome-class* multiplicity needs #68.
 - **Power is a design input, not an afterthought.** A powered hub is
-  effectively mandatory for m128 + arc4.
+  effectively mandatory for m128 + arc4. `USB_HOST_POWER_MAX` is 500 mA.
 
-### 4.4 Honest assessment
+### 4.7 Honest assessment
 
 This is a genuine multi-week project with real risk, and it is the kind of
 thing that lands as an upstream PR only if it is done properly. But it is
-**bounded and now well-characterised**: ASF hub code exists (unverified),
-catfact's scoped version is 2–3 devices and no generalisation, the
-per-driver array-ification is mechanical, and #68 is the co-requisite.
+**bounded and now well-characterised**, and the priority is now clear:
 
-**Recommendation: keep it in Phase 2, but move it EARLIER within Phase 2**
-— right after the arc work and before the I2C work — because (a) the
-scoping question is now answerable cheaply, and (b) multi-grid would
-also serve the modules/performance workflow, where two grids as control and
-display is a natural pairing.
+- **#67 (hub)** — ASF code exists (unverified); catfact's scoped version is
+  2–3 devices and no generalisation; per-driver array-ification is
+  mechanical.
+- **#68 (monome multi-device)** — the substantial half. A global-state
+  module becomes a per-device one. Well-understood, but it touches the hot
+  path and the op layer, so it needs care and hardware testing.
+
+**Recommendation: keep the hub work in Phase 2, but move it EARLIER within
+Phase 2** — right after the arc work and before the I2C work — because (a)
+the scoping question is now answerable cheaply, (b) it is the enabling step
+for grid+arc, and (c) two grids as control and display is also a natural
+pairing for the modules workflow.
 
 ---
 
@@ -645,7 +751,7 @@ adoptable unit of work.*
 | Track | Work |
 |---|---|
 | **Arc** | A1–A4: validate the arc operator on hardware, get arc enumeration over CDC, close #97 |
-| **USB hub** | **Enable + scope the ASF hub code** (it exists; it's just not turned on) — then per-driver device arrays + a multi-device `mdesc`. **#67 + #68 together.** Move ahead of I2C: the scoping question is now cheap, and multi-grid serves the modules workflow too. |
+| **USB hub** | **Enable + scope the ASF hub code** (it exists; it's just not turned on). Then **#68: refactor the monome layer from globals to per-device.** **#67 + #68 together**, in that order. Move ahead of I2C: this is now the enabling step for grid+arc+keyboard, which is Brett's priority. |
 | **I2C** | Wire `libavr32/src/i2c.c` into the Aleph application; expose as a BEES operator. **First physical proof of the expander path.** |
 | **Tools** | CI (GitHub Actions, Docker build); CONTRIBUTING.md; issue templates; a **release script** so v0.8.5/v0.9.0 are one command |
 
@@ -790,7 +896,7 @@ This is the table that turns the roadmap into adoptable increments.
 | #281 | BEES pages UI enhancements | 1–2 | Also serves the teletype view (T4) |
 | #97 | arc operator | 2 | Never completed since 2014 |
 | #67 | usb hub support | 2 | Oldest open issue (2013), 19 comments of real research; **ASF hub code exists but is unenabled** |
-| **#68** | **monome device management** | **2** | **Explicitly blocked by #67** — its body says *"need hub support first anyways."* Plan them as one unit |
+| **#68** | **monome device management** | **2** | **Explicitly blocked by #67** — its body says *"need hub support first anyways."* **This is now the dominant half of the work**: the monome layer keeps one `mdesc`, one LED buffer and one set of `serial_*` pointers in globals. Grid + arc concurrently *requires* this refactor. Plan with #67, in that order. |
 | #89 | i2c handler | 2 | **Directly on the teletype/expander path** |
 | #269 | waves tuning quantization | 3 | Fixed-point quality |
 | #271 | SVF topology review | 3 | DSP quality |
@@ -828,7 +934,7 @@ the operator Brett has personally been documenting by reverse-engineering.
 | 5e | **Beekeep editor approach** — GTK+3 ARM64 / JUCE / web | **Deferred past 1.0** (Brett's decision, 2026-11-03). It may be superseded by a more graphical patch-building approach discovered during development. |
 | 6 | **Teensy expander** — build the hardware, or the software side first? | **Software first.** `libavr32/src/i2c.c` already implements leader mode; proving it against any I2C device de-risks the whole track before hardware exists. |
 | 7 | **USB hub scope** — enable the ASF code as-is, or write a scoped hub class controller? | **Scoped (catfact's version): implement the hub class host controller, find 2–3 devices, enumerate them; no hub-on-hub, no high-speed, no generalisation.** The ASF's general implementation is unverified and reportedly over-general. **#67 and #68 together** — #68's body says it is blocked by #67. |
-| 7b | **Does the Aleph need same-class multi-device urgently?** | **No — defer the array-ification.** Different-class devices (grid + MIDI + keyboard) already work today, which covers much of the "hub master" use case. Only two grids needs the work. |
+| 7b | **Which multi-device combination is the target?** — grid+arc+keyboard (Brett's priority) / two grids / mixed classes | **Grid + arc + keyboard.** It is the combination Brett actually wants, and it is the *harder* one: grid and arc are **both monome devices sharing one global `mdesc`**, so it needs #68's monome-layer refactor, not just a second USB slot. Two grids over CDC would only need #67. Different-class devices (grid + MIDI + keyboard) already work today. |
 | 8 | **Module focus** — finish `varilines` first, or start the OP-1-inspired set? | **Finish first.** Understanding why `varilines` never shipped prevents repeating it with new modules. |
 | 9 | **How far to go on upstream libavr32** — stay a consumer, or propose more? | **Propose where cheap and clearly correct** (events.c, cascade docs, HID). Stay a consumer for the CDC core, where upstream is now actively working. |
 | 10 | **Syntaxis/Lexicographer cadence** — when to extract patterns? | **During Phase 1**, one at a time, in the order they get used. Extraction is a byproduct of the work, not a parallel project. |

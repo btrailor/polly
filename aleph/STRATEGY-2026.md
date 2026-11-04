@@ -408,3 +408,81 @@ also serves the modules workflow (control grid + display grid). Plan
 **Scoping note:** catfact's version (hub class controller, 2–3 devices, no
 hub-on-hub, no high-speed, no generalisation) is a *bounded* job — much
 smaller than "make the ASF hub support work."
+
+---
+
+## USB track REPRIORITIZED (2026-11-03, 22:23)
+
+Brett: *"I'm more interested in grid, arc, and his keyboard all working
+concurrently than 2 grids."*
+
+### 🔑 The finding that outranks the hub question
+
+**The blocking constraint is NOT USB hub support — it is that the monome
+protocol layer is a single global instance.**
+
+`libavr32/src/monome.c` holds ONE device's state in globals:
+- `static monomeDesc mdesc` — one descriptor
+- `extern u8 *monomeLedBuffer` — one LED buffer
+- `extern grid_map_t monome_grid_map` / `ring_map_t monome_ring_map` / `refresh_t monome_refresh`
+- `extern void (*serial_read)(void)` etc. — one set of function pointers,
+  re-pointed per transport (`ftdi_*` at :220-227, `cdc_*` at :966-972)
+
+**And `mdesc` is exactly where grid-vs-arc is decided:**
+- FTDI path `monome.c:633`: `*prx == 5` → `mdesc.device = eDeviceArc`
+- CDC path `monome.c:996`: `if (mdesc.cols == 0) mdesc.device = eDeviceArc`
+
+⇒ **The current design can describe one grid OR one arc — never both.**
+
+### Device classes (the key table)
+| Device | USB class | Driver |
+|---|---|---|
+| classic grid m64/m128/m256 | **FTDI** | `uhi_ftdi` |
+| **arc** | **FTDI** | `uhi_ftdi` |
+| 2021+ grid (USB-C) | **CDC** | `uhi_cdc` |
+| keyboard / MIDI | HID | `uhi_hid` |
+
+⇒ "grid + arc + keyboard" = **two FTDI monome devices + one HID**. Both
+monome devices land in the **same `uhi_ftdi` slot** — so this is exactly the
+case the per-driver singleton cannot express.
+
+### 🔑 The dependency order is the opposite of the earlier draft
+**hub (#67) → monome multi-device (#68) → grid+arc+keyboard.**
+The earlier draft deferred #67 as "mostly for two grids." Wrong.
+- Two grids over CDC need only a second **CDC** slot (#67).
+- Grid + arc need #68's **monome-layer refactor**, because they are both
+  monome devices sharing one global `mdesc`.
+
+**#68 is now the dominant half of the work** — a global-state module becomes
+a per-device one. Upstream #257 already did the operator-side groundwork:
+*"create glue operators (or refactor GRID, ARC) to talk to the monome
+driver. this way, for example, two apps can share one device."* The
+**operator** abstraction anticipates multiple devices; the **driver** layer
+has not caught up.
+
+### BEES layer findings
+- `net_monome_connect()` hard-assumes one device:
+  `if(monomeConnect != 1) {...} else { print_dbg("already connected? oops"); }`
+  (`apps/bees/src/net_monome.c:129`)
+- `op_monome_arc.c` exists and reads **global** arc state → must address a
+  specific device
+- **Recommended: give each op an explicit device target** (device index on
+  the op instance). Then grid op and arc op can point at different devices,
+  and two grid ops at two grids. A modest extension of #257's design, not a
+  rewrite.
+
+### Arc track consequence
+- A5: arc+grid concurrently is blocked by #68, not by USB
+- A6: **the FTDI arc path can be validated first** — `setup_mext()`'s
+  `*prx == 5` branch is what detects an arc over FTDI, and it does **not**
+  need ngwese's CDC work. A1 can proceed without waiting on A2.
+
+### Plan changes
+- Baseline table: added a **"Monome device limit"** row (1 monome device
+  total, regardless of class)
+- §4 restructured: 4.3 (the priority case) / 4.4 (global-state constraint)
+  / 4.5 (what grid+arc+keyboard needs, layer by layer) / 4.6 (plan
+  changes) / 4.7 (honest assessment)
+- Decision 7b rewritten: target = grid+arc+keyboard
+- Arc track: A5, A6 added
+- Issue table: #68 marked as the dominant half

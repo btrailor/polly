@@ -24,7 +24,34 @@ function getArg(name, def) {
   return i >= 0 ? args[i + 1] : def;
 }
 const MODEL = getArg('model', 'qwen2.5-coder:32b');
-const PACK_DIR = path.resolve(getArg('pack', path.join(__dirname, '..', 'packs', 'norns-lua')));
+// The pack may be given as a bare name, a path relative to the Syntaxis
+// root, or an absolute path.
+//
+// MEASURED 2026-11-03: this resolved against the CWD, so a bare pack
+// name resolved to <cwd>/creative-prose and the run failed with a
+// manifest-not-found error. The two Python scripts in the same flow
+// resolved the same argument differently -- to <syntaxis>/creative-prose
+// -- which is also wrong, because the packs live in packs/.
+//
+// Three resolvers for one argument, two of them wrong, and the flow's
+// on_fail policy is `warn`, so the run continued and the review note
+// step wrote a confident note about a measurement that never happened.
+//
+// The resolution now matches scripts/pack_resolver.py: absolute path,
+// then a path relative to the Syntaxis root, then a bare name under
+// packs/.
+const PACK_ARG = getArg('pack', path.join(__dirname, '..', 'packs', 'norns-lua'));
+function resolvePackDir(arg) {
+  if (path.isAbsolute(arg)) return arg;
+  const fromRoot = path.resolve(__dirname, '..', arg);
+  if (fs.existsSync(fromRoot) && fs.statSync(fromRoot).isDirectory()) return fromRoot;
+  const fromPacks = path.resolve(__dirname, '..', 'packs', path.basename(arg));
+  if (fs.existsSync(fromPacks) && fs.statSync(fromPacks).isDirectory()) return fromPacks;
+  // Nothing matched. Return the most likely intended path so the error
+  // names the place it looked.
+  return arg.length > 1 && arg.includes('/') ? fromRoot : fromPacks;
+}
+const PACK_DIR = resolvePackDir(PACK_ARG);
 const REPORT_PATH = path.resolve(getArg('report', path.join(__dirname, '..', 'reports', 'norns-lua-ab-validation-2026-08-10.md')));
 const OLLAMA_HOST = 'localhost';
 const OLLAMA_PORT = 11434;
