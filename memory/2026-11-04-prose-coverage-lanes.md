@@ -189,3 +189,90 @@ you what a check matches when it fires.
 
 **So every check needs a clean-prose control.** That control is now
 scripts/test_check_false_positives.js, with 16 clean samples.
+
+## Outcome: both lanes were killed at 600s; the work was completed inline
+
+**The lanes died.** The gateway log is decisive:
+
+  2026-11-04T08:46:58.736 [diagnostic] lane task error: lane=subagent:...
+    durationMs=705035 error="chat run timed out"
+
+  agents.defaults.subagents.runTimeoutSeconds = 600
+
+The registry agrees: status=timeout, execution.state=finished,
+runtimeMs=600000, endedAt set. They ran 601.2s and 600.6s. Their session
+files were renamed `.deleted.` by my `cleanup: delete`.
+
+**The per-call override does not work.** `runTimeoutSeconds` is a
+documented parameter of sessions_spawn, but every attempt was rejected by
+schema validation with "runTimeoutSeconds: must be integer" -- even
+with an integer literal. So the config is the only lever. Proposal
+written (propose-only, per the config guardrail):
+workspace/main/proposals/config-2026-11-04-subagent-timeout.md
+(600 -> 3600).
+
+**Lane B (test-quality audit) landed a commit, but its work was
+partly wrong** and I had to finish it:
+- Its commit swept in files it did not write and DELETED three of my
+  audit scripts. My commit c57f1ba was left dangling (not an ancestor
+  of HEAD). Restored.
+- Its replacement test RECONSTRUCTED the verdict logic inside the test
+  file. I broke the runner by reintroducing the original bug, and every
+  BEHAVIOURAL assertion still passed -- because the test exercised its
+  own copy. **A mirror of the logic is not the logic.** Fixed by moving
+  the logic ONCE into scripts/verdict_metric.js, imported by both the
+  runner and the test. Re-verified: with the bug reintroduced, the
+  behavioural assertions now FAIL ("got INCONCLUSIVE"); with it
+  removed, all pass. scripts/break_verdict_metric.py makes this
+  re-checkable at any time.
+
+**Lane A (coverage) was killed mid-iteration.** It had drafted three
+candidate checks, measured them, then rolled its own changes back.
+Recovered from its transcript and re-evaluated independently by
+scripts/evaluate_candidate_checks.js on three surfaces (clean prose,
+the real corpus, the pack's own text):
+
+| candidate | clean prose | corpus | pack text | verdict |
+|---|---|---|---|---|
+| interior monologue = abstract verbs | 7/19 FP | 1/36 | 1 hit | REJECT |
+| reveal in summary = time-skip opener | 1/19 FP | 2/36 | 0 | REJECT |
+| ornate prose = ornate diction cluster | 0/19 FP | 2/36 | 0 | ACCEPT |
+
+**COVERAGE: 12/38 -> 13/38 (31.6% -> 34.2%).** The accepted check uses
+max-count with limit 1, so a single ordinary use ("a haunting wind",
+"an azure coat") does not fire -- that limit is what makes it safe.
+
+## The thing worth remembering
+
+**A corpus firing rate is NOT a precision measurement.** The rejected
+interior-monologue candidate fired on 1/36 corpus blocks, which looks
+precise. It fired on 7/19 clean-prose samples including plain narration
+("The old courthouse stood for a hundred years"). The corpus is model
+output that mostly avoids abstract verbs, so a pattern matching ordinary
+English looks selective against it.
+
+Only prose you KNOW is clean can tell you what a check matches when it
+fires. That is now a permanent control:
+scripts/test_check_false_positives.js (24 clean samples, every check).
+
+## Also found and fixed: an INVERTED live check
+
+R-character-interiority-thought-tags-thought was wrong on 4 of 6
+labelled cases (2 FP, 2 FN). The pack says a QUOTED thought needs its
+tag; the pattern required a trailing comma, and the comma correlates
+with the ALLOWED case. Fixed by excluding a tag preceded by a closing
+quote. scripts/test_thought_tag_rule.js (15 behavioural checks).
+
+And: scripts/show_pattern_spans.js wrote 1.3 GB to disk because a
+ternary built a NON-GLOBAL regex when a check had no `flags` key. Fixed
+and guarded (scripts/test_regex_flags_guard.js).
+
+## Verified live at the end
+
+  [plugins] prose-self-check: checked 697 chars from
+    creative-prose-specialist -> 0 violation(s) (word target 150)
+
+The word target is 150 -- the LATEST prompt -- which confirms the
+backwards-scan fix for the stale target works in live operation. The
+draft was 122 words against a 150 target (tolerance 37.5 -> 112..187),
+so in range, and 0 violations.
