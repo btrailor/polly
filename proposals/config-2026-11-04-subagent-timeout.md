@@ -43,7 +43,7 @@ but its commit **swept in files it did not write and deleted three
 audit scripts** — a side effect of two agents working in one repo without
 either knowing about the other.
 
-## Why the per-call override was not enough
+## Why the per-call override was not enough — and the root cause
 
 `runTimeoutSeconds` is a documented parameter of `sessions_spawn`. It
 could not be set: every attempt was rejected by schema validation with
@@ -52,11 +52,44 @@ could not be set: every attempt was rejected by schema validation with
 Invalid arguments for tool "openclaw:core:sessions_spawn": runTimeoutSeconds: must be integer.
 ```
 
-…even when the value was passed as an integer literal. Whatever the
-cause — a wrapper coercing arguments to strings, or the value being
-validated against the already-elapsed default — the per-call escape
-hatch does not work from this session. That is why the only lever is the
-config.
+**The root cause is now identified, and it is not the config.** The
+`tool_call` wrapper serialises INTEGER arguments as JSON **strings**.
+The schema validator then rejects them, because the schema says
+`integer`.
+
+Measured from the gateway log — 13 rejections across 5 tools and 5
+different integer fields:
+
+| tool | field |
+|---|---|
+| `sessions_history` | `limit` |
+| `sessions_send` | `timeoutSeconds` |
+| `sessions_spawn` | `runTimeoutSeconds` |
+| `subagents` | `recentMinutes` |
+| `subagents` | `timeoutSeconds` |
+
+And the log shows the coercion directly. A call I made with an unquoted
+JSON number:
+
+    tool_call(id="subagents", args={action:"list", recentMinutes: 5})
+
+was logged as
+
+    "recentMinutes":"5"
+
+— quoted — and rejected with `recentMinutes: must be integer`.
+
+The contrast that isolates it: values that reach the validator UNQUOTED
+work fine (`"limit":50`, `"timeoutSeconds":180`), and they are exactly
+the ones written raw into a text field by a model rather than passed
+through this wrapper.
+
+**So this is a wrapper bug, and it blocks every integer-typed option on
+every tool reached through `tool_call`.** It is why the per-call escape
+hatch does not work, and it is worth fixing on its own merits: it
+silently removes a documented capability from a whole class of tools.
+
+**Until it is fixed, the config is the only lever.**
 
 ## The change
 
@@ -108,6 +141,29 @@ trying first.
 
 # 3. spawn a lane and confirm it is not killed at 600s
 ```
+
+## A second bug found alongside it: phantom running subagents
+
+Both lanes are terminal — `cancel` on each returns `killed: false` with
+`targetState: {state: "terminal", task: {status: "timed_out"}}` — yet
+the runtime context block keeps reporting `status=running;
+execution=running; delivery=pending` for them.
+
+The gateway log shows why:
+
+```
+2026-11-04T08:45:12.525 [agents/subagent-registry] subagent wait timed out;
+    deferring terminal state until session reconciliation
+```
+
+The registry deferred recording the terminal state, and the
+reconciliation never completed, so the stale "running" snapshot is
+re-injected into every turn. A live `subagents list` query returns the
+correct `status: timeout` / `execution.state: finished`.
+
+That is a second reason the timeout was hard to diagnose from the
+inside: the runtime was telling me the lanes were still going while
+every measurement said they were not.
 
 ## A note on what this proposal does NOT fix
 
