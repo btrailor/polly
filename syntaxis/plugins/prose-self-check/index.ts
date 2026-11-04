@@ -148,25 +148,57 @@ function proseOf(raw: string | undefined): string {
   return text;
 }
 
+/**
+ * The agent id, from a session key like "agent:creative-prose-specialist:main".
+ *
+ * The session key is the reliable fallback when the hook context does not
+ * carry the agent id.
+ */
+function agentFromSessionKey(sessionKey: string | undefined): string | undefined {
+  if (!sessionKey) return undefined;
+  const m = /^agent:([^:]+):/.exec(sessionKey);
+  return m ? m[1] : undefined;
+}
+
 export default definePluginEntry({
   id: "prose-self-check",
   name: "Prose Self-Check",
   description:
     "Runs a pack's declared checks over an agent's final prose and asks for a revision when it fails.",
   register(api) {
+    const logger = (api as any).logger;
+
     api.on(
       "before_agent_finalize",
       (event: any, ctx: any) => {
-        // Scope: only the agents this plugin is for.
-        if (AGENT_SCOPE.length > 0) {
-          const agentId = ctx?.agentId ?? event?.agentId ?? "";
-          if (!AGENT_SCOPE.includes(agentId)) return;
+        // SCOPE. The check must not bail when it cannot identify the
+        // agent -- it must bail only when it positively identifies an
+        // agent that is NOT in scope.
+        //
+        // The first version did the opposite: `ctx.agentId ??
+        // event.agentId ?? ""` produced "" when the agent id was absent,
+        // and "" is not in AGENT_SCOPE, so the handler returned early
+        // and NEVER CHECKED ANYTHING. It looked correct -- the plugin
+        // was enabled, the hook was registered -- while measuring
+        // nothing. The same failure class as the phantom check.
+        //
+        // So: identify the agent from the context, falling back to the
+        // session key (which carries the agent id), and treat "cannot
+        // tell" as "check it".
+        const agentId = ctx?.agentId ?? event?.agentId ?? agentFromSessionKey(ctx?.sessionKey);
+        if (agentId && AGENT_SCOPE.length > 0 && !AGENT_SCOPE.includes(agentId)) {
+          logger?.debug?.(`prose-self-check: skipping agent ${agentId} (not in scope)`);
+          return;
         }
 
         const text = proseOf(event?.lastAssistantMessage);
         if (!text) return;
 
         const violations = findViolations(text);
+        logger?.info?.(
+          `prose-self-check: checked ${text.length} chars from ${agentId ?? "unknown agent"} -> ` +
+            `${violations.length} violation(s)`,
+        );
         if (violations.length === 0) return;
 
         // Bound the revision loop. The host counts attempts by the
