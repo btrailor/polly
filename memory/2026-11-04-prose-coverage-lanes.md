@@ -40,3 +40,38 @@ not restricted, so both briefs instruct `exec`-only writes.
 
 Also: the repo root is `workspace/projects`, not `workspace/projects/syntaxis`.
 There is no nested .git in syntaxis. A branch named main.
+
+## Pack-vs-pack comparison — feasible, and now scoped
+
+The audit's §7 flagged that "the bare arm is not a control for everything.
+It never sees the rules, so it measures only what a model does unprompted.
+A stricter comparison would be pack-vs-pack: the pre-fix pack against the
+post-fix pack."
+
+Feasibility measured 2026-11-04 with `scripts/pack_vs_pack_feasibility.js`
+(CPU only, no GPU):
+
+| version | injected chars | meaning |
+|---|---|---|
+| 868a55d | 39834 | baseline, pack onboarded |
+| 44cdb89 | 40582 | after the adverb regression fix |
+| fef4015 | 41425 | after the guidance fix |
+| HEAD   | 41425 | current |
+
+The three historical packs load through the same `SyntaxisRuntime.inject()`,
+and the runner needs no `rules.json` — neither `run-ab-validation.js` nor
+`runtime/js/syntaxis-runtime.js` references it. So a pack-vs-pack arm is
+just a pack directory.
+
+**The design point:** the ARM that differs is the pack's injected text. The
+prompts and the checks must be IDENTICAL across arms, so the current
+`validation.json` is copied into each historical pack dir. Same question
+asked, same ruler used to score both arms.
+
+**The caveat that decides the experiment:** a historical pack may state
+rules the current one does not, or word them differently, so a check
+written against the current wording can miss a historical violation. That
+biases toward "no difference" — which is the safe direction for a claim of
+improvement, but must be stated.
+
+Cost: ~47 minutes per comparison on the same local GPU the A/B already uses.
