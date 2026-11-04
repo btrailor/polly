@@ -149,6 +149,39 @@ console.log('=== the plugin module loads and registers a handler ===');
       ctx);
     check('with no word target there is no length check',
       noTarget === undefined || noTarget === null);
+
+    // THE STALE TARGET BUG. The session history holds every earlier
+    // prompt, so the hook must take the LATEST one. The first version
+    // scanned forward and took the first match, so asking for 250 after
+    // an earlier 300 made it enforce the stale 300.
+    const stale = await registered.handler(
+      {
+        lastAssistantMessage: Array.from({ length: 250 }, (_, i) => `w${i}`).join(' '),
+        messages: [
+          { role: 'user', content: 'Write a scene (about 300 words) ...' },
+          { role: 'assistant', content: 'earlier answer' },
+          { role: 'user', content: 'Write a scene (about 250 words) ...' },
+        ],
+      },
+      ctx);
+    // 250 words is fine against a 250 target; against a stale 300 it
+    // would be 50 under, which is inside the 75-word tolerance too --
+    // so use a case that separates them: 200 words.
+    const stale200 = await registered.handler(
+      {
+        lastAssistantMessage: Array.from({ length: 200 }, (_, i) => `w${i}`).join(' '),
+        messages: [
+          { role: 'user', content: 'Write a scene (about 300 words) ...' },
+          { role: 'assistant', content: 'earlier answer' },
+          { role: 'user', content: 'Write a scene (about 250 words) ...' },
+        ],
+      },
+      ctx);
+    check('the LATEST prompt\'s target is used, not a stale earlier one',
+      stale200 === undefined || stale200 === null,
+      'the hook enforced an earlier prompt\'s word target');
+    check('a stale-target check that fires would be wrong',
+      stale === undefined || stale === null);
   }
 
   console.log('');
