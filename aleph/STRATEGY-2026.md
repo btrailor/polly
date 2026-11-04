@@ -25,18 +25,91 @@ asked upstream, one issue at a time, and every diff is reviewable."*
 
 ## Key findings that changed the plan
 
-### 1. Teletype's CV count is already 4, not 8
+### 1. The real hardware gap is TRIGGERS + PARAM, not CV
 
-Brett's brief assumed teletype has 8 CV in/out and the Aleph has 4. In fact
-teletype's `src/state.h` has `#define CV_COUNT 4`.
+**Brett's correction (2026-11-03, 21:15):** *"teletype has the 8 trigger
+inputs that aleph does not have + a parameter input which is dedicated to
+modulating the parameter knob."*
 
-Why: in monome's CV convention a "CV" is a **stereo pair**. So 4 physical
-channels = 8 logical CVs.
+Verified:
+- `monome/teletype` `src/state.h`: `#define TRIGGER_INPUTS 8`
+- Read as **digital GPIO on `A00`–`A07`**: `gpio_get_pin_value(A00 + data)`
+  in `module/main.c` (`handler_Trigger`); `A00` is `AVR32_PIN_TDI` in
+  `libavr32/conf/teletype/conf_board.h`
+- **Parameter input**: dedicated ADC channel `adc[1]` → `ss_set_param()`,
+  separate from CV (`adc[0]` → `ss_set_in()`)
 
-**Consequence:** the Aleph's 4 ADC + 4 DAC map onto teletype's model with
-**no channel-count change** — only a *scoping* difference (teletype's inputs
-are stereo-paired, the Aleph's are not). This is a mapping layer, not a
-porting effort. Far cheaper than a rewrite.
+Aleph side:
+- **No digital trigger inputs at all.** `avr32/src/switches.c` has
+  `NUM_SW 8` but those are the 4 front-panel function keys + mode/power +
+  2 footswitches — on the panel, not external inputs.
+- **No absolute knob.** 4 quadrature encoders (`NUM_ENC 4`); the 4 ADC
+  channels are **all CV-in** (`apps/bees/src/ops/op_adc.c`: "ADC system
+  operator, 4 channels").
+
+CV counts are 4/4 on both — teletype's `CV_COUNT 4` is 4 *stereo-paired*
+logical CVs. The Aleph's 4 ADC + 4 DAC map on with only a scoping
+difference. So CV is a bridge layer; triggers and PARAM are real gaps.
+
+**libavr32 already has the event types:** `libavr32/src/events.h` defines
+`kEventTrigger` (*"Trigger EVENT (8 digital inputs)"*) plus
+`kEventII`/`kEventIItx`/`kEventIIrx`. But the Aleph's `conf_board.h` defines
+**no trigger pins and no II pins**, and `libavr32/src/i2c.c` never posts an
+II event. **Specified but unimplemented** — so this is "implement a known
+design", not "invent one".
+
+**Where the 8 triggers could come from:** Teensy-as-crow-slave (recommended
+— real digital inputs, reuses the protocol both sides speak, converges with
+the I2C track) > crow digital I/O over ii (verify first) > free GPIO
+(count is small, several pins spoken for) > MIDI-CC (mapped, not physical).
+
+**How PARAM is provided:** encoder 0 ↦ PARAM with a reset modifier —
+reuses the Aleph's existing encoder↦param relationship, costs no hardware.
+
+### 1b. One module at a time — and BEES carries CV, not audio
+
+**The Aleph runs exactly ONE Blackfin module at a time.** Architectural, not
+a performance limit:
+- `files_load_dsp_name()` (`apps/bees/src/files.c:181`) loads one `.ldr`,
+  `bfin_load_buf()` **reboots the Blackfin** with it, loads one descriptor.
+- `bfin_lib/src/main.c`: `module_init()` once, then `while(1)`.
+- `bfin_lib/src/module.h`: singleton `gModuleData`, `IN_PORTS 4`,
+  `OUT_PORTS 4`.
+
+**BEES carries CV, not audio** — it is a modulation environment, not a mixer.
+
+| | OP-1 | Norns | Aleph |
+|---|---|---|---|
+| Patch carries | audio (4 tracks) | audio (engine + softcut) | **CV only** |
+| Multi-instrument? | tape-layered | **yes** (engine *and* softcut) | **no** — one module, but many voices *within* it |
+
+**⇒ The norns analogy Brett drew is the right one.** Norns gets
+engine+softcut because they are different subsystems; on the Aleph the
+equivalent is not "load two modules" but **"write one module containing
+both."** Module *composition*, not module *concurrency*.
+
+Three routes (see ROADMAP §5.2):
+- **A. One module, many voices** — recommended. `lines` already does this
+  (`NLINES 2`). `dsp/` already has `fm_voice.h` (`FM_OPS_MAX 8`),
+  `grain.c`, `pitch_shift.c`, `osc_polyblep.c`, `env_*.c`, `delay*.c`.
+- **B. Module swap + tape** — `bfin_load_buf()` can swap modules mid-session;
+  `modules/tape/` is the unfinished analogue tape emulator with varispeed.
+  This IS the OP-1 layering model. Swaps are disruptive (reboot).
+- **C. True concurrency** — `bfin_lib_block/` is an **abandoned 2016
+  block-processing framework** (`module_process_block(buffer_t*, buffer_t*)`,
+  `MODULE_BLOCKSIZE`), not in the current build. The only true path; not
+  recommended for 1.0.
+
+**Blackfin facts:** BF533 (`bfin_lib/src/gpio.h` → `cdefBF533.h`), **108 MHz**
+system clock (`bfin_lib/src/init.c`), 64 MB SDRAM, 48 kHz audio.
+The OP-1's BF533 runs at **400 MHz** and **96 kHz** — so the Aleph cannot be
+an OP-1. It can be what the OP-1 is not: a CV-driven, patchable,
+modular-generative instrument.
+
+**And the Aleph can measure itself:** `apps/bees/src/ops/op_cpu.c` reads
+`bfin_get_audio_cpu()` / `bfin_get_control_cpu()` and outputs `AUDIO`/
+`CONTROL` load. **That makes CPU headroom a measurement, not an argument** —
+and it is the basis of pattern W8.
 
 ### 2. The crow I2C protocol already exists on both sides
 
@@ -107,8 +180,9 @@ stops.** That matches the stated requirement more literally than B does.
 
 | Step | Deliverable | Value if the rest is abandoned |
 |---|---|---|
-| 3a | I2C/crow on Aleph + Teensy expander + BEES operator for expanded CV I/O | **High** — expands CV in/out, enables TXI/TXO/TXB |
+| 3a | I2C/crow on Aleph + **Teensy expander** + BEES operator for expanded CV I/O **and 8 digital trigger inputs** | **High** — expands CV in/out, enables TXI/TXO/TXB, and supplies the trigger gap. The Teensy-as-crow-slave route makes this the natural home for the 8 triggers. |
 | 3b | Teletype script engine embedded as a BEES operator (modulating BEES params) | **High** — the core vision, no I2C hardware needed |
+| 3b′ | **Trigger + PARAM bridge** (T2b/T2c) — the two real hardware gaps | **High** — makes 3b actually usable |
 | 3c | Long-press mode switch → teletype view | Medium — the "screen" half |
 | 3d | Teletype I2C ops wired to the Aleph | Medium — connects 3a and 3b |
 | 3e | Scene/preset coexistence | Required for 1.0 |
@@ -134,6 +208,7 @@ workflow pays for itself.
 | **W3** | **Per-object build verification** — pristine HEAD vs working tree → per-`.o` hash diff → "only intended files changed" | ✅ done repeatedly this session | **Pure process, no hardware.** Best first extraction. |
 | **W5** | **Upstream issue → local proof** — reproduce → fix → verify → close with evidence | Partly | The Phase 1 core loop. Runs weekly. |
 | **W1** | **Flash-and-verify loop** — build → copy to SD → flash → run → assert → record | ✅ ad hoc | Needs the artefact registry formalised. |
+| **W8** | **Blackfin CPU headroom measurement** — load module → drive hard → read the `CPU` op's `AUDIO` output → record in README | New | **Unlocks the modules track.** Makes "will it fit?" a number, not an argument. |
 | **W4** | **Artifact preservation** — hardware-verified binary → `artifacts/<name>/` + README + sha256 + rollback | ✅ practice | Codify. |
 | **W2** | **Hardware-test matrix** — scene × capability × build → expected/actual | Partly (`CDC-REGRESSION-CHECKLIST.md`) | Hand-rolled version exists. |
 | **W6** | **Bee scene authoring** — build, convert, load, screenshot, iterate | Ad hoc | |
@@ -154,9 +229,34 @@ scoped.**
    survive contact with hardware.
 2. **Extract, don't author.** Codify what already works — artefact registry,
    regression checklist, per-object diff, issue discipline.
-3. **One at a time, in use order.** W3 → W5 → W1 → W7.
+3. **One at a time, in use order.** W3 → W5 → W1 → W8 → W7.
 4. **The Lexicographer holds the patterns; the Aleph project consumes them.**
    The case study is only real if extraction is a byproduct of the work.
+
+---
+
+## Architectural decision: multi-capability patches (modules)
+
+**One module at a time is architectural, not a limit.** `files_load_dsp_name()`
+reboots the Blackfin with a single `.ldr`; the module API is a singleton.
+
+**But BEES carries CV, not audio** — it is a modulation environment, not a
+mixer. So the norns analogy is the right one, and the answer to "FM plus a
+lines delay in one patch" is:
+
+> **Not two modules — one module that contains both.**
+
+Routes A (one module, many voices) / B (module swap + tape layering) /
+C (revive the abandoned `bfin_lib_block` block framework). **A is
+recommended; C is not for 1.0.**
+
+The enabling insight: **the Aleph can measure its own DSP headroom** via
+the existing `CPU` op. Every module decision becomes a measurement.
+
+**OP-1 framing correction:** the OP-1's BF533 runs at 400 MHz / 96 kHz; the
+Aleph's runs at 108 MHz / 48 kHz. The Aleph cannot be an OP-1. It can be
+what the OP-1 is not — a patchable, CV-driven, modular-generative
+instrument. That is the monome aesthetic, and BEES is already good at it.
 
 ---
 
@@ -172,6 +272,8 @@ scoped.**
 | 6 | Reply to ngwese / mark PR #83 ready | The relationship is warm right now. |
 | 7 | Document the cascade operator upstream | Entirely undocumented; low risk; high visibility. |
 | 8 | Close upstream #294 (CV glitches) with hardware evidence | Quick win; first issue closed. |
+| 9 | **Verify crow's digital-I/O capability over ii** | Decides the trigger-source question (5b) — the cheapest way to retire the biggest unknown in the teletype track. |
+| 10 | **Measure `lines` CPU headroom via the `CPU` op** | First data point for the modules track; establishes the budget every future module is measured against. |
 
 ---
 
@@ -190,4 +292,47 @@ Append dated entries here as claims are verified.
 - libavr32: `main` = `5eca040`; ngwese's `fix/general-device-hardening` =
   `8141cdd` + `fd0dc50` (CDC ACM open + identify mext; refresh on TX complete)
 - `modules/varilines/` has source, no built `.ldr`
+- **Only `modules/lines/lines.ldr` is built** — every other module is
+  source-only. Module release tooling is essentially unexercised.
+- Upstream issue counts: **45 open, 194 closed**
+
+**2026-11-03 (21:15) — Brett's correction + module investigation:**
+- Teletype `TRIGGER_INPUTS 8`, read as GPIO `A00`–`A07`
+  (`gpio_get_pin_value(A00 + data)`, `module/main.c` `handler_Trigger`)
+- Teletype PARAM = dedicated ADC `adc[1]` → `ss_set_param()`; CV = `adc[0]`
+  → `ss_set_in()`
+- Aleph has **no digital trigger inputs**; `NUM_SW 8` are panel keys +
+  mode/power/footswitches (`avr32/src/switches.c`)
+- Aleph has **no absolute knob**; `NUM_ENC 4` quadrature encoders; the 4 ADC
+  channels are all CV-in (`ops/op_adc.c`)
+- `libavr32/src/events.h` defines `kEventTrigger` ("Trigger EVENT (8 digital
+  inputs)"), `kEventII`, `kEventIItx`, `kEventIIrx` — but the Aleph's
+  `conf_board.h` defines no trigger pins and no II pins, and
+  `libavr32/src/i2c.c` never posts an II event
+- **One module at a time**: `files.c:181 files_load_dsp_name()` →
+  `bfin_load_buf()` reboots the Blackfin; `bfin_lib/src/main.c` calls
+  `module_init()` once; `bfin_lib/src/module.h` is a singleton with
+  `IN_PORTS 4` / `OUT_PORTS 4`
+- **BEES carries CV, not audio** — `ops/op_cpu.c` is the only op reading
+  bfin besides `ops/op_param.c`
+- `bfin_lib_block/` = abandoned 2016 block-processing framework
+  (`module_process_block(buffer_t*, buffer_t*)`, `MODULE_BLOCKSIZE`),
+  **not in the current build**
+- Blackfin = **BF533**, **108 MHz** (`bfin_lib/src/init.c`), 64 MB SDRAM,
+  48 kHz. OP-1's BF533 = 400 MHz / 96 kHz.
+- `dsp/` building blocks: `fm_voice.h` (`FM_OPS_MAX 8`, `FM_MOD_POINTS_MAX 8`),
+  `grain.c`, `pitch_shift.c`, `osc_polyblep.c`, `env_*.c`, `delay*.c`,
+  `filter_*.c`, `table.c`
+- `lines` = `NLINES 2` (two voices in one module — the Route A precedent)
+- `fmsynth` = one `fm_voice` with `FM_VOICE_NOPS 4`
+- `modules/tape/` = unfinished analogue tape emulator (varispeed) — the
+  Route B / OP-1 layering mechanism, already prototyped
+- **`ops/op_cpu.c` reads `bfin_get_audio_cpu()` / `bfin_get_control_cpu()`**
+  → Blackfin CPU headroom is measurable from inside a patch (pattern W8)
+- Upstream module-relevant issues: #131 (dsp page module indicator),
+  #239 (restructure bfin SPI), #223 (bfin profiling), #244 (DSP→AVR32
+  callback — **an unused pin already exists** for this), #245 (bfin
+  simulator), #62/#63 (load/stream audio buffers), #204 (time params
+  confusing), #87 (inputs vs params), #8 (interpolated buffer access),
+  #116 (scaler interpolation)
 - `op_monome_arc.c` exists in `apps/bees/src/ops/`

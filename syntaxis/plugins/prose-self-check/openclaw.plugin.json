@@ -1,0 +1,7 @@
+{
+  "id": "prose-self-check",
+  "name": "Prose Self-Check",
+  "description": "Runs a pack's declared checks over an agent's final prose and asks for a revision when it fails.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}
