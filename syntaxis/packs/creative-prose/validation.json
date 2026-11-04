@@ -157,11 +157,12 @@
     {
       "kind": "pattern",
       "rule": "DO NOT use thought tags (\"she thought,\" \"he wondered\") in close third.",
-      "pattern": "\\b(she|he|they)\\s+(thought|wondered|knew|realized|hoped|decided|remembered)\\s*,",
+      "pattern": "(?<![,][\"”]\\s)\\b(she|he|they)\\s+(thought|wondered|knew|realized|hoped|decided|remembered)\\s*,",
       "flags": "gi",
       "evidence": "thought tag found (reporting verb followed by a comma)",
       "ruleId": "R-character-interiority-thought-tags-thought",
-      "matchScore": 5
+      "matchScore": 5,
+      "note": "FIXED 2026-11-04 (Polly): the pattern required a trailing comma, which correlates with the case the pack ALLOWS. In a quoted thought the tag follows a closing quotation mark and the sentence continues, so there IS a comma; in the unquoted narration the pack forbids, the verb is followed by a clause, so there is NOT. So the check fired on the allowed case and missed the forbidden one -- wrong on 4 of 6 labelled cases. The fix excludes a tag preceded by a closing quote. Measured on three surfaces: 0/7 false positives on the endorsed quoted thoughts (was 6/7), 3/3 true positives on the forbidden comma-bearing narration, 0/36 real corpus blocks flagged. The forbidden NO-COMMA form is knowingly uncaught: catching it needs a pattern broad enough to also match \"the figure she knew would be here\", which flags 9/36 real blocks, and the plugin enforces this at runtime so every one is a needless rewrite of good prose."
     },
     {
       "kind": "pattern",
