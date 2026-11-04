@@ -266,6 +266,17 @@
       "flags": "gi",
       "evidence": "the meaning of a detail is labelled rather than shown",
       "note": "added 2026-11-03 after a live specialist output broke the rule with no check covering it: \"a subtle disruption to what was otherwise perfectly familiar\" and \"a sign that no one could quite explain\". Fires on zero of the 26 baseline A/B outputs, so it adds no noise."
+    },
+    {
+      "kind": "max-count",
+      "rule": "DO NOT confuse ornate prose with good prose. Clarity is the foundation; music is built on clarity, not instead of it.",
+      "pattern": "\\b(?:ephemeral|disjointed|haunting|mournful|ethereal|luminous|diaphanous|gossamer|cerulean|azure|ebony|silken|velvety)\\b",
+      "limit": 1,
+      "flags": "gi",
+      "evidence": "ornate diction markers accumulate; plain prose should not rely on these",
+      "ruleId": "R-prose-style-confuse-ornate-prose",
+      "matchScore": 5,
+      "note": "added 2026-11-04 (Polly, after the delegated lane timed out). A CLUSTER of ornate diction, limit 1, so a single ordinary use does not fire -- \"a haunting wind\", \"an azure coat\" and \"the luminous face of the watch\" are plain prose that must not be rewritten. MEASURED on three surfaces: 0/19 false positives on clean prose, 2/36 real corpus blocks, 0 hits in the pack's own text. The two rejected candidates are recorded in scripts/evaluate_candidate_checks.js: one fired on 7/19 clean samples (abstract verbs in ordinary narration) and one on 1/19 (a time-skip that was not a reveal)."
     }
   ]
 }
