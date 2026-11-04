@@ -59,7 +59,19 @@ for (const [name, pattern] of [['LIVE', LIVE], ['CANDIDATE', CANDIDATE]]) {
 }
 
 // Does the candidate still behave like the live check under the runner?
-const liveCheck = cfg.checks.find((c) => c.ruleId === 'R-character-interiority-thought-tags-thought');
+//
+// NOTE ON RESOLVING THE CHECK: by its rule TEXT, not by its id.
+//
+// The repo's convention (enforced by scripts/test_rule_id_references.js)
+// is that no script may compare a rule id as a string literal, because
+// ids are derived from rule text and can be regenerated. So this script
+// finds the check by matching its rule text. Hardcoding
+// 'R-character-interiority-thought-tags-thought' here broke that suite.
+const liveCheck = cfg.checks.find((c) => /thought tags/.test(c.rule || ''));
+if (!liveCheck) {
+  console.log('  no thought-tag check found in validation.json');
+  process.exit(1);
+}
 const asCheck = { ...liveCheck, pattern: CANDIDATE };
 console.log('  the candidate, run through the runner (as the plugin would):');
 let liveBlocks = 0;
