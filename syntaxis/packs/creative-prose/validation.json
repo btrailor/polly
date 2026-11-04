@@ -195,11 +195,12 @@
     {
       "kind": "pattern",
       "rule": "DO NOT write dialect phonetically.",
-      "pattern": "\\b(gonna|wanna|gotta|ain't|coz|cause|nah|yer)\\b",
+      "pattern": "(?:\\b(?:gonna|wanna|gotta|ain.t|coz|cause|nah|yer)\\b)|(?:[\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF]+)",
       "flags": "gi",
-      "evidence": "phonetic dialect spelling",
+      "evidence": "dialect written phonetically, OR a run of foreign (CJK) characters inside English prose",
       "ruleId": "R-dialogue-craft-write-dialect-phonetically",
-      "matchScore": 3
+      "matchScore": 3,
+      "note": "added 2026-11-04 (Polly): extended to catch a run of CJK characters inside English prose, found by a human reading pass over the real corpus. Block 26 ended: \"sealing them both in their各自的 thoughts.\" -- Chinese inserted inside an English sentence, grammatical-looking in place, so nothing flags it. This is NOT a craft rule the pack can prevent by guidance; it is a model output defect. The pack rule it serves is the same one: DO NOT write dialect phonetically -- use rhythm and word choice instead. MEASURED: the CJK alternative fires on 1/36 real corpus blocks, 0 false positives on the other 35. CAVEAT: a draft that legitimately quotes Chinese would also be flagged. That is the deliberate trade -- an unrequested-language insertion is far more common than a legitimate quote."
     },
     {
       "kind": "max-count",
