@@ -618,35 +618,43 @@ async function main() {
   report += `\n`;
 
   report += `### Verdict\n\n`;
-  // The verdict uses the LENGTH-NORMALISED measure when the arms wrote
-  // materially different amounts, because a raw count would reward the
-  // arm that happens to write less.
+  // The verdict uses the LENGTH-NORMALISED measure: violations per 100
+  // sentences. A sentence is a chance to break a rule, so the rate is the
+  // fair comparison regardless of how much prose each arm wrote.
   //
-  // Measured 2026-11-03 on creative-prose: the raw count said PASS
-  // (2 vs 3) but the with-pack arm had written 39% more prose, so the
-  // margin was partly an artefact of length. Per sentence -- the fairer
-  // measure -- the pack was only marginally ahead.
+  // MEASURED 2026-11-03: the verdict used to switch to the RAW count
+  // when the arms' lengths were within 15% of each other, and use the
+  // rate only when they skewed. That made the report state two
+  // different things:
+  //
+  //   | Violations per 100 sentences |  1.65 |  1.88 |   <- headline
+  //   **INCONCLUSIVE** - Both runs produced the same violations (7.00)
+  //
+  // The headline said the pack was ahead; the verdict said it was not,
+  // because 7 == 7 on the raw count while the sentence counts differed
+  // (424 vs 372). The report contradicted itself, and the contradiction
+  // was invisible unless you compared the table with the verdict.
+  //
+  // The switch made the metric depend on an unrelated property of the
+  // run. A rate is a rate: use it always. The raw count is still
+  // reported, because it is the number a human will quote.
   const lengthSkew = totalWordsA / Math.max(1, totalWordsB);
-  const useRate = Math.abs(lengthSkew - 1) > 0.15;
-  const aMetric = useRate ? per100SentA : totalViolationsA;
-  const bMetric = useRate ? per100SentB : totalViolationsB;
-  const metricName = useRate ? 'violations per 100 sentences' : 'violations';
+  const aMetric = per100SentA;
+  const bMetric = per100SentB;
+  const metricName = 'violations per 100 sentences';
 
   if (aMetric < bMetric) {
     const pct = Math.round((1 - aMetric / bMetric) * 100);
     report += `**PASS** — The pattern pack reduced ${metricName} from ${bMetric.toFixed(2)} (bare) to ${aMetric.toFixed(2)} (with pack), a ${pct}% reduction. The pack measurably improves model output.\n`;
-    if (useRate) {
-      report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}, but the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, so the per-100-sentences measure is the fair comparison._\n`;
-    }
+    report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}; the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, and the per-100-sentences measure is the fair comparison because a sentence is a chance to break a rule._\n`;
     report += `\n**Caveat:** ${results.length} prompt(s) is a small sample. A one-violation margin will not survive a re-run. Confirm with more prompts, and with a length cap (\`--num-predict\`) so the arms are comparable by construction.\n`;
   } else if (aMetric === bMetric) {
     report += `**INCONCLUSIVE** — Both runs produced the same ${metricName} (${aMetric.toFixed(2)}). The pack did not measurably improve output quality on these prompts.\n`;
+    report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}, and the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose._\n`;
     report += `\n**Caveat:** ${results.length} prompt(s) is a small sample.\n`;
   } else {
     report += `**FAIL** — The pattern pack did not reduce ${metricName} (A: ${aMetric.toFixed(2)}, B: ${bMetric.toFixed(2)}). The pack may need refinement or the prompts may not exercise the patterns the pack covers.\n`;
-    if (useRate) {
-      report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}; the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, so the rate is the fair comparison._\n`;
-    }
+    report += `\n_The raw count was ${totalViolationsA} vs ${totalViolationsB}; the with-pack arm wrote ${lengthSkew.toFixed(2)}x the prose, so the rate is the fair comparison._\n`;
     report += `\n**Caveat:** ${results.length} prompt(s) is a small sample.\n`;
   }
 
