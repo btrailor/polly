@@ -327,3 +327,42 @@ scripts/break_verdict_metric.py makes that re-checkable at any time.
 Lane B's report was truncated mid-proof, and the part that survived
 reading asserted something I had already measured to be false. The
 verification is not a formality — it is where the real work was.
+
+## The lane results, as delivered
+
+Both arrived at the end of the session with `outcome=timeout`.
+
+**Lane A** (coverage): `54 tool call(s) made without visible output.` —
+no report at all. Its work product was the commit it managed to make
+(its precision tooling) plus the three candidate checks it drafted and
+rolled back. Both recovered and re-evaluated.
+
+**Lane B** (test-quality audit): a report truncated mid-sentence at
+`### Proof the replacement catches the bug / 1. Reintroduced the old
+bug in \`scri`. Everything before the truncation is accurate and
+matches what I found independently:
+
+| its claim | my finding |
+|---|---|
+| the old `Math.abs(lengthSkew - 1) > 0.15` assertion is defective | CONFIRMED — it passed while the verdict contradicted its headline |
+| `test_verdict_metric.js`'s source-text extraction is defective | CONFIRMED — it had no case where the two metrics disagreed |
+| the other source-text checks are (a) wiring, not defective | CONFIRMED — flag names and option fields are legitimately wiring |
+| `test_rule_id_references.js`'s hardcoded-id checks are fine | CONFIRMED — they exist to catch the bad practice, so the mechanism IS the contract |
+
+**But its proof step never landed, and the approach it was partway
+through would not have worked.** It was about to reintroduce the bug in
+the RUNNER. I did exactly that, against ITS OWN replacement test, and
+measured that its behavioural assertions still PASSED — because they
+reconstructed the logic inside the test file rather than exercising the
+runner's. Only its source-text assertions failed.
+
+So the part of the report that was truncated is precisely the part that
+would have caught the remaining problem. Which is the argument for
+verifying delegated work rather than accepting the parts of it that
+read well.
+
+**What it got right that I did not:** the classification of the OTHER
+source-text assertions as (a) wiring rather than defective. It is a
+better judgement than "assertions on source text are always bad" —
+they are legitimate when the contract IS the presence of a literal, and
+the distinction only matters if you say which is which.
