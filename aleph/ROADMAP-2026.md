@@ -50,7 +50,9 @@ histories, or hardware.
 | CV outputs | **4** | `libavr32/src/dac.c` — daisy-chained DACs |
 | **I2C / TWI** | **present, unused** | `libavr32/src/i2c.c` implements `i2c_leader_tx`/`i2c_leader_rx`; `conf_board.h` maps TWI to `AVR32_TWI` pins. **Never wired into the Aleph application.** |
 | USB host | FTDI + CDC + HID + MIDI | `UHI_HID, UHI_FTDI, UHI_MIDI, UHI_MCDC` |
-| USB hub | **no** | upstream #67, open since 2016 |
+| USB hub | **no** — but the ASF code exists, unenabled | upstream #67 + #68. `USB_HOST_HUB_SUPPORT` is implemented in the ASF but **not defined** in the Aleph's config; `uhi_ftdi.c` has an explicit `#error` guard against it |
+| USB device limit | **1 per device class**, not 1 total | each of the 4 UHI drivers has a singleton slot → CDC grid **+** MIDI **+** HID can coexist; two grids cannot |
+| USB power budget | **500 mA** (`USB_HOST_POWER_MAX`) | the ASF overcurrent check is per-device only today (`uhc_power_running` is 0 without hub support). A powered hub is effectively mandatory for m128 + arc4 |
 | Grid | classic FTDI + CDC | arc operator exists but has issues |
 
 ### Teletype capability (verified against `monome/teletype`)
@@ -253,32 +255,126 @@ still open and the operator has never been validated on hardware.
 
 ## 4. The USB hub track
 
-Upstream issue **#67 "usb hub support"** (open since 2016) — 45 issues are
-open and #67 is one of the oldest and most requested.
+Upstream issue **#67 "usb hub support"** — open since 2013-10-27, with
+**19 comments of genuine research** (mostly from monome's own `catfact`,
+then `tehn`). It is one of the oldest open issues.
 
-Why it matters to this roadmap:
-- A hub would let the Aleph host **grid + CV interface + a keyboard
-  simultaneously** without contention.
-- It enables **two grids at once** — directly relevant to a BEES instrument
-  with a grid for control and another for display.
-- It is a prerequisite for a comfortable "Aleph as a Eurorack hub master"
-  workflow, which is where the teensy expanders would live.
+**And the answer to Brett's question is precise: the USB port's limit is
+not "1 device" — it is "1 device *of each type*."** Details below.
 
-**Honest assessment:** USB host hub support in the ASF is a *substantial*
-piece of work — it is not a configuration flag. Upstream's `usb.c` has no hub
-code at all. This is a genuine multi-week effort with real risk, and it is
-the kind of thing that lands as an upstream PR only if it is done properly.
+### 4.1 The current limit, exactly
 
-**Recommendation: defer it, but do the groundwork.** Specifically:
+The Aleph's USB host stack has **four UHI drivers**, each with its own
+singleton device slot:
 
-- Read the ASF hub support (`asf/common/services/usb/host/`) and the
-  USBHUB driver — it may already exist in the ASF, which would make this
-  much cheaper than assumed. **Verify this early**; it is the single
-  highest-leverage unknown in the track.
-- If the ASF ships a hub driver, the work reduces to wiring + enumeration
-  policy, which is a plausible PR.
-- If not, it is a large project and should be scoped explicitly rather than
-  absorbed.
+| Driver | Source | Singleton check |
+|---|---|---|
+| `uhi_cdc` (CDC / modern grids) | `libavr32/src/usb/cdc/uhi_cdc.c:63` | `if (uhi_cdc_dev.dev != NULL) return UHC_ENUM_SOFTWARE_LIMIT;` |
+| `uhi_ftdi` (classic grids) | `libavr32/src/usb/ftdi/uhi_ftdi.c:87` | same pattern |
+| `uhi_hid` (keyboards/controllers) | `libavr32/src/usb/hid/uhi_hid.c:87` | same pattern |
+| `uhi_midi` | `libavr32/src/usb/midi/uhi_midi.c:114` | same pattern |
+
+**The constraint is per-driver, not per-device.** So the Aleph *can*
+enumerate a CDC grid **and** a MIDI controller **and** an HID device
+simultaneously — one of each. It cannot enumerate **two CDC grids** or
+**two FTDI grids**.
+
+That is a meaningful distinction for this roadmap: the "Aleph as a Eurorack
+hub master" workflow wants grid + CV interface + keyboard, which is
+**already possible today** — as long as they are different device *classes*.
+
+### 4.2 The real blockers, in order
+
+**Blocker 1 — the ASF hub code exists but is not enabled.** This is the
+single most useful fact in the track, and it corrects the "spike first"
+recommendation in the earlier draft of this roadmap:
+
+- `libavr32/asf/common/services/usb/uhc/uhc.h:80` documents
+  `USB_HOST_HUB_SUPPORT` — *"Authorize the USB HUB support."*
+- The ASF implements it throughout: `uhc.h:155` (hub device in the tree),
+  `uhc.c:293` (unlink on disconnect), `uhc.c:639` (power accounting),
+  `usbb_host.c:687, 701, 798, 829, 1313, 1369, 1463` (hub-mode enumeration,
+  64-byte control pipe, etc.).
+- **The Aleph does not define it.** `libavr32/conf/aleph/conf_usb_host.h`
+  has no `USB_HOST_HUB_SUPPORT` line at all, and
+  `libavr32/src/usb/ftdi/uhi_ftdi.c:21` contains a deliberate guard:
+
+  ```c
+  #ifdef USB_HOST_HUB_SUPPORT
+  # error USB HUB support is not implemented
+  #endif
+  ```
+
+  So the Aleph's own FTDI driver **explicitly refuses** hub mode. This is a
+  known, marked gap — not an oversight.
+
+**So the "does the ASF ship a hub driver?" spike is already answered: yes,
+it does.** The question becomes how much of it is broken. `catfact`'s 2013
+assessment was *"there is a kind of hub support implemented in the ASF but it
+is not enabled and probably doesn't work. it's also overly generalized for
+our purpose."* And `ngwese` diffed asf-3.7.3 against asf-3.24.3 in 2015 and
+found *"almost no change."* `tehn` confirmed: *"i don't think the ASF has
+improved on the hub front."*
+
+**The scoped version (catfact's, and it is the right one):** implement the
+hub class host controller, find up to 2–3 devices, enumerate them. Do not
+worry about hub-on-hub, high-speed hubs, or generalisation. That is a
+real but bounded job — *much* smaller than "make the ASF hub support work."
+
+**Blocker 2 — the per-driver singletons must become per-device arrays.**
+Even with hub enumeration working, `uhi_cdc_dev` is a single static
+struct. Two CDC grids need it to become an array. This is mechanical but
+touches the FTDI, CDC, HID and MIDI drivers, plus `libavr32/src/monome.c`:
+`mdesc` is a single global descriptor with one `.device`, one `.cols`,
+one `.rows`, one `.encs`, one `monomeLedBuffer`. Multi-device means an
+array of descriptors.
+
+**Blocker 3 — upstream #68 ("monome device management").** Its body is
+exactly this: *"eventually will want to abstract/extend interface in
+avr32/src/monome.h to support multiple devices. but need hub support first
+anyways."* **#68 is blocked by #67.** They must be done together — which
+makes them a natural single PR.
+
+**Blocker 4 — power.** `USB_HOST_POWER_MAX` is **500 mA** in the Aleph's
+`conf_usb_host.h`. The ASF's hub accounting (`uhc.c:631`) sums
+`bus_power + uhc_power_running` and aborts enumeration with
+`UHC_ENUM_OVERCURRENT` if it exceeds the max — but note that
+`uhc_power_running` is `#define`d to **0** without hub support, so today
+the check is per-device only. A classic m128 grid draws over 1A; `catfact`
+estimated *"maxing out around 1.5A for the total draw on the aleph+peripherals"*
+and recommended a **powered** hub. The Aleph also has `USB_OVERCURRENT_DETECT_PIN`
+(`AVR32_PIN_PX33`) defined but unused in `usb.c` — the hook for this exists.
+
+### 4.3 What this changes in the plan
+
+- **The spike is done — it was the wrong thing to defer.** The ASF hub
+  support is present; the honest spike now is *"how much of it works when
+  enabled?"* That is a much smaller and much cheaper question than
+  *"does a hub driver exist?"* It can be answered by defining
+  `USB_HOST_HUB_SUPPORT`, removing the FTDI `#error` guard, and seeing how
+  far enumeration gets with a cheap hub and two devices.
+- **#67 and #68 should be planned as one unit.** #68's body says so
+  explicitly.
+- **"Aleph as a Eurorack hub master" is partly achievable TODAY** with
+  *different device classes* (grid + MIDI controller + keyboard). That
+  covers a real chunk of the use case without any hub work. Only
+  *same-class* multiplicity (two grids) needs #67.
+- **Power is a design input, not an afterthought.** A powered hub is
+  effectively mandatory for m128 + arc4.
+
+### 4.4 Honest assessment
+
+This is a genuine multi-week project with real risk, and it is the kind of
+thing that lands as an upstream PR only if it is done properly. But it is
+**bounded and now well-characterised**: ASF hub code exists (unverified),
+catfact's scoped version is 2–3 devices and no generalisation, the
+per-driver array-ification is mechanical, and #68 is the co-requisite.
+
+**Recommendation: keep it in Phase 2, but move it EARLIER within Phase 2**
+— right after the arc work and before the I2C work — because (a) the
+scoping question is now answerable cheaply, and (b) multi-grid would
+also serve the modules/performance workflow, where two grids as control and
+display is a natural pairing.
 
 ---
 
@@ -493,8 +589,26 @@ gate.
 - [x] Baseline + regression checklist + artifacts preserved in git
 - [ ] **Hardware-test the 10 untested scenes** — especially `stepcvout`,
       whose behaviour the grid-width fix changes (8 → 16 columns)
-- [ ] Write the 0.8.x CHANGELOG (currently stops at `bees 0.7.1`)
-- [ ] Fix the README's 6 references to non-existent files
+- [x] Write the 0.8.x CHANGELOG — **done 2026-11-03.** Entries for 0.8.0
+      (reconstructed from upstream's dev history), 0.8.1/0.8.2 (recorded as
+      untagged development revisions), and 0.8.3 (this branch). The upstream
+      CHANGELOG also stops at 0.7.1, so this fills a real gap for everyone.
+- [x] Fix the README's broken references — **done 2026-11-03.** It was
+      **2** broken links, not 6 (the earlier estimate was wrong): both
+      `BUILD_SYSTEM_README.md` and `ALEPH_SDCARD_BUNDLER.md` — files that
+      were **never committed to git at all**. Both pointed at build scripts
+      (`build-bees.sh`, `build-dev.sh`, `check-build-env.sh`,
+      `bundle-sdcard.sh`, `utils/sdcard-bundler/quick-bundle.sh`) that also
+      never existed. The section described a build system that was never
+      committed. Replaced with a pointer to `BUILD.md`. Also fixed: the
+      clone URL (`tehn/aleph` → `btrailor/aleph`), the missing submodule-init
+      step, and two mojibake heading glyphs.
+- [x] **Remove 33 iCloud conflict artifacts** — **done 2026-11-03.**
+      `* 2.c` / `* 2.h` duplicates throughout `avr32/src`, `apps/bees/src/ops`,
+      `dsp/`, and `development/`. All were **untracked** (`.gitignore` already
+      has a `* 2.*` rule), and no makefile referenced any of them. Six were
+      byte-identical to their originals; all 33 removed. Verified every
+      `config.mk`-referenced source still exists.
 - [ ] Tag **v0.8.4**
 
 **Gate:** v0.8.4 tagged, all 12 scenes hardware-verified.
@@ -531,7 +645,7 @@ adoptable unit of work.*
 | Track | Work |
 |---|---|
 | **Arc** | A1–A4: validate the arc operator on hardware, get arc enumeration over CDC, close #97 |
-| **USB hub** | **Spike first** — determine whether the ASF ships a hub driver. Then decide scope. |
+| **USB hub** | **Enable + scope the ASF hub code** (it exists; it's just not turned on) — then per-driver device arrays + a multi-device `mdesc`. **#67 + #68 together.** Move ahead of I2C: the scoping question is now cheap, and multi-grid serves the modules workflow too. |
 | **I2C** | Wire `libavr32/src/i2c.c` into the Aleph application; expose as a BEES operator. **First physical proof of the expander path.** |
 | **Tools** | CI (GitHub Actions, Docker build); CONTRIBUTING.md; issue templates; a **release script** so v0.8.5/v0.9.0 are one command |
 
@@ -675,7 +789,8 @@ This is the table that turns the roadmap into adoptable increments.
 | #314 | SD card formatting details | 1 | Trivial; helps everyone |
 | #281 | BEES pages UI enhancements | 1–2 | Also serves the teletype view (T4) |
 | #97 | arc operator | 2 | Never completed since 2014 |
-| #67 | usb hub support | 2 | Most-requested old issue |
+| #67 | usb hub support | 2 | Oldest open issue (2013), 19 comments of real research; **ASF hub code exists but is unenabled** |
+| **#68** | **monome device management** | **2** | **Explicitly blocked by #67** — its body says *"need hub support first anyways."* Plan them as one unit |
 | #89 | i2c handler | 2 | **Directly on the teletype/expander path** |
 | #269 | waves tuning quantization | 3 | Fixed-point quality |
 | #271 | SVF topology review | 3 | DSP quality |
@@ -712,7 +827,8 @@ the operator Brett has personally been documenting by reverse-engineering.
 | 5d | **Multi-capability patch route** — A (one module, many voices) / B (module swap + tape) / C (block framework revival) | **A as the primary**, B for OP-1-style layering. **Do not revive `bfin_lib_block` for 1.0** — revisit only if measured CPU headroom (via the `CPU` op) says Route A is insufficient. |
 | 5e | **Beekeep editor approach** — GTK+3 ARM64 / JUCE / web | **Deferred past 1.0** (Brett's decision, 2026-11-03). It may be superseded by a more graphical patch-building approach discovered during development. |
 | 6 | **Teensy expander** — build the hardware, or the software side first? | **Software first.** `libavr32/src/i2c.c` already implements leader mode; proving it against any I2C device de-risks the whole track before hardware exists. |
-| 7 | **USB hub spike** — how much of the ASF hub stack exists? | **Spike in Phase 2, early.** Single highest-leverage unknown in that track. |
+| 7 | **USB hub scope** — enable the ASF code as-is, or write a scoped hub class controller? | **Scoped (catfact's version): implement the hub class host controller, find 2–3 devices, enumerate them; no hub-on-hub, no high-speed, no generalisation.** The ASF's general implementation is unverified and reportedly over-general. **#67 and #68 together** — #68's body says it is blocked by #67. |
+| 7b | **Does the Aleph need same-class multi-device urgently?** | **No — defer the array-ification.** Different-class devices (grid + MIDI + keyboard) already work today, which covers much of the "hub master" use case. Only two grids needs the work. |
 | 8 | **Module focus** — finish `varilines` first, or start the OP-1-inspired set? | **Finish first.** Understanding why `varilines` never shipped prevents repeating it with new modules. |
 | 9 | **How far to go on upstream libavr32** — stay a consumer, or propose more? | **Propose where cheap and clearly correct** (events.c, cascade docs, HID). Stay a consumer for the CDC core, where upstream is now actively working. |
 | 10 | **Syntaxis/Lexicographer cadence** — when to extract patterns? | **During Phase 1**, one at a time, in the order they get used. Extraction is a byproduct of the work, not a parallel project. |
