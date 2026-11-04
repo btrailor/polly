@@ -85,6 +85,32 @@ console.log('=== the plugin module loads and registers a handler ===');
     cleanResult ? JSON.stringify(cleanResult).slice(0, 120) : '');
 
   console.log('');
+  console.log('=== the scope check does not bail when the agent is unknown ===');
+  {
+    // THE BUG THIS PINS: the first version computed
+    //   ctx?.agentId ?? event?.agentId ?? ""
+    // and "" is not in AGENT_SCOPE, so the handler returned early and
+    // NEVER CHECKED ANYTHING. It looked correct -- enabled, registered
+    // -- while measuring nothing.
+    //
+    // So an unknown agent must be CHECKED, not skipped.
+    const noAgent = await registered.handler({ lastAssistantMessage: prose }, {});
+    check('an unknown agent IS checked (not silently skipped)',
+      noAgent !== undefined && noAgent !== null,
+      'the handler bailed because it could not identify the agent');
+    check('the unknown-agent check finds the violation',
+      noAgent && noAgent.action === 'revise');
+
+    // The session key is the reliable fallback.
+    const viaSessionKey = await registered.handler(
+      { lastAssistantMessage: prose },
+      { sessionKey: 'agent:creative-prose-specialist:main' });
+    check('the agent id is recovered from the session key',
+      viaSessionKey !== undefined && viaSessionKey !== null,
+      'the session key fallback did not identify the agent');
+  }
+
+  console.log('');
   console.log('=== other agents are out of scope ===');
   const other = await registered.handler({ lastAssistantMessage: prose },
     { agentId: 'some-other-agent' });
