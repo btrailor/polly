@@ -75,3 +75,70 @@ biases toward "no difference" — which is the safe direction for a claim of
 improvement, but must be stated.
 
 Cost: ~47 minutes per comparison on the same local GPU the A/B already uses.
+
+## FOUND: a live, enforced check is INVERTED
+
+While building the false-positive control, the existing check
+`R-character-interiority-thought-tags-thought` turned out to behave in
+the OPPOSITE way to the rule it claims to enforce. Measured 4/6 cases
+wrong (2 false positives, 2 false negatives).
+
+The pack's own text says:
+
+  **Direct thought**: "I can't believe he said that," she thought.
+  (A QUOTED thought needs its tag. The rule against thought tags
+  applies to unquoted "she thought," narration -- the narrator
+  reporting a thought in their own voice -- not to a deliberately
+  quoted thought.)
+
+The check's pattern requires a COMMA after the verb:
+
+  \b(she|he|they)\s+(thought|wondered|...)\s*,
+
+so:
+
+| case | pack says | check says |
+|---|---|---|
+| `"I can't believe he said that," she thought, and turned the page.` | ALLOWED -- a quoted thought needs its tag | **FIRES** (false positive) |
+| `She thought about the letter all the way home.` | FORBIDDEN | **silent** (false negative) |
+| `She wondered if anyone had noticed the empty chair.` | FORBIDDEN | **silent** (false negative) |
+
+WHY THE COMMA INVERTS IT: in the quoted form the tag follows a closing
+quotation mark and the sentence continues, so there IS a comma. In the
+unquoted narration form the verb is followed by a clause, not a comma.
+So "thought," correlates with the ALLOWED case, and the forbidden case
+has no comma at all.
+
+**WHY THIS MATTERS MORE THAN A NORMAL BUG:** the plugin ENFORCES this
+check at runtime via before_agent_finalize. So a specialist that writes
+"She thought about the letter" -- exactly what the pack forbids -- is
+never told to fix it, AND a draft that correctly follows the pack's
+guidance on quoted thoughts gets a needless rewrite.
+
+**THE FIX SHAPE:** the pattern must not require the comma. It should
+require the ABSENCE of a preceding closing quotation mark -- that is
+what distinguishes the quoted case from the narrated one.
+
+Scripts: scripts/audit_thought_tag_inversion.js (the proof),
+scripts/audit_thought_tag_check.js (the first pass),
+scripts/audit_pack_text_self_trip.js (runs every check over the pack's
+own injected text), scripts/test_check_false_positives.js (a
+clean-prose control for every check), scripts/audit_check_breadth.js.
+
+## THE LESSON: a corpus firing rate is NOT a precision measurement
+
+The new candidate check
+`R-character-interiority-write-interior-monologue`
+(`\b(represented|symbolized|stood for|embodied|signified)\b`) fired on
+only 1/36 corpus blocks -- which LOOKS precise -- but fired on 7/7
+clean-prose samples, including plain narration like "The old courthouse
+stood for a hundred years" and dialogue like "It represented
+everything."
+
+The corpus is real model output that mostly avoids abstract verbs, so a
+pattern matching ordinary English looks selective against it and is
+broad against everything else. Only prose you KNOW is clean can tell
+you what a check matches when it fires.
+
+**So every check needs a clean-prose control.** That control is now
+scripts/test_check_false_positives.js, with 16 clean samples.
