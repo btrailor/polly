@@ -115,6 +115,53 @@ check at runtime via before_agent_finalize. So a specialist that writes
 never told to fix it, AND a draft that correctly follows the pack's
 guidance on quoted thoughts gets a needless rewrite.
 
+**A CORRECTION I owe, because I stated it too strongly.** I first wrote
+that "the pack's own endorsed example is matched by the pack's own
+check." That was NOT established, and on checking the exact characters
+it is wrong. The pack's verbatim endorsed example is:
+
+  "I can't believe he said that," she thought.
+
+and the LIVE check does NOT match it -- there is no trailing comma.
+What the check DOES match in the pack's text is:
+
+  hit 1, char 36331:  The rule against thought tags applies to unquoted
+                      "she thought," narration -- the narrator reporting
+                      a thought in their own voice
+  hit 2, char 40785:  - DO NOT use thought tags ("she thought," "he
+                      wondered") in close third.
+
+Both are places where the pack is NAMING the forbidden form, not
+endorsing it -- so those are false positives in name only, and much
+less serious than I claimed. The earlier classification was made by
+searching a 260-char backward window for a marker, which finds the
+marker whether the HIT is in the example or in the sentence after it.
+The script that got it right is scripts/print_pack_text_region.js,
+which prints the exact characters rather than inferring from a window.
+
+**The finding that IS solid:** the check fires on a legitimate variant
+of the endorsed form --
+`"I can't believe he said that," she thought, and turned the page.`
+-- a quoted thought with a tag AND a trailing clause, which the pack
+endorses, because the pattern requires that trailing comma. And it
+misses the forbidden form that has no comma, `She thought about the
+letter all the way home.`
+
+**THE FIX, MEASURED ON THREE SURFACES** (scripts/evaluate_thought_tag_options.js):
+
+| option | false pos on endorsed | true pos on forbidden | corpus blocks flagged |
+|---|---|---|---|
+| LIVE (trailing comma) | 6/7 | 0/8 | 0/36 |
+| NARROW (exclude quoted, keep comma) | 0/7 | 0/8 | 0/36 |
+| WIDE (exclude quoted, no comma) | 0/7 | 8/8 | 9/36 |
+
+NARROW is the right fix: it is correct on 9/9 labelled comma-bearing
+cases and flags 0 real blocks. WIDE would catch the forbidden no-comma
+form too, but it flags 9 of 36 real blocks, including things that are
+not thought tags at all ("the figure she knew would be here"), and the
+plugin would rewrite good prose. So NARROW, and the no-comma form is
+left as a scope question rather than guessed at with a regex.
+
 **THE FIX SHAPE:** the pattern must not require the comma. It should
 require the ABSENCE of a preceding closing quotation mark -- that is
 what distinguishes the quoted case from the narrated one.
