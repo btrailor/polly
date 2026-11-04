@@ -250,11 +250,12 @@
     {
       "kind": "pattern",
       "rule": "DO NOT name emotions when you can show them through gesture or free indirect thought.",
-      "pattern": "\\b(she|he|they)\\s+(felt|feels)\\s+(anxious|nervous|sad|happy|angry|afraid|scared|excited|worried|guilty|jealous|ashamed|relieved|frustrated|lonely|overjoyed|numb|heartbroken)\\b",
+      "pattern": "(?:\\b(?:she|he|they)\\s+(?:felt|feels)|\\b(?:[A-Z][a-z]+'s\\s+)?(?:heart|chest|stomach|hands?|grip|throat|pulse|nerves|belly)\\s+(?:felt|feels))[^.!?]{0,60}?\\b(anxious|anxiety|nervous|nervousness|sad|sadness|happy|happiness|angry|anger|afraid|fear|fearful|scared|frightened|excited|excitement|worried|worry|guilty|guilt|jealous|jealousy|ashamed|shame|proud|pride|relieved|relief|confused|confusion|upset|frustrated|frustration|lonely|loneliness|uneasy|unease|eager|eagerness|content|contentment|annoyed|annoyance|amused|amusement|tender|tenderness|wistful|peace|sorrow|sorrowful|melancholy|melancholic|despair|desperate|panic|dread|trepidation|curiosity|nostalgia|heartache|heartbroken)\\b",
       "flags": "gi",
-      "evidence": "emotion named directly",
+      "evidence": "emotion named directly, through a body part, or as a noun",
       "ruleId": "R-character-interiority-name-emotions-when",
-      "matchScore": 10
+      "matchScore": 10,
+      "note": "widened 2026-11-03 after a live specialist output slipped past: \"the original pattern required a bare pronoun before \"felt\"\", so \"Sarah's heart felt ... unease\" did not match. Now covers a body-part subject, up to 60 chars of distance (not across a sentence boundary), and the noun forms."
     }
   ]
 }
