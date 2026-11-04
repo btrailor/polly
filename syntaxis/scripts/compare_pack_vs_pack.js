@@ -42,6 +42,24 @@ function reportPath(p) {
 }
 
 /**
+ * A missing report is a FAILURE, not an empty arm.
+ *
+ * MEASURED 2026-11-04: the first version called readFileSync directly,
+ * so a mistyped path crashed with a raw ENOENT stack trace and a zero
+ * exit code -- a shell would read "exit=0" as success. That is the same
+ * class as the comparison reporting a TIE when it had measured nothing.
+ */
+function readReport(p) {
+  const f = reportPath(p);
+  if (!fs.existsSync(f)) {
+    console.error(`  ABORT: report not found: ${f}`);
+    console.error('    A comparison with a missing arm compared nothing.');
+    process.exit(1);
+  }
+  return fs.readFileSync(f, 'utf8');
+}
+
+/**
  * Pull the prose out of an A/B report, per prompt, per arm.
  *
  * The report has "## Prompt N:" sections, each with a "### Run A (with
@@ -61,7 +79,7 @@ function reportPath(p) {
  * the arm heading, rather than searching for headings at all.
  */
 function extractArms(reportFile) {
-  const text = fs.readFileSync(reportPath(reportFile), 'utf8');
+  const text = readReport(reportFile);
   const prompts = [];
   const sections = text.split(/^## Prompt /m).slice(1);
   for (const sec of sections) {
@@ -149,6 +167,44 @@ console.log(`  OLD (${armLabel(oldFile)}): ${oldFile}`);
 console.log(`  NEW (${armLabel(newFile)}): ${newFile}`);
 console.log(`  prompts parsed: old ${oldR.prompts.length}, new ${newR.prompts.length}`);
 console.log(`  checks scoring both arms: ${cfg.checks.length} (identical file -> identical ruler)\n`);
+
+/**
+ * REFUSE TO REPORT A COMPARISON THAT MEASURED NOTHING.
+ *
+ * MEASURED 2026-11-04: this script's first version had a parser bug
+ * that extracted ZERO words from every arm, and it still printed a full
+ * table and a VERDICT line reading "0.00 vs 0.00 violations per 100
+ * sentences -- TIED". A measurement that measured nothing looked
+ * exactly like a measurement that found no difference.
+ *
+ * That is the same failure shape as three others found the same day:
+ *   - the review flow's four failed steps, summarised by the review-note
+ *     step as a verdict, because on_fail was `warn`
+ *   - the plugin's scope check, which bailed when it could not identify
+ *     the agent and so checked nothing, while every visible signal said
+ *     it was working
+ *   - the phantom check: a rule the pack never states
+ *
+ * So: if an arm carries no prose, this is not a TIE. It is a failure,
+ * and it says so.
+ */
+const proseTotal = (r) => r.prompts.reduce((s, p) => s + words(p.A) + words(p.B), 0);
+const oldProse = proseTotal(oldR);
+const newProse = proseTotal(newR);
+if (oldProse === 0 || newProse === 0) {
+  console.error('  ABORT: an arm carries no prose, so nothing was compared.');
+  console.error(`    old arm prose: ${oldProse} words`);
+  console.error(`    new arm prose: ${newProse} words`);
+  console.error('    A comparison that measured nothing is not a TIE. The report');
+  console.error('    format was not parsed -- check the report layout.');
+  process.exit(1);
+}
+if (oldR.prompts.length !== newR.prompts.length) {
+  console.error(`  ABORT: the two reports have different prompt counts ` +
+    `(${oldR.prompts.length} vs ${newR.prompts.length}). They are not comparable.`);
+  process.exit(1);
+}
+console.log(`  prose extracted: old ${oldProse} words, new ${newProse} words (both non-zero)\n`);
 
 const oldA = oldR.prompts.map((p) => summarise(p.label, p.A));
 const newA = newR.prompts.map((p) => summarise(p.label, p.A));
