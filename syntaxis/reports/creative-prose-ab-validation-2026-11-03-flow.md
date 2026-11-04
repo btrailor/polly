@@ -557,3 +557,615 @@ She turned to leave, feeling a mix of sadness and resignation wash over her. As 
 
 </details>
 
+## Prompt 7: One sustained pressure: a long moment of tension
+
+### Prompt
+
+```
+Write a scene (about 400 words) in which a single character waits for something that has not yet happened. The wait is the whole scene. Do not resolve the wait. Do not explain what the character is worried about. Use the length of the scene to build pressure rather than to cover more ground, and do not summarise what came before.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9295, gen=620, total=9915
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+The clock in the corner ticked like a metronome, each second a reminder of the time she had left. She sat at the small café table, her hands clasped loosely around the mug of coffee that remained untouched. The steam rose in thin tendrils, dissipating into the air before they could reach her face.
+
+Her eyes flicked to the door several times, every sound outside magnified and distorted by her anticipation. A couple laughed as they entered, their footsteps heavy on the tile floor, their voices a jarring intrusion. She looked away quickly, focusing on the empty chair across from her that seemed to mock her solitude.
+
+A barista approached with a tray of dishes, his movements deliberate and efficient. He set down a plate in front of another customer without a glance at her. The clink of porcelain echoed through the quiet space, each sound an arrow piercing through her tension.
+
+She sipped her coffee gingerly, the warmth barely reaching her lips. Her gaze drifted across the room, catching glimpses of other patrons—faces blurred and movements slow in her vision. She imagined their conversations, their lives, anything to distract herself from the ticking silence inside her head.
+
+The door swung open again, a gust of cold air rushing in, mingling with the heat from the heater. A young man entered, his eyes scanning the room rapidly before settling on her. He approached with purpose, each step deliberate and steady.
+
+Her heart skipped a beat as he drew closer, but when he reached the table beside hers, it was to place an order, not to sit across from her. She breathed out slowly, feeling a mix of relief and disappointment wash over her.
+
+The barista returned with another round of drinks, his movements now hurried, almost frantic. The clatter of glasses filled the air, each one a distraction from her thoughts. She forced herself to look away, staring at the wall behind him, where faded posters of local bands and artists hung crookedly.
+
+Her phone buzzed softly on the table, a notification she ignored. Another text message, another reminder of what she was waiting for. She pressed her fingers to the screen, resisting the urge to check.
+
+The young man finished his drink and left, his departure unnoticed in the chaos of the café. The room seemed quieter without him, the silence more pronounced. Her eyes darted back to the door once more, searching for any sign of movement.
+
+Her mind wandered aimlessly, thoughts drifting through memories and possibilities. Each moment passed felt like an eternity, each second a reminder of her patience. She traced patterns in the steam from her coffee cup, watching as they merged and dissolved before her eyes.
+
+The barista's movements were now a blur, his efficiency almost robotic. She lost track of time, losing herself in the rhythm of the café. The clock ticked, its steady pulse a constant reminder of her wait.
+
+She picked up her mug again, bringing it to her lips but not sipping. Her gaze returned to the door, each passing second a small eternity. The room hummed
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=102, gen=527, total=629
+
+**DO NOT violations:** 1
+- DO NOT stack adjectives. Two strong ones are better than four weak ones. — 1 occurrences of "\b\w+,\s+\w+,\s+\w+,\s+\w+\s+\w+" exceeds the limit of 0
+
+<details><summary>Output B (full)</summary>
+
+```
+The sun had long since dipped below the horizon, casting a deep shade of violet across the abandoned dock. The air was thick with the scent of saltwater mingling with the tang of mildew from the weathered wooden planks. A single figure stood at the edge, his silhouette barely discernible against the encroaching darkness.
+
+His arms were folded over his chest, fingers interlaced, resting lightly on the cool surface of a rusting anchor chain. The wind whispered secrets through the frayed edges of old sails that flapped listlessly in the gentle breeze. Each creak and moan seemed to echo in his mind, a haunting rhythm that beat out the passage of time.
+
+A solitary gull circled lazily overhead, its mournful cries adding an eerie soundtrack to the scene. Shadows danced on the water’s surface, elongating with each passing moment, as if mocking the patience required for this wait. The character’s stance remained unwavering, his eyes fixed on a distant point where the sea met the sky, where the last vestiges of twilight lingered.
+
+His breaths came in shallow gasps, punctuated by occasional shivers that ran down his spine, not from the chill but perhaps from the anticipation, the uncertainty. The dock was eerily silent, broken only by the soft shuffle of seagulls’ feet on wooden boards and the distant lapping of waves against unseen shores.
+
+A single star began to peek through the gathering clouds, casting a pale glow across the water, but it did little to alleviate the gloom that settled over the scene. Time stretched into an eternity of waiting, each passing second a weight on his shoulders, heavy with unknowns and possibilities.
+
+The character’s mind wandered, his thoughts drifting like the tides, carrying him through memories both pleasant and painful. Yet, no matter where they led him, he found himself inexorably drawn back to that distant horizon, that spot where he hoped something would happen—something significant enough to justify this wait.
+
+As the night deepened, the dock grew colder, the shadows deeper, but still, he remained. The gull returned, perched on a nearby crate, its beady eyes fixed on him with an unwavering stare. The only sound was the steady beating of his own heart, a constant reminder of his presence and the hope that lay in this endless wait.
+
+And so, he stood, a solitary figure amidst the twilight and shadows, waiting, hoping, for something to happen—a moment, a sign, anything to break the silence and bring him closer to whatever lay beyond the horizon.
+```
+
+</details>
+
+## Prompt 8: A point of view that holds: one character, one place
+
+### Prompt
+
+```
+Write a scene (about 300 words) set in one location, from inside a single character's perspective. Everything in the scene must be something that character could perceive. If something happens out of their sight, do not narrate it — show its effect instead. Keep the prose plain and direct; do not reach for an elaborate image or a decorative comparison. Describe only what matters to the moment, not everything in the room.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9310, gen=480, total=9790
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+She sat at the kitchen table, her fingers drumming against the edge of the plate. Outside, rain pattered against the window, a steady drum that matched the rhythm in her chest. The phone on the table buzzed, but she ignored it, too preoccupied with the half-eaten sandwich before her.
+
+Her brother's voice echoed through the open door, muffled by distance and anger. "You didn't even try," he shouted. She winced, clenching her jaw. She hadn't expected this, not from him.
+
+The clock on the wall ticked loudly in the quiet room. Each second felt like an eternity. Her brother's footsteps pounded down the hallway, growing louder until they stopped just outside the kitchen. The door slammed open, and he stood there, fists clenched at his sides.
+
+"Why can't you be more like her?" he demanded, pointing a finger at the phone. It buzzed again, tauntingly silent in her hand.
+
+She stared at him, her eyes burning with unshed tears. "Why do you always compare me to her?"
+
+"Because she's perfect," he spat out. The word hung between them, heavy and false. She knew it was a lie, knew deep down that no one was perfect.
+
+Her hands shook as she picked up the sandwich, pushing it away from her with trembling fingers. "I'm not trying hard enough," she admitted softly, her voice barely more than a whisper.
+
+He leaned closer, his face twisted in rage. "This isn't about effort, you idiot. It's about choices."
+
+She opened her mouth to argue but found no words. Instead, she looked down at the table, where the rain continued its relentless patter against the window.
+
+The phone buzzed again, a sharp interruption that made her jump. She glanced at it, then back at her brother. "I can't do this anymore," she said, her voice steady for the first time.
+
+He recoiled as if she'd slapped him. "What?"
+
+"I'm leaving." The words tasted sour in her mouth, but they were true. She couldn't stay here, not with this constant criticism and disappointment.
+
+His eyes widened in shock, then narrowed into suspicion. "Where are you going?"
+
+"Anywhere," she replied, standing up. "Just leave me alone."
+
+Without another word, she turned and walked
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=117, gen=411, total=528
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+The hum of the coffee machine filled the small kitchen, mingling with the faint aroma of fresh ground beans that seemed to seep into every corner. Through the window, I watched as dawn painted the sky in hues of pale pink and orange, a stark contrast to the dark streets below. My hand moved automatically towards the mug, feeling its smooth surface beneath my fingers.
+
+The morning newspaper rustled softly on the kitchen table, its crisp pages a reminder of the world outside waiting for me once this was done. I glanced at the clock above the stove; six forty-five AM. Not too early, not too late. Just right for the routine that had been comforting and reliable for years.
+
+A spoon clattered against the side of an empty cereal bowl, its sound sharp and unexpected. The cat, usually a silent observer, darted across the room from the dining table to the kitchen counter, where it paused to stare at me with large green eyes before disappearing under the sink.
+
+I poured the coffee into the mug, watching the dark liquid fill it almost to the brim. Steam rose gently, carrying hints of nutty richness. Sipping cautiously, I tasted the warmth spread across my tongue, followed by a pleasant bitterness that was both familiar and comforting. My mind wandered briefly to what the day might bring, but the coffee's warmth anchored me back to the moment.
+
+The kettle hissed on the stove, its rhythmic sound merging with the ticking of the wall clock. I refilled the bowl with milk and a handful of granola, stirring it until the cereal absorbed the liquid, becoming soft and creamy. Each spoonful brought a sense of satisfaction, each bite a small victory over the quiet stillness of early morning.
+
+Outside, a car horn beeped in the distance, its sound sharp and sudden. The day was about to begin, and with it came a fresh slate of possibilities. But for now, I sipped my coffee, let the steam rise, and found solace in the simple routine that greeted each new dawn.
+```
+
+</details>
+
+## Prompt 9: Tension held to the end: no speech resolves it
+
+### Prompt
+
+```
+Write a scene (about 350 words) in which two people are close to an understanding but do not reach it. The scene must end while the tension is still live. No character may deliver a speech about what the moment meant. Keep the exchange physical where it can be, and do not end every beat at the same emotional level — the intensity should vary across the scene.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9300, gen=550, total=9850
+
+**DO NOT violations:** 2
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+- DO NOT name emotions when you can show them through gesture or free indirect thought. — emotion named directly, through a body part, or as a noun
+
+<details><summary>Output A (full)</summary>
+
+```
+### Scene: The Library
+
+The door creaked open, and Emma stood in the entrance of the old library, her breath visible in the frigid air. Inside, the shelves stretched infinitely high, their spines whispering secrets under the dim light. She could hear his footsteps echoing behind her, heavy and deliberate.
+
+"Look," she said, gesturing towards a table near the center. The table was cluttered with papers and books, but there was an empty chair beside it, waiting for him. He paused at the threshold, his eyes scanning the room as if searching for something he'd misplaced.
+
+"I didn't expect you here," he said, finally approaching. His voice was cold, almost clinical. She turned to face him, her hands resting on the edge of the table. The scent of old books and polished wood filled her nostrils, grounding her in this moment.
+
+"Why not?" she asked, her tone casual but underlaid with tension. He shrugged, his gaze shifting from her to the papers scattered on the table. "Just thought you'd be at home," he replied, sitting down abruptly. The chair creaked softly beneath him.
+
+"Home's quiet without you," she countered, her fingers tracing the edge of a faded map. He didn't look up; instead, he picked up one of her books and flipped through it casually. "It was never noisy with me here."
+
+She felt a flash of anger rise in her chest, but she suppressed it, folding her hands into loose fists. "We were together," she said softly.
+
+"We were," he agreed, his voice flat. He turned the page slowly, as if savoring each word. The silence between them stretched, thick and heavy. She could see the gears turning in his mind, the questions he was trying not to ask.
+
+"Why do you keep coming back?" he finally asked, setting the book down with a thump. "If it's just to remind me that I can't have what I want."
+
+Her heart clenched at the pain behind his words. She opened her mouth to respond but closed it again, unsure of what to say. The air between them was electric, charged with unspoken truths and hidden desires.
+
+"Maybe because I care," she whispered. He looked up sharply, eyes narrowing slightly. "Care is a luxury you can't afford," he said, his voice barely above a whisper. She felt the sting of his words like a physical blow, but she didn't flinch.
+
+"Why not?" she asked again, her voice trembling. "Why can't we try?"
+
+He sighed deeply, running a hand through his hair. "Because it's too late," he said softly. "
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=107, gen=550, total=657
+
+**DO NOT violations:** 1
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+
+<details><summary>Output B (full)</summary>
+
+```
+The dim light of the candle flickered across the old wooden table, casting long shadows on their faces. Emma sat opposite Jack, her hands clasped together tightly in front of her, betraying her nervousness. The air between them was thick with unspoken words and lingering tension.
+
+Jack leaned back in his chair, running a hand through his hair. "Emma, I’ve been thinking a lot about us lately," he began hesitantly.
+
+Emma's eyes met his, searching for something—understanding, perhaps, or maybe just a hint of what lay ahead. "About us?" she echoed softly, her voice barely more than a whisper.
+
+Jack nodded, clearing his throat. He reached out to take her hand, but Emma flinched slightly, pulling it away. The gesture stung him, but he didn't let it show. Instead, he placed both hands on the table and leaned forward, his eyes intense. "I care about you a lot, Emma," he said firmly.
+
+Emma's gaze dropped to her lap, and she traced patterns in the wood with her fingers. She knew what was coming next, but hearing him say it aloud made her heart race. "And I care about you too, Jack," she admitted softly. The words were out before she could stop them.
+
+Jack's lips twisted into a bittersweet smile. "Then why did you break up with me?"
+
+Emma looked up, meeting his eyes with fierce determination. "Because... because things got complicated. You were in love with someone else."
+
+Jack’s expression darkened at the mention of the other woman. He clenched his fists beneath the table. "That’s not true," he countered angrily.
+
+Emma's eyes hardened. "It was! And I couldn’t pretend that it didn't matter to me."
+
+The tension between them escalated, and Jack stood abruptly, slamming his chair back against the wall. "I’m not pretending anything!"
+
+Emma got up too, her movements measured but firm. "Then prove it," she challenged.
+
+Jack's eyes sparked with defiance. He stepped closer to her, his voice low and intense. "How?"
+
+Emma took a step back, feeling the cold wood of the table against her spine. She could feel the heat in his gaze, see the fire burning behind his eyes, but still... something was missing. "Prove that you weren't with anyone else."
+
+Jack's face softened marginally, his anger fading into confusion. "I wasn’t! Emma, I swear it!"
+
+Emma's breath hitched as she stared up at him, her heart pounding in her chest. She could see the truth in his eyes, but the memories of those moments with him and the other woman lingered
+```
+
+</details>
+
+## Prompt 10: A recurring image that does not mean one thing
+
+### Prompt
+
+```
+Write a scene (about 350 words) in which a specific physical object appears more than once. The object should mean something slightly different each time it appears, and the reader should notice it without being told what it signifies. Do not state a theme. Do not have any character reflect on the object's meaning. Let the recurrence be the only thing that carries meaning.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9298, gen=454, total=9752
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+The old oak door creaked open, its hinges protesting with each twist of Marcus’s hand. Inside, the room was dim, the light barely piercing the dust motes suspended in the air. He set the letter on the table, unopened, and her father was pretending to read the newspaper.
+
+Her father glanced up, his eyes narrowing slightly. "You brought it," he said, not looking at the envelope but focusing intently on a crease in the paper.
+
+Marcus nodded, his fingers tracing the smooth wood of the doorframe. It had been there for years, weathered by countless winters and summers. The grain was worn, the paint faded to a patchwork of peeling chips.
+
+"I didn't see any other way," Marcus replied, his voice steady despite the knot in his stomach.
+
+Her father’s gaze flickered back to the letter, then shifted to Marcus’s face. "You should have talked to me."
+
+The room felt heavy with unspoken words, each breath a reminder of the tension between them. Marcus’s mind raced, but he said nothing. He couldn’t explain why this was necessary. The oak doorframe seemed to mock him, its silent watchfulness a grim counterpoint to their strained conversation.
+
+Her father folded the newspaper and set it down on the table with a deliberate snap. "What do you expect me to do now?"
+
+Marcus hesitated, his eyes drawn back to the doorframe. This time, he noticed something he hadn’t before—a small, faded sticker near the bottom, almost obscured by the wear of years. It was old and yellowed, but Marcus could make out the shape—a tiny house with a chimney.
+
+He glanced at his father, who was still staring intently at him. "I don’t know," Marcus admitted finally. "But I have to try."
+
+The oak doorframe remained silent, its history untold in the way it held secrets of years past. As Marcus left the room, he paused by the door, his fingers brushing against the worn wood one last time. The tiny house sticker seemed to shift slightly, as if acknowledging something only they understood.
+
+Marcus closed the door behind him, and the oak creaked softly, sealing them both in their各自的 thoughts.
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=105, gen=550, total=655
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+The old pocket watch ticked softly as Sarah pushed open the creaking door of her grandfather’s attic. Dust motes danced in shafts of sunlight filtering through the dusty panes, and the air smelled like must and faded memories. In one corner, a wooden chest stood on its side, spilling out its contents onto a faded rug.
+
+Sarah spotted a tarnished silver pocket watch lying amidst the clutter. She picked it up, feeling the weight settle into her palm, the edges worn smooth by years of handling. It was grandfather’s, she remembered—its hands frozen at 2:17, marking the moment he’d slipped away. Sarah replaced it on the rug and wandered further into the attic.
+
+Amongst a pile of yellowed newspapers and faded photographs, she found an old leather-bound journal. The cover was cracked, and the pages yellowing with age, but the ink still legible. As she flipped through its pages, she came across a snippet that mentioned something about “the silver timekeeper.” Curious, Sarah bookmarked the page and placed the journal back on the stack.
+
+Later that week, Sarah visited her elderly neighbor, Mr. Thompson. He lived in a cozy cottage down the street with his cat, Whiskers, who preferred sunbeams to human company. As Sarah sat sipping tea, she noticed a framed photograph of Mr. Thompson and his wife in their wedding attire. Beside it, on a small mantelpiece, stood an old pocket watch identical to grandfather’s.
+
+Mr. Thompson spoke animatedly about the watch, telling her how he had bought it for his wife as a gift on their anniversary. He mentioned something about “the silver timekeeper” and how it held special significance for him. Sarah nodded politely, her fingers tracing the familiar shape of the watch in her pocket.
+
+A few days later, Sarah found herself at the annual town fair. Amidst the clatter of rides and the aroma of funnel cakes, she came across a booth selling vintage artifacts. A man with a salt-and-pepper beard was showing off an assortment of old trinkets, and there, on a velvet cushion, sat yet another identical silver pocket watch.
+
+The seller noticed her gaze and gestured to the watch. "Beautiful piece, isn't it? Passed down in my family for generations. They say it’s a silver timekeeper, brings good luck."
+
+Sarah smiled politely, admiring its intricate craftsmanship. She paid for it without hesitation, knowing exactly where it would go.
+
+Back home, Sarah placed the new watch on her mantle beside Mr. Thompson's and grandfather’s. The trio gleamed softly in the evening light. Each watch told a different story—of love, loss
+```
+
+</details>
+
+## Prompt 11: Plain prose: clarity without ornament
+
+### Prompt
+
+```
+Write a scene (about 300 words) in which a character does something difficult and we watch them do it. The prose should stay clear and plain. Do not use a figure of speech to describe the action, and do not decorate ordinary objects with vivid detail. If a detail is not doing work, leave it out. Do not describe everything in the scene — choose what matters.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9301, gen=371, total=9672
+
+**DO NOT violations:** 0
+
+<details><summary>Output A (full)</summary>
+
+```
+Sarah stood at the edge of the cliff, her hands gripping the cold metal railing. She looked down at the narrow path winding through the dense forest below. The morning mist clung to the trees, making visibility difficult. Her heart pounded, but she forced herself to breathe deeply.
+
+She took a step forward, her foot finding purchase on the uneven rock. Another step. Each movement was deliberate, measured. Her fingers tightened around the railing. She could feel the sweat on her palms, slick and cold against the metal. The path twisted and turned, hidden from view until she reached the edge.
+
+With a deep breath, Sarah stepped off the cliff's edge and onto the first stone of the path. Her boots thudded softly on each rock as she descended. The ground was uneven, requiring constant adjustment. She focused on her footing, one step at a time.
+
+The mist cleared slightly, revealing more of the forest ahead. Birds chirped in the distance. Sarah tried to ignore them, concentrating on the path beneath her feet. Her muscles tensed with each new obstacle.
+
+Halfway down, she paused, catching her breath. The wind picked up, tugging at her hair. She wiped sweat from her forehead and continued. The path grew steeper, more treacherous. Sarah's grip on the railing tightened again. 
+
+She moved slowly but steadily, one step after another. Her lungs burned with each inhalation. The forest enveloped her, a dense blanket of green. Shadows danced around her as she descended deeper.
+
+Finally, she reached the bottom. The path widened, leading into a clearing. Sarah took a moment to catch her breath, her heart still pounding. She looked up at the cliff above, wondering how she had managed the descent. With a deep breath, she turned and walked away, leaving the difficult climb behind.
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=108, gen=407, total=515
+
+**DO NOT violations:** 1
+- DO NOT name emotions when you can show them through gesture or free indirect thought. — emotion named directly, through a body part, or as a noun
+
+<details><summary>Output B (full)</summary>
+
+```
+The door creaked open, and Sarah stepped into the small room filled with boxes and furniture. Her heart pounded as she surveyed the space. This was her old bedroom, full of memories she no longer wanted to keep. The task ahead was daunting: sorting through everything and deciding what to donate or discard.
+
+Sarah picked up a box labeled "College Papers." She sat on the edge of the bed, spread out the contents on the floor, and began to sift through them. Each paper brought back a rush of memories—midnight cram sessions, late-night coffee runs, and endless hours spent in libraries. Sarah felt a pang of nostalgia but knew it was time to let go.
+
+She folded each piece of work carefully, placing some in a pile for donation and others into the trash. As she worked, her mind wandered to her current life. She had moved on from college, found a job, and made new friends. Yet, these papers were reminders of who she used to be, someone else entirely.
+
+Sarah's hands grew weary as she sorted through more boxes—clothes, books, mementos from high school. She hesitated with an old diary, its cover worn and yellowed with age. Flipping through the pages felt like walking down a familiar path, reliving moments of her past. With a deep breath, she closed the book and placed it in the trash.
+
+The room began to clear as Sarah worked. The bed was now mostly empty, and the floor held only a few items she couldn't bring herself to part with yet. She looked at the clock; it was later than she had expected. Her back ached, and her eyes were tired, but she felt a sense of relief.
+
+Sarah stood up, stretched, and glanced around the room. It was almost empty now, a shell of its former self. The task was hard, but seeing the space transform before her eyes gave her a quiet satisfaction. She had taken a step towards letting go, one piece at a time.
+```
+
+</details>
+
+## Prompt 12: Interiority that moves: a character thinks and acts
+
+### Prompt
+
+```
+Write a scene (about 350 words) in which a character works through a decision. Their private thoughts should be present but should not stall the scene — the character must keep doing things. The thinking should not read like an essay the character wrote; it should sound like a person in the middle of an activity. Give other characters less interior depth than the viewpoint character.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9298, gen=550, total=9848
+
+**DO NOT violations:** 1
+- DO NOT use thought tags ("she thought," "he wondered") in close third. — thought tag found (reporting verb followed by a comma)
+
+<details><summary>Output A (full)</summary>
+
+```
+### Scene: Decision at the Kitchen Table
+
+The kitchen smelled of cold coffee and unburned toast as Sarah sat down at the cluttered table, her laptop open but untouched on the worn oak surface. She stared at the half-filled cup in front of her, steam rising lazily into the air. The morning had started like any other, with the clatter of dishes and the distant hum of lawnmowers outside.
+
+Her phone buzzed from the counter, a notification from her inbox. _Decision time,_ she thought, running a hand through her hair. She’d been putting it off for weeks now—whether to quit her job or stay and try to make things work. The choice had grown heavy in her mind, pressing down like an old comforter.
+
+“Morning, Sarah,” her husband, Mark, said from the doorway, holding two mugs of coffee. “Think you could use a refill?”
+
+She nodded without looking up, taking the mug he offered and setting it beside hers. The aroma was comforting, but she couldn’t shake the feeling that it wasn’t enough.
+
+“Mail came today,” Mark continued, placing it on the table near her laptop. He glanced at the pile of bills and magazines. “You might want to check your invoices. I think there’s a bank statement in there.”
+
+Sarah nodded again, her fingers tracing the rim of her mug absentmindedly. She opened the mail and sorted through it quickly, finding the bank statement amidst the junk. Her eyes skimmed over the numbers, noting how much she was spending on rent, groceries, bills... everything. The figures were stark, unyielding.
+
+She glanced up at Mark, who was pouring himself a cup of coffee. His back was to her as he busied himself with the coffeemaker, oblivious to her turmoil. She could hear him humming softly to himself, a tune she didn’t recognize but had grown accustomed to over the years.
+
+_Quit,_ a voice whispered in her mind. _You’ve been putting it off long enough._ But then another part of her argued back: _What about Mark? What about this life we’ve built together?_
+
+She sighed, leaning back in her chair. The room seemed to close in on her. “Hey, Mark,” she called out softly.
+
+He turned around, coffee mug halfway to his lips. “Yeah?”
+
+“I need a favor.”
+
+Mark paused, setting the mug down carefully. “Of course. What do you need?” His tone was patient, understanding—always had been.
+
+Sarah hesitated for a moment, her thoughts swirling. “I’m going to take the morning off today. I need some time to think about something important.”
+
+His expression changed subtly; she
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=105, gen=550, total=655
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+Samantha stood at the edge of the cliff, her hiking boots planted firmly on the weathered rock beneath her feet. The wind whipped around her, tugging at her hair and jacket, but she barely noticed. Her gaze was fixed on the trail ahead, where the path split into two distinct routes. One led to a lush forest filled with wildflowers and towering trees, the other toward a steep rocky incline that promised breathtaking views.
+
+Her heart pounded in her chest as she considered her options. The forest called to her—soft, inviting, full of possibilities. It was where she could breathe easy, lose herself in nature’s embrace. But the rock path... it represented challenge, adventure. It would push her limits and test her strength. She clenched her fists, feeling the tension coiling inside her.
+
+"Hey, Sam! What are you doing?" Her friend, Alex, called out from behind her. Alex was an extrovert, always ready for action, never one to overthink things. "We've been waiting for you."
+
+Samantha turned, forcing a smile. "I'm just... enjoying the view," she said, trying to sound casual.
+
+Alex raised an eyebrow but didn't push further. "Let’s go then! We’re meeting the others at the cabin in an hour. They already packed up the car and set off without us."
+
+Samantha nodded, her mind still racing. She glanced back at the paths before taking a deep breath. "Alright, let's head to the forest," she decided aloud. The words sounded decisive even as her heart echoed with doubt.
+
+As they walked through the dense foliage, Alex chatted excitedly about their plans for the weekend. Samantha listened half-heartedly, her mind still weighing the two paths. She knew that choosing the easy route wasn’t going to make her happy. Yet, she also feared the risk of venturing into the unknown.
+
+"Sam, are you sure you're okay?" Alex asked, noticing her distracted state.
+
+Samantha nodded again, forcing a more genuine smile. "Yeah, I'm fine," she replied. She quickened her pace slightly, striding ahead of Alex. The forest was beautiful, but it wasn't what she truly wanted right now.
+
+A few miles later, they reached the cabin, where everyone else had already gathered. Samantha’s friends welcomed her with hugs and laughter, their energy infectious. As she settled in for a weekend filled with fun and games, she couldn’t help but feel a twinge of regret. But she knew she would make time to climb that rocky path soon enough.
+
+For now, she embraced the present moment, cherishing every laugh and adventure as it came. The
+```
+
+</details>
+
+## Prompt 13: One place, one pressure, no summary
+
+### Prompt
+
+```
+Write a scene (about 400 words) in which the tension stays high for most of the scene and then eases slightly near the end. Do not summarise earlier events to fill space — if something needs context, show it happening in the scene. Do not end on a resolution. Keep the emotional pitch varied across the scene rather than flat.
+```
+
+### Run A (with pack)
+
+**Tokens:** prompt=9294, gen=620, total=9914
+
+**DO NOT violations:** 1
+- DO NOT use adverbs to carry emotional weight ("she said angrily"). — emotional adverb attached to a dialogue tag
+
+<details><summary>Output A (full)</summary>
+
+```
+The door slammed before she finished the sentence.
+
+Her father was already at the table, the letter open beside his plate. The kitchen smelled of burned sugar and stale coffee.
+
+"Why are you here?" he asked, eyes narrowing behind the newspaper. His fingers drummed a steady rhythm on the edge of the table, as if trying to keep time with his thoughts.
+
+"I needed answers," she said, her voice trembling slightly. She reached for a chair but paused, unsure if she should sit. The air between them was thick, heavy with unspoken words.
+
+"Why can't you just leave?" His tone was cold, almost detached.
+
+She hesitated, then moved closer, the floorboards creaking under her weight. "Because I don't understand why you did this."
+
+He folded the newspaper slowly, the creases sharp against his knuckles. "What do you mean?"
+
+"Don't play games with me," she spat out, anger rising in her chest. Her hands shook as she took a step forward.
+
+"I'm not playing games," he said softly, but there was no warmth behind the words. He picked up the letter and slid it across the table towards her. "Here. Read it."
+
+Her fingers trembled as she touched the envelope, feeling the weight of its secrets. She hesitated before opening it, scanning the lines quickly.
+
+"Why are you sending him money?" Her voice was a whisper, her breath coming in short gasps.
+
+"That's none of your business," he replied, his eyes hardening.
+
+"None of my business? You're supporting someone—someone who betrayed us!"
+
+He leaned back in his chair, arms crossed. "I have my reasons."
+
+She slammed the letter down, the sound echoing off the walls. "Reasons? What kind of reasons?"
+
+"Private matters," he said, standing up. His movements were measured, deliberate.
+
+"Private matters?" she repeated, her voice rising. "You're endangering everything we built! You can't keep this from me!"
+
+He stepped closer, his face close enough to hers that she could see the tension lines etched into his forehead. "I'm not keeping anything from you," he said, his voice low and dangerous. "But some things are better left unsaid."
+
+Her heart raced as she backed away, her mind racing with questions that went unanswered. She turned towards the door, her hand on the doorknob.
+
+"Where are you going?" he demanded, his tone rising again.
+
+She paused, her fingers curling around the knob tighter. "I need some time to think."
+
+He didn't move, but she could feel his eyes boring into the back of her head. She pushed open the door and stepped out into the rain, the cold water stinging her face.
+
+The kitchen was silent behind her, the only sound the distant ticking of a clock from upstairs. She walked down the street, each step echoing in the quiet night. Rain pooled on the pavement, reflecting the glow of the streetlights above.
+
+She stopped at an intersection, her breath coming in shallow
+```
+
+</details>
+
+### Run B (bare)
+
+**Tokens:** prompt=101, gen=620, total=721
+
+**DO NOT violations:** 0
+
+<details><summary>Output B (full)</summary>
+
+```
+The dim light of the old lighthouse flickered ominously as the wind howled outside. Inside, Sarah clutched her flashlight tightly, the beam dancing across the walls with each gust. The stairs creaked beneath her feet, and she paused at the top, her heart pounding in her chest.
+
+"Hello?" she called out, her voice barely more than a whisper. No response came. She had always loved this lighthouse, but tonight it felt like an impenetrable fortress of secrets. A shiver ran down her spine as she turned to face the room at the top, where the light bulb hung from the ceiling.
+
+The air was thick with silence. Sarah's eyes scanned the room, landing on the rusted binoculars propped against a shelf. She hesitated before picking them up, and as she did, a shadow moved in the corner of her eye. Her breath caught in her throat.
+
+"Who's there?" she demanded, her voice stronger now.
+
+A muffled groan echoed from behind the wooden crates stacked near the window. Sarah's flashlight beam sliced through the shadows, revealing a man huddled on the floor. His eyes were wild and sunken, his clothes tattered. Panic surged through her as she approached him cautiously, keeping the binoculars in front of her like a shield.
+
+"Are you hurt?" she asked, lowering her voice.
+
+He looked at her with an intensity that made chills run down her spine. "You shouldn't be here," he rasped. "This place is cursed."
+
+Sarah's mind raced. Why would anyone say such a thing? She tried to keep her calm. "I've been coming here for years, nothing ever happened before."
+
+His gaze flickered with something unrecognizable—a mix of desperation and madness. "But now it has," he hissed.
+
+Before she could react, the door creaked open, and another figure stepped inside. This one was a woman, her face twisted in pain, her eyes hollow. Sarah's flashlight captured the glint of metal in her hand as she raised a heavy lantern.
+
+"Leave," the woman commanded, her voice cold and authoritative.
+
+Sarah took an involuntary step back. The man on the floor moaned again, drawing their attention. "She's not leaving," he snarled, his eyes burning with fury.
+
+The woman glanced at him before turning to Sarah. "You heard him. Get out now."
+
+Fear gripped Sarah as she realized there was no other option. She turned and sprinted down the stairs, her heart pounding in her chest. The wind howled louder outside, almost like it was taunting her. She burst through the door and stumbled into the night, not daring to look back.
+
+The path ahead was treacherous, but Sarah pushed herself forward. She could hear the sound of footsteps behind her, growing closer with each step. Sweat trickled down her forehead as she fought through the darkness. The moon was hidden behind clouds, casting everything in shadows.
+
+Just when she thought she couldn
+```
+
+</details>
+
+## Summary
+
+| Metric | With Pack (A) | Bare (B) |
+|--------|-------------|----------|
+| Total DO NOT violations | 7 | 7 |
+| **Violations per 100 sentences** | **1.65** | **1.88** |
+| Violations per 100 words | 0.13 | 0.13 |
+| Output words | 5236 | 5244 |
+| Output sentences | 424 | 372 |
+| Total tokens | 127556 | 7940 |
+| Prompt tokens (injected context cost) | 120844 | 1335 |
+| Generation tokens | 6712 | 6605 |
+
+**Length control:** 13 of 13 prompts declared their own cap, so those arms are comparable by construction.
+
+### Per-prompt comparison
+
+| Prompt | Violations A | Violations B | Tokens A | Tokens B | Cap |
+|--------|-------------|-------------|----------|----------|-----|
+| Simple: a scene with a clear point of view | 0 | 0 | 9657 | 485 | 400 |
+| Medium: dialogue that carries subtext | 0 | 0 | 9819 | 533 | 550 |
+| Complex: a scene that turns | 1 | 2 | 9877 | 725 | 700 |
+| Unequal interior depth: two people, one seen from inside | 0 | 0 | 9791 | 598 | 480 |
+| Subtext that is not explained: an argument about something else | 1 | 1 | 9829 | 658 | 550 |
+| A scene that changes: something is settled and then is not | 1 | 1 | 9842 | 581 | 550 |
+| One sustained pressure: a long moment of tension | 0 | 1 | 9915 | 629 | 620 |
+| A point of view that holds: one character, one place | 0 | 0 | 9790 | 528 | 480 |
+| Tension held to the end: no speech resolves it | 2 | 1 | 9850 | 657 | 550 |
+| A recurring image that does not mean one thing | 0 | 0 | 9752 | 655 | 550 |
+| Plain prose: clarity without ornament | 0 | 1 | 9672 | 515 | 480 |
+| Interiority that moves: a character thinks and acts | 1 | 0 | 9848 | 655 | 550 |
+| One place, one pressure, no summary | 1 | 0 | 9914 | 721 | 620 |
+
+### Verdict
+
+**INCONCLUSIVE** — Both runs produced the same violations (7.00). The pack did not measurably improve output quality on these prompts.
+
+**Caveat:** 13 prompt(s) is a small sample.
+
+### Notes
+
+- Violations are detected by heuristic pattern matching against DO NOT rules extracted from the pack. False positives and false negatives are possible.
+- Ground truth (running in the real environment for this domain) was not performed in this A/B run. The lexicon-development SKILL.md §3 requires ground-truth testing for full validation; this A/B is the first step.
+- Token counts are measured from Ollama API response metadata (prompt_eval_count, eval_count).
+- Pack injection adds 41425 chars (10356 tokens approx) to the prompt context.

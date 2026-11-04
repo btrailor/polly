@@ -52,15 +52,22 @@ check('the report states whether a cap was applied',
   src.includes('Length control:'));
 
 console.log('');
-console.log('=== the verdict uses the rate when the arms skew in length ===');
+console.log('=== the verdict uses the rate, always ===');
 check('the length skew is computed',
   src.includes('lengthSkew'));
-check('the verdict switches to the rate above 15% skew',
-  src.includes('Math.abs(lengthSkew - 1) > 0.15'));
+// CHANGED 2026-11-03: the verdict used to switch between the raw count
+// and the rate based on the arms' length skew, which let a report
+// contradict its own headline metric (raw 7 vs 7 -> INCONCLUSIVE, while
+// the rate read 1.65 vs 1.88 -> the pack ahead). The rate is now used
+// unconditionally; the raw count is still reported alongside it.
+check('the verdict no longer switches metric on length skew',
+  !src.includes('Math.abs(lengthSkew - 1) > 0.15') && !/const useRate/.test(src));
 check('the verdict names which measure it used',
-  src.includes('metricName'));
+  src.includes("const metricName = 'violations per 100 sentences'"));
 check('the verdict states the sample-size caveat',
   src.includes('is a small sample'));
+check('the verdict reports the raw count too, since humans quote it',
+  src.includes('The raw count was'));
 
 console.log('');
 console.log('=== the measurement itself is correct ===');
