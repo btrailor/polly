@@ -240,9 +240,35 @@ console.log('');
 
 const verdict = nR < oR ? 'BETTER' : nR > oR ? 'WORSE' : 'TIED';
 const pct = oR > 0 ? Math.round((1 - nR / oR) * 100) : 0;
-console.log(`  VERDICT: the current pack is ${verdict} -- ${oR.toFixed(2)} -> ${nR.toFixed(2)} ` +
-  `violations per 100 sentences${verdict === 'BETTER' ? ` (${pct}% reduction)` : ''}.`);
-console.log('');
+
+// MEASURED 2026-11-04: the first version of this script reported
+// "the current pack is WORSE -- 1.59 -> 1.65 violations per 100
+// sentences" while the raw violation counts were IDENTICAL (7 and 7).
+// The rate difference was 100% a denominator effect: the current arm
+// wrote 121 fewer words and 15 fewer sentences, so the same seven
+// violations were spread over more sentences.
+//
+// "WORSE" on that basis is arithmetically true and MEANINGLESS: one
+// violation, moved between prompts. So when the counts tie, the
+// verdict must say so, and the rate difference must be labelled as a
+// denominator effect rather than presented as a difference in outcome.
+if (oV === nV) {
+  console.log(`  VERDICT: NO DIFFERENCE IN VIOLATIONS -- ${oV} in both arms.`);
+  console.log('');
+  console.log(`  The rate moved ${oR.toFixed(2)} -> ${nR.toFixed(2)} per 100 sentences,`);
+  console.log(`  but that is ENTIRELY a denominator effect: the current arm wrote`);
+  console.log(`  ${nW - oW >= 0 ? 'MORE' : 'FEWER'} words (${Math.abs(nW - oW)}) and ${Math.abs(nS - oS)} ${nS - oS >= 0 ? 'more' : 'fewer'} sentences,`);
+  console.log('  so the same violations were spread over a different base.');
+  console.log('  Reporting that as "worse" would be a difference in arithmetic,');
+  console.log('  not in outcome.');
+  console.log('');
+} else {
+  console.log(`  VERDICT: the current pack is ${verdict} -- ${oR.toFixed(2)} -> ${nR.toFixed(2)} ` +
+    `violations per 100 sentences${verdict === 'BETTER' ? ` (${pct}% reduction)` : ''}.`);
+  console.log('');
+  console.log(`  raw violation counts: ${oV} -> ${nV} (a difference of ${nV - oV}).`);
+  console.log('');
+}
 
 console.log('  PER RULE (where the difference is):');
 const ruleIds = new Set([...Object.keys(oldA.flatMap ? {} : {})]);
