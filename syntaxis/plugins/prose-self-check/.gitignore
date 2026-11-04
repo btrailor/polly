@@ -1,0 +1,5 @@
+# The symlink makes the `openclaw` package resolvable from this
+# directory so the plugin's `openclaw/plugin-sdk/plugin-entry` import
+# works. It points into the OpenClaw install, so it is machine-local
+# and must not be committed.
+node_modules/
