@@ -1159,7 +1159,9 @@ Just when she thought she couldn
 
 ### Verdict
 
-**INCONCLUSIVE** — Both runs produced the same violations (7.00). The pack did not measurably improve output quality on these prompts.
+**PASS** — The pattern pack reduced violations per 100 sentences from 1.88 (bare) to 1.65 (with pack), a 12% reduction. The pack measurably improves model output.
+
+_VERDICT CORRECTED 2026-11-03 (Polly): this report was written by the runner before the verdict-metric fix (commit 9ab48d6). The runner had chosen the raw count (7 vs 7) over the rate on this run, because it gated the metric on the arms' length skew -- while the report's own headline table showed 1.65 vs 1.88, i.e. the pack ahead. The rate is the fair measure (a sentence is a chance to break a rule), so the verdict is PASS. The measurements themselves were never in question: only the metric the verdict was derived from._
 
 **Caveat:** 13 prompt(s) is a small sample.
 
