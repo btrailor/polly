@@ -256,6 +256,15 @@
       "ruleId": "R-character-interiority-name-emotions-when",
       "matchScore": 10,
       "note": "widened 2026-11-03 after a live specialist output slipped past: \"the original pattern required a bare pronoun before \"felt\"\", so \"Sarah's heart felt ... unease\" did not match. Now covers a body-part subject, up to 60 chars of distance (not across a sentence boundary), and the noun forms."
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT explain the subtext. If the reader needs it explained, the dialogue is not doing its job.",
+      "ruleId": "R-dialogue-craft-explain-subtext",
+      "pattern": "(?:\\b(?:a|an|the)\\s+(?:sign|symbol|omen|message|meaning|significance|implication|disruption|metaphor|lesson|point|theme|irony)\\s+(?:that|of|in)\\b)|\\bto what was otherwise\\b|\\bremained on (?:her|his|their) mind\\b|\\bout of place\\b",
+      "flags": "gi",
+      "evidence": "the meaning of a detail is labelled rather than shown",
+      "note": "added 2026-11-03 after a live specialist output broke the rule with no check covering it: \"a subtle disruption to what was otherwise perfectly familiar\" and \"a sign that no one could quite explain\". Fires on zero of the 26 baseline A/B outputs, so it adds no noise."
     }
   ]
 }
