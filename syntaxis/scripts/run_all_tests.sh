@@ -36,7 +36,9 @@ for t in runtime/js/contextBudget.test.js runtime/js/scaffolds.test.js \
          scripts/test_prose_self_check_parity.js \
          scripts/test_pack_resolution.js \
          scripts/test_verdict_metric.js \
-         scripts/test_regex_flags_guard.js; do
+         scripts/test_regex_flags_guard.js \
+         scripts/test_thought_tag_rule.js \
+         scripts/test_check_false_positives.js; do
   printf "  %-42s " "$t"
   if node "$t" >/dev/null 2>&1; then echo "PASS"; else echo "FAIL"; FAILED=1; fi
 done
