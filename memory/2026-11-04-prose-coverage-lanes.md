@@ -366,3 +366,45 @@ source-text assertions as (a) wiring rather than defective. It is a
 better judgement than "assertions on source text are always bad" —
 they are legitimate when the contract IS the presence of a literal, and
 the distinction only matters if you say which is which.
+
+## Lane B's delivered report, verbatim in substance
+
+The deferred delivery confirmed my measured read exactly: `outcome=timeout`,
+result truncated at `1. Reintroduced the old bug in \`scri`.
+
+Its classification table, which matches my independent findings line for
+line:
+
+| assertion | its class | its reason |
+|---|---|---|
+| `test_ab_length.js` old source-text checks | (a) wiring | "They verify plumbing (flag names, option fields, table rows). The actual contract is now tested by `computeVerdict`." |
+| the old `Math.abs(lengthSkew - 1) > 0.15` check | (b) defective | "It passed while the runner's verdict contradicted its own headline metric (raw 7 vs 7 -> INCONCLUSIVE, rate 1.65 vs 1.88 -> PASS)." |
+| `test_pack_guidance.js` old source-text checks | (a) wiring | "They prove the right sentences are present in the pack text. The contract is now tested by running `runCheck` against examples." |
+| `test_verdict_metric.js` old source-text extraction | (b) redundant/defective | "It tested the verdict by reading source, not by running it, and contained no case where the two metrics disagreed." |
+| `test_rule_id_references.js` hardcoded-id checks | (a) fine | "They are explicitly anti-regression checks AGAINST the bad practice of hard-coding positional ids; the mechanism (find literals in code) is the contract." |
+
+**THE JUDGEMENT IT GOT RIGHT AND I DID NOT.** It refused to treat
+"asserts on source text" as automatically defective, and classified the
+rest as (a) WIRING — legitimate, because in those cases the presence of
+a literal IS the contract (a flag name, a table row, an anti-regression
+check for hard-coded ids). The distinguishing question is not "does it
+read source" but "if the implementation changed so the BEHAVIOUR broke,
+would this still pass?" — and for a wiring assertion, the answer is
+correctly "yes, and that is the point, because the wiring is the
+contract".
+
+I had been treating the whole category as suspect. That is the same
+overreach as the one I corrected earlier in this session, in the other
+direction: I once called the pack's endorsed example a self-trip
+without checking the characters, and was wrong.
+
+**AND THE TRUNCATED PROOF STEP IS THE PART THAT MATTERED.** It was
+about to reintroduce the bug in the runner. I did exactly that, against
+its own replacement test, and measured that its behavioural assertions
+still PASSED — because they reconstructed the logic inside the test file
+rather than exercising the runner's. So the approach it was about to
+prove was the one that does not work, and its report would have
+claimed a proof it did not have.
+
+The lesson generalises past this task: **a delegated report is a
+claim, and the part that is cut off is the part you have not checked.**
