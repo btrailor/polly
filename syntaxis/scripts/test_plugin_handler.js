@@ -111,6 +111,47 @@ console.log('=== the plugin module loads and registers a handler ===');
   }
 
   console.log('');
+  console.log('=== the LENGTH target is read from the prompt ===');
+  {
+    // MEASURED 2026-11-03: the specialist's first live output ran 462
+    // words against the ~300 asked for. The pack says nothing about
+    // length, so only the hook can catch it -- it sees both the prompt
+    // and the answer.
+    const longProse = Array.from({ length: 460 }, (_, i) => `word${i}`).join(' ');
+    const prompt = { role: 'user', content: 'Write a scene (about 300 words) in which...' };
+
+    const over = await registered.handler(
+      { lastAssistantMessage: longProse, messages: [prompt] }, ctx);
+    check('an overlong draft requests a revision',
+      over !== undefined && over !== null);
+    check('the reason names the word target',
+      over && /about 300 words/i.test(over.reason),
+      over ? over.reason.slice(0, 120) : '');
+
+    const onTarget = Array.from({ length: 300 }, (_, i) => `word${i}`).join(' ');
+    const ok = await registered.handler(
+      { lastAssistantMessage: onTarget, messages: [prompt] }, ctx);
+    check('a draft at the target requests nothing',
+      ok === undefined || ok === null,
+      ok ? JSON.stringify(ok).slice(0, 100) : '');
+
+    // "About N words" is approximate, so a small overrun must not fire.
+    const slightlyOver = Array.from({ length: 340 }, (_, i) => `word${i}`).join(' ');
+    const slight = await registered.handler(
+      { lastAssistantMessage: slightlyOver, messages: [prompt] }, ctx);
+    check('a small overrun is within tolerance and requests nothing',
+      slight === undefined || slight === null,
+      'the tolerance band is too tight');
+
+    // No target in the prompt -> no length check.
+    const noTarget = await registered.handler(
+      { lastAssistantMessage: longProse, messages: [{ role: 'user', content: 'write something' }] },
+      ctx);
+    check('with no word target there is no length check',
+      noTarget === undefined || noTarget === null);
+  }
+
+  console.log('');
   console.log('=== other agents are out of scope ===');
   const other = await registered.handler({ lastAssistantMessage: prose },
     { agentId: 'some-other-agent' });

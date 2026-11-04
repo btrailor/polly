@@ -160,6 +160,41 @@ function agentFromSessionKey(sessionKey: string | undefined): string | undefined
   return m ? m[1] : undefined;
 }
 
+/**
+ * The word target the user asked for, read out of the prompt.
+ *
+ * MEASURED 2026-11-03: the specialist's first live output ran 462 words
+ * against the ~300 asked for -- a 54% overrun. The pack says nothing
+ * about length, so the pack cannot catch it, and a self-check step in a
+ * prompt is something a 32B can skip. The hook can catch it, because the
+ * hook sees BOTH the prompt and the answer.
+ *
+ * The prompt says "about 300 words", so the target is approximate: a
+ * tolerance band is applied rather than an exact count. "About" is not a
+ * hard limit, and a check that fires on 305 words would push the model
+ * into truncating good prose to hit a number.
+ */
+function requestedWordTarget(messages: unknown[] | undefined): number | undefined {
+  if (!Array.isArray(messages)) return undefined;
+  for (const m of messages) {
+    if (!m) continue;
+    const role = (m as any).role;
+    if (role !== "user") continue;
+    const raw = (m as any).content;
+    const text = typeof raw === "string"
+      ? raw
+      : Array.isArray(raw)
+        ? raw.map((p: any) => (typeof p === "string" ? p : p?.text ?? "")).join(" ")
+        : "";
+    const mm = /\babout\s+(\d{2,4})\s+words?\b/i.exec(text);
+    if (mm) return Number(mm[1]);
+  }
+  return undefined;
+}
+
+/** How far off the word count may be before it is worth a revision. */
+const LENGTH_TOLERANCE = 0.25;
+
 export default definePluginEntry({
   id: "prose-self-check",
   name: "Prose Self-Check",
@@ -195,9 +230,33 @@ export default definePluginEntry({
         if (!text) return;
 
         const violations = findViolations(text);
+
+        // LENGTH. The pack says nothing about length, so the pack cannot
+        // catch an overrun -- and the specialist's first live output ran
+        // 462 words against the ~300 asked for.
+        //
+        // The hook can, because it sees both the prompt and the answer.
+        // "About N words" is approximate, so a tolerance band applies: a
+        // check that fired on 305 words would push the model into
+        // truncating good prose to hit a number.
+        const target = requestedWordTarget(event?.messages);
+        if (target) {
+          const actual = text.split(/\s+/).filter(Boolean).length;
+          const over = actual - target;
+          const limit = Math.max(30, Math.round(target * LENGTH_TOLERANCE));
+          if (Math.abs(over) > limit) {
+            violations.push({
+              ruleId: "(length)",
+              rule: `The draft must be about ${target} words.`,
+              evidence: `${actual} words, ${over > 0 ? "over" : "under"} by ${Math.abs(over)} (tolerance ${limit}).`,
+            });
+          }
+        }
+
         logger?.info?.(
           `prose-self-check: checked ${text.length} chars from ${agentId ?? "unknown agent"} -> ` +
-            `${violations.length} violation(s)`,
+            `${violations.length} violation(s)` +
+            (target ? ` (word target ${target})` : ""),
         );
         if (violations.length === 0) return;
 
