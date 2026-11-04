@@ -78,6 +78,35 @@ def parse_report(path: Path):
     else:
         out['verdict'] = None
 
+    # RECOMPUTE the verdict from the numbers and compare.
+    #
+    # MEASURED 2026-11-03: the report's own headline said the pack was
+    # ahead (1.65 vs 1.88 violations per 100 sentences) while its
+    # verdict line said INCONCLUSIVE, because the runner had decided to
+    # use the raw count (7 vs 7) on that run. The runner's verdict logic
+    # is fixed, but a report is a FILE: it can be old, hand-edited, or
+    # written by a different tool. So this reader does not trust the
+    # verdict line -- it recomputes it from the metric table and reports
+    # both, flagging a disagreement.
+    #
+    # The recomputed verdict is what the review note should use.
+    ps = out.get('per100Sentences')
+    if ps and ps.get('withPack') is not None and ps.get('bare') is not None:
+        a, b = ps['withPack'], ps['bare']
+        if a < b:
+            derived = 'PASS'
+        elif a > b:
+            derived = 'FAIL'
+        else:
+            derived = 'INCONCLUSIVE'
+        out['verdictDerived'] = derived
+        out['verdictAgrees'] = (out.get('verdict') == derived)
+        if not out['verdictAgrees']:
+            out['verdictMismatch'] = (
+                f"the report's verdict line says {out.get('verdict')}, but "
+                f"{a} vs {b} violations per 100 sentences derives {derived}"
+            )
+
     # Sample size.
     m = re.search(r'\*\*Caveat:\*\*\s*(\d+)\s+prompt', text)
     out['sampleSize'] = int(m.group(1)) if m else None
@@ -149,7 +178,11 @@ def main():
               + (f'  ({ratio:.1f}x)' if a else ''))
     print(f'  prompts measured: {out.get("measuredPrompts")}')
     print(f'  incomplete: {out.get("incomplete")}')
-    print(f'  verdict: {out.get("verdict")}')
+    print(f'  verdict (as written in the report): {out.get("verdict")}')
+    if out.get('verdictDerived'):
+        print(f'  verdict (recomputed from the numbers): {out["verdictDerived"]}')
+    if out.get('verdictMismatch'):
+        print(f'  MISMATCH: {out["verdictMismatch"]}')
 
     print(json.dumps(out))
     return 0
