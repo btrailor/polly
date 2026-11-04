@@ -176,7 +176,18 @@ function agentFromSessionKey(sessionKey: string | undefined): string | undefined
  */
 function requestedWordTarget(messages: unknown[] | undefined): number | undefined {
   if (!Array.isArray(messages)) return undefined;
-  for (const m of messages) {
+  // Scan BACKWARDS, and take the LAST prompt that names a target.
+  //
+  // MEASURED 2026-11-03: the first version scanned forward and returned
+  // the FIRST matching prompt. The session history holds every earlier
+  // prompt, so asking for "about 250 words" after an earlier
+  // "about 300 words" made the hook enforce 300 -- the stale target.
+  // The log showed it plainly: "word target 300" on a turn that asked
+  // for 250.
+  //
+  // The latest prompt is the one that governs the current answer.
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i];
     if (!m) continue;
     const role = (m as any).role;
     if (role !== "user") continue;
