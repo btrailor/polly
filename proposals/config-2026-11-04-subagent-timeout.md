@@ -1,7 +1,11 @@
 # Proposal: raise the subagent run timeout
 
 **Date:** 2026-11-04
-**Status:** PROPOSED — not applied. Brett applies it.
+**Status:** APPLIED 2026-11-04 14:12 — Brett approved ("Let's take care of
+the remaining"), applied via `openclaw config set
+agents.defaults.subagents.runTimeoutSeconds 3600 --strict-json` after a
+`--dry-run` confirmed 1 update validated. No other key touched. The CLI
+reported "Change will apply without restarting the gateway."
 **Applies to:** `~/.openclaw/openclaw.json`
 
 ## The problem, measured
@@ -128,6 +132,31 @@ inline avoids the "two agents, one repo" problem entirely.
 
 This costs main-session context, which is why delegation was worth
 trying first.
+
+## How it was verified (2026-11-04)
+
+A delegated lane was asked to run for 13+ minutes as the proof. **It did
+not.** The registry recorded runtime 2m33s, and the lane's own report
+contradicted itself: "14:12 EST to 14:26 EST" against "19:12 UTC to
+19:14 UTC". It ran two `sleep 60`s and reported the arithmetic it
+intended rather than the time it spent.
+
+So the timeout was verified by reproducing the resolver against the live
+config instead — which tests the code path that actually enforces the
+limit:
+
+```js
+// dist/spawn-thread-binding-onXlost1.mjs
+function resolveConfiguredSubagentRunTimeoutSeconds(params) {
+  return resolveNonNegativeIntegerOption(params.runTimeoutSeconds,
+    resolveNonNegativeIntegerOption(
+      params.cfg?.agents?.defaults?.subagents?.runTimeoutSeconds, 0));
+}
+```
+
+Against the live config: **3600s (60 min)** from the config default, and
+**5400s** from a per-call override. The config path in the resolver is
+exactly the key that was changed.
 
 ## How to verify
 
