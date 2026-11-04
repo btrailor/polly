@@ -265,9 +265,9 @@ instrument. That is the monome aesthetic, and BEES is already good at it.
 | # | Action | Why now |
 |---|---|---|
 | 1 | Hardware-test the 10 untested scenes, `stepcvout` first | It's the one scene the grid-width fix changes. Closes the last Phase 0 gap. |
-| 2 | Write the 0.8.x CHANGELOG | The work is currently illegible to newcomers. Highest-visibility single item. |
+| 2 | ~~Write the 0.8.x CHANGELOG~~ | **DONE 2026-11-03.** Entries for 0.8.0/0.8.1/0.8.2/0.8.3 added to `CHANGELOG`. Upstream's also stops at 0.7.1, so this fills a gap for everyone. |
 | 3 | Tag v0.8.4 | Nearly free; gives the community a stable reference before features land. |
-| 4 | Fix README's 6 broken file references | Trivial; visible on every clone. |
+| 4 | ~~Fix README's broken references~~ | **DONE 2026-11-03.** Was **2** broken links (not 6) plus 5 missing scripts — all describing a build system never committed. Now points at `BUILD.md`. |
 | 5 | Enable issues on `btrailor/aleph` | Makes the work visibly tracked. |
 | 6 | Reply to ngwese / mark PR #83 ready | The relationship is warm right now. |
 | 7 | Document the cascade operator upstream | Entirely undocumented; low risk; high visibility. |
@@ -336,3 +336,75 @@ Append dated entries here as claims are verified.
   confusing), #87 (inputs vs params), #8 (interpolated buffer access),
   #116 (scaler interpolation)
 - `op_monome_arc.c` exists in `apps/bees/src/ops/`
+
+---
+
+## USB topology — the precise answer (2026-11-03, 22:18)
+
+Brett asked: is there an open issue about USB hubs for multi-device use, or
+does the one USB port have a hard 1-device limit regardless of hub support?
+
+**Both questions answered:**
+
+**1. Yes, there is an issue — #67 "usb hub support"**, open since 2013-10-27
+with **19 comments of genuine research** (monome's own `catfact`, then
+`tehn`). And a companion: **#68 "monome device management"**, whose body
+says *"need hub support first anyways"* — **explicitly blocked by #67**.
+
+**2. The limit is NOT "1 device." It is "1 device per CLASS."** The Aleph has
+4 UHI drivers, each with a singleton slot:
+- `uhi_cdc.c:63` — `if (uhi_cdc_dev.dev != NULL) return UHC_ENUM_SOFTWARE_LIMIT;`
+- `uhi_ftdi.c:87` — same
+- `uhi_hid.c:87` — same
+- `uhi_midi.c:114` — same
+
+⇒ **A CDC grid + a MIDI controller + an HID keyboard CAN coexist today.**
+Two grids cannot. "Aleph as Eurorack hub master" is partly achievable
+*now* with different device classes.
+
+**3. The ASF hub support EXISTS — it's just not enabled.** This corrects the
+"spike first" recommendation from the earlier draft:
+- `libavr32/asf/common/services/usb/uhc/uhc.h:80` documents
+  `USB_HOST_HUB_SUPPORT` — "Authorize the USB HUB support."
+- Implemented throughout: `uhc.h:155`, `uhc.c:293/639`, `usbb_host.c:687,701,
+  798,829,1313,1369,1463` (hub-mode enum, 64-byte control pipe).
+- **The Aleph does not define it.** `conf/aleph/conf_usb_host.h` has no
+  such line, and `libavr32/src/usb/ftdi/uhi_ftdi.c:21` has a deliberate guard:
+  ```c
+  #ifdef USB_HOST_HUB_SUPPORT
+  # error USB HUB support is not implemented
+  #endif
+  ```
+- `catfact` (2013): *"there is a kind of hub support implemented in the ASF
+  but it is not enabled and probably doesn't work. it's also overly
+  generalized for our purpose. all we really need to do is implement the hub
+  class host controller, find up to 2 or maybe 3 devices, and enumerate them.
+  we don't have to worry about hubs-on-hubs, high-speed hubs."*
+- `ngwese` (2015) diffed asf-3.7.3 vs 3.24.3: *"almost no change."*
+  `tehn`: *"i don't think the ASF has improved on the hub front."*
+
+**⇒ The spike question is already answered. The real spike is "how much of
+the ASF hub code works when enabled?" — which is far cheaper to test.**
+
+**4. Remaining blockers beyond enabling the flag:**
+- Per-driver singletons must become **per-device arrays** (4 drivers)
+- `libavr32/src/monome.c` `mdesc` is a **single global descriptor**
+  (one `.device`, `.cols`, `.rows`, `.encs`, one `monomeLedBuffer`)
+  → needs an array
+- **#68** — the monome.h multi-device abstraction, blocked by #67
+- **Power**: `USB_HOST_POWER_MAX 500` mA. The ASF overcurrent check
+  (`uhc.c:631`) sums `bus_power + uhc_power_running`, but
+  `uhc_power_running` is `#define`d to **0** without hub support → today
+  the check is per-device only. `catfact` estimated ~1.5A total for
+  aleph+peripherals and recommended a **powered** hub for m128 + arc4.
+  `USB_OVERCURRENT_DETECT_PIN` (`AVR32_PIN_PX33`) is defined but unused.
+
+**5. Recommendation change:** keep the hub work in Phase 2 but **move it
+ahead of the I2C work** — the scoping question is now cheap, and multi-grid
+also serves the modules workflow (control grid + display grid). Plan
+**#67 + #68 as one unit**. Decision 7 rewritten; decision 7b added
+(defer the array-ification — different-class multi-device already works).
+
+**Scoping note:** catfact's version (hub class controller, 2–3 devices, no
+hub-on-hub, no high-speed, no generalisation) is a *bounded* job — much
+smaller than "make the ASF hub support work."
