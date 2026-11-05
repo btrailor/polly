@@ -113,3 +113,11 @@ cron-log.md
 # runtime state, not source: committing them would put a growing
 # machine-local log into the history.
 syntaxis/state/
+
+# ── Generated fold-back proposals ─────────────────────
+# The Fold-Back Wire rewrites this file every 4 hours from the
+# current inbox. It is a rolling output, not source: committing it
+# would put a machine-local, constantly-changing file into the
+# history. The DURABLE half of the fold-back -- the triage script,
+# the proposal writer, the flow spec and the test -- is tracked.
+syntaxis/reports/fold-back-proposal.md
