@@ -521,3 +521,74 @@ Live in the gateway: the cron ran with lastStatus=ok and zero
 consecutive errors, and the inbox holds exactly ONE OPEN correction --
 so the run is idempotent. That correction is the first entry in the
 creative-prose inbox since it was created.
+
+## The NORNS delivery wire is built too (2026-11-04)
+
+The norns path needed a DIFFERENT mechanism, and that difference is the
+interesting part.
+
+**THE GAP.** The norns specialist's AGENTS.md section 6 says:
+
+  "If during the task you discover a skill is wrong, incomplete, or
+   missing -- or the human reports your output failed on device -- add
+   a CORRECTIONS section to your delivery note: skill name (or
+   MISSING), what was wrong, what was right. The caller appends it to
+   the lexicon inbox."
+
+BOTH HALVES EXISTED AND NOTHING CONNECTED THEM. Ten transcripts held
+CORRECTIONS sections that reached nobody. The inbox's last
+auto-extracted scan was 2026-08-13.
+
+**WHY IT IS NOT THE PROSE MECHANISM.**
+
+  THE PROSE PATH   a plugin observes mechanically and appends
+                   observations; a script groups them into corrections.
+  THE NORNS PATH   the specialist WRITES the correction -- it has the
+                   device feedback and the judgement -- and the script
+                   DELIVERS it.
+
+The norns failures come from ON-DEVICE runs only the human and the
+specialist can assess. The signal cannot be extracted mechanically the
+way prose violations can. So here the specialist is the judge and the
+script is the courier.
+
+**FOUR BUGS, ALL FOUND BY TESTING.**
+
+1. THE TRANSCRIPTS MOVED INTO SQLITE. The existing extractor
+   (scan-do-not-violations.js) reads .jsonl files, and the sessions
+   directory now holds one DELETED file. The extractor was not broken --
+   it was pointed at an empty directory. scripts/export_transcripts.js
+   reads the store back out in the shape the extractor already expects,
+   so the extractor needed no change at all.
+2. THE FIRST SOURCE WAS WRONG. transcript_events gave 55 message
+   events but NONE of the CORRECTIONS sections. The FTS table has 41
+   rows across 15 sessions and contains all five. Not the same set.
+3. THE SECTIONS WERE SHREDDED. sqlite3 terminates rows with a newline
+   and the CORRECTIONS sections are multi-line, so each was torn across
+   rows and the parser found nothing. Newlines are replaced with a
+   placeholder before the row is emitted.
+4. THE PARSER MISSED THE STRUCTURE. The skill name is only on the
+   FIRST bullet; later bullets inherit it. And not every bullet is a
+   correction -- "Correctly set up playback pattern..." reports the
+   FIX, not a failure, and delivering it would teach the pack a rule
+   that was never violated.
+
+**AND IT WAS NOT IDEMPOTENT.** Running it twice delivered the same 11
+corrections twice -- 22 OPEN entries where there should be 11. A cron
+that re-delivers on every tick would bury the inbox. A delivered
+correction is EVIDENCE, not news: it is not written again, and its
+recurrence goes up instead. The duplicates were removed and the guard
+added; running the cron twice now leaves the count at 11.
+
+**VERIFIED.** scripts/test_norns_wire.js, 17 checks, against the real
+delivery notes in the live store. The cron ran with lastStatus=ok and
+zero consecutive errors.
+
+**ONE GAP NOT ADDRESSED:** the norns specialist workspace has NO git
+repo, so its lexicon-inbox is not version-controlled. The prose and
+Lexicographer workspaces both have one. Creating one is a separate
+decision, not something to do unasked.
+
+**BOTH PATHS NOW DELIVER.** Prose: 1 OPEN correction (from two live
+observations). Norns: 11 OPEN corrections (recovered from the
+transcript store). Both crons: lastStatus=ok, zero errors.
