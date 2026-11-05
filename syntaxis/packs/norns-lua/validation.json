@@ -21,64 +21,82 @@
   "checks": [
     {
       "kind": "while-true-outside-coroutine",
-      "rule": "DO NOT write `while true` at top level \u2014 the script must return after load.",
+      "rule": "DO NOT write `while true` at top level — the script must return after load.",
       "function": "__none__",
       "pattern": null,
-      "evidence": "while true loop at top level (not inside a clock.run coroutine)"
+      "evidence": "while true loop at top level (not inside a clock.run coroutine)",
+      "ruleId": "R-norns-script-lifecycle-write-while-true",
+      "matchScore": 10
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT block in `enc`/`key` handlers (no sleeps \u2014 they are not coroutines).",
+      "rule": "DO NOT block in `enc`/`key` handlers (no sleeps — they are not coroutines).",
       "pattern": "\\b(clock\\.(sync|sleep)|os\\.execute)\\b(?=[^\\n]*)\\n?(?=[^\\n]*(enc|key))",
-      "evidence": "blocking call in a handler"
+      "evidence": "blocking call in a handler",
+      "ruleId": "R-norns-script-lifecycle-block-handlers-sleeps",
+      "matchScore": 6
     },
     {
       "kind": "outside-function",
       "rule": "DO NOT call `screen.*` outside `redraw()`",
       "pattern": "screen\\.(clear|move|text|line|rect|circle|stroke|fill|level)\\s*\\(",
       "function": "redraw",
-      "evidence": "screen.* call outside redraw()"
+      "evidence": "screen.* call outside redraw()",
+      "ruleId": "R-norns-script-lifecycle-call-screen-outside",
+      "matchScore": 5
     },
     {
       "kind": "max-count",
-      "rule": "DO NOT forget `screen.update()` \u2014 the #1 cause of \"blank screen\" bugs.",
+      "rule": "DO NOT forget `screen.update()` — the #1 cause of \"blank screen\" bugs.",
       "pattern": "screen\\.update\\s*\\(",
       "limit": 1,
-      "evidence": "more than one screen.update() in a redraw"
+      "evidence": "more than one screen.update() in a redraw",
+      "ruleId": "R-norns-script-lifecycle-forget-screen-update",
+      "matchScore": 7
     },
     {
       "kind": "pattern",
       "rule": "DO NOT declare params outside `init()` or conditionally after load.",
       "pattern": "^params:(add|bang)\\s*\\(",
       "flags": "gm",
-      "evidence": "params:add/params:bang called outside init()"
+      "evidence": "params:add/params:bang called outside init()",
+      "ruleId": "R-norns-params-declare-params-outside",
+      "matchScore": 8
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT use `engine.release()` (or any envelope setting) as a note-off \u2014 notes end on their own.",
+      "rule": "DO NOT use `engine.release()` (or any envelope setting) as a note-off — notes end on their own.",
       "pattern": "engine\\.release\\s*\\([^)]*\\)[^\\n]*note",
       "flags": "gi",
-      "evidence": "engine.release used as a note-off"
+      "evidence": "engine.release used as a note-off",
+      "ruleId": "R-norns-engine-interface-engine-release-envelope",
+      "matchScore": 7
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT call `clock.transport.*` yourself \u2014 start/stop are CALLBACKS norns calls.",
+      "rule": "DO NOT call `clock.transport.*` yourself — start/stop are CALLBACKS norns calls.",
       "pattern": "clock\\.transport\\.(start|stop|toggle)\\s*\\(",
-      "evidence": "clock.transport.* called as a function"
+      "evidence": "clock.transport.* called as a function",
+      "ruleId": "R-norns-clock-call-read-clock",
+      "matchScore": 9
     },
     {
       "kind": "pattern",
       "rule": "DO NOT set engine.name inside init() or conditionally.",
       "pattern": "function\\s+init\\s*\\([^)]*\\)[\\s\\S]{0,400}?engine\\.name\\s*=",
       "flags": "g",
-      "evidence": "engine.name set inside init()"
+      "evidence": "engine.name set inside init()",
+      "ruleId": "R-norns-engine-interface-engine-name-inside",
+      "matchScore": 5
     },
     {
       "kind": "after-definition",
-      "rule": "DO NOT call a function above where it is defined \u2014 define every helper above its first use.",
+      "rule": "DO NOT call a function above where it is defined — define every helper above its first use.",
       "function": "__local_helpers__",
       "pattern": "\\btrigger_note\\s*\\(",
-      "evidence": "helper used before it is defined"
+      "evidence": "helper used before it is defined",
+      "ruleId": "R-norns-script-lifecycle-call-function-above",
+      "matchScore": 9
     }
   ]
 }
