@@ -3,7 +3,7 @@
 ## Snapshot
 - **Status**: active
 - **Momentum**: high
-- **Last worked**: 2026-11-03
+- **Last worked**: 2026-11-04
 - **Phase**: Conductor (§9) built and live-tested; SPEC at 3.0.0-draft; third conductor domain (`story-idea`) added 2026-10-25; **Flow + Epitome Phase 0 SHIPPED 2026-10-28** (flow runner live, router tier contract live, D10 closed). **Q1 DECIDED 2026-10-31: the execution unit was renamed Chain → Flow** (see the dated entry below). **SPEC.md now EDITED (2026-10-31): §9.14 Flows added, first edit since 2026-09-14** — Q1 and Q2 decided and written down; 7 of Brett's 8 questions now have a recorded answer, of which 5 more were answered by shipped work. **REVIEW BOTTLENECK BROKEN 2026-11-02: 10 candidates promoted, spatial-composition live pack 15 -> 25 entries** — the first non-trivial promotion since 2026-08-10. Also surfaced that the structural score rewards sprawl rather than legibility (see Risks / Blockers). **DENSITY FIXED 2026-11-03:** the blend operator is additive, so density compounded across generations; a crowding gate now keeps the mutation pool below 0.55, and the growth cron rebuilds the queue and gallery every run. A staging-id collision (which silently reset four recorded approvals) was found, repaired from git, and fixed with a per-run id seed plus an approve-clobber guard.
 
 ## Architecture Decisions (locked 2026-07-28)
@@ -143,6 +143,17 @@ The SPEC defines a 7×7 integration matrix. The following integrations are missi
 - **A/B validation:** `reports/norns-lua-ab-validation-2026-08-10.md` — 3 prompts × 2 runs (with-pack vs bare) against qwen2.5-coder:32b. Corrected verdict: PASS (1 real violation with-pack vs 8 bare, 87.5% reduction).
 - **Remaining (non-blocking):** ground-truth testing on norns hardware; multi-seed study; heuristic checker in run-ab-validation.js needs Lua AST parser to fix false positives; clock.transport DO NOT may need stronger wording.
 - **Workboard card:** fe58d64a — completed.
+
+## Fold-Back Flow (completed 2026-11-04)
+- **The gap:** the correction loop had an INPUT path (the prose and norns wires deliver corrections into the specialist's lexicon-inbox) and no OUTPUT path. All three inboxes were OPEN and unfolded; the last real entry was 2026-07-17.
+- **Built:** `scripts/triage_fold_back.js`, `scripts/write_fold_back_proposal.js`, `conductor/flows/live/fold-back.flow.json` (3 steps, 1 model call, 2 deterministic script steps), `scripts/test_fold_back_triage.js` (14 checks).
+- **Four verdicts:** `propose-rule` (a new rule AND a check) / `fix-pack-conflict` (a new rule AND a fix to the conflicting guidance) / `fix-detection` (a CHECK, not a new rule) / `wait` (below the recurrence threshold).
+- **`fix-detection` is the one that pays for itself.** The live triage reached exactly that verdict on the one open correction: the pack ALREADY states "DO NOT explain the subtext", so the missing piece is a check, not a rule.
+- **The flow NEVER edits a pack.** It ends at a proposal; a person promotes it. Editing a pack from an unattended cron run, on a word-overlap heuristic, would put an unreviewed rule into the injection that every draft is written against -- and the creative-prose pack has already been caught teaching its own rule twice.
+- **Cron:** "Fold-Back Wire" (`e4723a46`), `33 */4 * * *` America/Detroit, webhook -> native Control UI sink, status ok / delivered. The script does the two deterministic steps only -- no model call, no tokens.
+- **Two measurements that changed the design:** (a) comparing a correction against the pack's whole injected text (41,000 chars) matched on ordinary words like "scene" and "note"; comparing against the 38 rule TEXTS is more precise, and the overlap fallback threshold had to rise from 0.5 to 0.6. (b) `on_fail=warn` let the model step run after a failed triage and write a confident summary about a triage that never happened -- the script steps now use `on_fail=abort`.
+- **Commit:** `e9e1069` (syntaxis) / `e6f8978` (the-lexicographer PROCEDURES.md).
+- **Still open:** a ground-truth harness for §2 step 4; a flow for §1 (spin up a pack); a checker for every proposed rule (the triage now says which corrections need a check rather than a rule, but the checks are still written by hand).
 
 ## Risks / Blockers
 - **Density compounding in the mutation pool — MITIGATED 2026-11-03, not eliminated.** The blend operator is additive, so density compounds across generations. A crowding gate now keeps the pool below 0.55 (17 of 25 entries qualify). The gate slows the drift; it does not stop it, because a candidate that passes the gate can still be dense enough that its own children cross it. Watch the pool size and the crowded-candidate rate each batch.
