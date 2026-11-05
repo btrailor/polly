@@ -1,0 +1,142 @@
+{
+  "packId": "norns-lua",
+  "description": "The pack's DO NOT rules, each with a stable id. The ids let a check say which rule it verifies, so rule coverage is a lookup rather than an inference from prose. This file is framework bookkeeping: the model never sees it, and the injected pack text is unchanged. An id is derived from the rule's own opening clause, NOT from its position, so adding a rule does not renumber the others. A rule with a \"notCheckable\" note cannot be verified by the current measurement -- it says why.",
+  "ruleCount": 27,
+  "rules": [
+    {
+      "id": "R-norns-clock-function-clock-transport",
+      "source": "norns-clock.json",
+      "text": "```lua function clock.transport.start() playing = true end function clock.transport.stop()  playing = false end clock.get_tempo()   -- current bpm clock.get_beats()   -- beats elapsed ``` Tempo is a system param: read `params:get(\"clock_tempo\")`, don't own your own bpm variable."
+    },
+    {
+      "id": "R-norns-clock-call-clock-sync",
+      "source": "norns-clock.json",
+      "text": "DO NOT call clock.sync/clock.sleep outside a clock.run coroutine."
+    },
+    {
+      "id": "R-norns-clock-busy-wait-loop",
+      "source": "norns-clock.json",
+      "text": "DO NOT busy-wait or loop without a sync/sleep — hangs the script."
+    },
+    {
+      "id": "R-norns-clock-implement-tempo-yourself",
+      "source": "norns-clock.json",
+      "text": "DO NOT implement tempo yourself — the global clock owns bpm."
+    },
+    {
+      "id": "R-norns-clock-metros-musical-timing",
+      "source": "norns-clock.json",
+      "text": "DO NOT use metros for musical timing — they drift from the beat."
+    },
+    {
+      "id": "R-norns-clock-call-read-clock",
+      "source": "norns-clock.json",
+      "text": "DO NOT call or read clock.transport.* yourself — start/stop are CALLBACKS norns calls into your script; there is no transport state to query and no toggle. Keep your own playing flag."
+    },
+    {
+      "id": "R-norns-engine-interface-engine-name-inside",
+      "source": "norns-engine-interface.json",
+      "text": "DO NOT set engine.name inside init() or conditionally."
+    },
+    {
+      "id": "R-norns-engine-interface-call-engine-commands",
+      "source": "norns-engine-interface.json",
+      "text": "DO NOT call engine commands before init() runs (top-level calls fail)."
+    },
+    {
+      "id": "R-norns-engine-interface-invent-command-names",
+      "source": "norns-engine-interface.json",
+      "text": "DO NOT invent command names — verify with engine.list_commands()."
+    },
+    {
+      "id": "R-norns-engine-interface-load-engines-there",
+      "source": "norns-engine-interface.json",
+      "text": "DO NOT load two engines; there is exactly one engine slot per script."
+    },
+    {
+      "id": "R-norns-engine-interface-poll-faster-than",
+      "source": "norns-engine-interface.json",
+      "text": "DO NOT poll faster than needed; 1/15 is plenty for UI."
+    },
+    {
+      "id": "R-norns-engine-interface-engine-release-envelope",
+      "source": "norns-engine-interface.json",
+      "text": "DO NOT use engine.release() (or any envelope setting) as a note-off — notes end on their own; release shapes the envelope."
+    },
+    {
+      "id": "R-norns-params-declare-params-outside",
+      "source": "norns-params.json",
+      "text": "DO NOT declare params outside `init()` or conditionally after load."
+    },
+    {
+      "id": "R-norns-params-mismatch-group-counts",
+      "source": "norns-params.json",
+      "text": "DO NOT mismatch `add_group` counts."
+    },
+    {
+      "id": "R-norns-params-store-tweakable-settings",
+      "source": "norns-params.json",
+      "text": "DO NOT store tweakable settings in plain globals — use params."
+    },
+    {
+      "id": "R-norns-params-call-engine-from",
+      "source": "norns-params.json",
+      "text": "DO NOT call `engine.*` from redraw or enc directly when a param exists — go through `params:set`/`params:delta` so state stays consistent."
+    },
+    {
+      "id": "R-norns-screen-draw-outside-redraw",
+      "source": "norns-screen.json",
+      "text": "DO NOT draw outside `redraw()`."
+    },
+    {
+      "id": "R-norns-screen-call-screen-update",
+      "source": "norns-screen.json",
+      "text": "DO NOT call `screen.update()` more than once per redraw, or mid-path."
+    },
+    {
+      "id": "R-norns-screen-draw-text-without",
+      "source": "norns-screen.json",
+      "text": "DO NOT draw text without `screen.move` first — position is stateful."
+    },
+    {
+      "id": "R-norns-screen-expect-shapes-without",
+      "source": "norns-screen.json",
+      "text": "DO NOT expect shapes without `stroke()`/`fill()` — paths are deferred."
+    },
+    {
+      "id": "R-norns-screen-exceed-level-fractional",
+      "source": "norns-screen.json",
+      "text": "DO NOT exceed level 15 or use fractional levels."
+    },
+    {
+      "id": "R-norns-script-lifecycle-write-while-true",
+      "source": "norns-script-lifecycle.json",
+      "text": "DO NOT write `while true` at top level — the script must return after load."
+    },
+    {
+      "id": "R-norns-script-lifecycle-call-screen-outside",
+      "source": "norns-script-lifecycle.json",
+      "text": "DO NOT call `screen.*` outside `redraw()` (queue state changes, then redraw)."
+    },
+    {
+      "id": "R-norns-script-lifecycle-forget-screen-update",
+      "source": "norns-script-lifecycle.json",
+      "text": "DO NOT forget `screen.update()` — the #1 cause of \"blank screen\" bugs."
+    },
+    {
+      "id": "R-norns-script-lifecycle-block-handlers-sleeps",
+      "source": "norns-script-lifecycle.json",
+      "text": "DO NOT block in `enc`/`key` handlers (no sleeps — they are not coroutines)."
+    },
+    {
+      "id": "R-norns-script-lifecycle-execute-time-timing",
+      "source": "norns-script-lifecycle.json",
+      "text": "DO NOT use `os.execute`/`os.time` for timing — see norns-clock skill."
+    },
+    {
+      "id": "R-norns-script-lifecycle-call-function-above",
+      "source": "norns-script-lifecycle.json",
+      "text": "DO NOT call a function above where it is defined — define every helper above its first use; a `local function` is invisible to code above it."
+    }
+  ]
+}
