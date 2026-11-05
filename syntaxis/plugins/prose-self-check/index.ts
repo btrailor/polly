@@ -85,7 +85,137 @@ type Check = {
   evidence?: string;
 };
 
-type Violation = { ruleId?: string; rule: string; evidence: string };
+type Violation = { ruleId?: string; rule: string; evidence: string; quote?: string };
+
+/**
+ * The observation log.
+ *
+ * THE DELIVERY WIRE. The Lexicographer's correction loop needs to know
+ * that a rule broke in real use. Without this, the plugin is a failure
+ * DETECTOR with no delivery path: it catches violations, tells the
+ * model to fix them, and the signal disappears.
+ *
+ * So the plugin appends one JSONL line per occurrence -- mechanically,
+ * with no editorial judgement. A separate script
+ * (scripts/observations_to_inbox.js) groups the observations into
+ * corrections and writes them to the specialist's lexicon-inbox, which
+ * is where the Lexicographer triages them.
+ *
+ * The split matters: the plugin observes, the Lexicographer decides.
+ */
+const OBSERVATION_LOG =
+  process.env.PROSE_SELF_CHECK_OBSERVATIONS ??
+  path.join(SYNTAXIS_ROOT, "state", "prose-observations.jsonl");
+
+/**
+ * The offending text, so a correction can quote it.
+ *
+ * MEASURED 2026-11-04: the check runner returns a GENERIC evidence
+ * string ("emotional adverb attached to a dialogue tag") -- not the
+ * matched span. The inbox format requires "Quote the offending
+ * sentence", and a correction that cannot be turned into a rule is not a
+ * correction. So the span is extracted here, from the same pattern the
+ * runner used.
+ *
+ * The extraction lives in scripts/sentence_span.js, shared with the
+ * test that exercises the delivery wire. Two copies would drift, and a
+ * drift here means the corrections the Lexicographer triages quote the
+ * wrong text.
+ *
+ * The first version of this computed the sentence end as an offset INTO
+ * the text after the match and then used it as an offset FROM the match,
+ * which truncated every quote to a fragment ("She s"). Fixed there.
+ */
+function matchedSpan(check: any, text: string): string | undefined {
+  try {
+    const mod = require(path.join(SYNTAXIS_ROOT, "scripts", "sentence_span.js"));
+    return mod.quoteFor(check, text);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Append one observation. Never throws: a failure to record must not
+ * stop the enforcement path, because enforcement is the important half.
+ *
+ * DEDUPE, because the hook can be REGISTERED MORE THAN ONCE.
+ *
+ * MEASURED 2026-11-04: one turn produced THREE observations for the same
+ * violation. The gateway applied the plugin lifecycle twice in quick
+ * succession ("plugin metadata changed with identical config; applying
+ * plugin lifecycle", then "config source revision 7 accepted"), so more
+ * than one handler was registered, and each wrote the same observation.
+ * The records differed only in which context fields were populated --
+ * the signature of an older build still registered alongside a newer one.
+ *
+ * That matters because the recurrence count is derived from the number
+ * of observations. A duplicated observation inflates the count, and a
+ * rule seen TWICE would look like a PATTERN when it was seen once.
+ *
+ * So the write is keyed: an observation with the same rule, the same
+ * quote, and the same session within a short window is the SAME
+ * occurrence recorded twice, and is written once. The dedupe is on the
+ * WRITE side rather than at the read side, because the write side is
+ * where the duplication happens -- and a duplicate that was never
+ * written cannot inflate anything.
+ */
+function recordObservation(violation: Violation, check: any, event: any, ctx: any) {
+  try {
+    const sessionKey = ctx?.sessionKey ?? event?.sessionKey ?? null;
+    const sessionId = event?.sessionId ?? ctx?.sessionId ?? null;
+    const turnId = event?.turnId ?? null;
+    const quote = violation.quote ?? "";
+    const ruleId = violation.ruleId ?? check?.ruleId ?? null;
+    const turn = turnId || sessionId || sessionKey || "";
+
+    // Dedupe key: the rule, the offending text, and the TURN.
+    //
+    // The turn, not the session: one session produces many turns, so
+    // keying on the session would collapse two DIFFERENT occurrences of
+    // the same rule into one, making a pattern look like an anecdote.
+    // The turn is identified by turnId when the host provides one, and
+    // by sessionId otherwise.
+    const key = `${ruleId ?? ""}|${quote}|${turn}`;
+
+    // Read the tail of the log and look for the key. The log is
+    // append-only and small; reading the last N lines is enough
+    // because the duplicates arrive within milliseconds of each other.
+    if (fs.existsSync(OBSERVATION_LOG)) {
+      const tail = fs.readFileSync(OBSERVATION_LOG, "utf8").trim().split("\n").slice(-40);
+      for (const line of tail) {
+        if (!line.trim()) continue;
+        try {
+          const o = JSON.parse(line);
+          const oTurn = o.turnId || o.sessionId || o.sessionKey || "";
+          const oKey = `${o.ruleId ?? ""}|${o.quote ?? ""}|${oTurn}`;
+          if (oKey === key) return;   // already recorded
+        } catch { /* ignore an unparseable line */ }
+      }
+    }
+
+    const obs = {
+      at: new Date().toISOString(),
+      kind: "prose-check-violation",
+      ruleId,
+      rule: violation.rule ?? null,
+      evidence: violation.evidence ?? null,
+      quote: quote || null,
+      agent: ctx?.agentId ?? event?.agentId ?? agentFromSessionKey(ctx?.sessionKey) ?? null,
+      sessionKey,
+      sessionId,
+      runId: event?.runId ?? ctx?.runId ?? null,
+      turnId,
+      pack: path.basename(PACK_DIR),
+      checkKind: check?.kind ?? null,
+    };
+    fs.mkdirSync(path.dirname(OBSERVATION_LOG), { recursive: true });
+    fs.appendFileSync(OBSERVATION_LOG, JSON.stringify(obs) + "\n", "utf8");
+  } catch (e) {
+    // Swallowed on purpose. If the observation cannot be written, the
+    // revision request must still go out.
+  }
+}
 
 let cached: { checks: Check[]; stamp: string } | null = null;
 
@@ -132,6 +262,9 @@ function findViolations(text: string): Violation[] {
         ruleId: v.ruleId ?? check.ruleId,
         rule: v.rule ?? check.rule ?? check.pattern ?? "(unnamed rule)",
         evidence: v.evidence ?? "",
+        // The offending text, extracted here because the runner returns
+        // only a generic evidence string. A correction has to quote it.
+        quote: matchedSpan(check, text),
       });
     }
   }
@@ -270,6 +403,20 @@ export default definePluginEntry({
             (target ? ` (word target ${target})` : ""),
         );
         if (violations.length === 0) return;
+
+        // DELIVER THE SIGNAL. Record what broke, mechanically, so the
+        // Lexicographer's correction loop has an input. Without this the
+        // plugin is a detector with no delivery path -- it catches
+        // violations, tells the model to fix them, and the signal is
+        // gone. The specialist produces prose daily; this is the only
+        // way that practice reaches the pack.
+        //
+        // The length violation is excluded: it is not a rule the pack
+        // states, so it is not a correction anyone can fold in.
+        for (const v of violations) {
+          if (v.ruleId === "(length)") continue;
+          recordObservation(v, loadChecks().find((c: any) => c.ruleId === v.ruleId), event, ctx);
+        }
 
         // Bound the revision loop. The host counts attempts by the
         // idempotency key, so the key must be stable for the same rule

@@ -107,3 +107,9 @@ cron-log.md
 *.swp
 .idea/
 .vscode/
+
+# ── Runtime observation logs ───────────────────────────
+# These are appended to by a live plugin at runtime. They are
+# runtime state, not source: committing them would put a growing
+# machine-local log into the history.
+syntaxis/state/
