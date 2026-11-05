@@ -592,3 +592,30 @@ decision, not something to do unasked.
 **BOTH PATHS NOW DELIVER.** Prose: 1 OPEN correction (from two live
 observations). Norns: 11 OPEN corrections (recovered from the
 transcript store). Both crons: lastStatus=ok, zero errors.
+
+## The norns specialist workspace is now git-tracked (2026-11-04)
+
+It was the only specialist workspace without version control, so the file
+the correction loop writes into had no history. That matters now that
+the inbox has an input path: the wire appends to it, and without a repo
+there is no record of what was delivered when.
+
+**THE .gitignore MATCHES THE LEXICOGRAPHER'S CONVENTION** -- the
+workspace files and the dreaming memory are tracked (they are the
+specialist's continuity), while `memory/events/`, the dream session
+corpus, and the on-device artifacts are not (machine-local state that
+grows without bound). All three rules verified with `git check-ignore`.
+
+182 files tracked. The initial commit carries the 11 corrections the
+delivery wire delivered -- the ones that had been written but
+unreachable since 2026-07-17.
+
+**VERIFIED:** the wire runs against the repo and leaves it clean (0
+uncommitted after a run), and the cron job ran with `lastStatus: ok` and
+zero consecutive errors.
+
+**ALL FOUR SPECIALIST WORKSPACES NOW HAVE REPOS:**
+  norns-specialist   182 tracked,  0 uncommitted
+  creative-prose       9 tracked,  0 uncommitted
+  the-lexicographer  196 tracked,  0 uncommitted
+  code-architect     157 tracked, 10 uncommitted  (pre-existing changes, not mine)
