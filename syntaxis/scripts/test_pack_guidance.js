@@ -126,9 +126,36 @@ console.log('=== the checks that would catch the regression are declared ===');
   // problem in the pack terms.
   check('adverbs are checked',
     /adverb/i.test(rules), rules);
-  check('a mannered dialogue tag is caught by one check',
-    cfg.checks.some((c) => /adverb/i.test(c.rule) && /\\s\+\\w\+ly/.test(c.pattern)),
-    JSON.stringify(cfg.checks.filter((c) => /adverb/i.test(c.rule)).map((c) => ({ kind: c.kind, pattern: c.pattern }))));
+  // The adverb check must match an -ly adverb after a dialogue tag.
+  //
+  // It used to assert the literal shape \s+\w+ly, which was the shape
+  // of the OLD pattern -- the one that matched ANY -ly adverb, and so
+  // fired on manner and timing adverbs ("said softly", "said finally")
+  // that do not break the rule. Measured 2026-11-04 by the ground-truth
+  // harness: 7 firings, 0 correct, 23% pooled precision across the
+  // pack's checks.
+  //
+  // The check now matches an -ly adverb that is NOT on the manner and
+  // timing exclusion list. So the assertion has to be about BEHAVIOUR:
+  // it catches an emotion adverb, and it does not catch a manner adverb.
+  // Asserting the pattern's shape would lock in whichever pattern
+  // happens to be current, and would have failed the fix that made the
+  // check correct.
+  {
+    // runCheck is already imported at the top of this file.
+    const adverbCheck = cfg.checks.find((c) => /adverb/i.test(c.rule));
+    check('the adverb check catches an emotion adverb',
+      adverbCheck && (runCheck(adverbCheck, '\"Get out!\" she said angrily.') || []).length > 0,
+      adverbCheck ? JSON.stringify(adverbCheck.pattern) : 'no adverb check');
+    check('the adverb check does not catch a manner adverb',
+      adverbCheck && (runCheck(adverbCheck, '\"Fine,\" she said softly.') || []).length === 0,
+      adverbCheck ? JSON.stringify(adverbCheck.pattern) : 'no adverb check');
+    // The MANNERED VERB is a different rule, and a different check.
+    check('a mannered VERB is still caught, by the fancy-attribution check',
+      cfg.checks.some((c) => /fancy|mannered|attribution/i.test(c.rule) &&
+        (runCheck(c, '\"Stop,\" she chortled.') || []).length > 0),
+      'the fancy-attribution check must cover the mannered verb');
+  }
   check('the adverb check is not duplicated across two checks',
     cfg.checks.filter((c) => /adverb/i.test(c.rule)).length === 1,
     JSON.stringify(cfg.checks.filter((c) => /adverb/i.test(c.rule)).map((c) => c.kind)));

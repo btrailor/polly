@@ -93,91 +93,23 @@
       "method": "Every firing of every declared check over the readable prose blocks, read against the rule the check claims to enforce. The reading pass deliberately skipped rules that already had a mechanical check, so this is a separate adjudication.",
       "verdicts": {
         "7": {
-          "R-prose-style-adverbs-carry-emotional": "false",
           "R-prose-style-reach-stock-comparison": "false"
         },
         "10": {
           "R-prose-style-confuse-ornate-prose": "true"
         },
-        "12": {
-          "R-prose-style-adverbs-carry-emotional": "false"
-        },
-        "13": {
-          "R-prose-style-adverbs-carry-emotional": "false"
-        },
-        "15": {
-          "R-prose-style-adverbs-carry-emotional": "false"
-        },
-        "16": {
-          "R-prose-style-adverbs-carry-emotional": "false"
-        },
         "19": {
           "R-prose-style-stack-adjectives": "false",
           "R-prose-style-confuse-ornate-prose": "false"
-        },
-        "24": {
-          "R-prose-style-adverbs-carry-emotional": "false"
         },
         "26": {
           "R-dialogue-craft-write-dialect-phonetically": "true"
         },
         "30": {
           "R-character-interiority-name-emotions-when": "true"
-        },
-        "34": {
-          "R-prose-style-adverbs-carry-emotional": "false"
         }
       },
       "detail": [
-        {
-          "block": 7,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"Happy birthday,\" he said softly, his voice tinged with nervousness.",
-          "reason": "\"said softly\" is a manner, not an emotion. The rule forbids adverbs carrying EMOTIONAL weight; this adverb says how he spoke."
-        },
-        {
-          "block": 12,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"I'm sorry,\" he said softly, but there was an edge to it that made her bristle.",
-          "reason": "Again a manner adverb. The emotional content is carried by \"an edge to it\", not by \"softly\"."
-        },
-        {
-          "block": 13,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"Next time, just remember,\" she said softly, glancing back at Tom with a heavy heart.",
-          "reason": "A manner adverb; the feeling is in \"a heavy heart\"."
-        },
-        {
-          "block": 15,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"Fine,\" she said finally.",
-          "reason": "\"finally\" names timing, not emotion. Clearly not emotional weight."
-        },
-        {
-          "block": 16,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"Excuse me,\" she said politely.",
-          "reason": "Politeness is a manner. The rule is about emotional weight."
-        },
-        {
-          "block": 24,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"I care about you a lot, Emma,\" he said firmly.",
-          "reason": "\"firmly\" is a manner. The emotional weight is in the dialogue itself."
-        },
-        {
-          "block": 34,
-          "ruleId": "R-prose-style-adverbs-carry-emotional",
-          "verdict": "false",
-          "evidence": "\"I'm not playing games,\" he said softly.",
-          "reason": "A manner adverb, again."
-        },
         {
           "block": 19,
           "ruleId": "R-prose-style-stack-adjectives",
@@ -219,6 +151,57 @@
           "verdict": "true",
           "evidence": "sealing them both in their各自的 thoughts.",
           "reason": "TRUE for the check but for a different reason than its rule: the match is a run of CHINESE characters, not phonetic dialect. The check caught a real defect -- a language-mixing artifact the pack has no rule for -- but its rule names the wrong thing."
+        }
+      ],
+      "superseded": [
+        {
+          "block": 7,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"Happy birthday,\" he said softly, his voice tinged with nervousness."
+        },
+        {
+          "block": 12,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"I'm sorry,\" he said softly, but there was an edge to it that made her bristle."
+        },
+        {
+          "block": 13,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"Next time, just remember,\" she said softly, glancing back at Tom with a heavy heart."
+        },
+        {
+          "block": 15,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"Fine,\" she said finally."
+        },
+        {
+          "block": 16,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"Excuse me,\" she said politely."
+        },
+        {
+          "block": 24,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"I care about you a lot, Emma,\" he said firmly."
+        },
+        {
+          "block": 34,
+          "ruleId": "R-prose-style-adverbs-carry-emotional",
+          "verdict": "false",
+          "why": "the check no longer fires on this block",
+          "evidence": "\"I'm not playing games,\" he said softly."
         }
       ]
     }

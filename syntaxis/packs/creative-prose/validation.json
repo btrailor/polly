@@ -176,9 +176,9 @@
     {
       "kind": "pattern",
       "rule": "DO NOT use adverbs to carry emotional weight (\"she said angrily\").",
-      "pattern": "\\b(said|replied|asked|answered|shouted|whispered|murmured|added|continued)\\s+\\w+ly\\b",
+      "pattern": "\\b(?:said|replied|asked|answered|shouted|whispered|murmured|added|continued|cried|muttered|exclaimed)\\s+(?!(?:softly|finally|politely|firmly|quietly|loudly|slowly|quickly|clearly|briefly|calmly|coldly|warmly|gently|roughly|directly|exactly|simply|properly|shortly|mostly|hardly|barely|nearly|almost|silently|starkly|flatly|sharply|dryly|fondly|warmly)\\b)\\w+ly\\b",
       "flags": "gi",
-      "evidence": "emotional adverb attached to a dialogue tag",
+      "evidence": "emotion-naming adverb after a dialogue tag (manner and timing adverbs excluded)",
       "ruleId": "R-prose-style-adverbs-carry-emotional",
       "matchScore": 6,
       "note": "verb list is the union of the former pattern and max-count lists, so one check covers the rule without double counting"
