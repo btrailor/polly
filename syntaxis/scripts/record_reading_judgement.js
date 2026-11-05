@@ -283,6 +283,7 @@ function main() {
   }
   const gt = JSON.parse(fs.readFileSync(GROUND_TRUTH, 'utf8'));
   const blocks = gt.blocks || [];
+  const val = JSON.parse(fs.readFileSync(path.join(ROOT, 'packs', 'creative-prose', 'validation.json'), 'utf8'));
 
   // Locate each finding by its quotation.
   const located = [];
@@ -340,10 +341,49 @@ function main() {
   }
 
   // The check adjudication, keyed by block then rule id.
+  //
+  // Built in ONE pass: each adjudication is either live (the check
+  // still fires there) or superseded (it does not). The first version
+  // pushed every adjudication into checkNotes and THEN pushed the live
+  // ones again, so the detail list had 19 entries for 13 firings.
+  //
+  // A verdict describes a FIRING. If a check no longer fires on a
+  // block, the verdict no longer describes anything -- the check that
+  // was adjudicated is not the check that runs.
+  //
+  // The adverbs check is the case in point. Its pattern was corrected on
+  // 2026-11-04 from "any -ly adverb after a dialogue tag" to "an -ly
+  // adverb that is not a manner or a timing adverb". The seven FALSE
+  // verdicts were true statements about the OLD pattern -- it did fire
+  // wrongly on those blocks -- but the corrected check does not fire
+  // there at all, so keeping them would count firings that do not
+  // happen.
+  //
+  // A superseded verdict is DROPPED, not silently kept, and it is
+  // recorded in the `superseded` list so the change is visible.
   const checkVerdicts = {};
   const checkNotes = [];
+  const superseded = [];
+  const { runCheck } = require(path.join(ROOT, 'scripts', 'ab_check_runner.js'));
+  const liveChecks = new Map();
+  for (const c of val.checks || []) {
+    if (c.ruleId) liveChecks.set(c.ruleId, c);
+  }
+  const proseForChecks = (gt.blocks || [])
+    .map((text, index) => ({ text, index }))
+    .filter((b) => b.text.length >= 500);
+
   for (const a of CHECK_ADJUDICATION) {
     const key = String(a.block);
+    const checkDef = liveChecks.get(a.ruleId);
+    if (!checkDef) { superseded.push({ ...a, why: 'no such check now' }); continue; }
+    const block = proseForChecks.find((b) => b.index === a.block);
+    if (!block) { superseded.push({ ...a, why: 'no such block now' }); continue; }
+    const stillFires = (runCheck(checkDef, block.text) || []).length > 0;
+    if (!stillFires) {
+      superseded.push({ ...a, why: 'the check no longer fires on this block' });
+      continue;
+    }
     if (!checkVerdicts[key]) checkVerdicts[key] = {};
     checkVerdicts[key][a.ruleId] = a.verdict;
     checkNotes.push(a);
@@ -371,6 +411,13 @@ function main() {
         'a mechanical check, so this is a separate adjudication.',
       verdicts: checkVerdicts,
       detail: checkNotes,
+      superseded: superseded.map((s) => ({
+        block: s.block,
+        ruleId: s.ruleId,
+        verdict: s.verdict,
+        why: s.why,
+        evidence: s.evidence,
+      })),
     },
   };
 
@@ -395,6 +442,12 @@ function main() {
   }
   const t = checkNotes.filter((n) => n.verdict === 'true').length;
   console.log(`  recorded ${checkNotes.length} check verdict(s): ${t} true, ${checkNotes.length - t} false`);
+  if (superseded.length) {
+    console.log(`  ${superseded.length} verdict(s) SUPERSEDED (the check no longer fires there):`);
+    for (const s of superseded) {
+      console.log(`    block ${String(s.block).padStart(2)}  ${s.ruleId}  -- ${s.why}`);
+    }
+  }
   console.log(`  wrote ${GROUND_TRUTH}`);
 }
 

@@ -37,6 +37,7 @@ for t in runtime/js/contextBudget.test.js runtime/js/scaffolds.test.js \
          scripts/test_pack_resolution.js \
          scripts/test_fold_back_triage.js \
          scripts/test_ground_truth_harness.js \
+         scripts/test_adverbs_check.js \
          scripts/test_verdict_metric.js \
          scripts/test_regex_flags_guard.js \
          scripts/test_thought_tag_rule.js \
