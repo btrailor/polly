@@ -1,0 +1,93 @@
+{
+  "syntaxisVersion": "3.1.0-draft",
+  "description": "Procedure §1: spin up a new pack. Scaffolds the skeleton, derives the sections from the specialist's corrections, and reports what the pack still needs. It does NOT write the rules -- those are grounded in observed failures and in judgement, and a script that invented them would produce a pack that teaches something nobody decided.",
+  "domain": null,
+  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "defaultTier": "light",
+  "budgetHint": {
+    "maxContextTokens": 16384,
+    "reserveOutputTokens": 400,
+    "epitomeAllocation": 1600
+  },
+  "steps": [
+    {
+      "id": "scaffold_pack",
+      "kind": "script",
+      "description": "Create the pack directory, the manifest, one pattern file per section, and the validation config. The sections come from the specialist's lexicon-inbox -- the skills they actually report failures in. Every rule body is a PLACEHOLDER: the rules themselves need grounding in observed failures.",
+      "command": "/opt/homebrew/bin/node {{scaffold_script}} --pack-id {{pack_id}} --name {{pack_name}} --type {{pack_type}} --specialist {{specialist}}",
+      "params": {
+        "scaffold_script": "${params.scaffold_script}",
+        "pack_id": "${params.pack_id}",
+        "pack_name": "${params.pack_name}",
+        "pack_type": "${params.pack_type}",
+        "specialist": "${params.specialist}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "abort",
+      "emits": {
+        "scaffold": "stdout"
+      }
+    },
+    {
+      "id": "build_sidecar",
+      "kind": "script",
+      "description": "Build the pack's rule sidecar and report coverage: how many rules the pack states, how many a declared check verifies, and which rules have NO check and would therefore break silently. The sidecar is what lets the fold-back triage read the pack.",
+      "command": "/opt/homebrew/bin/node {{report_script}} --pack {{pack_dir}} --write",
+      "params": {
+        "report_script": "${params.report_script}",
+        "pack_dir": "${params.pack_dir}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "abort",
+      "emits": {
+        "sidecar": "stdout"
+      }
+    },
+    {
+      "id": "pack_note",
+      "kind": "infer",
+      "tier": "light",
+      "purpose": "Write the human-facing note for this new pack. Say what was scaffolded, what the pack's sections are, and what is STILL MISSING -- the rule bodies, the checks, the prompts, and the ground-truth corpus. Do not propose rule text: the rules must come from the specialist's observed failures and a person's judgement, and inventing them here would produce a pack that teaches something nobody decided. If the sidecar found 0 rules, say plainly that the pack teaches nothing yet.",
+      "context": [
+        "epitome"
+      ],
+      "output": {
+        "summary": "string",
+        "sections": "array",
+        "stillMissing": "array",
+        "nextAction": "string"
+      },
+      "budget": {
+        "maxTokens": 400,
+        "expectChars": 800
+      },
+      "on_fail": {
+        "policy": "fallback",
+        "value": "The pack was scaffolded and the sidecar was built. The summary note could not be generated; read the scaffold output."
+      }
+    }
+  ],
+  "epitome": {
+    "maxChars": 1600,
+    "include": [
+      "state_delta",
+      "gate_results",
+      "artifact_paths",
+      "failure_class"
+    ],
+    "exclude": [
+      "raw_stdout",
+      "file_bodies",
+      "full_state",
+      "full_logs",
+      "prose"
+    ]
+  },
+  "flowId": "spin-up-pack"
+}

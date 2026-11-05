@@ -1,0 +1,10 @@
+{
+  "flowId": "spin-up-pack",
+  "specPath": "conductor/flows/live/spin-up-pack.flow.json",
+  "specSha256": "f91f833248ac35fe2ca45ca6f98a234d4c6f23783d076ed80388d1a20c3223b5",
+  "approvedBy": "gateway-owner",
+  "approvedAt": "2026-11-05T12:54:40.282Z",
+  "note": "Procedure §1: spin up a new pack. Scaffolds the skeleton and derives the sections from the specialist's corrections. It writes NO rules -- those need grounding in observed failures and a person's judgement.",
+  "stepCount": 3,
+  "modelCalls": 1
+}
