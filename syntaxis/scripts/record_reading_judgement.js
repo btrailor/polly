@@ -261,9 +261,20 @@ const CHECK_ADJUDICATION = [
   { block: 10, ruleId: ID.ornateProse, verdict: 'true',
     evidence: 'a series of disjointed images dancing on the wet pavement; "ephemeral spirits"; "spoke of secrets untold"',
     reason: 'A genuine register cluster: the same block was judged a real R-prose-style-metaphor-decoration break in the reading pass.' },
-  { block: 19, ruleId: ID.ornateProse, verdict: 'false',
-    evidence: 'Each creak and moan seemed to echo in his mind, a haunting rhythm that beat out the passage of time.',
-    reason: '"haunting" is the marker word, but it is an ordinary adjective for an ordinary sound here; the sentence is plain otherwise.' },
+  { block: 19, ruleId: ID.ornateProse, verdict: 'true',
+    evidence: 'a haunting rhythm that beat out the passage of time',
+    reason:
+      'CORRECTED 2026-11-05. This was first recorded as FALSE, on the ' +
+      'grounds that "haunting" is an ordinary adjective for an ordinary ' +
+      'sound. That judgement was WRONG, because it judged the SENTENCE ' +
+      'while the rule is about the PASSAGE -- and the passage is ornate ' +
+      'throughout: "the wind whispered secrets through the frayed edges ' +
+      'of old sails", "Shadows danced on the water\'s surface, elongating ' +
+      'with each passing moment", "Time stretched into an eternity of ' +
+      'waiting", "the dock grew colder, the shadows deeper", "its beady ' +
+      'eyes fixed on him with an unwavering stare". The reading pass ' +
+      'described exactly this kind of block as "ornate in register ' +
+      'throughout". The check fired on a genuinely ornate passage.' },
   { block: 26, ruleId: ID.dialectPhonetically, verdict: 'true',
     evidence: 'sealing them both in their各自的 thoughts.',
     reason: 'TRUE for the check but for a different reason than its rule: the match is a run of CHINESE characters, not phonetic dialect. The check caught a real defect -- a language-mixing artifact the pack has no rule for -- but its rule names the wrong thing.' },

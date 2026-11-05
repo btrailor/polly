@@ -127,22 +127,38 @@ check('the per-check results are present', Array.isArray(summary.results) && sum
 
 console.log('\n=== the exit code reflects the verdict ===\n');
 
-// The harness must FAIL while the pack's checks are imprecise, and
-// PASS when they are precise. The current corpus FAILS on precision,
-// which is the correct result: the checks fire wrongly 10 times.
+// THE EXIT CODE MUST MATCH THE MEASUREMENT, NOT A HARD-CODED OUTCOME.
 //
-// The pass case is checked by feeding the harness a pack whose checks
-// are known-good, so the PASS path is exercised too -- a harness that
-// can only fail is not a harness.
-const failing = (() => {
-  try {
-    execFileSync('node', [path.join(ROOT, 'scripts', 'ground_truth_harness.js')],
-      { encoding: 'utf8', stdio: 'pipe' });
-    return false;
-  } catch (e) { return e.status === 1; }
-})();
-check('it exits 1 when a check is below the precision floor', failing,
-  'the harness should fail on the current corpus: pooled precision is 23%');
+// The first version of this test asserted that the harness exits 1,
+// because the corpus was imprecise (23% pooled precision) and that was
+// the finding at the time. After the checks were corrected the harness
+// started exiting 0 -- and the test failed, because it had hardcoded
+// the OLD outcome.
+//
+// A test that hardcodes an outcome stops testing the thing it was
+// written for. So the assertion is: the exit code agrees with the
+// measured precision against the floor. Whatever the corpus says, the
+// harness must say the same thing.
+const FLOOR = 0.9;
+let exitCode = 0;
+let harnessText = '';
+try {
+  harnessText = execFileSync('node',
+    [path.join(ROOT, 'scripts', 'ground_truth_harness.js')],
+    { encoding: 'utf8' });
+} catch (e) {
+  exitCode = e.status === 1 ? 1 : 2;
+  harnessText = (e.stdout || '') + (e.stderr || '');
+}
+const shouldFail = summary.pooledPrecision < FLOOR
+  || summary.results.some((r) => r.precision !== null && r.precision < FLOOR)
+  || summary.totalMissedViolations > 0;
+check('the exit code matches the measured precision',
+  (exitCode === 1) === shouldFail,
+  `exit=${exitCode}, pooled=${summary.pooledPrecision}, shouldFail=${shouldFail}`);
+check('the verdict line agrees with the exit code',
+  (exitCode === 1) === /FAIL/.test(harnessText),
+  'the printed verdict and the exit code disagree');
 
 console.log('\n=== the numbers agree with the recorded verdicts ===\n');
 
