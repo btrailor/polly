@@ -38,7 +38,8 @@ for t in runtime/js/contextBudget.test.js runtime/js/scaffolds.test.js \
          scripts/test_verdict_metric.js \
          scripts/test_regex_flags_guard.js \
          scripts/test_thought_tag_rule.js \
-         scripts/test_check_false_positives.js; do
+         scripts/test_check_false_positives.js \
+         scripts/test_delivery_wire.js; do
   printf "  %-42s " "$t"
   if node "$t" >/dev/null 2>&1; then echo "PASS"; else echo "FAIL"; FAILED=1; fi
 done
@@ -51,6 +52,15 @@ for t in scripts/test_plugin_handler.js; do
   printf "  %-42s " "$t"
   if node --experimental-strip-types "$t" >/dev/null 2>&1; then echo "PASS"; else echo "FAIL"; FAILED=1; fi
 done
+
+# The delivery wire, driven against the LIVE plugin module -- the same
+# file the gateway loads, through the same TypeScript-stripping loader.
+printf "  %-42s " "scripts/verify_live_delivery.js"
+if node --experimental-strip-types scripts/verify_live_delivery.js >/dev/null 2>&1; then
+  echo "PASS"
+else
+  echo "FAIL"; FAILED=1
+fi
 
 echo
 if [ "$FAILED" -eq 0 ]; then
