@@ -458,3 +458,66 @@ ran the test (28 passed / 4 failed -- matching my own earlier result
 exactly), restored it (32 passed / 0 failed), and added an accurate
 comment block to scripts/verdict_metric.js. I verified each claim in
 that comment against the file on disk.
+
+## The delivery wire is built and running (2026-11-04)
+
+The Lexicographer's central gap, identified by the assessment: the plugin
+was a failure DETECTOR with no delivery path. It caught violations in
+the specialist's live output, told the model to fix them, and the signal
+disappeared. All three lexicon-inboxes were OPEN and unfolded; the last
+real correction anywhere was 2026-07-17.
+
+**THE WIRE, IN THREE PARTS.**
+
+1. THE PLUGIN OBSERVES. One JSONL line per violation in
+   `state/prose-observations.jsonl`, carrying the rule id, the rule text,
+   the offending SENTENCE, and the turn identity. It extracts the
+   sentence itself, because the check runner returns only a generic
+   evidence string ("emotional adverb attached to a dialogue tag") and
+   the inbox format demands "Quote the offending sentence."
+
+2. scripts/observations_to_inbox.js DECIDES. Groups observations by rule
+   and writes a correction into the specialist's lexicon-inbox in the
+   format the Lexicographer already expects -- but ONLY at recurrence
+   >= 2. One sighting is an anecdote; two are a pattern. The recurrence
+   count falls out of the data instead of being asserted.
+
+3. A CRON RUNS IT. scripts/crons/prose-correction-wire.sh, every 4
+   hours, deterministic and token-free, native webhook delivery to the
+   Control UI sink. The Lexicographer's judgement happens when it
+   TRIAGES the correction, which stays human-gated.
+
+**THE SPLIT IS THE POINT.** The plugin observes; the Lexicographer
+decides. If the plugin wrote the inbox directly it would be making
+editorial decisions -- what counts as a correction, what confidence,
+what recurrence -- that belong to the Lexicographer.
+
+**THREE BUGS, FOUND BY TESTING THE WIRE. All three would have
+corrupted the counts.**
+
+- THE QUOTE WAS A FRAGMENT. The sentence-end search measured an offset
+  INTO the text after the match and used it as an offset FROM the
+  match, so every quote came out as "She s". Fixed in
+  scripts/sentence_span.js -- SHARED by the plugin and the test, so
+  they cannot drift.
+- ONE TURN PRODUCED THREE OBSERVATIONS. The gateway applied the plugin
+  lifecycle twice ("plugin metadata changed with identical config",
+  then "config source revision 7 accepted"), so two handlers were
+  registered and each wrote the record. That makes a rule seen ONCE
+  look like a PATTERN. Fixed by deduping on the WRITE side.
+- THE DEDUPE KEY WAS THE SESSION, not the TURN. One session produces
+  many turns, so two DIFFERENT occurrences collapsed into one, and a
+  pattern looked like an anecdote. The key is the turn: turnId when the
+  host provides one, sessionId otherwise.
+
+**VERIFIED.** scripts/verify_live_delivery.js drives the LIVE plugin
+module -- the same file the gateway loads, through the same
+TypeScript-stripping loader -- and asserts the whole path (18 checks):
+violation found, exactly one observation, correct quote, correct turn
+identity, dedupe holds, a different turn is a different occurrence, and
+two occurrences become one inbox correction with recurrence: 2.
+
+Live in the gateway: the cron ran with lastStatus=ok and zero
+consecutive errors, and the inbox holds exactly ONE OPEN correction --
+so the run is idempotent. That correction is the first entry in the
+creative-prose inbox since it was created.
