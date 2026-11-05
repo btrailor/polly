@@ -1,0 +1,10 @@
+{
+  "flowId": "fold-back",
+  "specPath": "conductor/flows/live/fold-back.flow.json",
+  "specSha256": "f827f0d326ac411ad511e38fb002ebb985b2b436d7b93d20e2dbcc8ce2c5cd34",
+  "approvedBy": "gateway-owner",
+  "approvedAt": "2026-11-05T02:44:23.789Z",
+  "note": "Fold-back flow: triage corrections against a pack and write a proposal. Read-only with respect to packs. Script steps abort on failure so the model step never narrates a triage that did not run; each script step emits a distinct artifact key so the model sees both the triage and the proposal.",
+  "stepCount": 3,
+  "modelCalls": 1
+}
