@@ -1,0 +1,93 @@
+{
+  "syntaxisVersion": "3.1.0-draft",
+  "description": "The fold-back half of the correction loop: take the corrections that arrived through the delivery wire, triage them against the pack, and write a proposal for what should change. The flow NEVER edits a pack -- a person promotes the proposal. This is procedure \u00a75 (fold back corrections) and \u00a77 (auto-extract) expressed as a flow, so the loop can run unattended.",
+  "domain": null,
+  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "defaultTier": "light",
+  "budgetHint": {
+    "maxContextTokens": 16384,
+    "reserveOutputTokens": 400,
+    "epitomeAllocation": 1600
+  },
+  "steps": [
+    {
+      "id": "triage_corrections",
+      "kind": "script",
+      "description": "Triage the corrections in the specialist's inbox against this pack. Decides mechanically: eligibility (recurrence), whether the pack ALREADY states the rule (a detection gap), and whether the pack's own guidance or examples show the pattern it would forbid (a pack conflict). Writes a triage JSON.",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/triage_fold_back.js --pack {{pack}} --inbox {{inbox}} --min-recurrence {{min_recurrence}} --out {{triage}}",
+      "params": {
+        "pack": "${params.pack}",
+        "inbox": "${params.inbox}",
+        "min_recurrence": "${params.min_recurrence}",
+        "triage": "${params.triage}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "abort",
+      "emits": {
+        "triage": "stdout"
+      }
+    },
+    {
+      "id": "write_proposal",
+      "kind": "script",
+      "description": "Turn the triage into a human-facing proposal: what rule would be added, which existing rule needs a check, which correction is a pack conflict, with the evidence for each. Nothing in the pack is changed by this step.",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/write_fold_back_proposal.js --pack {{pack}} --triage {{triage}} --out {{proposal}}",
+      "params": {
+        "pack": "${params.pack}",
+        "triage": "${params.triage}",
+        "proposal": "${params.proposal}"
+      },
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 120,
+      "on_fail": "abort",
+      "emits": {
+        "proposal": "stdout"
+      }
+    },
+    {
+      "id": "proposal_note",
+      "kind": "infer",
+      "tier": "light",
+      "purpose": "Write the human-facing note for this fold-back run. Name the SPECIFIC findings, not the file: for each correction, give its rule id (or skill) and the triage's verdict for it (a new rule is needed / the rule exists but has no check / the pack teaches what it would forbid / waiting for more sightings). Then name the ONE item a person should look at first, and why that one. If there are no actionable corrections, say so plainly. Do not propose rules beyond what the triage found, and do not claim anything about the pack that the triage did not establish.",
+      "context": [
+        "epitome"
+      ],
+      "output": {
+        "summary": "string",
+        "mostImportant": "string",
+        "whatToCheckByHand": "array",
+        "nextAction": "string"
+      },
+      "budget": {
+        "maxTokens": 400,
+        "expectChars": 800
+      },
+      "on_fail": {
+        "policy": "fallback",
+        "value": "The fold-back triage ran and the proposal was written. The summary note could not be generated; open the proposal."
+      }
+    }
+  ],
+  "epitome": {
+    "maxChars": 1600,
+    "include": [
+      "state_delta",
+      "gate_results",
+      "artifact_paths",
+      "failure_class"
+    ],
+    "exclude": [
+      "raw_stdout",
+      "file_bodies",
+      "full_state",
+      "full_logs",
+      "prose"
+    ]
+  },
+  "flowId": "fold-back"
+}
