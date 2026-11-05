@@ -205,9 +205,9 @@
     {
       "kind": "max-count",
       "rule": "DO NOT stack adjectives. Two strong ones are better than four weak ones.",
-      "pattern": "\\b\\w+,\\s+\\w+,\\s+\\w+,\\s+\\w+\\s+\\w+",
+      "pattern": "\\b\\w+,\\s\\w+,\\s\\w+,\\s(?!(?:a|an|the|and|or|but|of|in|on|at|to|for|with|from|by|as|is|was|were|be|been|it|its|he|she|they|his|her|their|this|that|these|those|there|then|than|so|if|when|while|who|which|what|not|no|very|just|only|also|too|more|most|some|any|all|both|each|few|many|such|own|same|other|another)\\b)\\w+",
       "limit": 0,
-      "evidence": "four or more adjectives stacked before a noun",
+      "evidence": "four comma-separated words in a row whose last is not a stop word -- the rule is about stacked ADJECTIVES, not stacked words",
       "ruleId": "R-prose-style-stack-adjectives",
       "matchScore": 8,
       "note": "tightened 2026-11-03: the original pattern matched any four comma-separated words, which false-positived on non-adjective lists"
@@ -243,9 +243,9 @@
     {
       "kind": "pattern",
       "rule": "DO NOT reach for a stock comparison or phrase where a concrete detail would do.",
-      "pattern": "\\b(hit (him|her|me|them|it) like a wave|like a wave|a wave of|tide of|chill (ran|crawled) (down|up)|like a thunderbolt|knife (in|twisted) (his|her|my) (gut|heart))\\b",
+      "pattern": "\\b(?:hit (?:him|her|me|them|it) like a wave|a wave of|tide of|chill (?:ran|crawled) (?:down|up)|like a thunderbolt|knife (?:in|twisted) (?:his|her|my) (?:gut|heart))\\b",
       "flags": "gi",
-      "evidence": "stock comparison or phrase",
+      "evidence": "worn stock comparison -- the specific forms, not the bare \"like a wave\"",
       "ruleId": "R-prose-style-reach-stock-comparison",
       "matchScore": 8
     },
