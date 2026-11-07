@@ -103,6 +103,69 @@ node scripts/promote-reviewed.js \
 
 Both scripts support `--dry-run` to preview changes.
 
+### Ground-truth harness (CLI)
+
+`scripts/ground_truth_harness.js` measures a pack's live checks against a
+ground-truth corpus and exits non-zero when the pack is not trustworthy.
+
+```bash
+node scripts/ground_truth_harness.js                      # human-readable + exit code
+node scripts/ground_truth_harness.js --json               # the numbers, exit 0
+node scripts/ground_truth_harness.js --pack aleph-bees
+node scripts/ground_truth_harness.js --rebuild            # stage, validate, then promote
+```
+
+| Flag | Meaning |
+|------|---------|
+| `--pack <id>` | Pack to measure. Resolved through `scripts/pack_resolver.js`; defaults to `creative-prose`. |
+| `--json` | Emit the summary as JSON. **Exits 0** — the JSON is the result, and a consumer reads the numbers from it. |
+| `--rebuild` | Rebuild the corpus: stage it, validate it, and promote it **only** if it reproduces the tracked corpus. A rejected or failed rebuild leaves the tracked corpus byte-identical. |
+| `--report <path>` | Use a specific A/B report as the rebuild source instead of the auto-picked one. |
+| `--baseline <path>` | Use a specific baseline instead of `<pack>/validation-baseline.json`. |
+| `--tmp <path>` | Refresh the shared corpus copy at `<path>` instead of `/tmp/corpus.json`. Only a **promoted** prose-filter rebuild refreshes it. |
+| `--no-tmp` | Do not refresh the shared copy at all. |
+
+Exit codes: `0` = ran, live checks within tolerance (always `0` in `--json`
+mode); `1` = a check is outside tolerance, or the harness could not run.
+
+The harness reads the corpus shape **structurally** — never by pack name and
+never by output length — and reports mechanical sensitivity and corpus
+sensitivity separately, because a rule with no mechanical check can never be
+caught and hiding it inside one ratio would flatter the pack.
+
+### Ground-truth corpus builder (CLI)
+
+`scripts/build_ground_truth.js` rebuilds the tracked corpus from the tracked
+A/B reports.
+
+```bash
+node scripts/build_ground_truth.js                      # rebuild + refresh /tmp/corpus.json
+node scripts/build_ground_truth.js --check              # verify, write nothing
+node scripts/build_ground_truth.js --out <path>         # write the candidate elsewhere
+node scripts/build_ground_truth.js --tmp <path>         # refresh the shared copy elsewhere
+node scripts/build_ground_truth.js --ref <path>         # take the reference corpus from <path>
+```
+
+| Flag | Meaning |
+|------|---------|
+| `--out <path>` | Where to write the corpus. Defaults to `packs/creative-prose/ground-truth.json`. |
+| `--check` | Verify only; writes nothing and does not refresh the shared copy. |
+| `--tmp <path>` | Refresh the shared copy at `<path>` instead of `/tmp/corpus.json`. Redirects both the read and the write. |
+| `--no-tmp` | Do not refresh the shared copy. |
+| `--ref <path>` | Take the reference corpus from `<path>`. **Authoritative or it fails** — see below. |
+
+**An explicit `--ref` is authoritative or it fails.** The reference supplies
+the blocks, the judgement **and** the `groundTruthFile`. The output file's own
+metadata does *not* displace it: in a staged rebuild `--out` is a CANDIDATE,
+and a stale candidate judgement must not overwrite the reading the reference
+was read for. A missing, malformed, corpus-less or judgement-less reference
+exits `1` and writes **nothing** — never a silent fallback to the output file
+or to `/tmp`, which would report success for a rebuild of a *different*
+corpus.
+
+Exit codes: `0` = corpus built or verified; `1` = error (including an invalid
+explicit `--ref`).
+
 ## 3. Scaffolds — JavaScript / Node.js
 
 ### Load scaffolds
