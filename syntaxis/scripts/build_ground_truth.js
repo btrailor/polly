@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+/* global __dirname */
 
 /**
  * Build the ground-truth corpus from the A/B reports.
@@ -30,6 +31,28 @@
  *   node scripts/build_ground_truth.js            # rebuild + refresh /tmp
  *   node scripts/build_ground_truth.js --check    # verify, write nothing
  *   node scripts/build_ground_truth.js --out <path>
+ *   node scripts/build_ground_truth.js --tmp <path>  # refresh a copy somewhere else
+ *   node scripts/build_ground_truth.js --ref <path>  # take the reference corpus from <path>
+ *
+ * THE /tmp PATH IS A PARAMETER, NOT A CONSTANT.
+ *
+ * The refresh target was hardcoded, which made the refresh contract
+ * untestable: the only way to observe "an explicit rebuild refreshes
+ * /tmp/corpus.json and an implicit one does not" was to write the
+ * real shared file, which SIXTEEN other scripts read. So --tmp
+ * redirects BOTH the read and the write, and the default is still
+ * /tmp/corpus.json.
+ *
+ * THE REFERENCE CORPUS IS A PARAMETER TOO.
+ *
+ * The reference is normally the tracked ground truth itself, which
+ * makes --out useless for STAGING a rebuild: a staged rebuild needs
+ * to read the tracked corpus from one place and write the candidate to
+ * another. So --ref names the reference corpus explicitly, and the
+ * reference's judgement is carried into the output. A staged rebuild
+ * that could not carry the judgement would rebuild the CHEAP part
+ * (the blocks) and lose the EXPENSIVE part (the reading), which is
+ * the one failure mode this file exists to prevent.
  *
  * Exit codes: 0 = corpus built or verified, 1 = error.
  */
@@ -40,13 +63,23 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const REPORTS_DIR = path.join(ROOT, 'reports');
 const DEFAULT_OUT = path.join(ROOT, 'packs', 'creative-prose', 'ground-truth.json');
+const DEFAULT_GT_FILE = 'packs/creative-prose/ground-truth.json';
 const TMP_COPY = '/tmp/corpus.json';
 
 function parseArgs(argv) {
-  const out = { out: DEFAULT_OUT, check: false, refreshTmp: true };
+  const out = {
+    out: DEFAULT_OUT,
+    check: false,
+    refreshTmp: true,
+    tmpCopy: TMP_COPY,
+    ref: null,
+    refSeen: false,
+  };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--out') out.out = argv[++i];
+    else if (a === '--ref') { out.refSeen = true; out.ref = argv[++i]; }
+    else if (a === '--tmp') out.tmpCopy = argv[++i];
     else if (a === '--check') { out.check = true; out.refreshTmp = false; }
     else if (a === '--no-tmp') out.refreshTmp = false;
   }
@@ -128,7 +161,7 @@ function main() {
   if (fs.existsSync(args.out)) {
     try {
       existing = JSON.parse(fs.readFileSync(args.out, 'utf8'));
-    } catch (e) { existing = null; }
+    } catch { existing = null; }
   }
 
   // The reference corpus. The corpus used to live ONLY in /tmp, which
@@ -142,15 +175,79 @@ function main() {
   // rebuild could not run without the very thing it was protecting.
   let corpus = null;
   let corpusSource = null;
-  if (existing && Array.isArray(existing.blocks) && existing.blocks.length) {
+  let referenceJudgement = null;
+  let referenceGroundTruthFile = null;
+  let explicitReference = false;
+
+  // AN EXPLICIT REFERENCE WINS -- COMPLETELY, OR IT FAILS.
+  //
+  // A staged rebuild reads the tracked corpus from --ref and writes the
+  // candidate to --out. Without --ref the two would be the same file
+  // and the staged rebuild would be impossible.
+  //
+  // IT WINS COMPLETELY: the reference supplies the blocks, the
+  // judgement AND the groundTruthFile. The output file's own metadata
+  // does not displace it. In a staged rebuild --out is a CANDIDATE, so
+  // whatever judgement happens to sit there is a candidate judgement,
+  // and letting it win would let a stale output overwrite the reading
+  // the reference was read for.
+  //
+  // IT FAILS LOUDLY: an explicit reference that is missing, unreadable
+  // or INCOMPLETE is an error, not a hint. The old version fell back
+  // silently to the output file or to /tmp, so a typo in --ref produced
+  // a rebuild from a DIFFERENT corpus and reported success. A silent
+  // fallback here is the worst possible outcome: the caller asked for
+  // one corpus and got another, with nothing in the output to say so.
+  if (args.refSeen) {
+    if (!args.ref) {
+      console.error('  ERROR: --ref was given with no path.');
+      process.exit(1);
+    }
+    if (!fs.existsSync(args.ref)) {
+      console.error(`  ERROR: the explicit reference (${args.ref}) does not exist.`);
+      console.error('  An explicit reference is never replaced by a fallback.');
+      process.exit(1);
+    }
+    let ref = null;
+    try {
+      ref = JSON.parse(fs.readFileSync(args.ref, 'utf8'));
+    } catch (e) {
+      console.error(`  ERROR: the explicit reference (${args.ref}) is not readable JSON.`);
+      console.error(`  ${e.message}`);
+      process.exit(1);
+    }
+    if (!ref || !Array.isArray(ref.blocks) || !ref.blocks.length) {
+      console.error(`  ERROR: the explicit reference (${args.ref}) holds no corpus.`);
+      console.error('  A reference must carry a non-empty blocks array.');
+      process.exit(1);
+    }
+    if (!ref.judgement || typeof ref.judgement !== 'object' || !Object.keys(ref.judgement).length) {
+      console.error(`  ERROR: the explicit reference (${args.ref}) carries NO judgement.`);
+      console.error('  The blocks are the cheap part and the judgement is the expensive');
+      console.error('  one. A reference without it would rebuild the corpus and silently');
+      console.error('  discard the reading, which is the one failure mode this script');
+      console.error('  exists to prevent. An explicit reference is never replaced by a');
+      console.error('  fallback.');
+      process.exit(1);
+    }
+    corpus = ref.blocks;
+    corpusSource = args.ref;
+    referenceJudgement = ref.judgement;
+    referenceGroundTruthFile = ref.groundTruthFile || null;
+    explicitReference = true;
+  }
+  if (!corpus && existing && Array.isArray(existing.blocks) && existing.blocks.length) {
     corpus = existing.blocks;
     corpusSource = 'the tracked ground truth';
-  } else if (fs.existsSync(TMP_COPY)) {
-    corpus = JSON.parse(fs.readFileSync(TMP_COPY, 'utf8'));
-    corpusSource = '/tmp/corpus.json';
-  } else {
+    if (existing.judgement) referenceJudgement = existing.judgement;
+    if (existing.groundTruthFile) referenceGroundTruthFile = existing.groundTruthFile;
+  } else if (!corpus && fs.existsSync(args.tmpCopy)) {
+    corpus = JSON.parse(fs.readFileSync(args.tmpCopy, 'utf8'));
+    corpusSource = args.tmpCopy;
+  }
+  if (!corpus) {
     console.error(`  ERROR: no reference corpus.`);
-    console.error(`  Neither the tracked ground truth (${args.out}) nor ${TMP_COPY} exists.`);
+    console.error(`  Neither the tracked ground truth (${args.out}) nor ${args.tmpCopy} exists.`);
     console.error('  Generate a corpus from a fresh A/B run, or restore it from git history.');
     process.exit(1);
   }
@@ -225,10 +322,28 @@ function main() {
   // The judgement is the expensive part (it came from reading) and the
   // blocks are the cheap part (they come from the reports). Rebuilding
   // the cheap part must not cost the expensive part.
-  if (existing && existing.judgement) {
+  if (explicitReference) {
+    // THE REFERENCE'S JUDGEMENT WINS.
+    //
+    // The output branch used to be evaluated first, so a judgement
+    // sitting in --out displaced the reference's. In a staged rebuild
+    // --out is a CANDIDATE file, so that judgement is a candidate
+    // judgement, and the whole point of naming a reference is to carry
+    // the expensive reading across from it.
+    payload.judgement = referenceJudgement;
+    payload.groundTruthFile = referenceGroundTruthFile || DEFAULT_GT_FILE;
+    console.log('  preserved the recorded judgement (from the reference corpus)');
+  } else if (existing && existing.judgement) {
     payload.judgement = existing.judgement;
-    payload.groundTruthFile = existing.groundTruthFile || 'packs/creative-prose/ground-truth.json';
+    payload.groundTruthFile = existing.groundTruthFile || DEFAULT_GT_FILE;
     console.log('  preserved the recorded judgement');
+  } else if (referenceJudgement) {
+    // The judgement came from the reference corpus -- the tracked
+    // ground truth, or the copy recovered from git. Rebuilding the
+    // cheap part must not cost the expensive one.
+    payload.judgement = referenceJudgement;
+    payload.groundTruthFile = referenceGroundTruthFile || DEFAULT_GT_FILE;
+    console.log('  preserved the recorded judgement (from the reference corpus)');
   }
 
   fs.mkdirSync(path.dirname(args.out), { recursive: true });
@@ -236,8 +351,8 @@ function main() {
   console.log(`\n  wrote ${args.out}`);
 
   if (args.refreshTmp) {
-    fs.writeFileSync(TMP_COPY, JSON.stringify(corpus));
-    console.log(`  refreshed ${TMP_COPY} (the path the existing scripts read)`);
+    fs.writeFileSync(args.tmpCopy, JSON.stringify(corpus));
+    console.log(`  refreshed ${args.tmpCopy} (the path the existing scripts read)`);
   }
 }
 
