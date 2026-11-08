@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-11-08T21:28:05.113Z",
+  "model": "qwen2.5-coder:32b",
+  "seeds": [
+    42,
+    7,
+    101
+  ],
+  "outDir": "/tmp/aleph-s5-final-C2",
+  "arms": [
+    {
+      "arm": "C",
+      "seed": 42,
+      "tokens": {
+        "prompt": 11676,
+        "gen": 1031
+      },
+      "elapsedSeconds": 212.7,
+      "editsParsed": 7,
+      "editsApplied": 7,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 7,
+      "tokens": {
+        "prompt": 11676,
+        "gen": 1014
+      },
+      "elapsedSeconds": 172,
+      "editsParsed": 7,
+      "editsApplied": 7,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 101,
+      "tokens": {
+        "prompt": 11676,
+        "gen": 1123
+      },
+      "elapsedSeconds": 219.6,
+      "editsParsed": 8,
+      "editsApplied": 7,
+      "editsFailed": 1,
+      "structuralPassed": 19,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new source is in the config.mk CSRCS list",
+        "the compiled source set grew by exactly one"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    }
+  ],
+  "perArm": {
+    "C": {
+      "seeds": [
+        42,
+        7,
+        101
+      ],
+      "scoreMean": 20.33,
+      "scoreMin": 19,
+      "scoreMax": 21,
+      "scoreTotal": 61,
+      "totalPossible": 63,
+      "promptTokens": [
+        11676,
+        11676,
+        11676
+      ],
+      "genTokens": [
+        1031,
+        1014,
+        1123
+      ],
+      "editApplyRate": "21/22",
+      "checkFailureFrequency": {
+        "the new source is in the config.mk CSRCS list": {
+          "fail": 1,
+          "of": 3
+        },
+        "the compiled source set grew by exactly one": {
+          "fail": 1,
+          "of": 3
+        }
+      }
+    }
+  }
+}
