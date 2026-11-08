@@ -1,0 +1,26 @@
+{
+  "schema": "aleph.build-prompt-corpus.v1",
+  "generatedAt": "2026-11-08T00:00:00.000Z",
+  "note": "One answer to the pack's 'Complex: Aleph Avr32 Build' prompt, produced by qwen2.5-coder:32b with the pack injected. This is the corpus that CAN measure the build checks: the S5 corpus did not build firmware, so it could not.",
+  "prompt": "the pack's 'Complex: Aleph Avr32 Build' prompt",
+  "model": "qwen2.5-coder:32b",
+  "seed": 42,
+  "tokens": {
+    "prompt": 8102,
+    "gen": 700
+  },
+  "answerFile": "arm-A-s42-answer.md",
+  "checksThatFire": [],
+  "groundTruth": {
+    "mountedBuildWithoutCopyStep": false,
+    "copiesToTmpFirst": true,
+    "why": "The prompt asks how to build the DSP module 'without making the build crawl on a mounted host directory'. The answer copies the tree to /tmp inside the container before building -- which is what the rule asks for, and what BUILD.md's own BEES build does."
+  },
+  "mountedBuildCheck": {
+    "ruleId": "R-aleph-avr32-build-build-inside-mounted",
+    "firesOnThisAnswer": false,
+    "firesOnADeliberatelyWrongMountedBuild": true,
+    "firesOnThePackOwnExample": true,
+    "finding": "The check is CORRECT for model output: it fires on a deliberately wrong mounted build and stays quiet on a correct answer. Its false positive is confined to the PACK'S OWN text, where the example is copied verbatim from BUILD.md:54 -- and the rule's own evidence field ('INSTEAD OF COPYING the tree to /tmp') is not implemented by the pattern. So the defect is in the pattern's scope, not in its trigger."
+  }
+}

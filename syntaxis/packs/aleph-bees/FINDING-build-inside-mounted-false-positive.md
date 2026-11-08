@@ -39,12 +39,40 @@ The pattern does not implement the evidence. A DSP module build mounts
 violation, and by the evidence it should only fire when the answer chose
 the mounted path *over* the copy step.
 
-**Measured:** the check fires on 0 of the 9 corpus answers (the S5 task
-did not build firmware), so this was not visible in the corpus. It was
-found by running the pack's own self-consistency check
-(`scripts/check_pack_self_consistency.js packs/aleph-bees`), which
-classifies it as an "affirmative hit" — an example that appears to teach
-a violation.
+## MEASURED AGAINST A CORPUS THAT CAN SEE IT (2026-11-08, later)
+
+The S5 corpus could not measure this check — none of its 9 answers builds
+firmware, so the check fires on 0 of them. But the pack's own validation
+set has a prompt that asks for exactly this: **"Complex: Aleph Avr32
+Build"** — *"I want to know how to build the DSP module without making the
+build crawl on a mounted host directory"*.
+
+One answer to that prompt was generated (`qwen2.5-coder:32b`, pack
+injected, seed 42; in `validation-results/aleph-build-prompt/`) and the
+check measured against it:
+
+| Input | Check fires | Should fire |
+|---|---|---|
+| a **deliberately wrong** mounted build (no copy step) | **YES** | yes |
+| the model's **correct** answer (copies to `/tmp` first) | **no** | no |
+| the **pack's own** DSP example (copied from `BUILD.md:54`) | **YES** | no |
+
+**SO THE CHECK IS CORRECT FOR MODEL OUTPUT.** It fires on a genuinely
+wrong mounted build and stays quiet on a correct answer. Its false
+positive is confined to the **pack's own text**.
+
+**That narrows the defect precisely:** the TRIGGER is right and the SCOPE
+is wrong. The pattern should implement what the `evidence` field already
+says — *the answer builds in the mounted host directory INSTEAD OF COPYING
+the tree to /tmp* — and it does not: a DSP module build mounts `$(pwd)`
+and builds there without copying, so by the pattern it is a violation,
+while the intent is to catch an answer that chose the mounted path *over*
+the copy step.
+
+**The corpus cannot catch this on its own** — a correct answer never
+trips it. Only the pack's own text does, which is why the
+self-consistency check is the surface that finds it:
+`scripts/check_pack_self_consistency.js packs/aleph-bees`.
 
 **Note:** this check is currently being edited in another workstream. It
 is reported here rather than fixed, so the two changes do not collide.
