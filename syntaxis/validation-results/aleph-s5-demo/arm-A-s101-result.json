@@ -974,5 +974,9 @@
     }
   },
   "sandbox": "/tmp/aleph-s5-final2/tree-arm-A-s101",
-  "reapply": true
+  "reapply": true,
+  "tokens": {
+    "prompt": 10205,
+    "gen": 232
+  }
 }

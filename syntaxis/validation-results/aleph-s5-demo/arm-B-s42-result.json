@@ -953,5 +953,9 @@
     }
   },
   "sandbox": "/tmp/aleph-s5-final2/tree-arm-B-s42",
-  "reapply": true
+  "reapply": true,
+  "tokens": {
+    "prompt": 1651,
+    "gen": 188
+  }
 }

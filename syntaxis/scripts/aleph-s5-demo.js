@@ -978,8 +978,23 @@ async function reapply() {
       const checks = differentialChecks(base, now);
       const passed = checks.filter(c => c.passed).length;
       const gates = runGates(sandbox);
+      // Carry the token counts over from the ORIGINAL run when they are
+      // available: a re-applied run re-uses the saved answer, so it has no
+      // generation of its own, but the tokens are a property of the answer
+      // and belong in the record. They are read from the run's own result
+      // file if it exists, and are null otherwise.
+      const priorPath = path.join(OUT_DIR, `arm-${arm}-s${seed}-result.json`);
+      let priorTokens = null;
+      if (fs.existsSync(priorPath)) {
+        try {
+          const prior = JSON.parse(fs.readFileSync(priorPath, 'utf-8'));
+          if (prior.tokens) priorTokens = prior.tokens;
+        } catch { /* a corrupt prior record must not block the re-apply */ }
+      }
+
       const result = {
         arm, seed, model: MODEL,
+        tokens: priorTokens,
         edits, applied,
         appliedCount: applied.filter(a => a.applied).length,
         failedCount: applied.filter(a => !a.applied).length,
