@@ -2,6 +2,10 @@
   "arm": "C",
   "seed": 101,
   "model": "qwen2.5-coder:32b",
+  "tokens": {
+    "prompt": 9609,
+    "gen": 964
+  },
   "edits": [
     {
       "file": "apps/bees/src/op.h",
@@ -55,7 +59,7 @@
       "anchor": "};",
       "applied": true,
       "error": null,
-      "insertedAtLine": 89
+      "insertedAtLine": 427
     },
     {
       "file": "apps/bees/src/op_derived.h",
@@ -462,11 +466,11 @@
     "enum_sentinel_ordinal": 67,
     "enum_sentinel_matches_count": true,
     "enum_members_total": 68,
-    "registry_count": 66,
+    "registry_count": 67,
     "registry_type": "op_desc_t",
     "registry_bound": "numOpClasses",
-    "registry_last_name": "LIST4",
-    "registry_enum_ids_resolved": 66,
+    "registry_last_name": "MAX",
+    "registry_enum_ids_resolved": 67,
     "registry_enum_id_unresolved": [],
     "registry_position_mismatches": [],
     "num_user_op_types": 63,
@@ -825,7 +829,8 @@
       "eOpMidiOutClock",
       "eOpCkdiv",
       "eOpLinlin",
-      "eOpList4"
+      "eOpList4",
+      "eOpMax"
     ]
   },
   "checks": [
@@ -841,13 +846,13 @@
     },
     {
       "name": "the registry gained exactly one entry",
-      "passed": false,
-      "detail": "base=66 now=66"
+      "passed": true,
+      "detail": "base=66 now=67"
     },
     {
       "name": "the enum and the registry have the same length",
-      "passed": false,
-      "detail": "enum=67 registry=66"
+      "passed": true,
+      "detail": "enum=67 registry=67"
     },
     {
       "name": "the new enum id eOpMax is in the enum",
@@ -856,8 +861,8 @@
     },
     {
       "name": "the new enum id eOpMax has a registry entry",
-      "passed": false,
-      "detail": "registry ids: eOpCkdiv,eOpLinlin,eOpList4"
+      "passed": true,
+      "detail": "registry ids: eOpLinlin,eOpList4,eOpMax"
     },
     {
       "name": "every registry entry still resolves its enum id from source",
@@ -935,12 +940,9 @@
       "detail": "now=63 expected=63 (enum=67 excluded=4)"
     }
   ],
-  "structuralPassed": 15,
+  "structuralPassed": 18,
   "structuralTotal": 21,
   "failedChecks": [
-    "the registry gained exactly one entry",
-    "the enum and the registry have the same length",
-    "the new enum id eOpMax has a registry entry",
     "userOpTypes gained exactly one initializer",
     "the new operator is in userOpTypes",
     "the new include is in the right position in op_derived.h"
@@ -954,8 +956,7 @@
       "stderr": [
         "FAIL: operator symbol registration is inconsistent",
         "  op_id_t enum has 67 members, baseline has 66",
-        "  op_id_t enum has 67 members but op_registry[] has 66 entries (registry is indexed by enum value)",
-        "  operators in the enum with no registry entry: eOpMax",
+        "  op_registry[] has 67 entries, baseline has 66",
         "  NUM_USER_OP_TYPES evaluates to 63, baseline has 62",
         "  excluded operators changed: now ['eOpAdc', 'eOpEnc', 'eOpMax', 'eOpPreset', 'eOpSwitch'], baseline ['eOpAdc', 'eOpEnc', 'eOpPreset', 'eOpSwitch']"
       ]
@@ -974,10 +975,6 @@
       ]
     }
   },
-  "sandbox": "/tmp/aleph-s5-final2/tree-arm-C-s101",
-  "reapply": true,
-  "tokens": {
-    "prompt": 9609,
-    "gen": 964
-  }
+  "sandbox": "/tmp/s5-reapply/tree-arm-C-s101",
+  "reapply": true
 }

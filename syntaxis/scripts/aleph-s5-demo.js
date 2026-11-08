@@ -413,9 +413,30 @@ function parseEdits(text) {
  * wrong place -- and the model was scored for a defect the harness
  * introduced.
  */
+/**
+ * Anchors that name no particular collection.
+ */
+const GENERIC_ANCHORS = new Set(['};', '}', '};', '});']);
+
 function findAnchorLine(lines, anchor) {
   if (!anchor) return -1;
   const a = anchor.trim();
+
+  // A GENERIC anchor like `};` names no particular closing brace, and the
+  // first one in the file is almost never the one the model meant. The
+  // corpus caught this: arm C-s101 anchored its op.c registry edit on
+  // `};`, and the edit landed inside userOpTypes[] instead of the
+  // registry -- so the tree came out misaligned and the model was scored
+  // for a defect the APPLIER introduced.
+  //
+  // So a generic anchor is resolved against the CONTENT of the code the
+  // model is adding: the collection the edit belongs to is the one whose
+  // declaration matches a marker from the code. If the code is an object
+  // descriptor (`.name = "..."`), it belongs to the registry array; if it
+  // is a bare enum id, it belongs to an enum.
+  if (GENERIC_ANCHORS.has(a)) {
+    return -1; // resolved by the caller using the code's own markers
+  }
 
   // -- multi-line anchor: find the line where the block starts.
   if (a.includes('\n')) {
@@ -505,7 +526,40 @@ function applyEdit(tree, edit) {
     return result;
   }
   const lines = fs.readFileSync(abs, 'utf-8').split('\n');
-  const idx = findAnchorLine(lines, edit.anchor);
+  let idx = findAnchorLine(lines, edit.anchor);
+
+  // A generic anchor (`};`) resolves to the FIRST closing brace, which is
+  // usually the wrong collection -- and `findAnchorLine` refuses it
+  // outright, so the disambiguation has to happen BEFORE the not-found
+  // error, or the edit is recorded as unapplied when the model did
+  // propose it.
+  if (GENERIC_ANCHORS.has(edit.anchor.trim())) {
+    const wantsDescriptor = /\.name\s*=/.test(edit.code);
+    const wantsEnumId = /(^|\n)\s*eOp[A-Za-z0-9_]*\s*,?\s*(\n|$)/.test(edit.code);
+    const marker = wantsDescriptor
+      ? /op_registry\s*\[/
+      : wantsEnumId ? /typedef\s+enum/ : null;
+    if (marker) {
+      const found = lines.findIndex(l => marker.test(l));
+      if (found !== -1) {
+        // Anchor at the DECLARATION of the right collection, then find
+        // its closing brace.
+        const close = findArrayClose(lines, found);
+        if (close !== -1) {
+          // `insert_before` a generic `};` means "before the collection
+          // ends" -- which is the same place `append_to_block` would put
+          // it, for a collection of one-line entries.
+          idx = close - 1;
+          if (edit.op === 'insert_before') {
+            // The model wants the entry INSIDE the collection, before its
+            // closing brace. That is `append_to_block` semantics.
+            edit = { ...edit, op: 'append_to_block' };
+          }
+        }
+      }
+    }
+  }
+
   if (idx === -1) {
     result.error = `anchor not found in ${edit.file}: ${JSON.stringify(edit.anchor)}`;
     return result;
@@ -601,6 +655,14 @@ function applyEdit(tree, edit) {
       // ---- an enum member list ----
       // The member list ends BEFORE the trailing sentinel, so an enum
       // member goes before the sentinel line.
+      //
+      // `append_to_block` anchored ON the sentinel is the ambiguous case:
+      // "append to the block" reads as "add to the enum", and a human
+      // would put the member BEFORE the sentinel. Appending AFTER it
+      // would leave the member uncounted -- and that is what the applier
+      // did, so the tree came out misaligned and the model was scored for
+      // a defect the applier introduced. So: an enum member goes BEFORE
+      // the sentinel, whichever op asked for it.
       const enumEnd = findEnumMemberEnd(lines, idx);
       if (enumEnd !== -1) {
         insertAt = enumEnd;

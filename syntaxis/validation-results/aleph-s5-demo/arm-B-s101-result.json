@@ -2,6 +2,10 @@
   "arm": "B",
   "seed": 101,
   "model": "qwen2.5-coder:32b",
+  "tokens": {
+    "prompt": 1651,
+    "gen": 691
+  },
   "edits": [
     {
       "file": "apps/bees/src/ops/op_max.h",
@@ -984,10 +988,6 @@
       ]
     }
   },
-  "sandbox": "/tmp/aleph-s5-final2/tree-arm-B-s101",
-  "reapply": true,
-  "tokens": {
-    "prompt": 1651,
-    "gen": 691
-  }
+  "sandbox": "/tmp/s5-reapply/tree-arm-B-s101",
+  "reapply": true
 }

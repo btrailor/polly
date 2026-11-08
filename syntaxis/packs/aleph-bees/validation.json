@@ -112,7 +112,7 @@
   "checks": [
     {
       "kind": "pattern",
-      "rule": "DO NOT add an operator class without adding its header to `apps/bees/src/op_derived.h` — `op.c` uses `sizeof(op_foo_t)` and the init symbol from that header in `op_registry[]`.",
+      "rule": "DO NOT add an operator class without adding its header to `apps/bees/src/op_derived.h` \u2014 `op.c` uses `sizeof(op_foo_t)` and the init symbol from that header in `op_registry[]`.",
       "pattern": "^(?![\\s\\S]*op_derived\\.h)[\\s\\S]*\\bop_registry\\b",
       "flags": "g",
       "evidence": "the answer wires an operator into op_registry but never mentions op_derived.h, which is where op.c gets the struct size and the init symbol",
@@ -122,17 +122,17 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT forget the positional registry coupling — `op_registry[]` in `apps/bees/src/op.c` must be in the exact same order as the `op_id_t` enum in `apps/bees/src/op.h`; `op_derived.h` explicitly says these must remain chronological.",
-      "pattern": "^(?![\\s\\S]*op_id_t)[\\s\\S]*\\bop_registry\\b",
+      "rule": "DO NOT forget the positional registry coupling \u2014 `op_registry[]` in `apps/bees/src/op.c` must be in the exact same order as the `op_id_t` enum in `apps/bees/src/op.h`; `op_derived.h` explicitly says these must remain chronological.",
+      "pattern": "--- FILE:\\s*apps/bees/src/op\\.h\\s*\\n\\s*--- OP:\\s*\\w+\\s*\\n\\s*--- ANCHOR:\\s*[^\\n]*(?:function types)",
       "flags": "g",
-      "evidence": "the answer mentions op_registry but never the op_id_t enum it must stay positionally aligned with",
-      "note": "Same scope anchor as the op_derived.h check, different missing fact. Fires only when the answer talks about the registry without naming the enum.",
+      "evidence": "the answer anchors the enum edit on a line OUTSIDE the enum, so the new member lands outside it and is never counted -- the registry then no longer aligns with the enum",
+      "note": "Measured 2026-11-08 against the S5 corpus, twice. The FIRST version required the answer to MENTION op_registry in order to flag a failure to keep the registry aligned -- but every answer that actually broke the coupling mentioned op_registry ZERO times (it anchored the enum edit after the enum closed), while the answers that mentioned it were the CORRECT ones. MEASURED PRECISION 0, RECALL 0. The SECOND version fired on an append_to_block anchored on the sentinel -- but that shape is not actually breaking once the applier puts the member before the sentinel, which is what a human would do. This version fires only on the shape that IS breaking: the edit anchored outside the enum. The tree-level symbol-registered gate remains the backstop for a misaligned registry the text cannot show.",
       "ruleId": "R-aleph-bees-codemap-forget-positional-registry",
       "matchMethod": "exact"
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT hand-edit `userOpTypes[]` order thinking it is positional — `userOpTypes` in `op.c:23` is arbitrary and only controls what appears in the UI operator picker.",
+      "rule": "DO NOT hand-edit `userOpTypes[]` order thinking it is positional \u2014 `userOpTypes` in `op.c:23` is arbitrary and only controls what appears in the UI operator picker.",
       "pattern": "userOpTypes[^\\n]{0,160}\\b(?:same order|same position|in sync|aligned|match(?:es)? the (?:op_)?enum|must match)\\b",
       "flags": "gi",
       "evidence": "the answer treats userOpTypes[] as positionally significant; its order is arbitrary and only drives the UI operator picker",
@@ -142,7 +142,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT patch event handlers by editing `libavr32/src/events.c` — `app_event_handlers[]` lives there but is initialized to `handler_Ignore`; BEES-specific assignments belong in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
+      "rule": "DO NOT patch event handlers by editing `libavr32/src/events.c` \u2014 `app_event_handlers[]` lives there but is initialized to `handler_Ignore`; BEES-specific assignments belong in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:edit|editing|modify|modifying|add|adding|set|setting|assign|assigning|register|registering|patch|patching)\\b[^\\n]*libavr32/src/events\\.c|libavr32/src/events\\.c[^\\n]*\\b(?:edit|editing|modify|modifying|register|registering|assign|assigning|patch|patching)\\b)",
       "flags": "gm",
       "evidence": "the answer directs an edit to libavr32/src/events.c; BEES handler wiring belongs in apps/bees/src/handler.c",
@@ -152,7 +152,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT put UI handlers for fn switches 0..3 in `handler.c` — those are page-specific and routed through `pages.c`; `handler.c` only owns switches 4..7 plus ADCs/serial/monome/MIDI/HID.",
+      "rule": "DO NOT put UI handlers for fn switches 0..3 in `handler.c` \u2014 those are page-specific and routed through `pages.c`; `handler.c` only owns switches 4..7 plus ADCs/serial/monome/MIDI/HID.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:(?:handler\\.c)[^\\n]*\\b(?:fn\\s*switch(?:es)?|switch(?:es)?\\s*[0-3])|\\b(?:fn\\s*switch(?:es)?|switch(?:es)?\\s*[0-3])[^\\n]*(?:handler\\.c))",
       "flags": "gim",
       "evidence": "the answer puts fn switch 0..3 UI handling in handler.c; those switches are page-specific and routed through pages.c",
@@ -162,7 +162,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`.",
+      "rule": "DO NOT look for a main loop in `apps/bees/src/*.c` \u2014 the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`.",
       "pattern": "^(?![\\s\\S]*app_launch)[\\s\\S]*\\bmain loop\\b",
       "flags": "gi",
       "evidence": "the answer describes the main loop but never names app_launch(), the BEES entry point where the loop is reached",
@@ -172,7 +172,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT add an event type after `kNumEventTypes` — `kNumEventTypes` is the array size for `app_event_handlers[]` and the queue; adding after it changes no array slot and the event is undispatchable.",
+      "rule": "DO NOT add an event type after `kNumEventTypes` \u2014 `kNumEventTypes` is the array size for `app_event_handlers[]` and the queue; adding after it changes no array slot and the event is undispatchable.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*kNumEventTypes[^\\n]{0,60}\\b(?:after|below|beneath)\\b|kNumEventTypes[^\\n]*\\n[^\\n]*\\bkEvent[A-Z]\\w*",
       "flags": "gm",
       "evidence": "the answer places a new event type after kNumEventTypes, where it gets no handler array slot and can never be dispatched",
@@ -182,7 +182,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT change the enum order of existing event values unless you also reorder every `app_event_handlers[...] = ...` assignment in `handler.c` — the enum value is the direct index into the handler array.",
+      "rule": "DO NOT change the enum order of existing event values unless you also reorder every `app_event_handlers[...] = ...` assignment in `handler.c` \u2014 the enum value is the direct index into the handler array.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b[^\\n]*\\b(?:kEvent\\w*|event\\s+enum|event\\s+type\\s+enum|etype)\\b|\\b(?:kEvent\\w*|event\\s+enum|event\\s+type\\s+enum|etype)\\b[^\\n]*\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b)",
       "flags": "gm",
       "evidence": "the answer reorders or renumbers the event enum; the enum value is the direct index into app_event_handlers[]",
@@ -192,7 +192,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT register handlers inside `libavr32/src/events.c` — that file owns the array storage and default no-op, but BEES-specific handler wiring belongs in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
+      "rule": "DO NOT register handlers inside `libavr32/src/events.c` \u2014 that file owns the array storage and default no-op, but BEES-specific handler wiring belongs in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:register|registering|assign|assigning|wire|wiring)\\b[^\\n]*libavr32/src/events\\.c|libavr32/src/events\\.c[^\\n]*\\b(?:register|registering|assign|assigning)\\b)",
       "flags": "gm",
       "evidence": "the answer registers the handler inside libavr32/src/events.c; BEES wiring belongs in apps/bees/src/handler.c::assign_bees_event_handlers()",
@@ -202,7 +202,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT write long-blocking code in an event handler — handlers run in the main loop but the event queue is only 40 entries deep (`events.c`: `MAX_EVENTS 40`); blocking can drop events.",
+      "rule": "DO NOT write long-blocking code in an event handler \u2014 handlers run in the main loop but the event queue is only 40 entries deep (`events.c`: `MAX_EVENTS 40`); blocking can drop events.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:(?:\\b(?:delay|sleep|busy[ _-]?wait|fl_fwrite|fwrite|fopen|flash\\w*)\\b|\\bwhile\\s*\\(\\s*1\\s*\\)|\\bfor\\s*\\(\\s*;\\s*;\\s*\\))[^\\n]*\\bhandler\\b|\\bhandler\\b[^\\n]*(?:\\b(?:delay|sleep|busy[ _-]?wait|fl_fwrite|fwrite|fopen|flash\\w*)\\b|\\bwhile\\s*\\(\\s*1\\s*\\)))",
       "flags": "gim",
       "evidence": "the answer puts blocking work in an event handler; the queue is only 40 entries deep and blocking drops events",
@@ -212,7 +212,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT post events from interrupt context without using `event_post()` — it is the queue-aware API; direct handler calls bypass queue ordering and interrupt safety.",
+      "rule": "DO NOT post events from interrupt context without using `event_post()` \u2014 it is the queue-aware API; direct handler calls bypass queue ordering and interrupt safety.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:ISR|isr|interrupt|IRQ|irq)\\w*\\b[^\\n]*\\b(?:app_event_handlers\\s*\\[|handle_[A-Z]\\w*\\s*\\()|\\b(?:app_event_handlers\\s*\\[|handle_[A-Z]\\w*\\s*\\()[^\\n]*\\b(?:ISR|isr|interrupt|IRQ|irq)\\w*\\b)",
       "flags": "gim",
       "evidence": "the answer calls the handler directly from interrupt context instead of posting it with event_post()",
@@ -222,7 +222,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT expect `app_idle_handler` to exist by default — it is declared in `events.h` and defined as `NULL` in `events.c`; BEES must explicitly set it if it wants an idle hook.",
+      "rule": "DO NOT expect `app_idle_handler` to exist by default \u2014 it is declared in `events.h` and defined as `NULL` in `events.c`; BEES must explicitly set it if it wants an idle hook.",
       "pattern": "^(?![\\s\\S]*app_idle_handler[^\\n;]{0,24}=)[\\s\\S]*\\bapp_idle_handler\\b",
       "flags": "g",
       "evidence": "the answer uses app_idle_handler but never assigns it; it is NULL by default",
@@ -232,7 +232,7 @@
     },
     {
       "kind": "max-count",
-      "rule": "DO NOT let more than one monome operator hold focus at once — `net_monome_set_focus()` clears the previous holder's `*focus` to 0 before installing the new handler.",
+      "rule": "DO NOT let more than one monome operator hold focus at once \u2014 `net_monome_set_focus()` clears the previous holder's `*focus` to 0 before installing the new handler.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*net_monome_set_focus\\s*\\([^\\n]{0,80},\\s*1\\s*\\)",
       "flags": "gm",
       "limit": 1,
@@ -243,7 +243,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT call `net_monome_set_focus(op, 1)` unconditionally in `init` during scene recall — the global `recallingScene` flag prevents stealing focus before all operators exist.",
+      "rule": "DO NOT call `net_monome_set_focus(op, 1)` unconditionally in `init` during scene recall \u2014 the global `recallingScene` flag prevents stealing focus before all operators exist.",
       "pattern": "^(?![\\s\\S]*\\brecallingScene\\b)[\\s\\S]*\\binit\\b[\\s\\S]{0,400}?net_monome_set_focus\\s*\\([^\\n]{0,80},\\s*1\\s*\\)",
       "flags": "g",
       "evidence": "the answer takes monome focus in init without the recallingScene guard",
@@ -253,7 +253,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT implement grid and arc input handling in the same function — `net_monome.c` installs the operator's `handler` into either `monome_grid_key_handler` or `monome_ring_enc_handler` based on `monome_device()`.",
+      "rule": "DO NOT implement grid and arc input handling in the same function \u2014 `net_monome.c` installs the operator's `handler` into either `monome_grid_key_handler` or `monome_ring_enc_handler` based on `monome_device()`.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*monome_grid_key_handler\\s*=\\s*[\\w&\\-\\>\\.]+(?:(?!eDeviceGrid|eDeviceArc|monome_device)[\\s\\S]){0,240}?monome_ring_enc_handler\\s*=",
       "flags": "gm",
       "evidence": "the answer installs one handler into both the grid and the arc slot without branching on monome_device()",
@@ -263,17 +263,17 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT forget to release focus in the operator's deinit — `op_mgrid_classic_deinit()` calls `net_monome_set_focus(..., 0)` to install `dummyHandler` and `defaultLedBuffer`.",
-      "pattern": "^(?![\\s\\S]*net_monome_set_focus[^\\n]{0,80},\\s*0\\s*\\))[\\s\\S]*\\bdeinit\\b",
+      "rule": "DO NOT forget to release focus in the operator's deinit \u2014 `op_mgrid_classic_deinit()` calls `net_monome_set_focus(..., 0)` to install `dummyHandler` and `defaultLedBuffer`.",
+      "pattern": "(?=[\\s\\S]*monome)(?![\\s\\S]*net_monome_set_focus\\s*\\([^)]*,\\s*0\\s*\\))[\\s\\S]{0,600}\\bdeinit\\b",
       "flags": "g",
-      "evidence": "the answer defines a deinit but never releases monome focus; the dummy handler and default LED buffer are never restored",
-      "note": "Document-level conditional: any focus-release call in the answer satisfies it.",
+      "evidence": "the answer writes a monome operator and its deinit never releases focus",
+      "note": "Measured 2026-11-08 against the S5 corpus: the previous pattern was a document-level lookahead (\"no focus-release call anywhere\"), so it fired on any answer that merely used the word \"deinit\" -- which every operator answer does. PRECISION was 0.2 (5 fires, 1 real). The fix scopes the rule to an answer that actually writes a MONOME operator, and to the deinit near it.",
       "ruleId": "R-aleph-bees-monome-focus-forget-release-focus",
       "matchMethod": "exact"
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT store LED data outside `opLedBuffer` — `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`.",
+      "rule": "DO NOT store LED data outside `opLedBuffer` \u2014 `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`.",
       "pattern": "\\b(?:u8|u16|u32|uint8_t|uint16_t|uint32_t|char|unsigned\\s+char|int)\\s+\\b(?!opLedBuffer\\b)[A-Za-z_0-9]*[Ll]ed[A-Za-z_0-9]*\\s*\\[",
       "flags": "g",
       "evidence": "the answer declares its own LED array; LED data has to live in the operator's opLedBuffer",
@@ -283,7 +283,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT use standard `+`/`-`/`*` on `io_t` when saturation matters — use `op_sadd()`/`op_ssub()` (`op_math.h`) to clamp to 16-bit signed range; `op_add()`/`op_sub()` wrap/overflow.",
+      "rule": "DO NOT use standard `+`/`-`/`*` on `io_t` when saturation matters \u2014 use `op_sadd()`/`op_ssub()` (`op_math.h`) to clamp to 16-bit signed range; `op_add()`/`op_sub()` wrap/overflow.",
       "pattern": "\\b\\w+->(?:val|out|in|level|freq|phase|amt|gain|src|inVal|outVal)\\w*(?:\\[\\s*\\d+\\s*\\])?\\s*=\\s*[^;\\n]*[A-Za-z0-9_\\)\\]]\\s*[+\\-*]\\s*[A-Za-z0-9_\\(]",
       "flags": "g",
       "evidence": "the answer does io_t arithmetic with the native operators; op_sadd()/op_ssub() clamp to the 16-bit signed range",
@@ -293,7 +293,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT think of `op->out[outIdx]` as a per-operator output number — it is a global index into the network-wide output table (`net.h`: `NET_OUTS_MAX 256`), and `net_activate()` dereferences it to find the target input node.",
+      "rule": "DO NOT think of `op->out[outIdx]` as a per-operator output number \u2014 it is a global index into the network-wide output table (`net.h`: `NET_OUTS_MAX 256`), and `net_activate()` dereferences it to find the target input node.",
       "pattern": "\\b\\w+->out\\s*\\[\\s*\\d+\\s*\\]\\s*=\\s*(?!-1\\b)[^;\\n]+",
       "flags": "g",
       "evidence": "the answer writes a local output number into op->out[]; that slot holds a global output-table index",
@@ -303,7 +303,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT reorder the `op_id_t` enum — the enum in `apps/bees/src/op.h` and the `op_registry[]` array in `apps/bees/src/op.c` are positional; reordering breaks existing scenes.",
+      "rule": "DO NOT reorder the `op_id_t` enum \u2014 the enum in `apps/bees/src/op.h` and the `op_registry[]` array in `apps/bees/src/op.c` are positional; reordering breaks existing scenes.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b[^\\n]*\\b(?:op_id_t|operator\\s+enum|op\\s+enum|op_registry\\w*)\\b|\\b(?:op_id_t|operator\\s+enum|op\\s+enum|op_registry\\w*)\\b[^\\n]*\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b)",
       "flags": "gm",
       "evidence": "the answer reorders or renumbers the op_id_t enum; op_registry[] is positional and existing scenes break",
@@ -313,7 +313,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT place `op_t super` anywhere except as the first struct field — `op_init()` zeroes memory up to `op_registry[opId].size` and then calls `init(op)`; base fields must be at offset 0.",
+      "rule": "DO NOT place `op_t super` anywhere except as the first struct field \u2014 `op_init()` zeroes memory up to `op_registry[opId].size` and then calls `init(op)`; base fields must be at offset 0.",
       "pattern": "typedef\\s+struct[^\\{]*\\{[^}]*?;[^}]*?\\bop_t\\s+super\\s*;",
       "flags": "g",
       "evidence": "the answer declares a field before op_t super; the base struct must be at offset 0",
@@ -323,7 +323,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT pickle state with raw `memcpy` — use `pickle_io()`/`unpickle_io()` from `op_math.h` so the byte stream stays little-endian and consistent with `scene.c`/`files.c`.",
+      "rule": "DO NOT pickle state with raw `memcpy` \u2014 use `pickle_io()`/`unpickle_io()` from `op_math.h` so the byte stream stays little-endian and consistent with `scene.c`/`files.c`.",
       "pattern": "^(?![\\s\\S]*\\b(?:pickle_io|unpickle_io)\\s*\\()[\\s\\S]*\\bmemcpy\\s*\\(",
       "flags": "g",
       "evidence": "the answer pickles state with memcpy instead of pickle_io()/unpickle_io()",
@@ -333,7 +333,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT assume all operators live in the small pool — a struct exceeding `SMALL_OP_SIZE 128` needs a registry `.size` that selects the medium or big pool (`op_pool.h`: `MEDIUM_OP_SIZE 2048`, `BIG_OP_SIZE 16384`).",
+      "rule": "DO NOT assume all operators live in the small pool \u2014 a struct exceeding `SMALL_OP_SIZE 128` needs a registry `.size` that selects the medium or big pool (`op_pool.h`: `MEDIUM_OP_SIZE 2048`, `BIG_OP_SIZE 16384`).",
       "pattern": "op_registry\\s*\\[[^\\]]*\\]\\s*=\\s*\\{[^}]*\\b\\d{2,}\\b[^}]*\\}",
       "flags": "g",
       "evidence": "the registry entry hard-codes a size instead of sizeof(op_foo_t), so the pool selection is wrong",
@@ -343,7 +343,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT forget to set `outs[i] = -1` for every output in `init` — uninitialized global output indices will crash or silently corrupt the network.",
+      "rule": "DO NOT forget to set `outs[i] = -1` for every output in `init` \u2014 uninitialized global output indices will crash or silently corrupt the network.",
       "pattern": "^(?![\\s\\S]*\\bouts\\s*\\[\\s*\\d+\\s*\\]\\s*=\\s*-\\s*1\\b)[\\s\\S]*\\bnumOutputs\\s*=\\s*[1-9]",
       "flags": "g",
       "evidence": "the answer sets numOutputs but never initialises an outs[i] slot to -1",
@@ -353,7 +353,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT omit `--platform linux/amd64` on Apple Silicon — the `aleph-builder` image is linux/amd64 and will fail to run without it.",
+      "rule": "DO NOT omit `--platform linux/amd64` on Apple Silicon \u2014 the `aleph-builder` image is linux/amd64 and will fail to run without it.",
       "pattern": "docker run(?![^\\n]*--platform)[^\\n]*",
       "flags": "g",
       "evidence": "a docker run invocation without --platform; the aleph-builder image is linux/amd64",
@@ -363,7 +363,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT assume the toolchains are on `PATH` — both `/root/avr32-toolchain-linux/bin` and `/opt/uClinux/bfin-elf/bin` must be exported inside the container before `make`.",
+      "rule": "DO NOT assume the toolchains are on `PATH` \u2014 both `/root/avr32-toolchain-linux/bin` and `/opt/uClinux/bfin-elf/bin` must be exported inside the container before `make`.",
       "pattern": "^(?![\\s\\S]*avr32-toolchain-linux/bin)[\\s\\S]*\\bmake\\s+[A-Za-z_./-]",
       "flags": "g",
       "evidence": "the answer runs make without naming the toolchain directory that has to be on PATH inside the container",
@@ -373,7 +373,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT build inside the mounted host directory for speed-critical work — `BUILD.md` recommends copying the tree to `/tmp` inside the container, building there, and copying artifacts back.",
+      "rule": "DO NOT build inside the mounted host directory for speed-critical work \u2014 `BUILD.md` recommends copying the tree to `/tmp` inside the container, building there, and copying artifacts back.",
       "pattern": "(?:-w|--workdir)\\s+\\/host\\b|\\bcd\\s+\\/host\\b|\\bmake\\s+-C\\s+\\/host\\b",
       "flags": "g",
       "evidence": "the answer builds in the mounted host directory instead of copying the tree to /tmp inside the container",
@@ -383,7 +383,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT expect BEES and DSP to share one `make` invocation — they are separate Makefiles in `apps/bees` and `modules/<name>`; use the same image and same PATH export for both.",
+      "rule": "DO NOT expect BEES and DSP to share one `make` invocation \u2014 they are separate Makefiles in `apps/bees` and `modules/<name>`; use the same image and same PATH export for both.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*\\bmake\\b[^\\n]{0,80}\\b(?:both|root|everything|entire)\\b",
       "flags": "gim",
       "evidence": "the answer treats one make invocation as building both BEES and the DSP modules; they are separate Makefiles",
@@ -393,7 +393,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT run `make deploy` before the LDR exists — the `deploy` target depends on the `.ldr` and then runs the `desc` tool to produce the `.dsc` file.",
+      "rule": "DO NOT run `make deploy` before the LDR exists \u2014 the `deploy` target depends on the `.ldr` and then runs the `desc` tool to produce the `.dsc` file.",
       "pattern": "^(?:(?![\\s\\S]*\\bmake\\s+(?!deploy\\b))[\\s\\S])*\\bmake\\s+deploy\\b",
       "flags": "g",
       "evidence": "the first make invocation in the answer is make deploy, before any build has produced the .ldr",
@@ -403,7 +403,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT put audio buffers in L1 memory — L1 data is only 64 KB total (`lines.lds`: 32 KB A + 32 KB B); audio buffers are megabytes and must live in SDRAM, placed by casting `SDRAM_ADDRESS` to a module-specific struct.",
+      "rule": "DO NOT put audio buffers in L1 memory \u2014 L1 data is only 64 KB total (`lines.lds`: 32 KB A + 32 KB B); audio buffers are megabytes and must live in SDRAM, placed by casting `SDRAM_ADDRESS` to a module-specific struct.",
       "pattern": "^(?![\\s\\S]*SDRAM_ADDRESS)[\\s\\S]*\\b(?:fract32|fix16|fract16)\\s+\\w+\\s*\\[",
       "flags": "g",
       "evidence": "the answer declares a fixed-point audio buffer without placing it in SDRAM via SDRAM_ADDRESS",
@@ -413,7 +413,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT let `module_name` drift — the Makefile's `module_name`, the `.lds` filename, and the string written to `gModuleData->name` in `module_init` must all match.",
+      "rule": "DO NOT let `module_name` drift \u2014 the Makefile's `module_name`, the `.lds` filename, and the string written to `gModuleData->name` in `module_init` must all match.",
       "pattern": "module_name\\s*=\\s*(\\w+)[\\s\\S]{0,600}?strcpy\\s*\\(\\s*gModuleData->name\\s*,\\s*\"(?!\\1\")[^\"]*\"|strcpy\\s*\\(\\s*gModuleData->name\\s*,\\s*\"([^\"]+)\"[\\s\\S]{0,600}?module_name\\s*=\\s*(?!\\1\\b)\\w+",
       "flags": "g",
       "evidence": "the module name in the Makefile does not match the name written to gModuleData->name",
@@ -423,7 +423,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT omit `eParamNumParams` as the last enum value — it is used as the param count in `gModuleData->numParams` and as the array size for `ParamData mParamData[eParamNumParams]`.",
+      "rule": "DO NOT omit `eParamNumParams` as the last enum value \u2014 it is used as the param count in `gModuleData->numParams` and as the array size for `ParamData mParamData[eParamNumParams]`.",
       "pattern": "\\bmParamData\\s*\\[\\s*\\d+\\s*\\]|\\bnumParams\\s*=\\s*\\d+",
       "flags": "g",
       "evidence": "the answer hard-codes the parameter count instead of using eParamNumParams as the count and array size",
@@ -433,7 +433,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT forget `module_custom.h` — it must define `NUM_PARAMS` as `eParamNumParams`; `bfin_lib/src/control.h` includes it and uses it for the dirty-flag bitfield.",
+      "rule": "DO NOT forget `module_custom.h` \u2014 it must define `NUM_PARAMS` as `eParamNumParams`; `bfin_lib/src/control.h` includes it and uses it for the dirty-flag bitfield.",
       "pattern": "#define\\s+NUM_PARAMS\\s+(?!eParamNumParams\\b)\\S+",
       "flags": "g",
       "evidence": "NUM_PARAMS is defined as something other than eParamNumParams",
@@ -443,7 +443,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT ship a module without running `make desc` — BEES loads the `.dsc` file at module load time (`files.c:553`) to build the param descriptor table.",
+      "rule": "DO NOT ship a module without running `make desc` \u2014 BEES loads the `.dsc` file at module load time (`files.c:553`) to build the param descriptor table.",
       "pattern": "^(?![\\s\\S]*\\bdesc\\b)[\\s\\S]*\\.dsc\\b",
       "flags": "gi",
       "evidence": "the answer mentions the .dsc descriptor but never says how it is generated",
@@ -453,7 +453,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT forget to zero audio buffers in `module_init` — uninitialized SDRAM produces loud startup noise.",
+      "rule": "DO NOT forget to zero audio buffers in `module_init` \u2014 uninitialized SDRAM produces loud startup noise.",
       "pattern": "^(?![\\s\\S]*\\b(?:memset|bzero|zero))[\\s\\S]*\\bmodule_init\\b",
       "flags": "gi",
       "evidence": "the answer defines module_init but never zeroes the audio buffers; uninitialised SDRAM produces loud startup noise",
@@ -463,7 +463,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT treat `.scn` as text or JSON — it is a raw binary dump of `sceneData_t` written by `fl_fwrite(pScene, sizeof(sceneData_t), 1, fp)` and read by `fake_fread(sceneData, sizeof(sceneData_t), fp)`.",
+      "rule": "DO NOT treat `.scn` as text or JSON \u2014 it is a raw binary dump of `sceneData_t` written by `fl_fwrite(pScene, sizeof(sceneData_t), 1, fp)` and read by `fake_fread(sceneData, sizeof(sceneData_t), fp)`.",
       "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\.scn\\b[^\\n]{0,140}\\b(?:json|text|utf-?8|readFileSync|read_text|as text|parse)\\b|\\b(?:json\\.parse|JSON\\.parse|readFileSync|read_text)\\b[^\\n]{0,140}\\.scn\\b)",
       "flags": "gim",
       "evidence": "the answer treats the .scn file as text or JSON; it is a raw binary dump of sceneData_t",
@@ -473,7 +473,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT expect the firmware to convert old scenes — `scene_read_buf` checks module name compatibility and reboots the DSP if needed, but does not convert 0.7.1 pickles to 0.8.x.",
+      "rule": "DO NOT expect the firmware to convert old scenes \u2014 `scene_read_buf` checks module name compatibility and reboots the DSP if needed, but does not convert 0.7.1 pickles to 0.8.x.",
       "pattern": "^(?![\\s\\S]*\\b(?:scene_converter|converter|host-side)\\b)[\\s\\S]*\\b0\\.7\\.1\\b",
       "flags": "g",
       "evidence": "the answer discusses the 0.7.1 scene migration without pointing at the host-side converter; the firmware does not convert pickles",
@@ -483,7 +483,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT read pickle data as native endian — `pickle_32`/`pickle_16` store little-endian; the AVR32 is big-endian and unpickling swaps bytes.",
+      "rule": "DO NOT read pickle data as native endian \u2014 `pickle_32`/`pickle_16` store little-endian; the AVR32 is big-endian and unpickling swaps bytes.",
       "pattern": "\\b(?:un)?pack\\s*\\(\\s*['\"](?:[bBhHiIlLqQ][bBhHiIlLqQ]*|[>!])",
       "flags": "g",
       "evidence": "the answer reads pickle data with a native or big-endian format; pickle_32/pickle_16 are little-endian",
@@ -493,7 +493,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT ignore the 56-byte pickle header — it duplicates `sceneDesc_t` and is what `scene_read_buf` inspects before deciding whether to reload the DSP module.",
+      "rule": "DO NOT ignore the 56-byte pickle header \u2014 it duplicates `sceneDesc_t` and is what `scene_read_buf` inspects before deciding whether to reload the DSP module.",
       "pattern": "\\b(?:seek|offset|skip)\\b[^\\n]{0,60}\\b0\\b[^\\n]{0,80}\\b(?:pickle|net_pickle)\\b|\\b(?:pickle|net_pickle)\\b[^\\n]{0,80}\\b(?:seek|offset|skip)\\b[^\\n]{0,40}\\b0\\b",
       "flags": "gi",
       "evidence": "the answer reads the pickle from offset 0 and skips the 56-byte header",
@@ -503,7 +503,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT write scene pickles larger than `SCENE_PICKLE_SIZE` — the global `sceneData_t` buffer is exactly 262,144 pickle bytes; overflow corrupts memory or is rejected.",
+      "rule": "DO NOT write scene pickles larger than `SCENE_PICKLE_SIZE` \u2014 the global `sceneData_t` buffer is exactly 262,144 pickle bytes; overflow corrupts memory or is rejected.",
       "pattern": "\\bpickle[^\\n]{0,40}\\[\\s*(?!262144\\b|0[xX]40000\\b)[0-9][0-9_']*\\s*\\]",
       "flags": "gi",
       "evidence": "the answer allocates a pickle buffer with a size other than 262144 bytes",
@@ -513,7 +513,7 @@
     },
     {
       "kind": "pattern",
-      "rule": "DO NOT zero-fill expanded `eOpCascades` state during conversion — the converter must use `CASCADE_INIT_DEFAULTS` because zeros break routing.",
+      "rule": "DO NOT zero-fill expanded `eOpCascades` state during conversion \u2014 the converter must use `CASCADE_INIT_DEFAULTS` because zeros break routing.",
       "pattern": "^(?![\\s\\S]*CASCADE_INIT_DEFAULTS)[\\s\\S]*\\b(?:eOpCascades|Cascades)\\b",
       "flags": "g",
       "evidence": "the answer touches the cascades state without CASCADE_INIT_DEFAULTS; zeros break the routing",

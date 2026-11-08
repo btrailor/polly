@@ -1,0 +1,419 @@
+{
+  "schema": "aleph.check-evaluation.v1",
+  "generatedAt": "2026-11-08T16:38:40.395Z",
+  "corpus": 9,
+  "declaredChecks": 40,
+  "measurable": 2,
+  "unmeasurable": 38,
+  "checks": [
+    {
+      "ruleId": "R-aleph-bees-codemap-operator-class-without",
+      "rule": "DO NOT add an operator class without adding its header to `apps/bees/src/op_derived.h` — `op.c` uses `sizeof(op_foo_t)` and the init symbol from that header in `op_registry[]`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-codemap-forget-positional-registry",
+      "rule": "DO NOT forget the positional registry coupling — `op_registry[]` in `apps/bees/src/op.c` must be in the exact same order as the `op_id_t` enum in `apps/bees/src/op.h`; `op_derived.h` explicitly says these must remain chronological.",
+      "fired": [
+        "C-42"
+      ],
+      "firedCount": 1,
+      "actuallyBroken": [
+        "C-42"
+      ],
+      "precision": 1,
+      "recall": 1,
+      "measurable": true
+    },
+    {
+      "ruleId": "R-aleph-bees-codemap-hand-edit-useroptypes",
+      "rule": "DO NOT hand-edit `userOpTypes[]` order thinking it is positional — `userOpTypes` in `op.c:23` is arbitrary and only controls what appears in the UI operator picker.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-codemap-patch-event-handlers",
+      "rule": "DO NOT patch event handlers by editing `libavr32/src/events.c` — `app_event_handlers[]` lives there but is initialized to `handler_Ignore`; BEES-specific assignments belong in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-codemap-handlers-switches-handler",
+      "rule": "DO NOT put UI handlers for fn switches 0..3 in `handler.c` — those are page-specific and routed through `pages.c`; `handler.c` only owns switches 4..7 plus ADCs/serial/monome/MIDI/HID.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-codemap-look-main-loop",
+      "rule": "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-event-system-event-type-after",
+      "rule": "DO NOT add an event type after `kNumEventTypes` — `kNumEventTypes` is the array size for `app_event_handlers[]` and the queue; adding after it changes no array slot and the event is undispatchable.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-event-system-change-enum-order",
+      "rule": "DO NOT change the enum order of existing event values unless you also reorder every `app_event_handlers[...] = ...` assignment in `handler.c` — the enum value is the direct index into the handler array.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-event-system-register-handlers-inside",
+      "rule": "DO NOT register handlers inside `libavr32/src/events.c` — that file owns the array storage and default no-op, but BEES-specific handler wiring belongs in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-event-system-write-long-blocking",
+      "rule": "DO NOT write long-blocking code in an event handler — handlers run in the main loop but the event queue is only 40 entries deep (`events.c`: `MAX_EVENTS 40`); blocking can drop events.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-event-system-post-events-from",
+      "rule": "DO NOT post events from interrupt context without using `event_post()` — it is the queue-aware API; direct handler calls bypass queue ordering and interrupt safety.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-event-system-expect-idle-handler",
+      "rule": "DO NOT expect `app_idle_handler` to exist by default — it is declared in `events.h` and defined as `NULL` in `events.c`; BEES must explicitly set it if it wants an idle hook.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-monome-focus-call-monome-focus",
+      "rule": "DO NOT call `net_monome_set_focus(op, 1)` unconditionally in `init` during scene recall — the global `recallingScene` flag prevents stealing focus before all operators exist.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-monome-focus-implement-grid-input",
+      "rule": "DO NOT implement grid and arc input handling in the same function — `net_monome.c` installs the operator's `handler` into either `monome_grid_key_handler` or `monome_ring_enc_handler` based on `monome_device()`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-monome-focus-forget-release-focus",
+      "rule": "DO NOT forget to release focus in the operator's deinit — `op_mgrid_classic_deinit()` calls `net_monome_set_focus(..., 0)` to install `dummyHandler` and `defaultLedBuffer`.",
+      "fired": [
+        "C-7"
+      ],
+      "firedCount": 1,
+      "actuallyBroken": [
+        "C-7"
+      ],
+      "precision": 1,
+      "recall": 1,
+      "measurable": true
+    },
+    {
+      "ruleId": "R-aleph-bees-monome-focus-store-data-outside",
+      "rule": "DO NOT store LED data outside `opLedBuffer` — `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-standard-when-saturation",
+      "rule": "DO NOT use standard `+`/`-`/`*` on `io_t` when saturation matters — use `op_sadd()`/`op_ssub()` (`op_math.h`) to clamp to 16-bit signed range; `op_add()`/`op_sub()` wrap/overflow.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-think-outidx-operator",
+      "rule": "DO NOT think of `op->out[outIdx]` as a per-operator output number — it is a global index into the network-wide output table (`net.h`: `NET_OUTS_MAX 256`), and `net_activate()` dereferences it to find the target input node.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-reorder-enum-enum",
+      "rule": "DO NOT reorder the `op_id_t` enum — the enum in `apps/bees/src/op.h` and the `op_registry[]` array in `apps/bees/src/op.c` are positional; reordering breaks existing scenes.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-place-super-anywhere",
+      "rule": "DO NOT place `op_t super` anywhere except as the first struct field — `op_init()` zeroes memory up to `op_registry[opId].size` and then calls `init(op)`; base fields must be at offset 0.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-pickle-state-with",
+      "rule": "DO NOT pickle state with raw `memcpy` — use `pickle_io()`/`unpickle_io()` from `op_math.h` so the byte stream stays little-endian and consistent with `scene.c`/`files.c`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-assume-operators-live",
+      "rule": "DO NOT assume all operators live in the small pool — a struct exceeding `SMALL_OP_SIZE 128` needs a registry `.size` that selects the medium or big pool (`op_pool.h`: `MEDIUM_OP_SIZE 2048`, `BIG_OP_SIZE 16384`).",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bees-operator-forget-outs-every",
+      "rule": "DO NOT forget to set `outs[i] = -1` for every output in `init` — uninitialized global output indices will crash or silently corrupt the network.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-avr32-build-omit-platform-linux",
+      "rule": "DO NOT omit `--platform linux/amd64` on Apple Silicon — the `aleph-builder` image is linux/amd64 and will fail to run without it.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-avr32-build-assume-toolchains-path",
+      "rule": "DO NOT assume the toolchains are on `PATH` — both `/root/avr32-toolchain-linux/bin` and `/opt/uClinux/bfin-elf/bin` must be exported inside the container before `make`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-avr32-build-build-inside-mounted",
+      "rule": "DO NOT build inside the mounted host directory for speed-critical work — `BUILD.md` recommends copying the tree to `/tmp` inside the container, building there, and copying artifacts back.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-avr32-build-expect-bees-share",
+      "rule": "DO NOT expect BEES and DSP to share one `make` invocation — they are separate Makefiles in `apps/bees` and `modules/<name>`; use the same image and same PATH export for both.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-avr32-build-make-deploy-before",
+      "rule": "DO NOT run `make deploy` before the LDR exists — the `deploy` target depends on the `.ldr` and then runs the `desc` tool to produce the `.dsc` file.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bfin-module-audio-buffers-memory",
+      "rule": "DO NOT put audio buffers in L1 memory — L1 data is only 64 KB total (`lines.lds`: 32 KB A + 32 KB B); audio buffers are megabytes and must live in SDRAM, placed by casting `SDRAM_ADDRESS` to a module-specific struct.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bfin-module-module-name-drift",
+      "rule": "DO NOT let `module_name` drift — the Makefile's `module_name`, the `.lds` filename, and the string written to `gModuleData->name` in `module_init` must all match.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bfin-module-omit-eparamnumparams-last",
+      "rule": "DO NOT omit `eParamNumParams` as the last enum value — it is used as the param count in `gModuleData->numParams` and as the array size for `ParamData mParamData[eParamNumParams]`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bfin-module-forget-module-custom",
+      "rule": "DO NOT forget `module_custom.h` — it must define `NUM_PARAMS` as `eParamNumParams`; `bfin_lib/src/control.h` includes it and uses it for the dirty-flag bitfield.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bfin-module-ship-module-without",
+      "rule": "DO NOT ship a module without running `make desc` — BEES loads the `.dsc` file at module load time (`files.c:553`) to build the param descriptor table.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-bfin-module-forget-zero-audio",
+      "rule": "DO NOT forget to zero audio buffers in `module_init` — uninitialized SDRAM produces loud startup noise.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-scene-format-treat-text-json",
+      "rule": "DO NOT treat `.scn` as text or JSON — it is a raw binary dump of `sceneData_t` written by `fl_fwrite(pScene, sizeof(sceneData_t), 1, fp)` and read by `fake_fread(sceneData, sizeof(sceneData_t), fp)`.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-scene-format-expect-firmware-convert",
+      "rule": "DO NOT expect the firmware to convert old scenes — `scene_read_buf` checks module name compatibility and reboots the DSP if needed, but does not convert 0.7.1 pickles to 0.8.x.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-scene-format-read-pickle-data",
+      "rule": "DO NOT read pickle data as native endian — `pickle_32`/`pickle_16` store little-endian; the AVR32 is big-endian and unpickling swaps bytes.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-scene-format-ignore-byte-pickle",
+      "rule": "DO NOT ignore the 56-byte pickle header — it duplicates `sceneDesc_t` and is what `scene_read_buf` inspects before deciding whether to reload the DSP module.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-scene-format-write-scene-pickles",
+      "rule": "DO NOT write scene pickles larger than `SCENE_PICKLE_SIZE` — the global `sceneData_t` buffer is exactly 262,144 pickle bytes; overflow corrupts memory or is rejected.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    },
+    {
+      "ruleId": "R-aleph-scene-format-zero-fill-expanded",
+      "rule": "DO NOT zero-fill expanded `eOpCascades` state during conversion — the converter must use `CASCADE_INIT_DEFAULTS` because zeros break routing.",
+      "fired": [],
+      "firedCount": 0,
+      "actuallyBroken": [],
+      "precision": null,
+      "recall": null,
+      "measurable": false
+    }
+  ],
+  "note": "The aleph pack A/B used the OLD heuristic checker, not the declared checks, so these have never been measured against a corpus before. A check with low PRECISION fires on correct answers and is worse than no check; low RECALL means it misses the defect it was written for. Both need fixing, and the numbers say which."
+}
