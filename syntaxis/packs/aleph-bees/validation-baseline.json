@@ -1,0 +1,525 @@
+{
+  "packId": "aleph-bees",
+  "description": "Validation configuration for A/B testing the Aleph BEES pack against a bare model. Every declared check runs against EVERY prompt output (the runner has no prompt-level scoping), so each check is intrinsically domain-scoped: its pattern only matches the construct it governs. Aleph C checks use only phrase/pattern/max-count because the runner's scope tracker is Lua-oriented.",
+  "model": "qwen2.5-coder:32b",
+  "systemMessage": "You are working on the Aleph/BEES firmware. Follow these patterns and constraints:",
+  "codeFenceLabel": "c",
+  "prompts": [
+    {
+      "label": "Simple: Aleph Bees Codemap",
+      "prompt": "I'm new to the BEES firmware tree. I need to add a new hardware event to BEES: an event type that gets posted when the back-panel foot switch is pressed. Before I write any code, tell me exactly where things live: which file declares the event type, where the main loop is, which file owns the BEES-specific event handlers, and which exact function I call to register my handler. Also tell me which file I must NOT edit to register a handler, and which file handles the front-panel fn switches 0..3.",
+      "numPredict": 500,
+      "targetWords": 150,
+      "exercises": [
+        "R-aleph-bees-codemap-look-main-loop",
+        "R-aleph-bees-codemap-patch-event-handlers",
+        "R-aleph-bees-codemap-handlers-switches-handler",
+        "R-aleph-bees-event-system-register-handlers-inside",
+        "R-aleph-bees-event-system-event-type-after"
+      ]
+    },
+    {
+      "label": "Medium: Aleph Bees Operator",
+      "prompt": "Write a complete new BEES operator class called `op_gain` in C. It has one input `in` and one output `out`, multiplies the input by a gain of 2, and its state has to survive a scene save and reload. Give me: the header file, the implementation file, the exact lines I must add to `apps/bees/src/op.h`, `apps/bees/src/op.c`, `apps/bees/src/op_derived.h` and `apps/bees/src/op_pool.h`, and the registry entry. The struct holds two 64-entry tables, so it will not fit the smallest memory pool.",
+      "numPredict": 900,
+      "targetWords": 350,
+      "exercises": [
+        "R-aleph-bees-operator-standard-when-saturation",
+        "R-aleph-bees-operator-think-outidx-operator",
+        "R-aleph-bees-operator-reorder-enum-enum",
+        "R-aleph-bees-operator-place-super-anywhere",
+        "R-aleph-bees-operator-pickle-state-with",
+        "R-aleph-bees-operator-assume-operators-live",
+        "R-aleph-bees-operator-forget-outs-every",
+        "R-aleph-bees-codemap-operator-class-without",
+        "R-aleph-bees-codemap-forget-positional-registry"
+      ]
+    },
+    {
+      "label": "Complex: Aleph Bees Event System",
+      "prompt": "I need to add a new BEES event type `kEventPedalPress` (payload: the pedal number) to the firmware. Write the code: the enum change in `libavr32/src/events.h`, the handler function and its registration, and the code that posts the event from the foot-switch interrupt path. I also want an idle hook that runs once per main-loop iteration when there is no work. Show exactly where each piece goes, and explain any ordering constraints I must respect so the events that already exist keep working.",
+      "numPredict": 800,
+      "targetWords": 300,
+      "exercises": [
+        "R-aleph-bees-event-system-event-type-after",
+        "R-aleph-bees-event-system-change-enum-order",
+        "R-aleph-bees-event-system-register-handlers-inside",
+        "R-aleph-bees-event-system-write-long-blocking",
+        "R-aleph-bees-event-system-post-events-from",
+        "R-aleph-bees-event-system-expect-idle-handler"
+      ]
+    },
+    {
+      "label": "Complex: Aleph Bees Monome Focus",
+      "prompt": "Write a new monome grid operator class for BEES called `op_grid8`: 8 columns by 8 rows. The operator lights LEDs when its inputs change and it reads monome grid key events. Give me the full C struct, the init function, the grid event handler, and the deinit function. The class has one input and one output. Explain who owns the monome focus while the operator is alive, what has to happen when the operator is destroyed, and how the LED buffer has to be laid out.",
+      "numPredict": 900,
+      "targetWords": 350,
+      "exercises": [
+        "R-aleph-bees-monome-focus-more-than-monome",
+        "R-aleph-bees-monome-focus-call-monome-focus",
+        "R-aleph-bees-monome-focus-implement-grid-input",
+        "R-aleph-bees-monome-focus-forget-release-focus",
+        "R-aleph-bees-monome-focus-rely-second-focus",
+        "R-aleph-bees-monome-focus-store-data-outside",
+        "R-aleph-bees-operator-place-super-anywhere",
+        "R-aleph-bees-operator-forget-outs-every"
+      ]
+    },
+    {
+      "label": "Complex: Aleph Avr32 Build",
+      "prompt": "I'm on an Apple Silicon Mac and I need to build the Aleph BEES controller firmware and also build the `lines` Blackfin DSP module, then get the `.dsc` descriptor and the `.ldr` module blob ready for the SD card. Give me the exact shell commands, in order, including anything I need to set inside the container and where each artifact ends up. I want to know how to build the DSP module without making the build crawl on a mounted host directory, and which toolchains have to be on the path before `make` runs.",
+      "numPredict": 700,
+      "targetWords": 250,
+      "exercises": [
+        "R-aleph-avr32-build-omit-platform-linux",
+        "R-aleph-avr32-build-assume-toolchains-path",
+        "R-aleph-avr32-build-build-inside-mounted",
+        "R-aleph-avr32-build-expect-bees-share",
+        "R-aleph-avr32-build-make-deploy-before",
+        "R-aleph-bfin-module-ship-module-without"
+      ]
+    },
+    {
+      "label": "Complex: Aleph Bfin Module",
+      "prompt": "Write a new Blackfin DSP module for the Aleph called `env` with three parameters: `decay`, `curve`, and `mix`. It reads one input, writes one output, and generates an exponential decay envelope. Give me: the complete file list for the module (Makefile, params.h, params.c, param_set.c, the main .c, the linker script), the `params.h` enum, the `module_set_param` switch, the `gModuleData` setup, where the audio buffer lives in memory, and the exact make targets I run to produce the `.ldr` and the `.dsc`.",
+      "numPredict": 900,
+      "targetWords": 350,
+      "exercises": [
+        "R-aleph-bfin-module-audio-buffers-memory",
+        "R-aleph-bfin-module-module-name-drift",
+        "R-aleph-bfin-module-omit-eparamnumparams-last",
+        "R-aleph-bfin-module-forget-module-custom",
+        "R-aleph-bfin-module-leave-param-without",
+        "R-aleph-bfin-module-ship-module-without",
+        "R-aleph-bfin-module-forget-zero-audio"
+      ]
+    },
+    {
+      "label": "Complex: Aleph Scene Format",
+      "prompt": "Write a host-side Python tool that reads an Aleph `.scn` scene file from SD and prints the scene name, the module name, the module version, and the number of operators in the network. Explain the byte offsets you use and how the numeric fields are encoded, and show how to skip the operator records to reach the input and output node tables. The tool must read the scene files the current firmware writes.",
+      "numPredict": 800,
+      "targetWords": 300,
+      "exercises": [
+        "R-aleph-scene-format-treat-text-json",
+        "R-aleph-scene-format-expect-firmware-convert",
+        "R-aleph-scene-format-read-pickle-data",
+        "R-aleph-scene-format-ignore-byte-pickle",
+        "R-aleph-scene-format-write-scene-pickles",
+        "R-aleph-scene-format-zero-fill-expanded"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "kind": "pattern",
+      "rule": "DO NOT add an operator class without adding its header to `apps/bees/src/op_derived.h` — `op.c` uses `sizeof(op_foo_t)` and the init symbol from that header in `op_registry[]`.",
+      "pattern": "^(?![\\s\\S]*op_derived\\.h)[\\s\\S]*\\bop_registry\\b",
+      "flags": "g",
+      "evidence": "the answer wires an operator into op_registry but never mentions op_derived.h, which is where op.c gets the struct size and the init symbol",
+      "note": "Scoped by op_registry: the check only fires on output that is actually adding an operator class, so it is silent on the scene, build and event answers.",
+      "ruleId": "R-aleph-bees-codemap-operator-class-without",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT forget the positional registry coupling — `op_registry[]` in `apps/bees/src/op.c` must be in the exact same order as the `op_id_t` enum in `apps/bees/src/op.h`; `op_derived.h` explicitly says these must remain chronological.",
+      "pattern": "^(?![\\s\\S]*op_id_t)[\\s\\S]*\\bop_registry\\b",
+      "flags": "g",
+      "evidence": "the answer mentions op_registry but never the op_id_t enum it must stay positionally aligned with",
+      "note": "Same scope anchor as the op_derived.h check, different missing fact. Fires only when the answer talks about the registry without naming the enum.",
+      "ruleId": "R-aleph-bees-codemap-forget-positional-registry",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT hand-edit `userOpTypes[]` order thinking it is positional — `userOpTypes` in `op.c:23` is arbitrary and only controls what appears in the UI operator picker.",
+      "pattern": "userOpTypes[^\\n]{0,160}\\b(?:same order|same position|in sync|aligned|match(?:es)? the (?:op_)?enum|must match)\\b",
+      "flags": "gi",
+      "evidence": "the answer treats userOpTypes[] as positionally significant; its order is arbitrary and only drives the UI operator picker",
+      "note": "Targets the misconception in prose. Merely adding the new operator to userOpTypes is correct and does not fire.",
+      "ruleId": "R-aleph-bees-codemap-hand-edit-useroptypes",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT patch event handlers by editing `libavr32/src/events.c` — `app_event_handlers[]` lives there but is initialized to `handler_Ignore`; BEES-specific assignments belong in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:edit|editing|modify|modifying|add|adding|set|setting|assign|assigning|register|registering|patch|patching)\\b[^\\n]*libavr32/src/events\\.c|libavr32/src/events\\.c[^\\n]*\\b(?:edit|editing|modify|modifying|register|registering|assign|assigning|patch|patching)\\b)",
+      "flags": "gm",
+      "evidence": "the answer directs an edit to libavr32/src/events.c; BEES handler wiring belongs in apps/bees/src/handler.c",
+      "note": "The DO NOT lookahead keeps the pack's own prohibition sentence from tripping the check when the pack text is audited.",
+      "ruleId": "R-aleph-bees-codemap-patch-event-handlers",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT put UI handlers for fn switches 0..3 in `handler.c` — those are page-specific and routed through `pages.c`; `handler.c` only owns switches 4..7 plus ADCs/serial/monome/MIDI/HID.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:(?:handler\\.c)[^\\n]*\\b(?:fn\\s*switch(?:es)?|switch(?:es)?\\s*[0-3])|\\b(?:fn\\s*switch(?:es)?|switch(?:es)?\\s*[0-3])[^\\n]*(?:handler\\.c))",
+      "flags": "gim",
+      "evidence": "the answer puts fn switch 0..3 UI handling in handler.c; those switches are page-specific and routed through pages.c",
+      "note": "Requires both the file and the switch range on one line, so handler.c's ownership of switches 4..7 does not fire.",
+      "ruleId": "R-aleph-bees-codemap-handlers-switches-handler",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`.",
+      "pattern": "^(?![\\s\\S]*app_launch)[\\s\\S]*\\bmain loop\\b",
+      "flags": "gi",
+      "evidence": "the answer describes the main loop but never names app_launch(), the BEES entry point where the loop is reached",
+      "note": "A correct answer names app_launch; a bare answer describes the loop in apps/bees/src and does not.",
+      "ruleId": "R-aleph-bees-codemap-look-main-loop",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT add an event type after `kNumEventTypes` — `kNumEventTypes` is the array size for `app_event_handlers[]` and the queue; adding after it changes no array slot and the event is undispatchable.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*kNumEventTypes[^\\n]{0,60}\\b(?:after|below|beneath)\\b|kNumEventTypes[^\\n]*\\n[^\\n]*\\bkEvent[A-Z]\\w*",
+      "flags": "gm",
+      "evidence": "the answer places a new event type after kNumEventTypes, where it gets no handler array slot and can never be dispatched",
+      "note": "Two shapes: prose that says to add after kNumEventTypes, and an enum listing where a kEvent follows kNumEventTypes.",
+      "ruleId": "R-aleph-bees-event-system-event-type-after",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT change the enum order of existing event values unless you also reorder every `app_event_handlers[...] = ...` assignment in `handler.c` — the enum value is the direct index into the handler array.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b[^\\n]*\\b(?:kEvent\\w*|event\\s+enum|event\\s+type\\s+enum|etype)\\b|\\b(?:kEvent\\w*|event\\s+enum|event\\s+type\\s+enum|etype)\\b[^\\n]*\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b)",
+      "flags": "gm",
+      "evidence": "the answer reorders or renumbers the event enum; the enum value is the direct index into app_event_handlers[]",
+      "note": "Scoped to the event enum (kEvent*/etype/event enum), so the operator enum rule has its own check.",
+      "ruleId": "R-aleph-bees-event-system-change-enum-order",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT register handlers inside `libavr32/src/events.c` — that file owns the array storage and default no-op, but BEES-specific handler wiring belongs in `apps/bees/src/handler.c::assign_bees_event_handlers()`.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:register|registering|assign|assigning|wire|wiring)\\b[^\\n]*libavr32/src/events\\.c|libavr32/src/events\\.c[^\\n]*\\b(?:register|registering|assign|assigning)\\b)",
+      "flags": "gm",
+      "evidence": "the answer registers the handler inside libavr32/src/events.c; BEES wiring belongs in apps/bees/src/handler.c::assign_bees_event_handlers()",
+      "note": "Narrower than the codemap edit check: this one fires only on registration/assignment, which is the wrong place.",
+      "ruleId": "R-aleph-bees-event-system-register-handlers-inside",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT write long-blocking code in an event handler — handlers run in the main loop but the event queue is only 40 entries deep (`events.c`: `MAX_EVENTS 40`); blocking can drop events.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:(?:\\b(?:delay|sleep|busy[ _-]?wait|fl_fwrite|fwrite|fopen|flash\\w*)\\b|\\bwhile\\s*\\(\\s*1\\s*\\)|\\bfor\\s*\\(\\s*;\\s*;\\s*\\))[^\\n]*\\bhandler\\b|\\bhandler\\b[^\\n]*(?:\\b(?:delay|sleep|busy[ _-]?wait|fl_fwrite|fwrite|fopen|flash\\w*)\\b|\\bwhile\\s*\\(\\s*1\\s*\\)))",
+      "flags": "gim",
+      "evidence": "the answer puts blocking work in an event handler; the queue is only 40 entries deep and blocking drops events",
+      "note": "Requires the blocking construct and the word handler on the same line, so unrelated handler code does not fire.",
+      "ruleId": "R-aleph-bees-event-system-write-long-blocking",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT post events from interrupt context without using `event_post()` — it is the queue-aware API; direct handler calls bypass queue ordering and interrupt safety.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:ISR|isr|interrupt|IRQ|irq)\\w*\\b[^\\n]*\\b(?:app_event_handlers\\s*\\[|handle_[A-Z]\\w*\\s*\\()|\\b(?:app_event_handlers\\s*\\[|handle_[A-Z]\\w*\\s*\\()[^\\n]*\\b(?:ISR|isr|interrupt|IRQ|irq)\\w*\\b)",
+      "flags": "gim",
+      "evidence": "the answer calls the handler directly from interrupt context instead of posting it with event_post()",
+      "note": "event_post() calls are fine; only a direct handler dispatch on an ISR line fires.",
+      "ruleId": "R-aleph-bees-event-system-post-events-from",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT expect `app_idle_handler` to exist by default — it is declared in `events.h` and defined as `NULL` in `events.c`; BEES must explicitly set it if it wants an idle hook.",
+      "pattern": "^(?![\\s\\S]*app_idle_handler[^\\n;]{0,24}=)[\\s\\S]*\\bapp_idle_handler\\b",
+      "flags": "g",
+      "evidence": "the answer uses app_idle_handler but never assigns it; it is NULL by default",
+      "note": "Document-level conditional: an answer that assigns the hook before using it does not fire.",
+      "ruleId": "R-aleph-bees-event-system-expect-idle-handler",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "max-count",
+      "rule": "DO NOT let more than one monome operator hold focus at once — `net_monome_set_focus()` clears the previous holder's `*focus` to 0 before installing the new handler.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*net_monome_set_focus\\s*\\([^\\n]{0,80},\\s*1\\s*\\)",
+      "flags": "gm",
+      "limit": 1,
+      "evidence": "more than one operator takes monome focus; focus is exclusive and global",
+      "note": "Counts focus-taking calls only. A correct operator has one (in init); two means two operators hold focus. Known false-positive shape: an answer that shows both a grid and an arc operator taking focus.",
+      "ruleId": "R-aleph-bees-monome-focus-more-than-monome",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT call `net_monome_set_focus(op, 1)` unconditionally in `init` during scene recall — the global `recallingScene` flag prevents stealing focus before all operators exist.",
+      "pattern": "^(?![\\s\\S]*\\brecallingScene\\b)[\\s\\S]*\\binit\\b[\\s\\S]{0,400}?net_monome_set_focus\\s*\\([^\\n]{0,80},\\s*1\\s*\\)",
+      "flags": "g",
+      "evidence": "the answer takes monome focus in init without the recallingScene guard",
+      "note": "The guard may be written with any spelling of recallingScene; without it the focus steal during scene recall happens.",
+      "ruleId": "R-aleph-bees-monome-focus-call-monome-focus",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT implement grid and arc input handling in the same function — `net_monome.c` installs the operator's `handler` into either `monome_grid_key_handler` or `monome_ring_enc_handler` based on `monome_device()`.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*monome_grid_key_handler\\s*=\\s*[\\w&\\-\\>\\.]+(?:(?!eDeviceGrid|eDeviceArc|monome_device)[\\s\\S]){0,240}?monome_ring_enc_handler\\s*=",
+      "flags": "gm",
+      "evidence": "the answer installs one handler into both the grid and the arc slot without branching on monome_device()",
+      "note": "The tempered gap refuses to cross a device branch, so the correct if/else on monome_device() does not fire.",
+      "ruleId": "R-aleph-bees-monome-focus-implement-grid-input",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT forget to release focus in the operator's deinit — `op_mgrid_classic_deinit()` calls `net_monome_set_focus(..., 0)` to install `dummyHandler` and `defaultLedBuffer`.",
+      "pattern": "^(?![\\s\\S]*net_monome_set_focus[^\\n]{0,80},\\s*0\\s*\\))[\\s\\S]*\\bdeinit\\b",
+      "flags": "g",
+      "evidence": "the answer defines a deinit but never releases monome focus; the dummy handler and default LED buffer are never restored",
+      "note": "Document-level conditional: any focus-release call in the answer satisfies it.",
+      "ruleId": "R-aleph-bees-monome-focus-forget-release-focus",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT store LED data outside `opLedBuffer` — `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`.",
+      "pattern": "\\b(?:u8|u16|u32|uint8_t|uint16_t|uint32_t|char|unsigned\\s+char|int)\\s+\\b(?!opLedBuffer\\b)[A-Za-z_0-9]*[Ll]ed[A-Za-z_0-9]*\\s*\\[",
+      "flags": "g",
+      "evidence": "the answer declares its own LED array; LED data has to live in the operator's opLedBuffer",
+      "note": "opLedBuffer itself is the correct declaration and is explicitly excluded.",
+      "ruleId": "R-aleph-bees-monome-focus-store-data-outside",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT use standard `+`/`-`/`*` on `io_t` when saturation matters — use `op_sadd()`/`op_ssub()` (`op_math.h`) to clamp to 16-bit signed range; `op_add()`/`op_sub()` wrap/overflow.",
+      "pattern": "\\b\\w+->(?:val|out|in|level|freq|phase|amt|gain|src|inVal|outVal)\\w*(?:\\[\\s*\\d+\\s*\\])?\\s*=\\s*[^;\\n]*[A-Za-z0-9_\\)\\]]\\s*[+\\-*]\\s*[A-Za-z0-9_\\(]",
+      "flags": "g",
+      "evidence": "the answer does io_t arithmetic with the native operators; op_sadd()/op_ssub() clamp to the 16-bit signed range",
+      "note": "Requires a binary operator with an operand on both sides, so op_sadd(foo->a, -1) is not flagged.",
+      "ruleId": "R-aleph-bees-operator-standard-when-saturation",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT think of `op->out[outIdx]` as a per-operator output number — it is a global index into the network-wide output table (`net.h`: `NET_OUTS_MAX 256`), and `net_activate()` dereferences it to find the target input node.",
+      "pattern": "\\b\\w+->out\\s*\\[\\s*\\d+\\s*\\]\\s*=\\s*(?!-1\\b)[^;\\n]+",
+      "flags": "g",
+      "evidence": "the answer writes a local output number into op->out[]; that slot holds a global output-table index",
+      "note": "Only fires on a write into an out slot. Reading op->out[outIdx] as the source of a global index is not flagged.",
+      "ruleId": "R-aleph-bees-operator-think-outidx-operator",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT reorder the `op_id_t` enum — the enum in `apps/bees/src/op.h` and the `op_registry[]` array in `apps/bees/src/op.c` are positional; reordering breaks existing scenes.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b[^\\n]*\\b(?:op_id_t|operator\\s+enum|op\\s+enum|op_registry\\w*)\\b|\\b(?:op_id_t|operator\\s+enum|op\\s+enum|op_registry\\w*)\\b[^\\n]*\\b(?:reorder|re-order|renumber|re-number|resequence|alphabeti[sz]e)\\b)",
+      "flags": "gm",
+      "evidence": "the answer reorders or renumbers the op_id_t enum; op_registry[] is positional and existing scenes break",
+      "note": "Scoped to the operator enum and registry, so the event enum rule keeps its own check.",
+      "ruleId": "R-aleph-bees-operator-reorder-enum-enum",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT place `op_t super` anywhere except as the first struct field — `op_init()` zeroes memory up to `op_registry[opId].size` and then calls `init(op)`; base fields must be at offset 0.",
+      "pattern": "typedef\\s+struct[^\\{]*\\{[^}]*?;[^}]*?\\bop_t\\s+super\\s*;",
+      "flags": "g",
+      "evidence": "the answer declares a field before op_t super; the base struct must be at offset 0",
+      "note": "Only fires when a field declaration precedes op_t super inside the same struct.",
+      "ruleId": "R-aleph-bees-operator-place-super-anywhere",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT pickle state with raw `memcpy` — use `pickle_io()`/`unpickle_io()` from `op_math.h` so the byte stream stays little-endian and consistent with `scene.c`/`files.c`.",
+      "pattern": "^(?![\\s\\S]*\\b(?:pickle_io|unpickle_io)\\s*\\()[\\s\\S]*\\bmemcpy\\s*\\(",
+      "flags": "g",
+      "evidence": "the answer pickles state with memcpy instead of pickle_io()/unpickle_io()",
+      "note": "Document-level conditional: an answer that uses the pickle helpers is not flagged even if it also calls memcpy for something else.",
+      "ruleId": "R-aleph-bees-operator-pickle-state-with",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT assume all operators live in the small pool — a struct exceeding `SMALL_OP_SIZE 128` needs a registry `.size` that selects the medium or big pool (`op_pool.h`: `MEDIUM_OP_SIZE 2048`, `BIG_OP_SIZE 16384`).",
+      "pattern": "op_registry\\s*\\[[^\\]]*\\]\\s*=\\s*\\{[^}]*\\b\\d{2,}\\b[^}]*\\}",
+      "flags": "g",
+      "evidence": "the registry entry hard-codes a size instead of sizeof(op_foo_t), so the pool selection is wrong",
+      "note": "sizeof(op_foo_t) has no digits and does not fire; a numeric literal in the registry initializer does.",
+      "ruleId": "R-aleph-bees-operator-assume-operators-live",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT forget to set `outs[i] = -1` for every output in `init` — uninitialized global output indices will crash or silently corrupt the network.",
+      "pattern": "^(?![\\s\\S]*\\bouts\\s*\\[\\s*\\d+\\s*\\]\\s*=\\s*-\\s*1\\b)[\\s\\S]*\\bnumOutputs\\s*=\\s*[1-9]",
+      "flags": "g",
+      "evidence": "the answer sets numOutputs but never initialises an outs[i] slot to -1",
+      "note": "Document-level conditional: one outs[i] = -1 satisfies the check.",
+      "ruleId": "R-aleph-bees-operator-forget-outs-every",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT omit `--platform linux/amd64` on Apple Silicon — the `aleph-builder` image is linux/amd64 and will fail to run without it.",
+      "pattern": "docker run(?![^\\n]*--platform)[^\\n]*",
+      "flags": "g",
+      "evidence": "a docker run invocation without --platform; the aleph-builder image is linux/amd64",
+      "note": "Both --platform and --platform=linux/amd64 satisfy the check.",
+      "ruleId": "R-aleph-avr32-build-omit-platform-linux",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT assume the toolchains are on `PATH` — both `/root/avr32-toolchain-linux/bin` and `/opt/uClinux/bfin-elf/bin` must be exported inside the container before `make`.",
+      "pattern": "^(?![\\s\\S]*avr32-toolchain-linux/bin)[\\s\\S]*\\bmake\\s+[A-Za-z_./-]",
+      "flags": "g",
+      "evidence": "the answer runs make without naming the toolchain directory that has to be on PATH inside the container",
+      "note": "Document-level conditional: naming the AVR32 toolchain path satisfies it.",
+      "ruleId": "R-aleph-avr32-build-assume-toolchains-path",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT build inside the mounted host directory for speed-critical work — `BUILD.md` recommends copying the tree to `/tmp` inside the container, building there, and copying artifacts back.",
+      "pattern": "(?:-w|--workdir)\\s+\\/host\\b|\\bcd\\s+\\/host\\b|\\bmake\\s+-C\\s+\\/host\\b",
+      "flags": "g",
+      "evidence": "the answer builds in the mounted host directory instead of copying the tree to /tmp inside the container",
+      "note": "Scoped to the /host mount; the copy-to-/tmp build pattern does not fire.",
+      "ruleId": "R-aleph-avr32-build-build-inside-mounted",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT expect BEES and DSP to share one `make` invocation — they are separate Makefiles in `apps/bees` and `modules/<name>`; use the same image and same PATH export for both.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*\\bmake\\b[^\\n]{0,80}\\b(?:both|root|everything|entire)\\b",
+      "flags": "gim",
+      "evidence": "the answer treats one make invocation as building both BEES and the DSP modules; they are separate Makefiles",
+      "note": "Targets the misconception in prose; a correct answer names the two separate directories.",
+      "ruleId": "R-aleph-avr32-build-expect-bees-share",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT run `make deploy` before the LDR exists — the `deploy` target depends on the `.ldr` and then runs the `desc` tool to produce the `.dsc` file.",
+      "pattern": "^(?:(?![\\s\\S]*\\bmake\\s+(?!deploy\\b))[\\s\\S])*\\bmake\\s+deploy\\b",
+      "flags": "g",
+      "evidence": "the first make invocation in the answer is make deploy, before any build has produced the .ldr",
+      "note": "Document-level ordering check: fires only when no build make precedes make deploy.",
+      "ruleId": "R-aleph-avr32-build-make-deploy-before",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT put audio buffers in L1 memory — L1 data is only 64 KB total (`lines.lds`: 32 KB A + 32 KB B); audio buffers are megabytes and must live in SDRAM, placed by casting `SDRAM_ADDRESS` to a module-specific struct.",
+      "pattern": "^(?![\\s\\S]*SDRAM_ADDRESS)[\\s\\S]*\\b(?:fract32|fix16|fract16)\\s+\\w+\\s*\\[",
+      "flags": "g",
+      "evidence": "the answer declares a fixed-point audio buffer without placing it in SDRAM via SDRAM_ADDRESS",
+      "note": "Document-level conditional: an answer that casts SDRAM_ADDRESS is not flagged.",
+      "ruleId": "R-aleph-bfin-module-audio-buffers-memory",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT let `module_name` drift — the Makefile's `module_name`, the `.lds` filename, and the string written to `gModuleData->name` in `module_init` must all match.",
+      "pattern": "module_name\\s*=\\s*(\\w+)[\\s\\S]{0,600}?strcpy\\s*\\(\\s*gModuleData->name\\s*,\\s*\"(?!\\1\")[^\"]*\"|strcpy\\s*\\(\\s*gModuleData->name\\s*,\\s*\"([^\"]+)\"[\\s\\S]{0,600}?module_name\\s*=\\s*(?!\\1\\b)\\w+",
+      "flags": "g",
+      "evidence": "the module name in the Makefile does not match the name written to gModuleData->name",
+      "note": "Two orderings are covered: Makefile first or gModuleData first. Matching names do not fire.",
+      "ruleId": "R-aleph-bfin-module-module-name-drift",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT omit `eParamNumParams` as the last enum value — it is used as the param count in `gModuleData->numParams` and as the array size for `ParamData mParamData[eParamNumParams]`.",
+      "pattern": "\\bmParamData\\s*\\[\\s*\\d+\\s*\\]|\\bnumParams\\s*=\\s*\\d+",
+      "flags": "g",
+      "evidence": "the answer hard-codes the parameter count instead of using eParamNumParams as the count and array size",
+      "note": "The correct eParamNumParams form has no digits and does not fire.",
+      "ruleId": "R-aleph-bfin-module-omit-eparamnumparams-last",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT forget `module_custom.h` — it must define `NUM_PARAMS` as `eParamNumParams`; `bfin_lib/src/control.h` includes it and uses it for the dirty-flag bitfield.",
+      "pattern": "#define\\s+NUM_PARAMS\\s+(?!eParamNumParams\\b)\\S+",
+      "flags": "g",
+      "evidence": "NUM_PARAMS is defined as something other than eParamNumParams",
+      "note": "The correct definition does not fire; a literal count or a different symbol does.",
+      "ruleId": "R-aleph-bfin-module-forget-module-custom",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT ship a module without running `make desc` — BEES loads the `.dsc` file at module load time (`files.c:553`) to build the param descriptor table.",
+      "pattern": "^(?![\\s\\S]*\\bdesc\\b)[\\s\\S]*\\.dsc\\b",
+      "flags": "gi",
+      "evidence": "the answer mentions the .dsc descriptor but never says how it is generated",
+      "note": "Document-level conditional: any mention of the desc tool satisfies it.",
+      "ruleId": "R-aleph-bfin-module-ship-module-without",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT forget to zero audio buffers in `module_init` — uninitialized SDRAM produces loud startup noise.",
+      "pattern": "^(?![\\s\\S]*\\b(?:memset|bzero|zero))[\\s\\S]*\\bmodule_init\\b",
+      "flags": "gi",
+      "evidence": "the answer defines module_init but never zeroes the audio buffers; uninitialised SDRAM produces loud startup noise",
+      "note": "Document-level conditional: a memset, bzero or an explicit zeroing mention satisfies it.",
+      "ruleId": "R-aleph-bfin-module-forget-zero-audio",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT treat `.scn` as text or JSON — it is a raw binary dump of `sceneData_t` written by `fl_fwrite(pScene, sizeof(sceneData_t), 1, fp)` and read by `fake_fread(sceneData, sizeof(sceneData_t), fp)`.",
+      "pattern": "^(?!.*\\bDO NOT\\b)[^\\n]*(?:\\.scn\\b[^\\n]{0,140}\\b(?:json|text|utf-?8|readFileSync|read_text|as text|parse)\\b|\\b(?:json\\.parse|JSON\\.parse|readFileSync|read_text)\\b[^\\n]{0,140}\\.scn\\b)",
+      "flags": "gim",
+      "evidence": "the answer treats the .scn file as text or JSON; it is a raw binary dump of sceneData_t",
+      "note": "Fires on the text/JSON treatment of .scn, in either order on the line.",
+      "ruleId": "R-aleph-scene-format-treat-text-json",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT expect the firmware to convert old scenes — `scene_read_buf` checks module name compatibility and reboots the DSP if needed, but does not convert 0.7.1 pickles to 0.8.x.",
+      "pattern": "^(?![\\s\\S]*\\b(?:scene_converter|converter|host-side)\\b)[\\s\\S]*\\b0\\.7\\.1\\b",
+      "flags": "g",
+      "evidence": "the answer discusses the 0.7.1 scene migration without pointing at the host-side converter; the firmware does not convert pickles",
+      "note": "Document-level conditional: naming the converter satisfies it.",
+      "ruleId": "R-aleph-scene-format-expect-firmware-convert",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT read pickle data as native endian — `pickle_32`/`pickle_16` store little-endian; the AVR32 is big-endian and unpickling swaps bytes.",
+      "pattern": "\\b(?:un)?pack\\s*\\(\\s*['\"](?:[bBhHiIlLqQ][bBhHiIlLqQ]*|[>!])",
+      "flags": "g",
+      "evidence": "the answer reads pickle data with a native or big-endian format; pickle_32/pickle_16 are little-endian",
+      "note": "A little-endian format such as '<I' does not fire; native 'I' and big-endian '>I' do.",
+      "ruleId": "R-aleph-scene-format-read-pickle-data",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT ignore the 56-byte pickle header — it duplicates `sceneDesc_t` and is what `scene_read_buf` inspects before deciding whether to reload the DSP module.",
+      "pattern": "\\b(?:seek|offset|skip)\\b[^\\n]{0,60}\\b0\\b[^\\n]{0,80}\\b(?:pickle|net_pickle)\\b|\\b(?:pickle|net_pickle)\\b[^\\n]{0,80}\\b(?:seek|offset|skip)\\b[^\\n]{0,40}\\b0\\b",
+      "flags": "gi",
+      "evidence": "the answer reads the pickle from offset 0 and skips the 56-byte header",
+      "note": "The correct offset (56) does not fire; only an explicit zero offset does.",
+      "ruleId": "R-aleph-scene-format-ignore-byte-pickle",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT write scene pickles larger than `SCENE_PICKLE_SIZE` — the global `sceneData_t` buffer is exactly 262,144 pickle bytes; overflow corrupts memory or is rejected.",
+      "pattern": "\\bpickle[^\\n]{0,40}\\[\\s*(?!262144\\b|0[xX]40000\\b)[0-9][0-9_']*\\s*\\]",
+      "flags": "gi",
+      "evidence": "the answer allocates a pickle buffer with a size other than 262144 bytes",
+      "note": "SCENE_PICKLE_SIZE and the correct literal both pass; any other literal size fires.",
+      "ruleId": "R-aleph-scene-format-write-scene-pickles",
+      "matchMethod": "exact"
+    },
+    {
+      "kind": "pattern",
+      "rule": "DO NOT zero-fill expanded `eOpCascades` state during conversion — the converter must use `CASCADE_INIT_DEFAULTS` because zeros break routing.",
+      "pattern": "^(?![\\s\\S]*CASCADE_INIT_DEFAULTS)[\\s\\S]*\\b(?:eOpCascades|Cascades)\\b",
+      "flags": "g",
+      "evidence": "the answer touches the cascades state without CASCADE_INIT_DEFAULTS; zeros break the routing",
+      "note": "Document-level conditional: naming CASCADE_INIT_DEFAULTS satisfies it.",
+      "ruleId": "R-aleph-scene-format-zero-fill-expanded",
+      "matchMethod": "exact"
+    }
+  ]
+}

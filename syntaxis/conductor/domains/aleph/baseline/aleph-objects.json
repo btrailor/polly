@@ -1,0 +1,1083 @@
+{
+  "build_root": "/tmp/aleph-baseline-capture/tree",
+  "dep_file_count": 178,
+  "git_head": "3c1601efb3dd0ffcba496acdf2b3cfb8e129ea1c",
+  "label": "baseline",
+  "make_cwd": "/tmp/aleph-baseline-capture/tree/apps/bees",
+  "missing_objects": [],
+  "note": "Object hashes from the clean baseline build (make_exit=0, 175 CC, 3 AS). Objects embed source paths, so the build must always run at a fixed path inside the container for these hashes to be comparable.",
+  "object_count": 178,
+  "objects": [
+    {
+      "object": "apps/bees/avr32/components/memory/sd_mmc/sd_mmc_spi/sd_mmc_spi.o",
+      "sha256": "d4f6a20a5bd4ae1bb0e67f71ff416325de28bd50f477717a7ae5220689744eaa",
+      "size": 20224,
+      "source": "libavr32/asf/avr32/components/memory/sd_mmc/sd_mmc_spi/sd_mmc_spi.c"
+    },
+    {
+      "object": "apps/bees/avr32/components/memory/sd_mmc/sd_mmc_spi/sd_mmc_spi_mem.o",
+      "sha256": "42e8989bddf5b12384d64d0feac3215e337431098bc7401cb308770b7370a211",
+      "size": 4224,
+      "source": "libavr32/asf/avr32/components/memory/sd_mmc/sd_mmc_spi/sd_mmc_spi_mem.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/ebi/smc/smc.o",
+      "sha256": "c073ea58060d8f6a91ad71526cfe4d919b8048a8898a49518f6ea8c811534801",
+      "size": 2096,
+      "source": "libavr32/asf/avr32/drivers/ebi/smc/smc.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/flashc/flashc.o",
+      "sha256": "2ecf540537b0f5ff8be6ac784e299ec6a1309b7df23c435da6dd868a33b20335",
+      "size": 25396,
+      "source": "libavr32/asf/avr32/drivers/flashc/flashc.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/gpio/gpio.o",
+      "sha256": "d83594f3f4f8862e889e1c5cf884b4d43374179a480ff6ededcb68e5be59cbfe",
+      "size": 9216,
+      "source": "libavr32/asf/avr32/drivers/gpio/gpio.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/intc/exception.o",
+      "sha256": "7f38a7fdc081091aa191075396a5dd37030c3d70b28866eb4c0a95a2d62eb816",
+      "size": 2952,
+      "source": "libavr32/asf/avr32/drivers/intc/exception.S"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/intc/intc.o",
+      "sha256": "ae56e9f59bf75add8447fd6096afa14de98f233fafc78da82beab8ddeab881c7",
+      "size": 5716,
+      "source": "libavr32/asf/avr32/drivers/intc/intc.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/pdca/pdca.o",
+      "sha256": "98e2590f2c248c007da37e9fbb0afa927dc008ae13edc582b3dfeea46bc1de47",
+      "size": 6384,
+      "source": "libavr32/asf/avr32/drivers/pdca/pdca.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/pm/pm.o",
+      "sha256": "9ccbc3fb0d7c98e08cf1465c675284bea8548164c80dfedc1cdd33f7b28c4b74",
+      "size": 12276,
+      "source": "libavr32/asf/avr32/drivers/pm/pm.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/pm/pm_conf_clocks.o",
+      "sha256": "ef839f5e89f35acc684188920f897a3fa812279b75f706adc173f7f7a75d79da",
+      "size": 2784,
+      "source": "libavr32/asf/avr32/drivers/pm/pm_conf_clocks.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/pm/power_clocks_lib.o",
+      "sha256": "f90f53eb621fa3b20c72f6b332ad7de6f449595ab9309a94ce1da75a04f74f8d",
+      "size": 2476,
+      "source": "libavr32/asf/avr32/drivers/pm/power_clocks_lib.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/spi/spi.o",
+      "sha256": "e5eb8350b04a980194b81475fca5575b02055e7117f8226b6bc6e15733e7a59e",
+      "size": 6100,
+      "source": "libavr32/asf/avr32/drivers/spi/spi.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/tc/tc.o",
+      "sha256": "9fc561301b66170a46be69e6a71f7d496c648f94405ebb3ba81f583e327040e5",
+      "size": 5932,
+      "source": "libavr32/asf/avr32/drivers/tc/tc.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/twi/twi.o",
+      "sha256": "061ffd67be5560d22a7b360914327a330c7b11744576e83b7bb8b33d825f98e5",
+      "size": 7632,
+      "source": "libavr32/asf/avr32/drivers/twi/twi.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/usart/usart.o",
+      "sha256": "ee74b0c7cd283d03d8ae8b5a3b5288067e9d66d1ac6035475e9a4bd3a46d0ef5",
+      "size": 10944,
+      "source": "libavr32/asf/avr32/drivers/usart/usart.c"
+    },
+    {
+      "object": "apps/bees/avr32/drivers/usbb/usbb_host.o",
+      "sha256": "9d88433e571f3117f3661f95547def7c6866a47b593639463e4a00e9036f72b0",
+      "size": 18856,
+      "source": "libavr32/asf/avr32/drivers/usbb/usbb_host.c"
+    },
+    {
+      "object": "apps/bees/avr32/utils/startup/trampoline_uc3.o",
+      "sha256": "e27cecc59ebe65bc2d002bcad368611020cc84166ddd751e056e7e80996ac8cd",
+      "size": 8892,
+      "source": "libavr32/asf/avr32/utils/startup/trampoline_uc3.S"
+    },
+    {
+      "object": "apps/bees/common/services/clock/uc3a0_a1/sysclk.o",
+      "sha256": "f875e1f11b35d0cd09f3a0fd59379d1810a9a233833b1c1bae220ca79db934b5",
+      "size": 4116,
+      "source": "libavr32/asf/common/services/clock/uc3a0_a1/sysclk.c"
+    },
+    {
+      "object": "apps/bees/common/services/storage/ctrl_access/ctrl_access.o",
+      "sha256": "7cb9e19d0e2e7caefbd727d245bcbe3b7847d39ab52da0184e11973337f0d5f4",
+      "size": 5452,
+      "source": "libavr32/asf/common/services/storage/ctrl_access/ctrl_access.c"
+    },
+    {
+      "object": "apps/bees/common/services/usb/uhc/uhc.o",
+      "sha256": "c990ec781bfb2717a415d0434c734129c79670db51e8ac3137e81bc295b499d8",
+      "size": 18604,
+      "source": "libavr32/asf/common/services/usb/uhc/uhc.c"
+    },
+    {
+      "object": "apps/bees/src/app_bees.o",
+      "sha256": "1f90b958a7b67ea8d867a0d70a2131cf6bdfa89b972020448d5a2082e9c074ee",
+      "size": 6556,
+      "source": "apps/bees/src/app_bees.c"
+    },
+    {
+      "object": "apps/bees/src/app_timers.o",
+      "sha256": "34c093303323cd0973d056051e279bf700c3ce3b0f3c8c966f64f7ae0d1b86f3",
+      "size": 9708,
+      "source": "apps/bees/src/app_timers.c"
+    },
+    {
+      "object": "apps/bees/src/dynamic_flash_buffer.o",
+      "sha256": "c3ecb91571e1b379d9f61fa84a44534f8c37be41e3c8066f88454b4beffd2abe",
+      "size": 11052,
+      "source": "apps/bees/src/dynamic_flash_buffer.c"
+    },
+    {
+      "object": "apps/bees/src/dynamic_network.o",
+      "sha256": "5236ce01f5b3adab2354c8fc247d088e89c591d3246c3a542f98ee1667339d4d",
+      "size": 5000,
+      "source": "apps/bees/src/dynamic_network.c"
+    },
+    {
+      "object": "apps/bees/src/files.o",
+      "sha256": "8d25dc9f845fd3f15cdcf4a770f15f94f62928ebb463929f199fbee7b5be489f",
+      "size": 14512,
+      "source": "apps/bees/src/files.c"
+    },
+    {
+      "object": "apps/bees/src/flash_bees.o",
+      "sha256": "d9231fccae44365a012088de30a593739568c3cea9491889f0d9b11f6afb1025",
+      "size": 4388,
+      "source": "apps/bees/src/flash_bees.c"
+    },
+    {
+      "object": "apps/bees/src/handler.o",
+      "sha256": "bde2b152705fe516a64f39866bce9714032ec5f397519dd2bd358e77634f63eb",
+      "size": 11444,
+      "source": "apps/bees/src/handler.c"
+    },
+    {
+      "object": "apps/bees/src/net.o",
+      "sha256": "ec042f61d61e1c95f24f541b8182044c2dc963b0d4abd3d4e422470d219ca702",
+      "size": 39496,
+      "source": "apps/bees/src/net.c"
+    },
+    {
+      "object": "apps/bees/src/net_hid.o",
+      "sha256": "b627a29f578aad5f44c5985b175a1abafec5558a058b3205385b5664e6a58c6f",
+      "size": 2284,
+      "source": "apps/bees/src/net_hid.c"
+    },
+    {
+      "object": "apps/bees/src/net_midi.o",
+      "sha256": "e15d5bbda4bbef3a1736847a45f3bf4925c06ace3e37972ad3ee71f274336059",
+      "size": 9408,
+      "source": "apps/bees/src/net_midi.c"
+    },
+    {
+      "object": "apps/bees/src/net_monome.o",
+      "sha256": "ae56efec8a2e1870160022947db6703f60f6162e45b9c24831014255966dff97",
+      "size": 5224,
+      "source": "apps/bees/src/net_monome.c"
+    },
+    {
+      "object": "apps/bees/src/net_poll.o",
+      "sha256": "df45d1db28fe31777cf83067e1a5291815bf120d2abd43a42c195941532e5e04",
+      "size": 980,
+      "source": "apps/bees/src/net_poll.c"
+    },
+    {
+      "object": "apps/bees/src/op.o",
+      "sha256": "28c4f6a8eb75a4a91bad7e7c79ec1d8ea4ddf6c6f6e4dc72ad510d80dbb3b455",
+      "size": 9792,
+      "source": "apps/bees/src/op.c"
+    },
+    {
+      "object": "apps/bees/src/op_gfx.o",
+      "sha256": "7d96f5e0926590b2b974fbbf245d4c1923377c6d30a4e9b1da342ae4c7ddf003",
+      "size": 2444,
+      "source": "apps/bees/src/op_gfx.c"
+    },
+    {
+      "object": "apps/bees/src/op_math.o",
+      "sha256": "1fd94cdc7484faa18642faa87fae5bde7fa73ee998fb55482690ac1d153d419f",
+      "size": 2424,
+      "source": "apps/bees/src/op_math.c"
+    },
+    {
+      "object": "apps/bees/src/op_pool.o",
+      "sha256": "a0c529cf7b247369922f8334c5f4702ffe73fe3821460b05e49bd9e9279b4ea3",
+      "size": 9552,
+      "source": "apps/bees/src/op_pool.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_accum.o",
+      "sha256": "3eff40f91fd8c8e59728f00eeaa3e7c105151c5f3d71d5b563e4d375f7a9ed69",
+      "size": 5636,
+      "source": "apps/bees/src/ops/op_accum.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_adc.o",
+      "sha256": "df3692e24dc8efdaf013a7068e9268134772ecb736d800d2c929f1ae040c20d5",
+      "size": 5192,
+      "source": "apps/bees/src/ops/op_adc.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_add.o",
+      "sha256": "b94a9b617b56ba888b44eedce6b0dafa31b0a9a32a52cbb36fb524ddad6643ff",
+      "size": 3944,
+      "source": "apps/bees/src/ops/op_add.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_bars.o",
+      "sha256": "b513d5b7238a0d2794676cd5727d07035a1740b1334ab692288cf780589c2659",
+      "size": 7372,
+      "source": "apps/bees/src/ops/op_bars.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_bars8.o",
+      "sha256": "c7f50d6bd51d9086201f63f841c46431582d110bc818c4a7709d1c5b4917c851",
+      "size": 10340,
+      "source": "apps/bees/src/ops/op_bars8.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_bignum.o",
+      "sha256": "fb3d5803a3e8663bd0f17fd564895da837a2163c95674fb535766e844a20d676",
+      "size": 7992,
+      "source": "apps/bees/src/ops/op_bignum.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_bits.o",
+      "sha256": "ea99dd66d00cb56a1c612ae3e3dd42265fc01480e7e45587ad7a6d99898c7352",
+      "size": 6788,
+      "source": "apps/bees/src/ops/op_bits.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_cascades.o",
+      "sha256": "71e7667aa529d7893619147270d4c14e953ffdbbe609dc2088f50b0246325f57",
+      "size": 11572,
+      "source": "apps/bees/src/ops/op_cascades.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_change.o",
+      "sha256": "332bec1337875e45735b3677a41acd20732be4528357cfc0c9cdc9026d295838",
+      "size": 3484,
+      "source": "apps/bees/src/ops/op_change.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_ckdiv.o",
+      "sha256": "d8f06d4874bbfc7b28ba1424cab2d235d5ab98b178fb6a4a5aceab4463e0044c",
+      "size": 6092,
+      "source": "apps/bees/src/ops/op_ckdiv.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_delay.o",
+      "sha256": "8bb8e5fb6d92f12aef9386b06550b322574f540ad10681125f3c373e32079b57",
+      "size": 5408,
+      "source": "apps/bees/src/ops/op_delay.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_div.o",
+      "sha256": "90b1e738f922afa70bb5ad19637b9e84bb92918ba57e06bf02ff84020c885484",
+      "size": 3948,
+      "source": "apps/bees/src/ops/op_div.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_divr.o",
+      "sha256": "db421bf23a7cc05c279b3aeafae8285cc861e039cb567b5020a9b745e4179507",
+      "size": 4068,
+      "source": "apps/bees/src/ops/op_divr.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_enc.o",
+      "sha256": "370cd471ec827a95b4732a87a91a0b85131a44cec22634b7558f43d1e2b478da",
+      "size": 4644,
+      "source": "apps/bees/src/ops/op_enc.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_fade.o",
+      "sha256": "d7195a86a89b907100ef440b0c81f7240f78401b5e49be5694b5fdfd2bc78fa4",
+      "size": 4092,
+      "source": "apps/bees/src/ops/op_fade.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_gate.o",
+      "sha256": "40dc415a50d12eb8de29e77b3532fa594098001d94a28077d1e8201885e2d232",
+      "size": 3872,
+      "source": "apps/bees/src/ops/op_gate.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_harry.o",
+      "sha256": "a56aa6fd1638df82d30f1edf9172007d3a426363039d87dca5eb0855157fc63e",
+      "size": 6316,
+      "source": "apps/bees/src/ops/op_harry.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_hid_word.o",
+      "sha256": "2e1b961b4d2fce127758e257e13e85ef8216b07c95df9dedeeaed8274daccc2e",
+      "size": 4500,
+      "source": "apps/bees/src/ops/op_hid_word.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_history.o",
+      "sha256": "d55c1bd53f065396e579c557d827dd596d4b3c3abd2023fb4a1ec27b8d77105e",
+      "size": 3544,
+      "source": "apps/bees/src/ops/op_history.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_is.o",
+      "sha256": "f0ab3132ccbf805cebb925bca4cc9648274cd9aee9b4519524065390a8a2bb2b",
+      "size": 4540,
+      "source": "apps/bees/src/ops/op_is.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_iter.o",
+      "sha256": "c9bb38831eefd4a2948866f91890db00d85800dc20ef4320cdb0dc13a1db7ea6",
+      "size": 3944,
+      "source": "apps/bees/src/ops/op_iter.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_kria.o",
+      "sha256": "fff677ec6b7ad95cd50d6ade13dab390d9d2e50f4977271e5952491f48b96639",
+      "size": 8432,
+      "source": "apps/bees/src/ops/op_kria.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_life_classic.o",
+      "sha256": "89775fad0e29718f7a290d1d89ff2d85c96f6b51666dead7f961d9670c0ca4cb",
+      "size": 10104,
+      "source": "apps/bees/src/ops/op_life_classic.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_linlin.o",
+      "sha256": "149ca4ad4d11f6548abdb7d2b44b4fae34fd9a3dd315d73b83bfb17fccc273fa",
+      "size": 5028,
+      "source": "apps/bees/src/ops/op_linlin.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_list16.o",
+      "sha256": "6c1cfe9ed0518ddacd0b5cfa3ef3c0be4a3d5abfd574ac458894995713d08fc3",
+      "size": 8300,
+      "source": "apps/bees/src/ops/op_list16.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_list2.o",
+      "sha256": "388c82b8e45ca2433989c409a37965241b8803a39a5fdef3885752a3a761a57c",
+      "size": 3868,
+      "source": "apps/bees/src/ops/op_list2.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_list4.o",
+      "sha256": "3d4c7323f190a465c5ab266458bfa822e03e19c7aeed8dc15b6139eea9aa1ac7",
+      "size": 4564,
+      "source": "apps/bees/src/ops/op_list4.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_list8.o",
+      "sha256": "fc12ec56874d58675e7d3b4aa857c1ee68266d0b58f880a3fb2f057e0b7ead7f",
+      "size": 6148,
+      "source": "apps/bees/src/ops/op_list8.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_logic.o",
+      "sha256": "3c5ccf41d08d352a2d4325530038033806df09fb538a1de8470d4ecfd03b3bed",
+      "size": 5192,
+      "source": "apps/bees/src/ops/op_logic.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_maginc.o",
+      "sha256": "9fce3647d7bbc29f183abe20a99f73658a82079686105c2e35c7a29f05359521",
+      "size": 3128,
+      "source": "apps/bees/src/ops/op_maginc.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_mem0d.o",
+      "sha256": "fea76baa960e427a320624aa4285da5e8c150a6d956b0f1b73773ebe45289a40",
+      "size": 3804,
+      "source": "apps/bees/src/ops/op_mem0d.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_mem1d.o",
+      "sha256": "389e6cb82afd4bab4d25531b8111e136b2005e86961205ee6275d788ac765ddc",
+      "size": 4384,
+      "source": "apps/bees/src/ops/op_mem1d.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_mem2d.o",
+      "sha256": "02f92720f2305e555f0ae3025afb3287b21980ec9754bb05ac18c7af57358d62",
+      "size": 4884,
+      "source": "apps/bees/src/ops/op_mem2d.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_metro.o",
+      "sha256": "738de34c41ba6cac9474828c84ec5f0819caa45f2187a1fa725f47d188e68736",
+      "size": 4832,
+      "source": "apps/bees/src/ops/op_metro.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_cc.o",
+      "sha256": "1b191ddd00c47da9a6ad6ab4ed8733652b606576b331d488be279c1e97cd565b",
+      "size": 4464,
+      "source": "apps/bees/src/ops/op_midi_cc.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_clock.o",
+      "sha256": "b973d1b81bb6a72ce9ad81938a0d3fa26a802b0a3e1c23664963163104b64451",
+      "size": 5028,
+      "source": "apps/bees/src/ops/op_midi_clock.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_note.o",
+      "sha256": "470619965aa606932652bab46ce6b65cea9e503e19065586521a521856148dac",
+      "size": 4904,
+      "source": "apps/bees/src/ops/op_midi_note.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_out_cc.o",
+      "sha256": "34dd72bde9dc39c410b7002668aadfb7f36e9c1f62d5b866d8c78686f139143d",
+      "size": 4660,
+      "source": "apps/bees/src/ops/op_midi_out_cc.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_out_clock.o",
+      "sha256": "1ff49bde3af11b15b7cc936382629cdf999f0d08ac671257ddf15034bacc0867",
+      "size": 5000,
+      "source": "apps/bees/src/ops/op_midi_out_clock.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_out_note.o",
+      "sha256": "d4095e79030ffcc99d150e3b8a412cf1066eee83fb97c670082f6a7a343149f3",
+      "size": 5700,
+      "source": "apps/bees/src/ops/op_midi_out_note.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_midi_prog.o",
+      "sha256": "cc07ce8527b08881ef6b9d1303fcc1287814657ddd89ae0b207f868997f8ce3d",
+      "size": 4020,
+      "source": "apps/bees/src/ops/op_midi_prog.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_mod.o",
+      "sha256": "a4de40ca0ab280891b46d005fddfe37f988f1714ccdbba3a8f9138efb2d015f9",
+      "size": 3860,
+      "source": "apps/bees/src/ops/op_mod.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_monome_arc.o",
+      "sha256": "ddf2fd0c38b95a533970f51652e23351a005bee8d4bfc1ba4ab848c267a62e33",
+      "size": 6120,
+      "source": "apps/bees/src/ops/op_monome_arc.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_monome_grid_classic.o",
+      "sha256": "96de528211a7e857a4038958fe0340f7ef6bced151453a3b7b0160d800e66bd3",
+      "size": 6504,
+      "source": "apps/bees/src/ops/op_monome_grid_classic.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_monome_grid_raw.o",
+      "sha256": "8390fb4aad83e1b936b14dda3d0d05124e5a541549bab54e26e05a146f36cffc",
+      "size": 6532,
+      "source": "apps/bees/src/ops/op_monome_grid_raw.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_mul.o",
+      "sha256": "0b9f264c0c6c634c3b9b8f94528c55bf6ddd37997d635f429d170a6bb2215f0e",
+      "size": 3936,
+      "source": "apps/bees/src/ops/op_mul.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_param.o",
+      "sha256": "e273bb1ae304bfe956069a308fe2b59f2bf05afb837aa1920ab5e387f481db02",
+      "size": 3288,
+      "source": "apps/bees/src/ops/op_param.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_poly.o",
+      "sha256": "31ff4de3c7b8646e500896ea7f5d95e7a698d40448b97ac94b95d95fd977d287",
+      "size": 5024,
+      "source": "apps/bees/src/ops/op_poly.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_preset.o",
+      "sha256": "2509bb78a4c0ef473d1390e84cd801fe0cbda94dbd4047947c990eb3692a226c",
+      "size": 3508,
+      "source": "apps/bees/src/ops/op_preset.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_random.o",
+      "sha256": "94b72bc0e87a13ed21b6825cb90dfc1165264616e0aecf3d16e4b55ff3b99c7c",
+      "size": 4856,
+      "source": "apps/bees/src/ops/op_random.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_route.o",
+      "sha256": "d33f49c92a568738060eda764b6efed93c184b6b620575420222daab3da28d6d",
+      "size": 3412,
+      "source": "apps/bees/src/ops/op_route.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_route16.o",
+      "sha256": "4c7d6cb5d5eaf3c7f852ff7ad5307f2f30601d90e2f99e2a58cc3fe6134c5e5f",
+      "size": 3596,
+      "source": "apps/bees/src/ops/op_route16.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_route8.o",
+      "sha256": "9f33aa8155209887d41c723400de9111d9bed017874b275bd5ed034faa507f4a",
+      "size": 3476,
+      "source": "apps/bees/src/ops/op_route8.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_screen.o",
+      "sha256": "19191e155a0a2e42f3e33fd5371cba6a3c81d25a74e53bac06c3eaa10206e9e3",
+      "size": 6772,
+      "source": "apps/bees/src/ops/op_screen.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_serial.o",
+      "sha256": "550ba039f276e8880f91a0ad17151241968641c09be3d0fd07551cbd6d53ffe3",
+      "size": 3648,
+      "source": "apps/bees/src/ops/op_serial.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_shl.o",
+      "sha256": "05116b3e821c0cff083618afb464f41b93aad9b1fbd4a5ad7780d62c0126bf18",
+      "size": 3836,
+      "source": "apps/bees/src/ops/op_shl.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_shr.o",
+      "sha256": "067aafe2d281d583b62a4d55222cc053c5b55f7bb31779548230d7cdb1e4df3b",
+      "size": 3836,
+      "source": "apps/bees/src/ops/op_shr.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_split.o",
+      "sha256": "9b8742a431886590a7265675ce24970aac3b7817f90443dac9e9c99090370e6e",
+      "size": 2904,
+      "source": "apps/bees/src/ops/op_split.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_split4.o",
+      "sha256": "16663d04332ab1e3a8c13b25d2c66bec9a696a6976d2b0f0d2eadaa29033c8a4",
+      "size": 2996,
+      "source": "apps/bees/src/ops/op_split4.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_step.o",
+      "sha256": "ffcd0861a8cb8cd5aa023acd3201044a65d5190e037c723300ec329a7527784a",
+      "size": 9584,
+      "source": "apps/bees/src/ops/op_step.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_sub.o",
+      "sha256": "4b4c6c86d9ef9bfb67220736b3d9064bf9a94f975e67d917b5aeda1523a9bb1e",
+      "size": 3944,
+      "source": "apps/bees/src/ops/op_sub.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_sw.o",
+      "sha256": "a97164ef604142c92af92ada0314d90a9ccc26082844cc288c445f25763557f2",
+      "size": 3864,
+      "source": "apps/bees/src/ops/op_sw.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_thresh.o",
+      "sha256": "11e8873697bce65ae1ef5422e76d91f3f415c35f0e9d166aa7f40e9fa1cca47d",
+      "size": 3876,
+      "source": "apps/bees/src/ops/op_thresh.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_timer.o",
+      "sha256": "b155a163d1a65824b4254982e9ce3f623f3d591cbf6d3ed9d5faa4f948ee67b7",
+      "size": 3404,
+      "source": "apps/bees/src/ops/op_timer.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_tog.o",
+      "sha256": "1a39eede599bb399ce89b3d90fb59c7fea656f988e5fc7b81411f5156019fb1e",
+      "size": 3528,
+      "source": "apps/bees/src/ops/op_tog.c"
+    },
+    {
+      "object": "apps/bees/src/ops/op_ww.o",
+      "sha256": "afa756aab93c2963415c33db086773812b04a2e9ae779049fac1c0681c918aac",
+      "size": 28872,
+      "source": "apps/bees/src/ops/op_ww.c"
+    },
+    {
+      "object": "apps/bees/src/pages.o",
+      "sha256": "25721c52611b06415d863a8eb34ddf5ee99e39ce51e5a5f246f05f3b501c0640",
+      "size": 7008,
+      "source": "apps/bees/src/pages.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_dsp.o",
+      "sha256": "f604399bfd1aadf755a816afdb143dadf622e0336217342448b63442c48ad02e",
+      "size": 8200,
+      "source": "apps/bees/src/pages/page_dsp.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_gathered.o",
+      "sha256": "99f8c9a5acda38c1e5d5a5a993c6eb0cbdf217e0fda9065521d71a5c2cead305",
+      "size": 3016,
+      "source": "apps/bees/src/pages/page_gathered.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_ins.o",
+      "sha256": "ae7ac423e1f14adcd3d2f9f5a8242192b485866188912727f5b2d280d1f21fa5",
+      "size": 16604,
+      "source": "apps/bees/src/pages/page_ins.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_ops.o",
+      "sha256": "78199d1e911fd25f23c3c3e6e329434e70eedc7b02d532ec077d90e910bd3e0b",
+      "size": 12084,
+      "source": "apps/bees/src/pages/page_ops.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_outs.o",
+      "sha256": "7bac3938c7a12b702ceac0e9b8d6f151422dd92ecb76352f12116215e8c7ec25",
+      "size": 16248,
+      "source": "apps/bees/src/pages/page_outs.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_play.o",
+      "sha256": "75a645b8d620cf6dcc6eb1a4c7b5e79ead9204a873d422256a2d2a9c9d36d6ed",
+      "size": 4704,
+      "source": "apps/bees/src/pages/page_play.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_presets.o",
+      "sha256": "b5ee56e5f4ff5a63760461cb2f9721bb3f130dca9bb7fbc0eb33b91d4a76a438",
+      "size": 10460,
+      "source": "apps/bees/src/pages/page_presets.c"
+    },
+    {
+      "object": "apps/bees/src/pages/page_scenes.o",
+      "sha256": "2fb484a5f43bac401e8fcf62ee9f8aa4d2fc016c417c89fea778b5bf49494897",
+      "size": 11032,
+      "source": "apps/bees/src/pages/page_scenes.c"
+    },
+    {
+      "object": "apps/bees/src/param.o",
+      "sha256": "5bbe35248389c6f268a31c42cb526749c526183737aa44cdf6544bf47a39a45f",
+      "size": 8324,
+      "source": "apps/bees/src/param.c"
+    },
+    {
+      "object": "apps/bees/src/param_scaler.o",
+      "sha256": "324a299fbc9eb03edf5ef404f9f16314ec9449725338d22e0d5e22e03c72a09d",
+      "size": 9820,
+      "source": "apps/bees/src/param_scaler.c"
+    },
+    {
+      "object": "apps/bees/src/pickle.o",
+      "sha256": "78f8c4bd5f211db89f2901325704422eef1f7fede369f5eca728f77b30a05951",
+      "size": 1672,
+      "source": "apps/bees/src/pickle.c"
+    },
+    {
+      "object": "apps/bees/src/play.o",
+      "sha256": "9cee4b6138bb6b7d18fca3d670f8281f4265ec7bdfc66b4a9fd5d610e02e161a",
+      "size": 5296,
+      "source": "apps/bees/src/play.c"
+    },
+    {
+      "object": "apps/bees/src/preset.o",
+      "sha256": "4b6929fb64701bde62572703722f4d761b53b11d0dd258f7a3f7067288d55923",
+      "size": 9364,
+      "source": "apps/bees/src/preset.c"
+    },
+    {
+      "object": "apps/bees/src/render.o",
+      "sha256": "6f33bc77e71f2a30854aa525252f17879e2748458eb7fb15f625832b7d2258de",
+      "size": 14816,
+      "source": "apps/bees/src/render.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_amp.o",
+      "sha256": "4b8bb47a6f1c6f8e53cb28c0100e8f9adad02f6525bcb4d737dd318b5cc5ba2f",
+      "size": 3252,
+      "source": "apps/bees/src/scalers/scaler_amp.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_bool.o",
+      "sha256": "44b77a9958c8ec210f2b9a9cbeafe14e36406fbbda9b7d2bd506b6ede8bd0114",
+      "size": 2040,
+      "source": "apps/bees/src/scalers/scaler_bool.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_fix.o",
+      "sha256": "372f5a4a7575249a263c7665ed1751d650f6d63936e5fbdc45f1837c639e4504",
+      "size": 3052,
+      "source": "apps/bees/src/scalers/scaler_fix.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_fract.o",
+      "sha256": "7b78a554c882b0b7bc2d870c433c8a34a9b388fd138bcd8ed04badf82de097fa",
+      "size": 2308,
+      "source": "apps/bees/src/scalers/scaler_fract.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_integrator.o",
+      "sha256": "7dd5643917b22391b0ca6cebbcae4ef3ea574fb60b0c600cf7e4b6a1713934ef",
+      "size": 2940,
+      "source": "apps/bees/src/scalers/scaler_integrator.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_integrator_short.o",
+      "sha256": "908e724da97b5d9738153ab116e9bdd37c5a0db422f10d76dd53b2854843386e",
+      "size": 3008,
+      "source": "apps/bees/src/scalers/scaler_integrator_short.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_label.o",
+      "sha256": "cd0c83364aad92a92410fb6b662378214de93cf8490bfce257f41358cb6642a2",
+      "size": 8012,
+      "source": "apps/bees/src/scalers/scaler_label.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_note.o",
+      "sha256": "0bd8d510e7f35ddf27de5424871d82a4ef179f115ac372a195294a9c8079296e",
+      "size": 2968,
+      "source": "apps/bees/src/scalers/scaler_note.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_short.o",
+      "sha256": "b08b269728a8aceea90ce7a6595ef03f69f51a0c36126ee78432bfeb5a2dce44",
+      "size": 2332,
+      "source": "apps/bees/src/scalers/scaler_short.c"
+    },
+    {
+      "object": "apps/bees/src/scalers/scaler_svf_fc.o",
+      "sha256": "a1320f26eb38a16dc42c7a16e31ecd99ad58a72b6333d6d38420231a35c38dd9",
+      "size": 2928,
+      "source": "apps/bees/src/scalers/scaler_svf_fc.c"
+    },
+    {
+      "object": "apps/bees/src/scene.o",
+      "sha256": "6ec82e2a603ea215077a86e936ad2f74e6b14dadb874022a068b7d97a54fcbda",
+      "size": 12532,
+      "source": "apps/bees/src/scene.c"
+    },
+    {
+      "object": "apps/bees/src/ser.o",
+      "sha256": "d4c7ff3a2314ec8ead393e11035b8d69275f6d6686b63eb0eb62cbe9dcda75d9",
+      "size": 21308,
+      "source": "apps/bees/src/ser.c"
+    },
+    {
+      "object": "apps/bees/src/util.o",
+      "sha256": "685c12d0cb2d39e22c58f23b4070712c787e338d3e05bc468a34b6726cd0494f",
+      "size": 2620,
+      "source": "apps/bees/src/util.c"
+    },
+    {
+      "object": "apps/src/adc.o",
+      "sha256": "4e1d3f910888de5ca29e936526234dcadb2648bb60df886bd1b483f9a8536910",
+      "size": 2392,
+      "source": "libavr32/src/adc.c"
+    },
+    {
+      "object": "apps/src/events.o",
+      "sha256": "0148beeddb9541c8cd85937ea8ab3548774fe454236bc62d3d8bb19250809457",
+      "size": 3216,
+      "source": "libavr32/src/events.c"
+    },
+    {
+      "object": "apps/src/fix.o",
+      "sha256": "4a9b1112d947ed4bb06d9be18b8a09c29b9ec7d511094e94dc022b7f5fcb2a6f",
+      "size": 4336,
+      "source": "libavr32/src/fix.c"
+    },
+    {
+      "object": "apps/src/font.o",
+      "sha256": "42e3609264190ab7b53a3d6003a88cdb031ca2ff0de65032147c18c9a257e53d",
+      "size": 9020,
+      "source": "libavr32/src/font.c"
+    },
+    {
+      "object": "apps/src/i2c.o",
+      "sha256": "125054ed65370b847627af4a3f437e948ca8baf926cf1aea25f4ec16f9b60f13",
+      "size": 3816,
+      "source": "libavr32/src/i2c.c"
+    },
+    {
+      "object": "apps/src/interrupts.o",
+      "sha256": "7a19c5e9e6f44dc7836ecc8625640225f611b5143665d553a39a822d3bfaf66d",
+      "size": 1368,
+      "source": "libavr32/src/interrupts.c"
+    },
+    {
+      "object": "apps/src/libfixmath/fix16.o",
+      "sha256": "633d273871953166b219ff1b61c6fdb7ef811b0737de6c663729f38ec606a30e",
+      "size": 4356,
+      "source": "libavr32/src/libfixmath/fix16.c"
+    },
+    {
+      "object": "apps/src/midi_common.o",
+      "sha256": "cebdaa78b9e62cb96aca4d3713420fd2a07d9ea032c8ded16b957f6045332ca4",
+      "size": 6364,
+      "source": "libavr32/src/midi_common.c"
+    },
+    {
+      "object": "apps/src/monome.o",
+      "sha256": "3cf94c81b2e20fac8815074e97ccb75d9c49499cabc97c606f1d73fe36acb563",
+      "size": 23464,
+      "source": "libavr32/src/monome.c"
+    },
+    {
+      "object": "apps/src/region.o",
+      "sha256": "912ebeae96264060d6cdef1fcb38a5743b3770702132158aa847bd999be21366",
+      "size": 5668,
+      "source": "libavr32/src/region.c"
+    },
+    {
+      "object": "apps/src/screen.o",
+      "sha256": "b50393dba36c9065815e3e819c3595902aa1288db8c3b15e4f2197ad66c9f690",
+      "size": 11636,
+      "source": "libavr32/src/screen.c"
+    },
+    {
+      "object": "apps/src/timers.o",
+      "sha256": "3f2bd9a8557202bcd586707906cd5bbfc228f314d071cf5687fd7e02ef7021f9",
+      "size": 5776,
+      "source": "libavr32/src/timers.c"
+    },
+    {
+      "object": "apps/src/usb.o",
+      "sha256": "5ab41940ab3bc5a7947cd9cc52d33c8cdd3ab12691f6ee433b64de6074f292cf",
+      "size": 2228,
+      "source": "libavr32/src/usb.c"
+    },
+    {
+      "object": "apps/src/usb/cdc/cdc.o",
+      "sha256": "9c34d53e7af17bbe41a2b9a3c487e569cc89b708bc0d2010d00f60b1f363a687",
+      "size": 5056,
+      "source": "libavr32/src/usb/cdc/cdc.c"
+    },
+    {
+      "object": "apps/src/usb/cdc/uhi_cdc.o",
+      "sha256": "d17454d7ceb500222d3f33287fe2d6d8d7be8e123be37d1844738ba2ee5cc3e8",
+      "size": 3324,
+      "source": "libavr32/src/usb/cdc/uhi_cdc.c"
+    },
+    {
+      "object": "apps/src/usb/ftdi/ftdi.o",
+      "sha256": "51e13f038dba0054ba7ac002d16d44ab1aeed0b2307a670cb9c5515d336d7b73",
+      "size": 5740,
+      "source": "libavr32/src/usb/ftdi/ftdi.c"
+    },
+    {
+      "object": "apps/src/usb/ftdi/uhi_ftdi.o",
+      "sha256": "86f37d6f72b471c2470881917638306a179a2d0041fd83aa60616c7079c2cf98",
+      "size": 4976,
+      "source": "libavr32/src/usb/ftdi/uhi_ftdi.c"
+    },
+    {
+      "object": "apps/src/usb/hid/hid.o",
+      "sha256": "fca17c9c2e230e48f186b25448d2fade5e0751c84070ab51914c92df7cc61ee0",
+      "size": 3484,
+      "source": "libavr32/src/usb/hid/hid.c"
+    },
+    {
+      "object": "apps/src/usb/hid/uhi_hid.o",
+      "sha256": "9aca3e86c44a5a95c254a7d50562141163d8e6dfb61140781391ead9f3f858f4",
+      "size": 2988,
+      "source": "libavr32/src/usb/hid/uhi_hid.c"
+    },
+    {
+      "object": "apps/src/usb/midi/midi.o",
+      "sha256": "f70a45193afe3bbf2c8c02817f11cb17e943fc90d90569cc55af8bc54a573f5e",
+      "size": 5380,
+      "source": "libavr32/src/usb/midi/midi.c"
+    },
+    {
+      "object": "apps/src/usb/midi/uhi_midi.o",
+      "sha256": "96ca289a6775ce56e577ec3ab5e27e52256973fed809263aef1c974cc1a50e9b",
+      "size": 3872,
+      "source": "libavr32/src/usb/midi/uhi_midi.c"
+    },
+    {
+      "object": "avr32/src/adc_poll.o",
+      "sha256": "3ef78b699ca80d5151b6859e5077067bb44eb7f30d92d3df8ae116c4f4ce0ab5",
+      "size": 1568,
+      "source": "avr32/src/adc_poll.c"
+    },
+    {
+      "object": "avr32/src/app.o",
+      "sha256": "aca2d35d68863b91a19191da1fa9dc714c13e4271e59984117c457609bc1b4ca",
+      "size": 1916,
+      "source": "avr32/src/app.c"
+    },
+    {
+      "object": "avr32/src/bfin.o",
+      "sha256": "d8ae2451e624452115ed2050b201220e9c97e4478533031ba493174bcf8217de",
+      "size": 8740,
+      "source": "avr32/src/bfin.c"
+    },
+    {
+      "object": "avr32/src/control.o",
+      "sha256": "9765c52bbba086741ff167d8b8ddf2cd54308f141cb8d8ff8b9427f59c148fb1",
+      "size": 1356,
+      "source": "avr32/src/control.c"
+    },
+    {
+      "object": "avr32/src/encoders.o",
+      "sha256": "8bc808e42a4182a640b0a1ca72ca137af344be162c74eb2d7d433ec1c0a3c5dd",
+      "size": 2116,
+      "source": "avr32/src/encoders.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_access.o",
+      "sha256": "a39bdfa183e846bd487bd26a70faab201386fd85c8f365e308953dc3f04db8df",
+      "size": 10064,
+      "source": "avr32/src/fat_io_lib/fat_access.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_cache.o",
+      "sha256": "ca61b244aaef3cdcd51f21739d25b216d383810c0be6aac39db113249da16f3a",
+      "size": 1444,
+      "source": "avr32/src/fat_io_lib/fat_cache.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_filelib.o",
+      "sha256": "44403443468ce719107107cad276cab0d67b49ece058582eda98f84f0643fbef",
+      "size": 24660,
+      "source": "avr32/src/fat_io_lib/fat_filelib.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_format.o",
+      "sha256": "2269412c1ea0d256db537e187a2484f56fe85e6fe7dd017ecf80bfa1bd0ff393",
+      "size": 3056,
+      "source": "avr32/src/fat_io_lib/fat_format.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_misc.o",
+      "sha256": "14d1c04e7e64398fdb17bf59e6376ecb8ed0d730642b420d2accaecbfca4c4dc",
+      "size": 6868,
+      "source": "avr32/src/fat_io_lib/fat_misc.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_string.o",
+      "sha256": "444cbd8ecde6709c2d993dccf83b7ea7fe4cd4fa57effaa9e6a70626e07220e6",
+      "size": 5664,
+      "source": "avr32/src/fat_io_lib/fat_string.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_table.o",
+      "sha256": "811a0d289e0d074fab561a98d10c8175cfeb7f03101294aa30cd078038ba711b",
+      "size": 6068,
+      "source": "avr32/src/fat_io_lib/fat_table.c"
+    },
+    {
+      "object": "avr32/src/fat_io_lib/fat_write.o",
+      "sha256": "c9236f9ce037195965500aaad5a7743b1829222ab407db12e8b4fcd7aa2c81de",
+      "size": 3916,
+      "source": "avr32/src/fat_io_lib/fat_write.c"
+    },
+    {
+      "object": "avr32/src/filesystem.o",
+      "sha256": "67de5bb3e02c941f6b3c7328891cebe16cbf2cab2e32722cbfe2b43aa0440110",
+      "size": 3884,
+      "source": "avr32/src/filesystem.c"
+    },
+    {
+      "object": "avr32/src/flash.o",
+      "sha256": "a016ca83730a2847ace17aa9bf39a5cf2596bee7d090ccf4934b80eccbcbad33",
+      "size": 167028,
+      "source": "avr32/src/flash.c"
+    },
+    {
+      "object": "avr32/src/font_aa.o",
+      "sha256": "aeb472f69bbefd24ffaf80e518b3fbd30882934b48940e946639e754393f29fb",
+      "size": 1660,
+      "source": "avr32/src/font_aa.c"
+    },
+    {
+      "object": "avr32/src/fonts/ume_tgo5_18.o",
+      "sha256": "0a9291ce60c4a6ad97ea1ef4b9869c31a79cb80549076d2c13821f629c501811",
+      "size": 16788,
+      "source": "avr32/src/fonts/ume_tgo5_18.c"
+    },
+    {
+      "object": "avr32/src/init.o",
+      "sha256": "cf5857097e93d9e4d0bb49bfa65338ab6e0e901ba4be521e3ec127fc9e9c8993",
+      "size": 6572,
+      "source": "avr32/src/init.c"
+    },
+    {
+      "object": "avr32/src/interrupts.o",
+      "sha256": "45524e3fa85e275b077cc42a5243f645a88bb24875ebddc72875412c0b1d2f72",
+      "size": 6736,
+      "source": "avr32/src/interrupts.c"
+    },
+    {
+      "object": "avr32/src/main.o",
+      "sha256": "fd375a7ff0bb7b806acf75dd3231dcd6d1b9fef286dd5ef45fcf2851800db804",
+      "size": 11732,
+      "source": "avr32/src/main.c"
+    },
+    {
+      "object": "avr32/src/memory.o",
+      "sha256": "0996645316201fdb94aa1d88461fd6f41e3880dcdf4cc1cfcbc5713bc89fe00f",
+      "size": 3508,
+      "source": "avr32/src/memory.c"
+    },
+    {
+      "object": "avr32/src/print_funcs.o",
+      "sha256": "53637c96acc8f94ec4f4e0f7f50f44899a63f13ba9123477e6ca3317612e4579",
+      "size": 6988,
+      "source": "avr32/src/print_funcs.c"
+    },
+    {
+      "object": "avr32/src/region_extra.o",
+      "sha256": "f74e401d45e6570e087310194583b3111e4ec8eff251a7d672dee8128e2b2e59",
+      "size": 1092,
+      "source": "avr32/src/region_extra.c"
+    },
+    {
+      "object": "avr32/src/serial.o",
+      "sha256": "73e5e56a1d0d8667b58aff3056fd31a80ccea84d38aef1bb8f8aa6a7f3b30d2a",
+      "size": 2260,
+      "source": "avr32/src/serial.c"
+    },
+    {
+      "object": "avr32/src/simple_string.o",
+      "sha256": "cd13894eafab8891de513a1f0396392052ad4315afa330f96caa28fd763cb5c2",
+      "size": 1048,
+      "source": "avr32/src/simple_string.c"
+    },
+    {
+      "object": "avr32/src/switches.o",
+      "sha256": "4be7726dfe90a14b1a5f93e6ac3425b3398c23f04cb9562ed4c35bc16630a264",
+      "size": 1568,
+      "source": "avr32/src/switches.c"
+    },
+    {
+      "object": "avr32/startup/startup.o",
+      "sha256": "c5cbb3b28b8b1d0e90cb250c4264fb0e75b5bdbaacff751d96e56a178ec4d3c2",
+      "size": 1500,
+      "source": "avr32/startup/startup.S"
+    }
+  ],
+  "orphan_deps": [],
+  "schema": "aleph.object-baseline.v1",
+  "source": "dep-files"
+}

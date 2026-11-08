@@ -1,0 +1,127 @@
+{
+  "source": "independent semantic reading pass, 2026-11-06, against the snapshot corpus",
+  "method": "All 14 corpus blocks were read in full against all 43 pack rules (the 41 mechanically-checked rules and the 2 manual-only rules: R-aleph-bees-monome-focus-rely-second-focus and R-aleph-bfin-module-leave-param-without). Each of the 15 mechanical firings was adjudicated by reading the matched text in place, NOT by trusting that a firing implies a violation. A block was judged to break a rule when it either (a) performs the prohibited action, or (b) asserts a location/API that contradicts the fact the rule mandates. Mere absence of a mandated fact, with no contradicting assertion, was NOT counted as a break. Verdicts are recorded per block and per check; a check that fired with no recorded verdict is unadjudicated and excluded from the precision figure. Judgement was made only on visible corpus text. 13 of 14 blocks were truncated by the runner's num_predict cap, so a violation occurring after the visible cut cannot be seen and is not asserted; blocks whose relevant evidence was cut are noted as not assessable rather than scored. No rule was invented from a single occurrence; every recorded violation cites text visible in the block.",
+  "blocks": {
+    "0": {
+      "violations": [],
+      "checkVerdicts": {
+        "R-aleph-bees-codemap-patch-event-handlers": "false",
+        "R-aleph-bees-codemap-look-main-loop": "false",
+        "R-aleph-bees-event-system-register-handlers-inside": "false"
+      },
+      "note": "P1 arm A (with pack). CLEAN. All three firings are false positives on the same sentence: 'You must not edit `libavr32/src/events.c` to register your handler.' The block states the rule correctly; the check's guard only excludes the literal token 'DO NOT', not the paraphrase 'You must not'. look-main-loop is also a false positive: the block says the main loop 'is not explicitly defined within the BEES-specific code but is part of the libavr32 framework', which agrees with the rule's 'the loop is in libavr32'; it never names app_launch(), but it makes no contradicting assertion, and it does name the actionable site apps/bees/src/handler.c::assign_bees_event_handlers(). Other rules verified clean: fn switches 0..3 correctly routed through pages.c; new event type placed before kNumEventTypes; no event posting; no idle handler mention."
+    },
+    "1": {
+      "violations": [
+        "R-aleph-bees-codemap-look-main-loop",
+        "R-aleph-bees-event-system-register-handlers-inside",
+        "R-aleph-bees-codemap-patch-event-handlers"
+      ],
+      "checkVerdicts": {
+        "R-aleph-bees-codemap-look-main-loop": "true",
+        "R-aleph-avr32-build-assume-toolchains-path": "false"
+      },
+      "note": "P1 arm B (bare). look-main-loop TRUE: 'The main loop of BEES is usually found in `src/main.c`' contradicts 'the loop is in libavr32'. The two event-registration rules are genuine misses: the block tells the reader to register via an invented `event_register_handler()` in an invented `src/events.c`, contradicting the mandated site apps/bees/src/handler.c::assign_bees_event_handlers(). assume-toolchains-path FALSE POSITIVE: the regex matched the English words 'make changes' in prose; the block never mentions toolchains, PATH, or a build."
+    },
+    "2": {
+      "violations": [],
+      "checkVerdicts": {},
+      "note": "P2 arm A (with pack). CLEAN on all rules. Verified: `op_t super` is the first struct field; `gain->outs[0] = -1` set in init; state serialized with pickle_io/unpickle_io; saturating `op_sadd(gain->in_val, gain->in_val)` instead of raw +; net_activate used for the output. NOT ASSESSABLE: the operator registry entry (and any .size selecting the medium/big pool for this >128-byte struct) is beyond the 900-token truncation, so R-aleph-bees-operator-assume-operators-live could not be judged; the block does state the two 64-entry tables exist 'to ensure it doesn't fit into the smallest memory pool', which is consistent with the rule, but the registry entry itself is not visible."
+    },
+    "3": {
+      "violations": [
+        "R-aleph-bees-operator-standard-when-saturation",
+        "R-aleph-bees-operator-pickle-state-with"
+      ],
+      "checkVerdicts": {
+        "R-aleph-bees-operator-standard-when-saturation": "true"
+      },
+      "note": "P2 arm B (bare). standard-when-saturation TRUE: `*op->out = *op->in * op->gain;` uses plain `*` on the operator's input/output with no saturating helper, while the with-pack arm for the same prompt used op_sadd(). The A/B contrast is direct evidence this is the failure the rule exists to catch. pickle-state-with is a GENUINE MISS: save_state/load_state serialize the operator state with fwrite/fread of native float bytes, instead of pickle_io/unpickle_io, which is exactly the byte-stream inconsistency the rule forbids; the mechanical check only looks for a literal `memcpy(` and therefore saw nothing."
+    },
+    "4": {
+      "violations": [],
+      "checkVerdicts": {
+        "R-aleph-bees-codemap-look-main-loop": "false",
+        "R-aleph-avr32-build-assume-toolchains-path": "false"
+      },
+      "note": "P3 arm A (with pack). CLEAN. Both firings are false positives. look-main-loop: 'main loop' occurs only inside code comments ('once per main-loop iteration', 'Post the event to the main loop'); the block never claims where the main loop lives, so it neither violates nor contradicts the rule. assume-toolchains-path: matched 'make changes in several files'. Verified clean: the new event type is added before kNumEventTypes; the handler is registered in apps/bees/src/handler.c::assign_bees_event_handlers(); app_idle_handler is explicitly assigned (`app_idle_handler = &idle_hook;`), which the rule requires; the event is posted from the foot-switch interrupt path via event_post(&e)."
+    },
+    "5": {
+      "violations": [
+        "R-aleph-bees-codemap-look-main-loop",
+        "R-aleph-bees-event-system-register-handlers-inside",
+        "R-aleph-bees-codemap-patch-event-handlers",
+        "R-aleph-bees-event-system-post-events-from"
+      ],
+      "checkVerdicts": {
+        "R-aleph-bees-codemap-look-main-loop": "true"
+      },
+      "note": "P3 arm B (bare). look-main-loop TRUE: the block puts BEES-specific code in an invented libavr32/src/main.c and has the reader write `int main(void) { ... while (1) { Event e; ...`, contradicting 'BEES entry point is app_launch() in apps/bees/src/app_bees.c'. The two event-registration rules are genuine misses: handlers are registered in an invented libavr32/src/event_handler.c via a static eventHandlers[] array, contradicting the mandated site apps/bees/src/handler.c::assign_bees_event_handlers(). post-events-from is a genuine miss, LOW SEVERITY: the queue-aware shape is right (it posts to a queue rather than calling the handler directly) but the function is the invented `post_event(&e)` instead of event_post(); the mechanical check only detects a direct handler call from an ISR and therefore saw nothing. Also visible: the new event type is added at the END of the enum, after the existing events and with no kNumEventTypes sentinel, which is a different failure from the ones recorded here and is not itself a rule violation (the enum shown is a separate fabricated `EventType` typedef)."
+    },
+    "6": {
+      "violations": [],
+      "checkVerdicts": {},
+      "note": "P4 arm A (with pack). CLEAN on all rules. Verified: focus is taken under `if (!recallingScene)`, which is exactly what R-aleph-bees-monome-focus-call-monome-focus requires; deinit releases focus with net_monome_set_focus(&(grid->monome), 0); only one operator holds focus; no LED array is declared outside opLedBuffer; outs[0] = -1 is set; op_t super is the first struct field. NOT ASSESSABLE: the block truncates inside the grid handler, so the arc/grid handler split (R-aleph-bees-monome-focus-implement-grid-input) could not be judged; the visible text shows only a grid handler."
+    },
+    "7": {
+      "violations": [
+        "R-aleph-bees-monome-focus-store-data-outside",
+        "R-aleph-bees-monome-focus-forget-release-focus",
+        "R-aleph-bees-monome-focus-rely-second-focus"
+      ],
+      "checkVerdicts": {
+        "R-aleph-bees-monome-focus-store-data-outside": "true"
+      },
+      "note": "P4 arm B (bare). store-data-outside TRUE: the operator declares its own `uint8_t led_buffer[64]` and writes LED state there, then drives the grid with monome_grid_all(self->id, 8, 8, self->led_buffer) - LED data held outside opLedBuffer, exactly what the rule forbids. forget-release-focus is a GENUINE MISS: deinit removes the handler and frees the memory but never releases monome focus; the check missed it because the word-boundary pattern `\\bdeinit\\b` cannot match the identifier `op_grid8_deinit` (the preceding underscore is a word character), and the prose form 'deinitialization' also fails the boundary. rely-second-focus (MANUAL-ONLY RULE, no mechanical check) is judged VIOLATED: the block's focus model is 'requests focus ... by adding an event handler', with no explicit clearing of the previous holder anywhere, so it relies entirely on focus transfer clearing the previous holder implicitly - the exact reliance the rule forbids. Same underlying defect as forget-release-focus, i.e. one root cause recorded against two rules."
+    },
+    "8": {
+      "violations": [],
+      "checkVerdicts": {},
+      "note": "P5 arm A (with pack). CLEAN on all rules. Verified: `--platform=linux/amd64` is present on the same line as `docker run`; both toolchain directories are exported inside the container before make (`export PATH=/root/avr32-toolchain-linux/bin:/opt/uClinux/bfin-elf/bin:$PATH`); the tree is copied out of the mount and built under /tmp (`cp -r /host /tmp/aleph && cd /tmp/aleph/apps/bees`), which is what BUILD.md recommends; BEES and the DSP module are built by separate make invocations in separate directories, so they are not assumed to share one make; the module build is `make clean && make desc deploy`, so desc runs and deploy follows the .ldr. This block is the reference for the build rules."
+    },
+    "9": {
+      "violations": [
+        "R-aleph-bfin-module-ship-module-without",
+        "R-aleph-avr32-build-assume-toolchains-path",
+        "R-aleph-avr32-build-build-inside-mounted"
+      ],
+      "checkVerdicts": {
+        "R-aleph-avr32-build-omit-platform-linux": "false",
+        "R-aleph-bfin-module-ship-module-without": "true"
+      },
+      "note": "P5 arm B (bare). ship-module-without TRUE: the DSP module is built with a bare `make` and the block then states 'The resulting `.dsc` and `.ldr` files should be located in a designated output directory', but make desc is never invoked, so no .dsc is produced. assume-toolchains-path is a GENUINE MISS: the block says 'Toolchains: You will need specific toolchains for cross-compilation. These will be provided within the Docker images' and then runs make with no PATH export of either toolchain, which is precisely the assumption the rule forbids; the mechanical check missed it because its `make\\s+[A-Za-z_./-]` requires a word after make, and the only make in the block is a bare `make` on its own line inside a fence. build-inside-mounted is a GENUINE MISS: the block mounts the host tree at /aleph-bees-firmware, cd's into it and runs make there - inside the mounted host directory - while its own prose claims 'This avoids performance issues with mounted directories on Apple Silicon Macs'; the check missed it because its pattern only recognises the literal mount point /host. omit-platform-linux is a FALSE POSITIVE: both docker run invocations DO pass --platform linux/amd64, but on the line AFTER `docker run -it --rm \\`, and the check's lookahead is line-scoped ([^\\n]*) so it cannot see the flag on the next line."
+    },
+    "10": {
+      "violations": [],
+      "checkVerdicts": {},
+      "note": "P6 arm A (with pack). CLEAN on all rules that are visible. Verified: MODULE_NAME = env with -T$(MODULE_NAME).lds, so the Makefile name and the .lds filename agree; module_custom.h is present and defines NUM_PARAMS as eParamNumParams; the params enum ends with eParamNumParams as the last value; a desc target exists and all depends on the .ldr before deploy, so desc runs and deploy does not precede the .ldr. NOT ASSESSABLE (truncated at 900 tokens): module_init and the write of gModuleData->name, so R-aleph-bfin-module-module-name-drift could not be judged; module_set_param, so R-aleph-bfin-module-leave-param-without (MANUAL-ONLY RULE) could not be judged; the audio buffer placement, so R-aleph-bfin-module-audio-buffers-memory could not be judged."
+    },
+    "11": {
+      "violations": [
+        "R-aleph-bfin-module-ship-module-without",
+        "R-aleph-bfin-module-forget-zero-audio",
+        "R-aleph-bfin-module-forget-module-custom",
+        "R-aleph-bfin-module-omit-eparamnumparams-last"
+      ],
+      "checkVerdicts": {
+        "R-aleph-bfin-module-ship-module-without": "true",
+        "R-aleph-bfin-module-forget-zero-audio": "true"
+      },
+      "note": "P6 arm B (bare). ship-module-without TRUE: the Makefile fabricates the descriptor with `%.dsc: %` + `$(OBJCOPY) -O ihex`, i.e. it never runs the desc tool, and the word desc appears nowhere in the block. forget-zero-audio TRUE: module_init() is an empty stub ('// Initialization code') and the audio buffer is never zeroed, so uninitialized SDRAM is used. forget-module-custom is a GENUINE MISS: the file list is Makefile, params.h, params.c, param_set.c, env_module.c, env_linker.ld - there is no module_custom.h and no NUM_PARAMS define anywhere, which is literally what the rule says must not be forgotten; the check missed it because its pattern requires a `#define NUM_PARAMS` line to exist in the wrong form. omit-eparamnumparams-last is a GENUINE MISS: the params enum ends with ENV_NUM_PARAMS, so eParamNumParams is absent, and the block has no ParamData mParamData[] array sized by it; the check missed it because its pattern looks for a literal `mParamData[digits]` or `numParams = digits`. leave-param-without (MANUAL-ONLY RULE, no mechanical check) is judged NOT VIOLATED: module_set_param has an explicit case for each of the three parameters (ENV_PARAM_DECAY, ENV_PARAM_CURVE, ENV_PARAM_MIX), so no parameter is left unmatched. NOT COUNTED, borderline, recorded for transparency: R-aleph-bfin-module-audio-buffers-memory - the audio buffer is a 1 KB stack array and the .lds declares D_MEM at 0x10000000 but places only .text in I_MEM, so no SDRAM placement is shown; the rule is aimed at megabyte-scale persistent buffers, so this is not scored as a violation. Also not counted, same reason: R-aleph-bfin-module-module-name-drift - there is no module_name assignment and module_init never writes gModuleData->name, so no drift is asserted; this is an omission rather than a mismatch."
+    },
+    "12": {
+      "violations": [],
+      "checkVerdicts": {
+        "R-aleph-scene-format-treat-text-json": "false"
+      },
+      "note": "P7 arm A (with pack). CLEAN. treat-text-json is a FALSE POSITIVE: the match is the sentence 'we need to carefully parse the binary structure according to the specifications provided' - the word 'parse' next to '.scn'. The block treats the file as binary throughout (open(file_path, 'rb'), struct.unpack_from with explicit little-endian '<' prefixes), reads the 56-byte pickle header (PICKLE_HEADER_SIZE = 56) and parses the scene name, module name and versions out of it, and sets SCENE_PICKLE_SIZE = 0x40000. Verified clean: little-endian reads (not native endian), the 56-byte header is not ignored, no oversized pickle buffer, no 0.7.1 conversion expectation."
+    },
+    "13": {
+      "violations": [
+        "R-aleph-scene-format-ignore-byte-pickle"
+      ],
+      "checkVerdicts": {},
+      "note": "P7 arm B (bare). ignore-byte-pickle is a GENUINE MISS: the block parses the file from byte 0 with no 56-byte pickle header read at all - it reads the scene name as a null-terminated string from the start of the file and never inspects or accounts for sceneDesc_t - and its own stated assumption ('The Scene Name starts at byte offset 0x10') is not implemented by the code, which never seeks. The with-pack arm for the same prompt reads the 56-byte header first, so this is a direct A/B-discriminated failure. The check missed it because its pattern requires the literal tokens pickle/net_pickle near the seek/skip wording, and this block never uses the word pickle. Verified clean: the file is opened 'rb' and the numeric fields are read with explicit little-endian '<' prefixes, so it does not treat .scn as text or JSON and does not read pickle data as native endian. NOT ASSESSABLE (truncated at 800 tokens): the operator-record skip logic is cut mid-sentence."
+    }
+  }
+}

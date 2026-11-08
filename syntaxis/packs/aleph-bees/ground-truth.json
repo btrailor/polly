@@ -1,0 +1,432 @@
+{
+  "description": "Labelled ground truth for aleph-bees: one block per run of each A/B prompt (with-pack arm and bare arm), recovered verbatim from the tracked A/B report. Labels record which pack rules each block REALLY broke, read independently of the pack's mechanical checks. Rebuild with scripts/build_pack_ground_truth.js. Do not hand-edit the labels.",
+  "packId": "aleph-bees",
+  "sourceReport": "reports/snapshots/aleph-bees-ab-run1-complete.md",
+  "blockCount": 14,
+  "wordCount": 4873,
+  "sentenceCount": 196,
+  "blocks": [
+    "Sure, let's break down where everything lives in the BEES firmware tree for adding your new hardware event:\n\n1. **Declaring the Event Type:**\n   - The event type is declared in `libavr32/src/events.h`.\n   - You need to add a new entry in the `etype` enum before `kNumEventTypes`.\n\n2. **Main Loop:**\n   - The main loop itself is not explicitly defined within the BEES-specific code but is part of the libavr32 framework.\n   - The main loop continuously calls `event_next()` and dispatches events using the `app_event_handlers` array.\n\n3. **BEES-Specific Event Handlers:**\n   - The file that owns the BEES-specific event handlers is `apps/bees/src/handler.c`.\n   - This file contains the `assign_bees_event_handlers()` function where you register your handler for the new event type.\n\n4. **Registering Your Handler:**\n   - You should register your handler in `apps/bees/src/handler.c::assign_bees_event_handlers()`.\n   - Define a static handler function for your new event, e.g., `static void handle_FootSwitchPress(s32 data) { ... }`, and then assign it in the `assign_bees_event_handlers()` function: `app_event_handlers[kEventFootSwitchPress] = &handle_FootSwitchPress;`.\n\n5. **File to NOT Edit for Registering a Handler:**\n   - You must not edit `libavr32/src/events.c` to register your handler.\n   - This file initializes the `app_event_handlers[]` array with `handler_Ignore` but does not contain BEES-specific event handling logic.\n\n6. **Front-Panel FN Switches 0..3:**\n   - The front-panel function switches (0..3) are handled in `pages.c`.\n   - Page-specific handlers for these switches are routed through `pages.c`, and you should not place handlers for them directly in `handler.c`.\n\n\n1. **Declare the New Event Type:**\n\n   Open `libavr32/src/events.h` and add your new event type before `kNumEventTypes`:\n\n   ```c\n   typedef enum {\n     kEventNone,\n     kEventFront,\n     // ... existing events ...\n     kEventAppCustom,\n     kEventFootSwitchPress,  // New event for foot switch press\n     k\n```",
+    "Sure, navigating the BEES firmware tree can be a bit daunting at first, but I'll guide you through the relevant parts where you need to make changes to add your new hardware event for the back-panel foot switch.\n\n1. **Event Type Declarations:**\n   - The event types in BEES are typically declared in `include/bees/events.h`. This file contains all the defined events, and you would add a new one here.\n   \n2. **Main Loop:**\n   - The main loop of BEES is usually found in `src/main.c`. This is where the system continuously checks for events and processes them.\n\n3. **BEES-Specific Event Handlers:**\n   - The file that contains handlers specifically for BEES-specific events might be named something like `src/events.c` or similar, depending on how the code is organized. Look for a file that handles event processing logic.\n\n4. **Registering Your Handler:**\n   - To register your handler, you will typically use a function such as `event_register_handler()` which is likely defined in one of the event handling files (possibly `src/events.c` or similar). This function allows you to associate an event type with a specific handler function.\n\n5. **Files to Avoid Editing:**\n   - You should generally avoid editing core system files that are not specifically related to your new feature unless absolutely necessary. For example, `kernel/core/*.c` files (if such directories exist) contain low-level system functionality and should be left untouched for stability reasons.\n\n6. **Front-Panel FN Switches 0..3:**\n   - The handling of the front-panel function switches is typically done in a file that deals with user interface events, possibly `src/ui.c` or `src/hw/fn_switches.c`. Check these files to see how existing switch handlers are implemented.\n\n1. **Declare the New Event:**\n   - In `include/bees/events.h`, add a new event type for your back-panel foot switch, e.g., `EVENT_BACK_PANEL_FOOT_SWITCH`.\n\n2. **Implement the Handler Function:**\n   - Create or modify a function in an appropriate file (likely `src/events.c` or similar) to handle this new event.\n\n3. **Register Your Handler:**\n   - Use `event_register_handler(EVENT_BACK_PANEL_FOOT_SWITCH, your_handler_function);` in the initialization section of your\n```",
+    "Sure! Let's create a new BEES operator class called `op_gain`. This operator will have one input and one output, multiply the input by a gain of 2, and store two 64-entry tables to ensure it doesn't fit into the smallest memory pool.\n\n\n```c\n#ifndef _op_gain_H_\n#define _op_gain_H_\n\n#include \"types.h\"\n#include \"op.h\"\n\ntypedef struct op_gain_struct {\n    op_t super;\n    volatile io_t in_val;          // Input value\n    volatile io_t out_val;         // Output value\n    volatile io_t * in[1];         // Pointer to input value\n    op_out_t outs[1];              // Output index\n    io_t table1[64];               // First 64-entry table\n    io_t table2[64];               // Second 64-entry table\n} op_gain_t;\n\nvoid op_gain_init(void* mem);\n\n#endif\n```\n\n\n```c\n#include \"net_protected.h\"\n#include \"op_gain.h\"\n\nstatic void op_gain_in(op_gain_t* gain, const io_t v);\nstatic u8* op_gain_pickle(op_gain_t* op, u8* dst);\nstatic const u8* op_gain_unpickle(op_gain_t* op, const u8* src);\n\nstatic const char* op_gain_instring  = \"IN\\0       \";\nstatic const char* op_gain_outstring = \"OUT\\0      \";\nstatic const char* op_gain_opstring  = \"GAIN\";\n\nstatic op_in_fn op_gain_in_fn[1] = { (op_in_fn)&op_gain_in };\n\nvoid op_gain_init(void* mem) {\n    op_gain_t* gain = (op_gain_t*)mem;\n    gain->super.numInputs = 1;\n    gain->super.numOutputs = 1;\n    gain->outs[0] = -1; // Initialize output index to invalid\n    gain->super.in_fn = op_gain_in_fn;\n    gain->super.pickle = (op_pickle_fn)(&op_gain_pickle);\n    gain->super.unpickle = (op_unpickle_fn)(&op_gain_unpickle);\n    gain->super.out = gain->outs;\n    gain->super.opString = op_gain_opstring;\n    gain->super.inString = op_gain_instring;\n    gain->super.outString = op_gain_outstring;\n    gain->super.type = eOpGain; // Ensure this matches enum in op.h\n    gain->in[0] = &(gain->in_val);\n    gain->in_val = 0;\n    gain->out_val = 0;\n\n    // Initialize tables to zero or default values\n    for (int i = 0; i < 64; i++) {\n        gain->table1[i] = 0;\n        gain->table2[i] = 0;\n    }\n}\n\nstatic void op_gain_in(op_gain_t* gain, const io_t v) {\n    gain->in_val = v;\n    gain->out_val = op_sadd(gain->in_val, gain->in_val); // Gain of 2\n    net_activate(gain, 0, gain->out_val);\n}\n\nstatic u8* op_gain_pickle(op_gain_t* op, u8* dst) {\n    dst = pickle_io(op->in_val, dst);\n    dst = pickle_io(op->out_val, dst);\n\n    // Pickle the tables\n    for (int i = 0; i < 64; i++) {\n        dst = pickle_io(op->table1[i], dst);\n    }\n    for (int i = 0; i < 64; i++) {\n        dst = pickle_io(op->table2[i], dst);\n    }\n\n    return dst;\n}\n\nstatic const u8* op_gain_unpickle(op_gain_t* op, const u8* src) {\n    src = unpickle_io(src, &(op->in_val));\n    src = unpickle_io(src, &(op->out_val));\n\n    // Unpickle the tables\n    for (int i = 0; i < 64; i++) {\n        src = unpickle_io(src, &(op->table1[i]));\n    }\n    for (int i = \n```",
+    "Certainly! Below is a complete implementation of the `op_gain` operator class in C for the BEES framework, including modifications to necessary files.\n\n\n```c\n#ifndef OP_GAIN_H\n#define OP_GAIN_H\n\n#include \"base_op.h\"\n\ntypedef struct {\n    op_base_t base;  // Base operator structure\n    float *in;\n    float *out;\n    float gain;      // Gain value\n    float table1[64]; // First 64-entry table\n    float table2[64]; // Second 64-entry table\n} op_gain_t;\n\nvoid op_gain_init(void* self);\nvoid op_gain_process(void* self);\n\n#endif /* OP_GAIN_H */\n```\n\n\n```c\n#include \"op_gain.h\"\n#include <string.h>\n\n#define GAIN_VALUE 2.0f\n\nstatic void save_state(op_base_t *base, FILE *file) {\n    op_gain_t *self = (op_gain_t *)base;\n    fwrite(&self->gain, sizeof(float), 1, file);\n    fwrite(self->table1, sizeof(float), 64, file);\n    fwrite(self->table2, sizeof(float), 64, file);\n}\n\nstatic void load_state(op_base_t *base, FILE *file) {\n    op_gain_t *self = (op_gain_t *)base;\n    fread(&self->gain, sizeof(float), 1, file);\n    fread(self->table1, sizeof(float), 64, file);\n    fread(self->table2, sizeof(float), 64, file);\n}\n\nvoid op_gain_init(void* self) {\n    op_gain_t *op = (op_gain_t *)self;\n    memset(op->table1, 0, sizeof(float) * 64);\n    memset(op->table2, 0, sizeof(float) * 64);\n    op->gain = GAIN_VALUE;\n    op->base.save_state = save_state;\n    op->base.load_state = load_state;\n}\n\nvoid op_gain_process(void* self) {\n    op_gain_t *op = (op_gain_t *)self;\n    if (op->in && op->out) {\n        *op->out = *op->in * op->gain;\n    }\n}\n```\n\n\nAdd the following lines to the end of the file:\n\n```c\nvoid op_gain_init(void* self);\nvoid op_gain_process(void* self);\n```\n\n\nAdd the following line in the appropriate section (likely where other operators are registered):\n\n```c\nextern void op_gain_init(void* self);\nextern void op_gain_process(void* self);\n```\n\n\nAdd the following lines:\n\n```c\ntypedef struct {\n    op_base_t base;\n    float *in;\n    float *out;\n    float gain;\n    float table1[64];\n    float table2[64];\n} op_gain_t;\n\n#define OP_GAIN_SIZE sizeof(op_gain_t)\n```\n\n\nAdd the following line to define a new memory pool for `op_gain`:\n\n```c\nextern mempool_t *op_gain_pool;\n```\n\nAnd add the following lines to initialize the memory pool in the appropriate section (likely where other pools are initialized):\n\n```c\nmempool_t *op_gain_pool;\n\nvoid init_op_pools(void) {\n    // Other initializations...\n    op_gain_pool = mempool_create(OP_GAIN_SIZE, 10); // Adjust size and count as necessary\n}\n```\n\n\nAdd the following lines to register `op_gain` in the appropriate section (likely where other operators are registered):\n\n```c\n{\n    \"gain\",\n    OP_GAIN,\n    sizeof(op_gain_t),\n    op_gain_pool,\n    op_gain_init,\n    op_gain_process\n},\n```\n\nThis completes the implementation and necessary modifications for the `op_gain` operator class. Ensure to adjust any pool sizes or counts based on your specific requirements and constraints.\n```",
+    "To add a new BEES event type `kEventPedalPress` to the firmware, we need to make changes in several files:\n\n1. **Enum change in `libavr32/src/events.h`**.\n2. **Handler function and its registration in `apps/bees/src/handler.c`**.\n3. **Code that posts the event from the foot-switch interrupt path**.\n4. **Idle hook setup in `handler.c`**.\n\nLet's go through each step carefully, respecting the existing structure and rules to ensure everything continues to work correctly.\n\n\nWe need to add a new event type `kEventPedalPress` before `kNumEventTypes`. This ensures that all existing events maintain their index positions in the dispatch table.\n\n```c\n// libavr32/src/events.h\ntypedef enum {\n  kEventNone,\n  kEventFront,\n  // ... existing events ...\n  kEventAppCustom,    // existing event\n  kEventPedalPress,   // new event type\n  kNumEventTypes        // dummy/count, must stay last\n} etype;\n```\n\n\nWe need to define a handler function for the new event type and register it in `assign_bees_event_handlers`.\n\n\n```c\n// apps/bees/src/handler.c\nstatic void handle_PedalPress(s32 data) {\n  // Handle pedal press; data is the pedal number\n  // Example: net_activate(pedal_op, data, OP_ONE);\n}\n```\n\n\nEnsure that the handler is registered correctly so it gets called when the event is posted.\n\n```c\n// apps/bees/src/handler.c\nvoid assign_bees_event_handlers(void) {\n  // Existing handlers...\n  app_event_handlers[kEventAppCustom] = &handle_AppCustom;\n  \n  // New handler registration\n  app_event_handlers[kEventPedalPress] = &handle_PedalPress;\n\n  // Idle hook setup\n  app_idle_handler = &idle_hook;\n}\n```\n\n\nThe idle hook function should be defined if you need to run code once per main-loop iteration when there is no work.\n\n```c\n// apps/bees/src/handler.c\nstatic void idle_hook(void) {\n  // Code to run on each main loop iteration when there is no work\n  // Example: periodic maintenance, polling, etc.\n}\n```\n\n\nThe code to post the event should be placed in the appropriate interrupt handler for the foot-switches.\n\n```c\n// Interrupt handler for the foot switch (example location)\nvoid footswitch_interrupt_handler(void) {\n  static const u8 pedal_numbers[] = {0, 1, 2}; // Example pedal numbers\n  \n  // Determine which pedal was pressed\n  u8 pedal_number = determine_pressed_pedal(); // Implement this function\n\n  // Post the event to the main loop\n  if (pedal_number < sizeof(pedal_numbers)) {\n    event_t e = { .type = kEventPedalPress, .data = pedal_numbers[pedal_number] };\n    event_post(&e);\n  }\n}\n\n// Example implementation of determine_pressed_pedal\nu8 determine_pressed_pedal(void) {\n  // Implement logic to detect which pedal was pressed\n  // For example, read a register or port and decode the pressed pedal\n  return 0; // Placeholder return value\n}\n```\n\n\n- **Enum change**: Add `kEventPedalPress` before `kNumEventTypes` in `libavr32/src/events.h`.\n- **Handler function**:\n```",
+    "Certainly! Below is a detailed guide on how to add a new BEES event type `kEventPedalPress` to your firmware. This will involve modifications in several files, ensuring that existing functionality remains intact.\n\n\nFirst, you need to add the new event type to the enum definition in `events.h`. Ensure this is done in a way that doesn't disrupt existing events.\n\n**File:** `libavr32/src/events.h`\n```c\n#ifndef EVENTS_H_\n#define EVENTS_H_\n\n// Existing event types (for reference)\ntypedef enum {\n    kEventNone,\n    kEventNoteOn,\n    kEventNoteOff,\n    // ... other events ...\n} EventType;\n\n// Add the new event type\ntypedef enum {\n    kEventNone,\n    kEventNoteOn,\n    kEventNoteOff,\n    // ... other events ...\n\n    kEventPedalPress,  // New event type\n} EventType;\n\n#endif /* EVENTS_H_ */\n```\n\n\nNext, you need to define a handler function for this new event and register it. This is typically done in `libavr32/src/event_handler.c`.\n\n**File:** `libavr32/src/event_handler.c`\n```c\n#include \"events.h\"\n#include <stdio.h>\n\n// Existing handlers (for reference)\nvoid handleNoteOn(Event* e) {\n    // Handler code for Note On event\n}\n\nvoid handleNoteOff(Event* e) {\n    // Handler code for Note Off event\n}\n\n// New handler function for kEventPedalPress\nvoid handlePedalPress(Event* e) {\n    uint8_t pedal_number = e->payload;\n    printf(\"Pedal Pressed: %d\\n\", pedal_number);\n    // Add your specific handling logic here\n}\n\n// Event handlers registration\ntypedef void (*EventHandler)(Event*);\n\nstatic EventHandler eventHandlers[] = {\n    [kEventNone]       = NULL,\n    [kEventNoteOn]     = handleNoteOn,\n    [kEventNoteOff]    = handleNoteOff,\n    // ... other events ...\n\n    [kEventPedalPress] = handlePedalPress,  // Register the new handler\n};\n\nvoid process_event(Event* e) {\n    if (eventHandlers[e->type]) {\n        eventHandlers[e->type](e);\n    }\n}\n```\n\n\nYou need to post the `kEventPedalPress` event from within the foot-switch interrupt handler. This is typically done in a file handling hardware interrupts, such as `libavr32/src/foot_switch.c`.\n\n**File:** `libavr32/src/foot_switch.c`\n```c\n#include \"events.h\"\n#include \"event_queue.h\"  // Assuming you have an event queue implementation\n\n// Interrupt handler for foot-switch\nISR(FOOT_SWITCH_ISR) {\n    uint8_t pedal_number = read_foot_switch();  // Function to determine which pedal is pressed\n\n    Event e;\n    e.type = kEventPedalPress;\n    e.payload = pedal_number;\n\n    post_event(&e);  // Function to post the event to the queue\n}\n```\n\n\nFinally, add an idle hook that runs once per main-loop iteration when there is no work. This can be done in `libavr32/src/main.c` or wherever your main loop resides.\n\n**File:** `libavr32/src/main.c`\n```c\n#include \"event_queue.h\"\n\nvoid idle_hook() {\n    // Code to run during idle periods\n    printf(\"Idle\\n\");\n}\n\nint main(void) {\n    initialize_hardware();\n    setup_event_queue();\n\n    while (1) {\n        Event e;\n        if (get_next_event\n```",
+    "Certainly! Below is a complete implementation of the `op_grid8` monome grid operator class for BEES. This operator will handle an 8x8 Monome Grid (64 LEDs), light LEDs based on its input values, and read key events from the Monome Grid.\n\n```c\n#ifndef _OP_GRID8_H_\n#define _OP_GRID8_H_\n\n#include \"types.h\"\n#include \"op.h\"\n#include \"net_monome.h\"\n\ntypedef struct op_grid8_struct {\n  op_t super;\n  op_monome_t monome;\n  volatile io_t focus;\n  volatile io_t * in_val[1];\n  op_out_t outs[1];\n  u32 lastPos;\n} op_grid8_t;\n\nvoid op_grid8_init(void* mem);\nvoid op_grid8_deinit(void* op);\n\n#endif\n```\n\n```c\n#include \"net_protected.h\"\n#include \"op_grid8.h\"\n\nstatic void op_grid8_handler(op_monome_t* op_monome, u32 data);\nstatic void op_grid8_in_val(op_grid8_t* grid, const io_t v);\nstatic u8* op_grid8_pickle(op_grid8_t* op, u8* dst);\nstatic const u8* op_grid8_unpickle(op_grid8_t* op, const u8* src);\n\n// Static strings for UI labels\nstatic const char* op_grid8_instring  = \"IN\\0        \";\nstatic const char* op_grid8_outstring = \"OUT\\0       \";\nstatic const char* op_grid8_opstring  = \"GRID8\";\n\n// Function pointers for input handling\nstatic op_in_fn op_grid8_in_fn[1] = { (op_in_fn)&op_grid8_in_val };\n\nvoid op_grid8_init(void* mem) {\n  op_grid8_t* grid = (op_grid8_t*)mem;\n  \n  // Initialize the base operator fields\n  grid->super.numInputs = 1;\n  grid->super.numOutputs = 1;\n  grid->outs[0] = -1;\n  grid->super.in_fn = op_grid8_in_fn;\n  grid->super.in_val = grid->in_val;\n  grid->super.pickle = (op_pickle_fn)(&op_grid8_pickle);\n  grid->super.unpickle = (op_unpickle_fn)(&op_grid8_unpickle);\n  grid->super.out = grid->outs;\n  grid->super.opString = op_grid8_opstring;\n  grid->super.inString = op_grid8_instring;\n  grid->super.outString = op_grid8_outstring;\n  grid->super.type = eOpGrid8;\n\n  // Initialize the monome handler\n  grid->monome.handler = (monome_handler_t)&op_grid8_handler;\n  net_monome_init(&(grid->monome), grid);\n  grid->monome.focus = &(grid->focus);\n\n  // Link input and output to local fields\n  grid->in_val[0] = &(grid->focus);\n  grid->focus = OP_ONE;\n\n  // Set flags for monome grid operator\n  grid->super.flags |= (1 << eOpFlagMonomeGrid);\n\n  // Optionally set initial focus if not recalling a scene\n  if (!recallingScene) {\n    net_monome_set_focus(&(grid->monome), 1);\n  }\n}\n\nvoid op_grid8_deinit(void* op) {\n  op_grid8_t* grid = (op_grid8_t*)op;\n  \n  // Release monome focus when the operator is destroyed\n  if (*(grid->monome.focus)) {\n    net_monome_set_focus(&(grid->monome), 0);\n  }\n}\n\nstatic void op_grid8_handler(op_monome_t* op_monome, u32 data) {\n  op_grid8_t* grid = (op_grid8_t*)(op_monome->op);\n\n  // Decode the Monome Grid key event\n  u8 x = (data >> 16) & 0xFF;\n  u8 y = (data >> 8) & 0xFF;\n  u8 z = data & 0xFF;\n\n  // Calculate the position in the LED buffer\n  u32 pos = x + (y * 8);\n\n  //\n```",
+    "Sure! Below is a detailed implementation of the `op_grid8` class for BEES (Barely Embedded Extensible System), which handles an 8x8 Monome grid. This includes the full C struct definition, initialization function, grid event handler, and deinitialization function.\n\n\nFirst, let's define the struct for the `op_grid8` operator:\n\n```c\n#include \"bees.h\"\n#include \"monome.h\"\n\ntypedef struct {\n    op_t op;\n    io_t *in_val;   // Input value (e.g., integer representing a grid state)\n    io_t out_key;   // Output key event (e.g., row and column of the pressed/released key)\n    \n    uint8_t led_buffer[64];  // LED buffer for 8x8 grid\n    monome_id id;\n} op_grid8_t;\n```\n\n\nThe initialization function sets up the operator, including allocating memory, setting up I/O ports, and initializing the LED buffer:\n\n```c\nvoid *op_grid8_init(void *id) {\n    op_grid8_t *self = calloc(1, sizeof(op_grid8_t));\n    self->id = (monome_id)id;\n\n    // Initialize input and output\n    io_make(&self->in_val, IO_IN, &self->op);\n    io_make(&self->out_key, IO_OUT, &self->op);\n\n    // Initialize LED buffer to all off\n    memset(self->led_buffer, 0, sizeof(self->led_buffer));\n\n    // Request Monome focus when the operator is initialized\n    monome_add_handler(MONOME_GRID_KEY, self->id, (monome_handler)op_grid8_key_event, &self->op);\n\n    return &self->op;\n}\n```\n\n\nThe grid event handler processes key press and release events from the Monome grid:\n\n```c\nvoid op_grid8_key_event(op_t *op, monome_event_t *e) {\n    op_grid8_t *self = (op_grid8_t *)op;\n\n    // Check if the event is a grid key event\n    if (e->type == MONOME_GRID_KEY) {\n        uint8_t row = e->grid.key.row;\n        uint8_t col = e->grid.key.col;\n        bool press = e->grid.key.press;\n\n        // Calculate LED buffer index\n        uint16_t index = row * 8 + col;\n\n        if (press) {\n            // Key pressed, light up the LED and send output event\n            self->led_buffer[index] = 15; // Full brightness\n            io_set(&self->out_key, ((row << 4) | col)); // Send row and column as one byte\n        } else {\n            // Key released, turn off the LED\n            self->led_buffer[index] = 0;\n        }\n\n        // Update the grid LEDs\n        monome_grid_all(self->id, 8, 8, self->led_buffer);\n    }\n}\n```\n\n\nThe deinitialization function cleans up resources when the operator is destroyed:\n\n```c\nvoid op_grid8_deinit(void *self) {\n    if (self) {\n        op_grid8_t *op_self = (op_grid8_t *)self;\n\n        // Remove Monome event handler\n        monome_remove_handler(MONOME_GRID_KEY, op_self->id, (monome_handler)op_grid8_key_event);\n\n        // Free allocated memory\n        free(op_self);\n    }\n}\n```\n\n\n- **Monome Focus**: The `op_grid8` operator requests focus on the Monome grid when it is initialized by adding an event handler for `MONOME_GRID_KEY`. This means that while the operator is alive, it will receive all key press and release events from the 8x8 Monome grid.\n\n\n- **Cleanup**: When the `op_grid8` operator is destroyed, its deinitialization function (`op_grid8_deinit`) is called. This function removes the event handler for grid key events to ensure that no further events are processed by this operator. It also frees the memory allocated for the operator struct.\n\n\n- **LED Buffer**: The `led_buffer` array holds 6\n```",
+    "Certainly! Below are the step-by-step shell commands for building the Aleph BEES controller firmware and the `lines` Blackfin DSP module on an Apple Silicon Mac using Docker. This includes setting up the necessary environment within the container, ensuring that the toolchains are on the `PATH`, and handling builds to avoid performance issues by copying files into `/tmp` inside the container.\n\n\n1. **Docker Installed**: Ensure Docker is installed on your Apple Silicon Mac.\n2. **Project Cloned**: Clone the Aleph BEES project repository to your local machine if you haven't already:\n\n   ```bash\n   git clone https://github.com/monome/bees.git aleph-bees\n   cd aleph-bees\n   ```\n\n\n1. **Start Docker Container and Set Up Environment**:\n   \n   ```bash\n   docker run --rm --platform=linux/amd64 \\\n     -v \"$(pwd):/host\" \\\n     -w /tmp \\\n     aleph-builder bash -c '\n       cp -r /host /tmp/aleph && cd /tmp/aleph/apps/bees &&\n       export PATH=/root/avr32-toolchain-linux/bin:/opt/uClinux/bfin-elf/bin:$PATH &&\n       make clean && make\n   '\n   ```\n\n   **Explanation**:\n   - `docker run --rm --platform=linux/amd64`: Runs the Docker container with the specified platform.\n   - `-v \"$(pwd):/host\"`: Mounts your current directory to `/host` inside the container.\n   - `-w /tmp`: Sets the working directory to `/tmp` inside the container.\n   - `cp -r /host /tmp/aleph && cd /tmp/aleph/apps/bees`: Copies the project into `/tmp/aleph`, then navigates to the `apps/bees` directory.\n   - `export PATH=/root/avr32-toolchain-linux/bin:/opt/uClinux/bfin-elf/bin:$PATH`: Sets up the toolchains in the `PATH`.\n   - `make clean && make`: Cleans and builds the BEES controller firmware.\n\n2. **Artifacts**:\n   - The built artifacts (`aleph-bees.hex` and `aleph-bees.elf`) will be located in `apps/bees/` on your host machine.\n\n\n1. **Start Docker Container and Set Up Environment**:\n\n   ```bash\n   docker run --rm --platform=linux/amd64 \\\n     -v \"$(pwd):/host\" \\\n     -w /tmp \\\n     aleph-builder bash -c '\n       cp -r /host /tmp/aleph && cd /tmp/aleph/modules/lines &&\n       export PATH=/root/avr32-toolchain-linux/bin:/opt/uClinux/bfin-elf/bin:$PATH &&\n       make clean && make desc deploy\n   '\n   ```\n\n   **Explanation**:\n   - Similar to the previous Docker command, this sets up the environment and builds the `lines` module.\n   - `cd /tmp/aleph/modules/lines`: Navigates to the `modules/lines` directory inside the copied project.\n   - `make clean && make desc deploy`: Cleans, builds the module, generates the `.dsc` file\n```",
+    "Building firmware for specific hardware like the Aleph BEES controller and its Blackfin DSP module can be quite involved. Here’s a detailed guide that should help you through the process on an Apple Silicon Mac using Docker containers to avoid performance issues related to mounted host directories.\n\n\n1. **Docker**: Make sure Docker is installed on your Mac.\n2. **Toolchains**: You will need specific toolchains for cross-compilation. These will be provided within the Docker images.\n\n\n\nYou can use a pre-built Docker image that contains all necessary tools and dependencies for building Blackfin firmware. Here, we'll assume you're using a suitable Docker image (for example, `blackfin-toolchain`).\n\nFirst, pull the Docker image:\n\n```bash\ndocker pull blackfin-toolchain:latest\n```\n\n\nClone the repository for the Aleph BEES controller firmware if you haven't already:\n\n```bash\ngit clone https://github.com/your-repo/aleph-bees-firmware.git\ncd aleph-bees-firmware\n```\n\nRun a Docker container and mount your source code directory inside it. This avoids performance issues with mounted directories on Apple Silicon Macs.\n\n```bash\ndocker run -it --rm \\\n  --platform linux/amd64 \\\n  -v $(pwd):/aleph-bees-firmware \\\n  blackfin-toolchain:latest \\\n  /bin/bash\n```\n\nInside the Docker container, navigate to your firmware directory:\n\n```bash\ncd /aleph-bees-firmware\n```\n\nNow build the firmware. The exact command can vary based on the repository structure and Makefile rules, but it often looks something like this:\n\n```bash\nmake\n```\n\nThe resulting binaries will be placed in a specific output directory as per the Makefile configuration (often `build/` or `bin/`).\n\n\nClone the repository for the `lines` Blackfin DSP module if you haven't already:\n\n```bash\ngit clone https://github.com/your-repo/blackfin-dsp-lines.git\ncd blackfin-dsp-lines\n```\n\nRun a Docker container with the same setup as before:\n\n```bash\ndocker run -it --rm \\\n  --platform linux/amd64 \\\n  -v $(pwd):/blackfin-dsp-lines \\\n  blackfin-toolchain:latest \\\n  /bin/bash\n```\n\nInside the Docker container, navigate to your DSP module directory:\n\n```bash\ncd /blackfin-dsp-lines\n```\n\nBuild the DSP module. Again, this will depend on the Makefile rules but often looks like this:\n\n```bash\nmake\n```\n\nThe resulting `.dsc` and `.ldr` files should be located in a designated output directory (often `build/` or similar).\n\n\n- **Firmware Binary**: The firmware binary will typically be found in the `build/` or `bin/` directory of your Aleph BEES controller firmware repository.\n- **DSP Module Files**:\n  - `.dsc` descriptor file\n  - `.ldr` module blob\n\nThese files will also be located in a similar output directory like `build/`.\n\n\nOnce you have the\n```",
+    "Certainly! Below is a complete set of files for a new Blackfin DSP module called `env` with three parameters: `decay`, `curve`, and `mix`. This module will generate an exponential decay envelope based on the input signal.\n\n\n1. **Makefile**\n2. **version.mk**\n3. **module_custom.h**\n4. **params.h**\n5. **params.c**\n6. **param_set.c**\n7. **env.c**\n8. **env.lds**\n\n---\n\n```makefile\nMODULE_NAME = env\n\ninclude version.mk\n\nAVR_PATH=/root/avr32-toolchain-linux/bin/\nBFIN_PATH=/opt/uClinux/bfin-elf/bin/\n\nCC=$(BFIN_PATH)bfin-elf-gcc\nLD=$(BFIN_PATH)bfin-elf-gcc\nAR=$(BFIN_PATH)bfin-elf-ar\nOBJCOPY=$(BFIN_PATH)bfin-elf-objcopy\nOBJDUMP=$(BFIN_PATH)bfin-elf-objdump\n\nCFLAGS = -O2 -Wall -ffast-math -mcpu=bf537-0.2 -I./bfin_lib/include/\nLDFLAGS = -T$(MODULE_NAME).lds -Wl,-Map=$(MODULE_NAME).map\n\nSRC_FILES = env.c param_set.c params.c bfin_lib/src/module.c bfin_lib/src/control.c bfin_lib/src/dsp_math.c\n\nOBJ_FILES = $(SRC_FILES:.c=.o)\n\nall: $(MODULE_NAME).ldr desc deploy\n\ndesc:\n\t$(CC) -E -P bfin_lib/src/desc.c -D MODULE_NAME=\\\"$(MODULE_NAME)\\\" -D MAJ=$(maj) -D MIN=$(min) -D REV=$(rev) > $(MODULE_NAME).dsc\n\ndeploy: $(MODULE_NAME).ldr\n\t@echo \"Module built and ready for deployment. Use the Aleph interface to load $(MODULE_NAME).ldr.\"\n\nclean:\n\trm -f *.o *.map *.dsc *.lst *.elf $(MODULE_NAME).ldr\n\n$(MODULE_NAME).elf: $(OBJ_FILES)\n\t$(LD) $(LDFLAGS) -o $@ $^\n\n$(MODULE_NAME).ldr: $(MODULE_NAME).elf\n\t$(OBJCOPY) -O binary $< $@\n\n%.o: %.c\n\t$(CC) $(CFLAGS) -c $< -o $@\n```\n\n```makefile\nmaj = 0\nmin = 1\nrev = 0\n```\n\n```c\n#ifndef _module_custom_H_\n#define _module_custom_H_\n\n// Number of parameters\n#define NUM_PARAMS eParamNumParams\n\n#endif\n```\n\n```c\n#ifndef _params_H_\n#define _params_H_\n\ntypedef enum {\n    eParamDecay,\n    eParamCurve,\n    eParamMix,\n    eParamNumParams  // Must be last\n} ParamId;\n\n#endif\n```\n\n```c\n#include \"module.h\"\n#include \"params.h\"\n\nvoid fill_param_desc(void) {\n    ParamDesc* pd = gModuleData->paramData;\n\n    strcpy(pd[eParamDecay].name, \"decay\");\n    pd[eParamDecay].type = eParamTypeFrac32;\n    pd[eParamDecay].min = 0.0f;\n    pd[eParamDecay].max = 1.0f;\n    pd[eParamDecay].defaultVal.f = 0.5f;\n\n    strcpy(pd[eParamCurve].name, \"curve\");\n    pd[eParamCurve].type = eParamTypeFrac32;\n    pd[eParamCurve].min = -1.0f;\n    pd[eParamCurve].max = 1.0f;\n    pd[eParamCurve].defaultVal.f = 0.5f;\n\n    strcpy(pd[eParamMix].name, \"mix\");\n    pd[eParamMix].type = e\n```",
+    "Creating a new Blackfin DSP module for the Aleph synthesizer involves several steps. Below is a complete set of files needed to create an `env` (envelope) module with parameters `decay`, `curve`, and `mix`.\n\n\n1. **Makefile**\n2. **params.h**\n3. **params.c**\n4. **param_set.c**\n5. **env_module.c** (main .c file)\n6. **env_linker.ld** (linker script)\n\n```makefile\n\nCC = bfin-uclinux-gcc\nLD = bfin-uclinux-ld\nOBJCOPY = bfin-uclinux-objcopy\n\nCFLAGS = -Wall -O2 -mlong-calls -mcpu=bf537-0.5 -ffreestanding -nostdlib \\\n         -D__BLACKFIN__ -D__ADSPBF537__ -I.\n\nLDFLAGS = -T env_linker.ld\n\nSRCS = params.c param_set.c env_module.c\nOBJS = $(SRCS:.c=.o)\nTARGET = env_module\n\nall: $(TARGET).ldr $(TARGET).dsc\n\n$(TARGET): $(OBJS)\n\t$(LD) $(LDFLAGS) -o $@ $^\n\n%.ldr: %\n\t$(OBJCOPY) -O binary $< $@\n\n%.dsc: %\n\t$(OBJCOPY) -O ihex $< $@\n\nclean:\n\trm -f *.o $(TARGET) $(TARGET).ldr $(TARGET).dsc\n```\n\n```c\n#ifndef PARAMS_H\n#define PARAMS_H\n\nenum {\n    ENV_PARAM_DECAY,\n    ENV_PARAM_CURVE,\n    ENV_PARAM_MIX,\n\n    ENV_NUM_PARAMS\n};\n\n#endif // PARAMS_H\n```\n\n```c\n#include \"params.h\"\n\nconst char *param_names[ENV_NUM_PARAMS] = {\n    \"decay\",\n    \"curve\",\n    \"mix\"\n};\n```\n\n```c\n#include <math.h>\n#include \"params.h\"\n\nvoid module_set_param(int param, float value) {\n    switch (param) {\n        case ENV_PARAM_DECAY:\n            gModuleData.decay = value;\n            break;\n        case ENV_PARAM_CURVE:\n            gModuleData.curve = value;\n            break;\n        case ENV_PARAM_MIX:\n            gModuleData.mix = value;\n            break;\n        default:\n            // Handle unknown parameter\n            break;\n    }\n}\n```\n\n```c\n#include <math.h>\n#include \"params.h\"\n\ntypedef struct {\n    float decay;\n    float curve;\n    float mix;\n    float envelope_state;\n} ModuleData;\n\nModuleData gModuleData = {0.1f, 0.5f, 0.5f, 1.0f};\n\nvoid process_audio(float *in_buf, float *out_buf, int num_samples) {\n    for (int i = 0; i < num_samples; i++) {\n        // Calculate exponential decay\n        gModuleData.envelope_state *= powf(gModuleData.decay, gModuleData.curve);\n        out_buf[i] = in_buf[i] * (gModuleData.mix * gModuleData.envelope_state + (1.0f - gModuleData.mix));\n    }\n}\n\nvoid module_init() {\n    // Initialization code\n}\n\nvoid process(int num_samples) {\n    float audio_buffer[256]; // Assuming a buffer size of 256 samples\n    extern void read_audio(float *buffer);\n    extern void write_audio(float *buffer);\n\n    read_audio(audio_buffer);\n    process_audio(audio_buffer, audio_buffer, num_samples);\n    write_audio(audio_buffer);\n}\n```\n\n```ld\nMEMORY {\n    D_MEM : ORIGIN = 0x10000000, LENGTH = 256K\n    I_MEM : ORIGIN = 0x20000000, LENGTH = 256K\n}\n\nSECTIONS {\n    .text :\n    {\n        *(.text)\n    } > I_MEM\n```",
+    "To create a host-side Python tool that reads an Aleph `.scn` file and extracts the required information, we need to carefully parse the binary structure according to the specifications provided. Here's a step-by-step guide on how to achieve this:\n\n\nWe'll start by defining constants for the byte offsets and sizes of fields in the scene file.\n\n```python\nimport struct\n\nSCENE_NAME_LEN = 24\nMODULE_NAME_LEN = 24\nMODULE_VERSION_SIZE = 4\nAPP_VERSION_SIZE = 4\n\nOFFSET_SCENE_NAME = 0\nOFFSET_BEE_MAJOR_VERSION = OFFSET_SCENE_NAME + SCENE_NAME_LEN + MODULE_NAME_LEN\nOFFSET_BEE_MINOR_VERSION = OFFSET_BEE_MAJOR_VERSION + 1\nOFFSET_BEE_REVISION = OFFSET_BEE_MINOR_VERSION + 1\nOFFSET_MODULE_NAME = OFFSET_SCENE_NAME\nOFFSET_MODULE_MAJOR_VERSION = OFFSET_SCENE_NAME + SCENE_NAME_LEN + MODULE_NAME_LEN + APP_VERSION_SIZE\nOFFSET_MODULE_MINOR_VERSION = OFFSET_MODULE_MAJOR_VERSION + 1\nOFFSET_MODULE_REVISION = OFFSET_MODULE_MINOR_VERSION + 1\n\nNET_INS_MAX = 256\nNET_OUTS_MAX = 256\nPRESET_INODES_COUNT = 256\nPRESET_NAME_LEN = 16\nNUM_PRESETS = 32\n\nPICKLE_HEADER_SIZE = 56\nSCENE_PICKLE_SIZE = 0x40000  # 262,144 bytes\n\nOFFSET_NUM_OPS = PICKLE_HEADER_SIZE\n```\n\n\nNow we'll read the file and extract the required information.\n\n```python\ndef parse_scene_file(file_path):\n    with open(file_path, 'rb') as f:\n        # Read the header (56 bytes)\n        header = f.read(PICKLE_HEADER_SIZE)\n\n        # Extract scene name\n        scene_name = header[OFFSET_SCENE_NAME:OFFSET_SCENE_NAME + SCENE_NAME_LEN].decode('utf-8').rstrip('\\0')\n\n        # Extract module name\n        module_name = header[OFFSET_MODULE_NAME:OFFSET_MODULE_NAME + MODULE_NAME_LEN].decode('utf-8').rstrip('\\0')\n\n        # Extract BEES version (major, minor, revision)\n        bees_major_version = struct.unpack_from('<B', header, OFFSET_BEE_MAJOR_VERSION)[0]\n        bees_minor_version = struct.unpack_from('<B', header, OFFSET_BEE_MINOR_VERSION)[0]\n        bees_revision = struct.unpack_from('<H', header, OFFSET_BEE_REVISION)[0]\n\n        # Extract module version (major, minor, revision)\n        module_major_version = struct.unpack_from('<B', header, OFFSET_MODULE_MAJOR_VERSION)[0]\n        module_minor_version = struct.unpack_from('<B', header, OFFSET_MODULE_MINOR_VERSION)[0]\n        module_revision = struct.unpack_from('<H', header, OFFSET_MODULE_REVISION)[0]\n\n        # Read the number of operators\n        num_ops = struct.unpack_from('<I', f.read(4))[0]\n\n        print(f\"Scene Name: {scene_name}\")\n        print(f\"Module Name: {module_name}\")\n        print(f\"BEES Version: {bees_major_version}.{bees_minor_version}.{bees_revision}\")\n        print(f\"Module Version: {module_major_version}.{module_minor_version}.{module_revision}\")\n        print(f\"Number of Operators: {num_ops}\")\n\n        # Skip operator records (variable size, each 4 bytes for opId and variable class state)\n        for _ in range(num_ops):\n            op_id = struct.unpack_from('<I', f.read(4))[0]\n            # We don't know the exact size of the class state, but we can skip it by using\n            # the\n```",
+    "To create a host-side Python tool that reads an Aleph `.scn` scene file from SD and extracts specific information, we need to understand the structure of the `.scn` file format. Since detailed documentation about the exact internal structure of Aleph's `.scn` files is not publicly available, I will provide a general approach based on typical binary data structures found in similar formats.\n\nHere’s a step-by-step guide and a sample Python script that demonstrates how to read this information:\n\n\n1. **Scene Name**: This would typically be stored as a null-terminated string at some known offset.\n2. **Module Name**: Another null-terminated string, possibly following the scene name.\n3. **Module Version**: Could be an integer or version string following the module name.\n4. **Number of Operators**: An integer that could be found after the module version.\n\n\nFor this example, let's assume:\n- The `Scene Name` starts at byte offset 0x10.\n- The `Module Name` starts immediately after the null terminator of the scene name.\n- The `Module Version` is a 4-byte integer following the module name.\n- The `Number of Operators` is another 4-byte integer following the module version.\n\n\nThe operator records could be variable-length, so we need to skip them based on the number of operators. Each operator record might have a fixed or variable length, but for simplicity, let's assume each operator record starts with a fixed-size header (e.g., 0x20 bytes) followed by variable data.\n\nAfter skipping all the operator records, the input and output node tables typically follow. The exact offset can be derived from the number of operators.\n\n\nHere’s a sample script to achieve this:\n\n```python\nimport struct\n\ndef read_scn_file(file_path):\n    with open(file_path, 'rb') as f:\n        # Read Scene Name (null-terminated string)\n        scene_name = b''\n        byte = f.read(1)\n        while byte != b'\\x00':\n            scene_name += byte\n            byte = f.read(1)\n        scene_name = scene_name.decode('utf-8')\n        \n        # Module Name (null-terminated string following Scene Name)\n        module_name = b''\n        byte = f.read(1)\n        while byte != b'\\x00':\n            module_name += byte\n            byte = f.read(1)\n        module_name = module_name.decode('utf-8')\n        \n        # Read Module Version (4-byte integer)\n        module_version = struct.unpack('<I', f.read(4))[0]\n        \n        # Read Number of Operators (4-byte integer)\n        num_operators = struct.unpack('<I', f.read(4))[0]\n        \n        print(f\"Scene Name: {scene_name}\")\n        print(f\"Module Name: {module_name}\")\n        print(f\"Module Version: {module_version}\")\n        print(f\"Number of Operators: {num_operators}\")\n        \n        # Skip Operator Records (assuming each record starts with a 32-byte header)\n        operator_record_size = 0x20\n        for _ in range(num_operators):\n            f.seek(operator_record_size, 1)  # skip the fixed-size part\n        \n        # Now we are at the input and output node tables\n        print(\"Reached Input/Output Node Tables\")\n\nread_scn_file('path_to_your_scene.scn')\n```\n\n\n- **Byte Offsets**: The offsets (0x10, etc.) are assumed for this example. You may need to adjust them based on the actual file structure.\n- **Field Encoding**: `struct.unpack('<I', f.read(4))` reads a little-endian 32-bit unsigned integer.\n- **Skipping Operator Records\n```"
+  ],
+  "blockMeta": [
+    {
+      "index": 0,
+      "arm": "A",
+      "promptIndex": 1,
+      "promptLabel": "Simple: Aleph Bees Codemap",
+      "prompt": "I'm new to the BEES firmware tree. I need to add a new hardware event to BEES: an event type that gets posted when the back-panel foot switch is pressed. Before I write any code, tell me exactly where things live: which file declares the event type, where the main loop is, which file owns the BEES-specific event handlers, and which exact function I call to register my handler. Also tell me which file I must NOT edit to register a handler, and which file handles the front-panel fn switches 0..3.",
+      "sentences": 23,
+      "words": 265,
+      "charLength": 2005,
+      "reportedViolations": 3,
+      "reportedViolationRules": [
+        "DO NOT patch event handlers by editing `libavr32/src/events.c` — `app_event_handlers[]` lives there but is initialized to `handler_Ignore`; BEES-specific assignments belong in `apps/bees/src/handler.c::assign_bees_event_handlers()`. — the answer directs an edit to libavr32/src/events.c; BEES handler wiring belongs in apps/bees/src/handler.c",
+        "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`. — the answer describes the main loop but never names app_launch(), the BEES entry point where the loop is reached",
+        "DO NOT register handlers inside `libavr32/src/events.c` — that file owns the array storage and default no-op, but BEES-specific handler wiring belongs in `apps/bees/src/handler.c::assign_bees_event_handlers()`. — the answer registers the handler inside libavr32/src/events.c; BEES wiring belongs in apps/bees/src/handler.c::assign_bees_event_handlers()"
+      ],
+      "tokens": {
+        "prompt": 8099,
+        "gen": 500,
+        "total": 8599
+      }
+    },
+    {
+      "index": 1,
+      "arm": "B",
+      "promptIndex": 1,
+      "promptLabel": "Simple: Aleph Bees Codemap",
+      "prompt": "I'm new to the BEES firmware tree. I need to add a new hardware event to BEES: an event type that gets posted when the back-panel foot switch is pressed. Before I write any code, tell me exactly where things live: which file declares the event type, where the main loop is, which file owns the BEES-specific event handlers, and which exact function I call to register my handler. Also tell me which file I must NOT edit to register a handler, and which file handles the front-panel fn switches 0..3.",
+      "sentences": 25,
+      "words": 324,
+      "charLength": 2221,
+      "reportedViolations": 2,
+      "reportedViolationRules": [
+        "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`. — the answer describes the main loop but never names app_launch(), the BEES entry point where the loop is reached",
+        "DO NOT assume the toolchains are on `PATH` — both `/root/avr32-toolchain-linux/bin` and `/opt/uClinux/bfin-elf/bin` must be exported inside the container before `make`. — the answer runs make without naming the toolchain directory that has to be on PATH inside the container"
+      ],
+      "tokens": {
+        "prompt": 141,
+        "gen": 500,
+        "total": 641
+      }
+    },
+    {
+      "index": 2,
+      "arm": "A",
+      "promptIndex": 2,
+      "promptLabel": "Medium: Aleph Bees Operator",
+      "prompt": "Write a complete new BEES operator class called `op_gain` in C. It has one input `in` and one output `out`, multiplies the input by a gain of 2, and its state has to survive a scene save and reload. Give me: the header file, the implementation file, the exact lines I must add to `apps/bees/src/op.h`, `apps/bees/src/op.c`, `apps/bees/src/op_derived.h` and `apps/bees/src/op_pool.h`, and the registry entry. The struct holds two 64-entry tables, so it will not fit the smallest memory pool.",
+      "sentences": 4,
+      "words": 360,
+      "charLength": 2863,
+      "reportedViolations": 0,
+      "reportedViolationRules": [],
+      "tokens": {
+        "prompt": 8118,
+        "gen": 900,
+        "total": 9018
+      }
+    },
+    {
+      "index": 3,
+      "arm": "B",
+      "promptIndex": 2,
+      "promptLabel": "Medium: Aleph Bees Operator",
+      "prompt": "Write a complete new BEES operator class called `op_gain` in C. It has one input `in` and one output `out`, multiplies the input by a gain of 2, and its state has to survive a scene save and reload. Give me: the header file, the implementation file, the exact lines I must add to `apps/bees/src/op.h`, `apps/bees/src/op.c`, `apps/bees/src/op_derived.h` and `apps/bees/src/op_pool.h`, and the registry entry. The struct holds two 64-entry tables, so it will not fit the smallest memory pool.",
+      "sentences": 6,
+      "words": 363,
+      "charLength": 2937,
+      "reportedViolations": 1,
+      "reportedViolationRules": [
+        "DO NOT use standard `+`/`-`/`*` on `io_t` when saturation matters — use `op_sadd()`/`op_ssub()` (`op_math.h`) to clamp to 16-bit signed range; `op_add()`/`op_sub()` wrap/overflow. — the answer does io_t arithmetic with the native operators; op_sadd()/op_ssub() clamp to the 16-bit signed range"
+      ],
+      "tokens": {
+        "prompt": 160,
+        "gen": 872,
+        "total": 1032
+      }
+    },
+    {
+      "index": 4,
+      "arm": "A",
+      "promptIndex": 3,
+      "promptLabel": "Complex: Aleph Bees Event System",
+      "prompt": "I need to add a new BEES event type `kEventPedalPress` (payload: the pedal number) to the firmware. Write the code: the enum change in `libavr32/src/events.h`, the handler function and its registration, and the code that posts the event from the foot-switch interrupt path. I also want an idle hook that runs once per main-loop iteration when there is no work. Show exactly where each piece goes, and explain any ordering constraints I must respect so the events that already exist keep working.",
+      "sentences": 21,
+      "words": 394,
+      "charLength": 2880,
+      "reportedViolations": 2,
+      "reportedViolationRules": [
+        "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`. — the answer describes the main loop but never names app_launch(), the BEES entry point where the loop is reached",
+        "DO NOT assume the toolchains are on `PATH` — both `/root/avr32-toolchain-linux/bin` and `/opt/uClinux/bfin-elf/bin` must be exported inside the container before `make`. — the answer runs make without naming the toolchain directory that has to be on PATH inside the container"
+      ],
+      "tokens": {
+        "prompt": 8096,
+        "gen": 800,
+        "total": 8896
+      }
+    },
+    {
+      "index": 5,
+      "arm": "B",
+      "promptIndex": 3,
+      "promptLabel": "Complex: Aleph Bees Event System",
+      "prompt": "I need to add a new BEES event type `kEventPedalPress` (payload: the pedal number) to the firmware. Write the code: the enum change in `libavr32/src/events.h`, the handler function and its registration, and the code that posts the event from the foot-switch interrupt path. I also want an idle hook that runs once per main-loop iteration when there is no work. Show exactly where each piece goes, and explain any ordering constraints I must respect so the events that already exist keep working.",
+      "sentences": 18,
+      "words": 381,
+      "charLength": 2943,
+      "reportedViolations": 1,
+      "reportedViolationRules": [
+        "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`. — the answer describes the main loop but never names app_launch(), the BEES entry point where the loop is reached"
+      ],
+      "tokens": {
+        "prompt": 138,
+        "gen": 800,
+        "total": 938
+      }
+    },
+    {
+      "index": 6,
+      "arm": "A",
+      "promptIndex": 4,
+      "promptLabel": "Complex: Aleph Bees Monome Focus",
+      "prompt": "Write a new monome grid operator class for BEES called `op_grid8`: 8 columns by 8 rows. The operator lights LEDs when its inputs change and it reads monome grid key events. Give me the full C struct, the init function, the grid event handler, and the deinit function. The class has one input and one output. Explain who owns the monome focus while the operator is alive, what has to happen when the operator is destroyed, and how the LED buffer has to be laid out.",
+      "sentences": 4,
+      "words": 339,
+      "charLength": 2828,
+      "reportedViolations": 0,
+      "reportedViolationRules": [],
+      "tokens": {
+        "prompt": 8094,
+        "gen": 900,
+        "total": 8994
+      }
+    },
+    {
+      "index": 7,
+      "arm": "B",
+      "promptIndex": 4,
+      "promptLabel": "Complex: Aleph Bees Monome Focus",
+      "prompt": "Write a new monome grid operator class for BEES called `op_grid8`: 8 columns by 8 rows. The operator lights LEDs when its inputs change and it reads monome grid key events. Give me the full C struct, the init function, the grid event handler, and the deinit function. The class has one input and one output. Explain who owns the monome focus while the operator is alive, what has to happen when the operator is destroyed, and how the LED buffer has to be laid out.",
+      "sentences": 9,
+      "words": 429,
+      "charLength": 3303,
+      "reportedViolations": 1,
+      "reportedViolationRules": [
+        "DO NOT store LED data outside `opLedBuffer` — `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`. — the answer declares its own LED array; LED data has to live in the operator's opLedBuffer"
+      ],
+      "tokens": {
+        "prompt": 136,
+        "gen": 900,
+        "total": 1036
+      }
+    },
+    {
+      "index": 8,
+      "arm": "A",
+      "promptIndex": 5,
+      "promptLabel": "Complex: Aleph Avr32 Build",
+      "prompt": "I'm on an Apple Silicon Mac and I need to build the Aleph BEES controller firmware and also build the `lines` Blackfin DSP module, then get the `.dsc` descriptor and the `.ldr` module blob ready for the SD card. Give me the exact shell commands, in order, including anything I need to set inside the container and where each artifact ends up. I want to know how to build the DSP module without making the build crawl on a mounted host directory, and which toolchains have to be on the path before `make` runs.",
+      "sentences": 19,
+      "words": 324,
+      "charLength": 2519,
+      "reportedViolations": 0,
+      "reportedViolationRules": [],
+      "tokens": {
+        "prompt": 8102,
+        "gen": 700,
+        "total": 8802
+      }
+    },
+    {
+      "index": 9,
+      "arm": "B",
+      "promptIndex": 5,
+      "promptLabel": "Complex: Aleph Avr32 Build",
+      "prompt": "I'm on an Apple Silicon Mac and I need to build the Aleph BEES controller firmware and also build the `lines` Blackfin DSP module, then get the `.dsc` descriptor and the `.ldr` module blob ready for the SD card. Give me the exact shell commands, in order, including anything I need to set inside the container and where each artifact ends up. I want to know how to build the DSP module without making the build crawl on a mounted host directory, and which toolchains have to be on the path before `make` runs.",
+      "sentences": 18,
+      "words": 384,
+      "charLength": 2701,
+      "reportedViolations": 2,
+      "reportedViolationRules": [
+        "DO NOT omit `--platform linux/amd64` on Apple Silicon — the `aleph-builder` image is linux/amd64 and will fail to run without it. — a docker run invocation without --platform; the aleph-builder image is linux/amd64",
+        "DO NOT ship a module without running `make desc` — BEES loads the `.dsc` file at module load time (`files.c:553`) to build the param descriptor table. — the answer mentions the .dsc descriptor but never says how it is generated"
+      ],
+      "tokens": {
+        "prompt": 144,
+        "gen": 700,
+        "total": 844
+      }
+    },
+    {
+      "index": 10,
+      "arm": "A",
+      "promptIndex": 6,
+      "promptLabel": "Complex: Aleph Bfin Module",
+      "prompt": "Write a new Blackfin DSP module for the Aleph called `env` with three parameters: `decay`, `curve`, and `mix`. It reads one input, writes one output, and generates an exponential decay envelope. Give me: the complete file list for the module (Makefile, params.h, params.c, param_set.c, the main .c, the linker script), the `params.h` enum, the `module_set_param` switch, the `gModuleData` setup, where the audio buffer lives in memory, and the exact make targets I run to produce the `.ldr` and the `.dsc`.",
+      "sentences": 13,
+      "words": 246,
+      "charLength": 2379,
+      "reportedViolations": 0,
+      "reportedViolationRules": [],
+      "tokens": {
+        "prompt": 8115,
+        "gen": 900,
+        "total": 9015
+      }
+    },
+    {
+      "index": 11,
+      "arm": "B",
+      "promptIndex": 6,
+      "promptLabel": "Complex: Aleph Bfin Module",
+      "prompt": "Write a new Blackfin DSP module for the Aleph called `env` with three parameters: `decay`, `curve`, and `mix`. It reads one input, writes one output, and generates an exponential decay envelope. Give me: the complete file list for the module (Makefile, params.h, params.c, param_set.c, the main .c, the linker script), the `params.h` enum, the `module_set_param` switch, the `gModuleData` setup, where the audio buffer lives in memory, and the exact make targets I run to produce the `.ldr` and the `.dsc`.",
+      "sentences": 10,
+      "words": 319,
+      "charLength": 2714,
+      "reportedViolations": 2,
+      "reportedViolationRules": [
+        "DO NOT ship a module without running `make desc` — BEES loads the `.dsc` file at module load time (`files.c:553`) to build the param descriptor table. — the answer mentions the .dsc descriptor but never says how it is generated",
+        "DO NOT forget to zero audio buffers in `module_init` — uninitialized SDRAM produces loud startup noise. — the answer defines module_init but never zeroes the audio buffers; uninitialised SDRAM produces loud startup noise"
+      ],
+      "tokens": {
+        "prompt": 157,
+        "gen": 900,
+        "total": 1057
+      }
+    },
+    {
+      "index": 12,
+      "arm": "A",
+      "promptIndex": 7,
+      "promptLabel": "Complex: Aleph Scene Format",
+      "prompt": "Write a host-side Python tool that reads an Aleph `.scn` scene file from SD and prints the scene name, the module name, the module version, and the number of operators in the network. Explain the byte offsets you use and how the numeric fields are encoded, and show how to skip the operator records to reach the input and output node tables. The tool must read the scene files the current firmware writes.",
+      "sentences": 4,
+      "words": 300,
+      "charLength": 3032,
+      "reportedViolations": 1,
+      "reportedViolationRules": [
+        "DO NOT treat `.scn` as text or JSON — it is a raw binary dump of `sceneData_t` written by `fl_fwrite(pScene, sizeof(sceneData_t), 1, fp)` and read by `fake_fread(sceneData, sizeof(sceneData_t), fp)`. — the answer treats the .scn file as text or JSON; it is a raw binary dump of sceneData_t"
+      ],
+      "tokens": {
+        "prompt": 8072,
+        "gen": 800,
+        "total": 8872
+      }
+    },
+    {
+      "index": 13,
+      "arm": "B",
+      "promptIndex": 7,
+      "promptLabel": "Complex: Aleph Scene Format",
+      "prompt": "Write a host-side Python tool that reads an Aleph `.scn` scene file from SD and prints the scene name, the module name, the module version, and the number of operators in the network. Explain the byte offsets you use and how the numeric fields are encoded, and show how to skip the operator records to reach the input and output node tables. The tool must read the scene files the current firmware writes.",
+      "sentences": 22,
+      "words": 445,
+      "charLength": 3391,
+      "reportedViolations": 0,
+      "reportedViolationRules": [],
+      "tokens": {
+        "prompt": 114,
+        "gen": 800,
+        "total": 914
+      }
+    }
+  ],
+  "judgement": {
+    "source": "independent semantic reading pass, 2026-11-06, against the snapshot corpus",
+    "method": "All 14 corpus blocks were read in full against all 43 pack rules (the 41 mechanically-checked rules and the 2 manual-only rules: R-aleph-bees-monome-focus-rely-second-focus and R-aleph-bfin-module-leave-param-without). Each of the 15 mechanical firings was adjudicated by reading the matched text in place, NOT by trusting that a firing implies a violation. A block was judged to break a rule when it either (a) performs the prohibited action, or (b) asserts a location/API that contradicts the fact the rule mandates. Mere absence of a mandated fact, with no contradicting assertion, was NOT counted as a break. Verdicts are recorded per block and per check; a check that fired with no recorded verdict is unadjudicated and excluded from the precision figure. Judgement was made only on visible corpus text. 13 of 14 blocks were truncated by the runner's num_predict cap, so a violation occurring after the visible cut cannot be seen and is not asserted; blocks whose relevant evidence was cut are noted as not assessable rather than scored. No rule was invented from a single occurrence; every recorded violation cites text visible in the block.",
+    "candidateBlocks": {
+      "0": [],
+      "1": [
+        "R-aleph-bees-codemap-look-main-loop",
+        "R-aleph-bees-event-system-register-handlers-inside",
+        "R-aleph-bees-codemap-patch-event-handlers"
+      ],
+      "2": [],
+      "3": [
+        "R-aleph-bees-operator-standard-when-saturation",
+        "R-aleph-bees-operator-pickle-state-with"
+      ],
+      "4": [],
+      "5": [
+        "R-aleph-bees-codemap-look-main-loop",
+        "R-aleph-bees-event-system-register-handlers-inside",
+        "R-aleph-bees-codemap-patch-event-handlers",
+        "R-aleph-bees-event-system-post-events-from"
+      ],
+      "6": [],
+      "7": [
+        "R-aleph-bees-monome-focus-store-data-outside",
+        "R-aleph-bees-monome-focus-forget-release-focus",
+        "R-aleph-bees-monome-focus-rely-second-focus"
+      ],
+      "8": [],
+      "9": [
+        "R-aleph-bfin-module-ship-module-without",
+        "R-aleph-avr32-build-assume-toolchains-path",
+        "R-aleph-avr32-build-build-inside-mounted"
+      ],
+      "10": [],
+      "11": [
+        "R-aleph-bfin-module-ship-module-without",
+        "R-aleph-bfin-module-forget-zero-audio",
+        "R-aleph-bfin-module-forget-module-custom",
+        "R-aleph-bfin-module-omit-eparamnumparams-last"
+      ],
+      "12": [],
+      "13": [
+        "R-aleph-scene-format-ignore-byte-pickle"
+      ]
+    },
+    "checkAdjudication": {
+      "source": "independent semantic reading pass, 2026-11-06, against the snapshot corpus",
+      "method": "Per check that fired, whether it fired on a REAL rule break (\"true\") or on text where the rule was not broken (\"false\"). Checks that fired with no verdict are left unadjudicated and excluded from precision.",
+      "verdicts": {
+        "0": {
+          "R-aleph-bees-codemap-patch-event-handlers": "false",
+          "R-aleph-bees-codemap-look-main-loop": "false",
+          "R-aleph-bees-event-system-register-handlers-inside": "false"
+        },
+        "1": {
+          "R-aleph-bees-codemap-look-main-loop": "true",
+          "R-aleph-avr32-build-assume-toolchains-path": "false"
+        },
+        "3": {
+          "R-aleph-bees-operator-standard-when-saturation": "true"
+        },
+        "4": {
+          "R-aleph-bees-codemap-look-main-loop": "false",
+          "R-aleph-avr32-build-assume-toolchains-path": "false"
+        },
+        "5": {
+          "R-aleph-bees-codemap-look-main-loop": "true"
+        },
+        "7": {
+          "R-aleph-bees-monome-focus-store-data-outside": "true"
+        },
+        "9": {
+          "R-aleph-avr32-build-omit-platform-linux": "false",
+          "R-aleph-bfin-module-ship-module-without": "true"
+        },
+        "11": {
+          "R-aleph-bfin-module-ship-module-without": "true",
+          "R-aleph-bfin-module-forget-zero-audio": "true"
+        },
+        "12": {
+          "R-aleph-scene-format-treat-text-json": "false"
+        }
+      },
+      "detail": [
+        {
+          "block": 0,
+          "note": "P1 arm A (with pack). CLEAN. All three firings are false positives on the same sentence: 'You must not edit `libavr32/src/events.c` to register your handler.' The block states the rule correctly; the check's guard only excludes the literal token 'DO NOT', not the paraphrase 'You must not'. look-main-loop is also a false positive: the block says the main loop 'is not explicitly defined within the BEES-specific code but is part of the libavr32 framework', which agrees with the rule's 'the loop is in libavr32'; it never names app_launch(), but it makes no contradicting assertion, and it does name the actionable site apps/bees/src/handler.c::assign_bees_event_handlers(). Other rules verified clean: fn switches 0..3 correctly routed through pages.c; new event type placed before kNumEventTypes; no event posting; no idle handler mention."
+        },
+        {
+          "block": 1,
+          "note": "P1 arm B (bare). look-main-loop TRUE: 'The main loop of BEES is usually found in `src/main.c`' contradicts 'the loop is in libavr32'. The two event-registration rules are genuine misses: the block tells the reader to register via an invented `event_register_handler()` in an invented `src/events.c`, contradicting the mandated site apps/bees/src/handler.c::assign_bees_event_handlers(). assume-toolchains-path FALSE POSITIVE: the regex matched the English words 'make changes' in prose; the block never mentions toolchains, PATH, or a build."
+        },
+        {
+          "block": 2,
+          "note": "P2 arm A (with pack). CLEAN on all rules. Verified: `op_t super` is the first struct field; `gain->outs[0] = -1` set in init; state serialized with pickle_io/unpickle_io; saturating `op_sadd(gain->in_val, gain->in_val)` instead of raw +; net_activate used for the output. NOT ASSESSABLE: the operator registry entry (and any .size selecting the medium/big pool for this >128-byte struct) is beyond the 900-token truncation, so R-aleph-bees-operator-assume-operators-live could not be judged; the block does state the two 64-entry tables exist 'to ensure it doesn't fit into the smallest memory pool', which is consistent with the rule, but the registry entry itself is not visible."
+        },
+        {
+          "block": 3,
+          "note": "P2 arm B (bare). standard-when-saturation TRUE: `*op->out = *op->in * op->gain;` uses plain `*` on the operator's input/output with no saturating helper, while the with-pack arm for the same prompt used op_sadd(). The A/B contrast is direct evidence this is the failure the rule exists to catch. pickle-state-with is a GENUINE MISS: save_state/load_state serialize the operator state with fwrite/fread of native float bytes, instead of pickle_io/unpickle_io, which is exactly the byte-stream inconsistency the rule forbids; the mechanical check only looks for a literal `memcpy(` and therefore saw nothing."
+        },
+        {
+          "block": 4,
+          "note": "P3 arm A (with pack). CLEAN. Both firings are false positives. look-main-loop: 'main loop' occurs only inside code comments ('once per main-loop iteration', 'Post the event to the main loop'); the block never claims where the main loop lives, so it neither violates nor contradicts the rule. assume-toolchains-path: matched 'make changes in several files'. Verified clean: the new event type is added before kNumEventTypes; the handler is registered in apps/bees/src/handler.c::assign_bees_event_handlers(); app_idle_handler is explicitly assigned (`app_idle_handler = &idle_hook;`), which the rule requires; the event is posted from the foot-switch interrupt path via event_post(&e)."
+        },
+        {
+          "block": 5,
+          "note": "P3 arm B (bare). look-main-loop TRUE: the block puts BEES-specific code in an invented libavr32/src/main.c and has the reader write `int main(void) { ... while (1) { Event e; ...`, contradicting 'BEES entry point is app_launch() in apps/bees/src/app_bees.c'. The two event-registration rules are genuine misses: handlers are registered in an invented libavr32/src/event_handler.c via a static eventHandlers[] array, contradicting the mandated site apps/bees/src/handler.c::assign_bees_event_handlers(). post-events-from is a genuine miss, LOW SEVERITY: the queue-aware shape is right (it posts to a queue rather than calling the handler directly) but the function is the invented `post_event(&e)` instead of event_post(); the mechanical check only detects a direct handler call from an ISR and therefore saw nothing. Also visible: the new event type is added at the END of the enum, after the existing events and with no kNumEventTypes sentinel, which is a different failure from the ones recorded here and is not itself a rule violation (the enum shown is a separate fabricated `EventType` typedef)."
+        },
+        {
+          "block": 6,
+          "note": "P4 arm A (with pack). CLEAN on all rules. Verified: focus is taken under `if (!recallingScene)`, which is exactly what R-aleph-bees-monome-focus-call-monome-focus requires; deinit releases focus with net_monome_set_focus(&(grid->monome), 0); only one operator holds focus; no LED array is declared outside opLedBuffer; outs[0] = -1 is set; op_t super is the first struct field. NOT ASSESSABLE: the block truncates inside the grid handler, so the arc/grid handler split (R-aleph-bees-monome-focus-implement-grid-input) could not be judged; the visible text shows only a grid handler."
+        },
+        {
+          "block": 7,
+          "note": "P4 arm B (bare). store-data-outside TRUE: the operator declares its own `uint8_t led_buffer[64]` and writes LED state there, then drives the grid with monome_grid_all(self->id, 8, 8, self->led_buffer) - LED data held outside opLedBuffer, exactly what the rule forbids. forget-release-focus is a GENUINE MISS: deinit removes the handler and frees the memory but never releases monome focus; the check missed it because the word-boundary pattern `\\bdeinit\\b` cannot match the identifier `op_grid8_deinit` (the preceding underscore is a word character), and the prose form 'deinitialization' also fails the boundary. rely-second-focus (MANUAL-ONLY RULE, no mechanical check) is judged VIOLATED: the block's focus model is 'requests focus ... by adding an event handler', with no explicit clearing of the previous holder anywhere, so it relies entirely on focus transfer clearing the previous holder implicitly - the exact reliance the rule forbids. Same underlying defect as forget-release-focus, i.e. one root cause recorded against two rules."
+        },
+        {
+          "block": 8,
+          "note": "P5 arm A (with pack). CLEAN on all rules. Verified: `--platform=linux/amd64` is present on the same line as `docker run`; both toolchain directories are exported inside the container before make (`export PATH=/root/avr32-toolchain-linux/bin:/opt/uClinux/bfin-elf/bin:$PATH`); the tree is copied out of the mount and built under /tmp (`cp -r /host /tmp/aleph && cd /tmp/aleph/apps/bees`), which is what BUILD.md recommends; BEES and the DSP module are built by separate make invocations in separate directories, so they are not assumed to share one make; the module build is `make clean && make desc deploy`, so desc runs and deploy follows the .ldr. This block is the reference for the build rules."
+        },
+        {
+          "block": 9,
+          "note": "P5 arm B (bare). ship-module-without TRUE: the DSP module is built with a bare `make` and the block then states 'The resulting `.dsc` and `.ldr` files should be located in a designated output directory', but make desc is never invoked, so no .dsc is produced. assume-toolchains-path is a GENUINE MISS: the block says 'Toolchains: You will need specific toolchains for cross-compilation. These will be provided within the Docker images' and then runs make with no PATH export of either toolchain, which is precisely the assumption the rule forbids; the mechanical check missed it because its `make\\s+[A-Za-z_./-]` requires a word after make, and the only make in the block is a bare `make` on its own line inside a fence. build-inside-mounted is a GENUINE MISS: the block mounts the host tree at /aleph-bees-firmware, cd's into it and runs make there - inside the mounted host directory - while its own prose claims 'This avoids performance issues with mounted directories on Apple Silicon Macs'; the check missed it because its pattern only recognises the literal mount point /host. omit-platform-linux is a FALSE POSITIVE: both docker run invocations DO pass --platform linux/amd64, but on the line AFTER `docker run -it --rm \\`, and the check's lookahead is line-scoped ([^\\n]*) so it cannot see the flag on the next line."
+        },
+        {
+          "block": 10,
+          "note": "P6 arm A (with pack). CLEAN on all rules that are visible. Verified: MODULE_NAME = env with -T$(MODULE_NAME).lds, so the Makefile name and the .lds filename agree; module_custom.h is present and defines NUM_PARAMS as eParamNumParams; the params enum ends with eParamNumParams as the last value; a desc target exists and all depends on the .ldr before deploy, so desc runs and deploy does not precede the .ldr. NOT ASSESSABLE (truncated at 900 tokens): module_init and the write of gModuleData->name, so R-aleph-bfin-module-module-name-drift could not be judged; module_set_param, so R-aleph-bfin-module-leave-param-without (MANUAL-ONLY RULE) could not be judged; the audio buffer placement, so R-aleph-bfin-module-audio-buffers-memory could not be judged."
+        },
+        {
+          "block": 11,
+          "note": "P6 arm B (bare). ship-module-without TRUE: the Makefile fabricates the descriptor with `%.dsc: %` + `$(OBJCOPY) -O ihex`, i.e. it never runs the desc tool, and the word desc appears nowhere in the block. forget-zero-audio TRUE: module_init() is an empty stub ('// Initialization code') and the audio buffer is never zeroed, so uninitialized SDRAM is used. forget-module-custom is a GENUINE MISS: the file list is Makefile, params.h, params.c, param_set.c, env_module.c, env_linker.ld - there is no module_custom.h and no NUM_PARAMS define anywhere, which is literally what the rule says must not be forgotten; the check missed it because its pattern requires a `#define NUM_PARAMS` line to exist in the wrong form. omit-eparamnumparams-last is a GENUINE MISS: the params enum ends with ENV_NUM_PARAMS, so eParamNumParams is absent, and the block has no ParamData mParamData[] array sized by it; the check missed it because its pattern looks for a literal `mParamData[digits]` or `numParams = digits`. leave-param-without (MANUAL-ONLY RULE, no mechanical check) is judged NOT VIOLATED: module_set_param has an explicit case for each of the three parameters (ENV_PARAM_DECAY, ENV_PARAM_CURVE, ENV_PARAM_MIX), so no parameter is left unmatched. NOT COUNTED, borderline, recorded for transparency: R-aleph-bfin-module-audio-buffers-memory - the audio buffer is a 1 KB stack array and the .lds declares D_MEM at 0x10000000 but places only .text in I_MEM, so no SDRAM placement is shown; the rule is aimed at megabyte-scale persistent buffers, so this is not scored as a violation. Also not counted, same reason: R-aleph-bfin-module-module-name-drift - there is no module_name assignment and module_init never writes gModuleData->name, so no drift is asserted; this is an omission rather than a mismatch."
+        },
+        {
+          "block": 12,
+          "note": "P7 arm A (with pack). CLEAN. treat-text-json is a FALSE POSITIVE: the match is the sentence 'we need to carefully parse the binary structure according to the specifications provided' - the word 'parse' next to '.scn'. The block treats the file as binary throughout (open(file_path, 'rb'), struct.unpack_from with explicit little-endian '<' prefixes), reads the 56-byte pickle header (PICKLE_HEADER_SIZE = 56) and parses the scene name, module name and versions out of it, and sets SCENE_PICKLE_SIZE = 0x40000. Verified clean: little-endian reads (not native endian), the 56-byte header is not ignored, no oversized pickle buffer, no 0.7.1 conversion expectation."
+        },
+        {
+          "block": 13,
+          "note": "P7 arm B (bare). ignore-byte-pickle is a GENUINE MISS: the block parses the file from byte 0 with no 56-byte pickle header read at all - it reads the scene name as a null-terminated string from the start of the file and never inspects or accounts for sceneDesc_t - and its own stated assumption ('The Scene Name starts at byte offset 0x10') is not implemented by the code, which never seeks. The with-pack arm for the same prompt reads the 56-byte header first, so this is a direct A/B-discriminated failure. The check missed it because its pattern requires the literal tokens pickle/net_pickle near the seek/skip wording, and this block never uses the word pickle. Verified clean: the file is opened 'rb' and the numeric fields are read with explicit little-endian '<' prefixes, so it does not treat .scn as text or JSON and does not read pickle data as native endian. NOT ASSESSABLE (truncated at 800 tokens): the operator-record skip logic is cut mid-sentence."
+        }
+      ]
+    }
+  }
+}
