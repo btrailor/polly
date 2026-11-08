@@ -48,6 +48,39 @@ noise. With n=3 per arm, these arms are indistinguishable.
 that cannot be shown to beat the bare model is worse than none, and
 reporting that honestly is worth more than a confident-looking number.
 
+### The cost of the knowledge
+
+Restoring the token counts made the sharpest number in the run visible:
+
+| Arm | Prompt tok | Gen tok | Total | Score |
+|---|---|---|---|---|
+| A (pack + recipe) | 10,205 | 706 | 10,911 | 12.33/21 |
+| C (pack only) | 9,609 | 2,895 | 12,504 | 15.67/21 |
+| **B (bare)** | **1,651** | 1,366 | **3,017** | **14.00/21** |
+
+**The bare arm spent 5.8x less context and scored 1.67 points HIGHER than
+the pack+recipe arm** — and that 1.67 is inside the noise floor of 6. On
+this task, with this model, the pack bought nothing measurable and cost
+five times the context.
+
+The full-context arm (C) spent 9,609 prompt tokens for +1.67 over bare,
+which is also inside the noise. **So the honest cost statement is: 5.8x the
+tokens for no measurable gain.**
+
+Two things could explain that, and this run cannot separate them:
+
+1. **The pack's content does not help this task.** The task is the one the
+   pack was written FOR — adding a BEES operator is the `aleph-bees-operator`
+   entry's subject. If the knowledge were effective here, it should show up
+   here first.
+2. **The measurement is not sensitive enough to see a small real effect.**
+   Nine answers, 21 checks, one model, one task. A 10-20% improvement in a
+   specific check could be swamped by the noise in the other 20.
+
+Either way, **the pack cannot be said to earn its context cost yet.** That
+is a different claim from "the pack does not help", and it is the claim the
+evidence actually supports.
+
 ### The one striking asymmetry
 
 **Arm A's answers are ~4× shorter than arm C's** and never create the
