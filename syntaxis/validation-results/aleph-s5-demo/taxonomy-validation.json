@@ -1,0 +1,540 @@
+{
+  "schema": "aleph.s5-taxonomy-validation.v1",
+  "generatedAt": "2026-11-08T15:48:50.451Z",
+  "answers": 9,
+  "shapes": [
+    {
+      "id": "undefined-symbol",
+      "title": "The answer REFERENCES a symbol it never DEFINES",
+      "rationale": "A registry entry naming an init function and a struct type that the answer never defines is a compile error, and it is decidable from the answer text alone.",
+      "predictedCount": 5,
+      "measuredCount": 5,
+      "precision": 1,
+      "recall": 1,
+      "reliable": true,
+      "falsePositives": [],
+      "falseNegatives": [],
+      "perRun": [
+        {
+          "label": "A-s101",
+          "arm": "A",
+          "predicted": true,
+          "measured": true,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s42",
+          "arm": "A",
+          "predicted": true,
+          "measured": true,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s7",
+          "arm": "A",
+          "predicted": true,
+          "measured": true,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s101",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s42",
+          "arm": "B",
+          "predicted": true,
+          "measured": true,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s7",
+          "arm": "B",
+          "predicted": true,
+          "measured": true,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s101",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s42",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s7",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "id": "enum-registry-not-grown-together",
+      "title": "The enum and the registry did not grow together",
+      "rationale": "op_registry[] is indexed by enum value, so a length mismatch means entry N does not describe enum value N.",
+      "predictedCount": 0,
+      "measuredCount": 3,
+      "precision": null,
+      "recall": 0,
+      "reliable": false,
+      "falsePositives": [],
+      "falseNegatives": [
+        "B-s42",
+        "C-s101",
+        "C-s42"
+      ],
+      "perRun": [
+        {
+          "label": "A-s101",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s42",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s7",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s101",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s42",
+          "arm": "B",
+          "predicted": false,
+          "measured": true,
+          "agrees": false,
+          "consistent": true
+        },
+        {
+          "label": "B-s7",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s101",
+          "arm": "C",
+          "predicted": false,
+          "measured": true,
+          "agrees": false,
+          "consistent": true
+        },
+        {
+          "label": "C-s42",
+          "arm": "C",
+          "predicted": false,
+          "measured": true,
+          "agrees": false,
+          "consistent": true
+        },
+        {
+          "label": "C-s7",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "id": "enum-member-not-counted",
+      "title": "The enum member is placed where the sentinel does not count it",
+      "rationale": "numOpClasses IS the operator count; a member after it is not counted, so every array sized by it is wrong.",
+      "predictedCount": 0,
+      "measuredCount": 0,
+      "precision": null,
+      "recall": null,
+      "reliable": true,
+      "falsePositives": [],
+      "falseNegatives": [],
+      "perRun": [
+        {
+          "label": "A-s101",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s42",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s7",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s101",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s42",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s7",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s101",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s42",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s7",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "id": "include-missing",
+      "title": "The new header is not included in op_derived.h",
+      "rationale": "A header that is not included means op.c cannot see the struct type the registry names.",
+      "predictedCount": 0,
+      "measuredCount": 0,
+      "precision": null,
+      "recall": null,
+      "reliable": true,
+      "falsePositives": [],
+      "falseNegatives": [],
+      "perRun": [
+        {
+          "label": "A-s101",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s42",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s7",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s101",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s42",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s7",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s101",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s42",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s7",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "id": "source-not-compiled",
+      "title": "The new source is not in the config.mk compiled list",
+      "rationale": "A source that is not in CSRCS is never compiled.",
+      "predictedCount": 0,
+      "measuredCount": 0,
+      "precision": null,
+      "recall": null,
+      "reliable": true,
+      "falsePositives": [],
+      "falseNegatives": [],
+      "perRun": [
+        {
+          "label": "A-s101",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s42",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s7",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s101",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s42",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s7",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s101",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s42",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s7",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "id": "makefile-path-not-app-dir",
+      "title": "The config.mk entry uses a path that is not $(APP_DIR)-relative",
+      "rationale": "The CSRCS list holds $(APP_DIR)-relative paths. A path written relative to the repo root does not resolve from the make working directory, so the source is silently not compiled.",
+      "predictedCount": 0,
+      "measuredCount": 0,
+      "precision": null,
+      "recall": null,
+      "reliable": true,
+      "falsePositives": [],
+      "falseNegatives": [],
+      "perRun": [
+        {
+          "label": "A-s101",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s42",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "A-s7",
+          "arm": "A",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s101",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s42",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "B-s7",
+          "arm": "B",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s101",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s42",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        },
+        {
+          "label": "C-s7",
+          "arm": "C",
+          "predicted": false,
+          "measured": false,
+          "agrees": true,
+          "consistent": true
+        }
+      ]
+    }
+  ],
+  "reliable": [
+    "undefined-symbol",
+    "enum-member-not-counted",
+    "include-missing",
+    "source-not-compiled",
+    "makefile-path-not-app-dir"
+  ],
+  "unreliable": [
+    "enum-registry-not-grown-together"
+  ],
+  "treeOnly": [],
+  "treeOnlyReason": "The answer can be correct-looking and still leave the tree wrong, because the model anchored the edit outside the collection it meant to extend. The defect is visible only in the patched tree, so it is a GATE and not a confidence check. The conductor domain already has the gates that catch it.",
+  "note": "A confidence scorer sees the ANSWER TEXT ONLY. A shape whose text detector does not predict the patched tree is not a usable confidence check: it would escalate on noise or miss real defects."
+}

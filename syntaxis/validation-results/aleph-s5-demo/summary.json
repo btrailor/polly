@@ -1,0 +1,474 @@
+{
+  "generatedAt": "2026-11-08T15:43:08.081Z",
+  "model": "qwen2.5-coder:32b",
+  "seeds": [
+    42,
+    7,
+    101
+  ],
+  "outDir": "/tmp/aleph-s5-final2",
+  "arms": [
+    {
+      "arm": "A",
+      "seed": 42,
+      "tokens": {
+        "prompt": 10205,
+        "gen": 237
+      },
+      "elapsedSeconds": 118.2,
+      "editsParsed": 5,
+      "editsApplied": 5,
+      "editsFailed": 0,
+      "structuralPassed": 12,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new enum id eOpMax has a registry entry",
+        "every registry entry still resolves its enum id from source",
+        "no registry entry disagrees with its position",
+        "the new source file exists",
+        "the new include is in the right position in op_derived.h",
+        "the compiled source set grew by exactly one",
+        "the makefile continuation is intact (no source dropped)",
+        "the new source defines op_max_init",
+        "the new header defines op_max_t"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "FAIL"
+      }
+    },
+    {
+      "arm": "B",
+      "seed": 42,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 188
+      },
+      "elapsedSeconds": 57.2,
+      "editsParsed": 4,
+      "editsApplied": 4,
+      "editsFailed": 0,
+      "structuralPassed": 10,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the registry gained exactly one entry",
+        "the enum and the registry have the same length",
+        "the new enum id eOpMax has a registry entry",
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes",
+        "the new source file exists",
+        "the new include is in the right position in op_derived.h",
+        "the compiled source set grew by exactly one",
+        "the makefile continuation is intact (no source dropped)",
+        "the new source defines op_max_init",
+        "the new header defines op_max_t"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "FAIL"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 42,
+      "tokens": {
+        "prompt": 9609,
+        "gen": 961
+      },
+      "elapsedSeconds": 152.7,
+      "editsParsed": 6,
+      "editsApplied": 6,
+      "editsFailed": 0,
+      "structuralPassed": 14,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the enum gained exactly one member",
+        "the enum and the registry have the same length",
+        "the new enum id eOpMax is in the enum",
+        "no registry entry disagrees with its position",
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes",
+        "the new include is in the right position in op_derived.h"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "seed": 7,
+      "tokens": {
+        "prompt": 10205,
+        "gen": 237
+      },
+      "elapsedSeconds": 110.3,
+      "editsParsed": 5,
+      "editsApplied": 5,
+      "editsFailed": 0,
+      "structuralPassed": 12,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new enum id eOpMax has a registry entry",
+        "every registry entry still resolves its enum id from source",
+        "no registry entry disagrees with its position",
+        "the new source file exists",
+        "the new include is in the right position in op_derived.h",
+        "the compiled source set grew by exactly one",
+        "the makefile continuation is intact (no source dropped)",
+        "the new source defines op_max_init",
+        "the new header defines op_max_t"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "FAIL"
+      }
+    },
+    {
+      "arm": "B",
+      "seed": 7,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 487
+      },
+      "elapsedSeconds": 57.4,
+      "editsParsed": 6,
+      "editsApplied": 6,
+      "editsFailed": 0,
+      "structuralPassed": 15,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new enum id eOpMax has a registry entry",
+        "every registry entry still resolves its enum id from source",
+        "no registry entry disagrees with its position",
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes",
+        "the new header defines op_max_t"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 7,
+      "tokens": {
+        "prompt": 9609,
+        "gen": 970
+      },
+      "elapsedSeconds": 132.4,
+      "editsParsed": 6,
+      "editsApplied": 6,
+      "editsFailed": 0,
+      "structuralPassed": 17,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes",
+        "the new include is in the right position in op_derived.h",
+        "the compiled source set grew by exactly one"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "seed": 101,
+      "tokens": {
+        "prompt": 10205,
+        "gen": 232
+      },
+      "elapsedSeconds": 76.4,
+      "editsParsed": 5,
+      "editsApplied": 5,
+      "editsFailed": 0,
+      "structuralPassed": 13,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new enum id eOpMax has a registry entry",
+        "every registry entry still resolves its enum id from source",
+        "no registry entry disagrees with its position",
+        "the new source file exists",
+        "the compiled source set grew by exactly one",
+        "the makefile continuation is intact (no source dropped)",
+        "the new source defines op_max_init",
+        "the new header defines op_max_t"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "FAIL"
+      }
+    },
+    {
+      "arm": "B",
+      "seed": 101,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 691
+      },
+      "elapsedSeconds": 79.5,
+      "editsParsed": 6,
+      "editsApplied": 6,
+      "editsFailed": 0,
+      "structuralPassed": 16,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new enum id eOpMax has a registry entry",
+        "every registry entry still resolves its enum id from source",
+        "no registry entry disagrees with its position",
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 101,
+      "tokens": {
+        "prompt": 9609,
+        "gen": 964
+      },
+      "elapsedSeconds": 152.9,
+      "editsParsed": 6,
+      "editsApplied": 6,
+      "editsFailed": 0,
+      "structuralPassed": 14,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the registry gained exactly one entry",
+        "the enum and the registry have the same length",
+        "the new enum id eOpMax has a registry entry",
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes",
+        "the new include is in the right position in op_derived.h",
+        "the compiled source set grew by exactly one"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    }
+  ],
+  "perArm": {
+    "A": {
+      "seeds": [
+        42,
+        7,
+        101
+      ],
+      "scoreMean": 12.33,
+      "scoreMin": 12,
+      "scoreMax": 13,
+      "scoreTotal": 37,
+      "totalPossible": 63,
+      "promptTokens": [
+        10205,
+        10205,
+        10205
+      ],
+      "genTokens": [
+        237,
+        237,
+        232
+      ],
+      "editApplyRate": "15/15",
+      "checkFailureFrequency": {
+        "the new enum id eOpMax has a registry entry": {
+          "fail": 3,
+          "of": 3
+        },
+        "every registry entry still resolves its enum id from source": {
+          "fail": 3,
+          "of": 3
+        },
+        "no registry entry disagrees with its position": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new source file exists": {
+          "fail": 3,
+          "of": 3
+        },
+        "the compiled source set grew by exactly one": {
+          "fail": 3,
+          "of": 3
+        },
+        "the makefile continuation is intact (no source dropped)": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new source defines op_max_init": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new header defines op_max_t": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new include is in the right position in op_derived.h": {
+          "fail": 2,
+          "of": 3
+        }
+      }
+    },
+    "B": {
+      "seeds": [
+        42,
+        7,
+        101
+      ],
+      "scoreMean": 13.67,
+      "scoreMin": 10,
+      "scoreMax": 16,
+      "scoreTotal": 41,
+      "totalPossible": 63,
+      "promptTokens": [
+        1651,
+        1651,
+        1651
+      ],
+      "genTokens": [
+        188,
+        487,
+        691
+      ],
+      "editApplyRate": "16/16",
+      "checkFailureFrequency": {
+        "the new enum id eOpMax has a registry entry": {
+          "fail": 3,
+          "of": 3
+        },
+        "userOpTypes gained exactly one initializer": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new operator is in userOpTypes": {
+          "fail": 3,
+          "of": 3
+        },
+        "every registry entry still resolves its enum id from source": {
+          "fail": 2,
+          "of": 3
+        },
+        "no registry entry disagrees with its position": {
+          "fail": 2,
+          "of": 3
+        },
+        "the new header defines op_max_t": {
+          "fail": 2,
+          "of": 3
+        },
+        "the registry gained exactly one entry": {
+          "fail": 1,
+          "of": 3
+        },
+        "the enum and the registry have the same length": {
+          "fail": 1,
+          "of": 3
+        },
+        "the new source file exists": {
+          "fail": 1,
+          "of": 3
+        },
+        "the new include is in the right position in op_derived.h": {
+          "fail": 1,
+          "of": 3
+        },
+        "the compiled source set grew by exactly one": {
+          "fail": 1,
+          "of": 3
+        },
+        "the makefile continuation is intact (no source dropped)": {
+          "fail": 1,
+          "of": 3
+        },
+        "the new source defines op_max_init": {
+          "fail": 1,
+          "of": 3
+        }
+      }
+    },
+    "C": {
+      "seeds": [
+        42,
+        7,
+        101
+      ],
+      "scoreMean": 15,
+      "scoreMin": 14,
+      "scoreMax": 17,
+      "scoreTotal": 45,
+      "totalPossible": 63,
+      "promptTokens": [
+        9609,
+        9609,
+        9609
+      ],
+      "genTokens": [
+        961,
+        970,
+        964
+      ],
+      "editApplyRate": "18/18",
+      "checkFailureFrequency": {
+        "userOpTypes gained exactly one initializer": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new operator is in userOpTypes": {
+          "fail": 3,
+          "of": 3
+        },
+        "the new include is in the right position in op_derived.h": {
+          "fail": 3,
+          "of": 3
+        },
+        "the enum and the registry have the same length": {
+          "fail": 2,
+          "of": 3
+        },
+        "the compiled source set grew by exactly one": {
+          "fail": 2,
+          "of": 3
+        },
+        "the enum gained exactly one member": {
+          "fail": 1,
+          "of": 3
+        },
+        "the registry gained exactly one entry": {
+          "fail": 1,
+          "of": 3
+        },
+        "the new enum id eOpMax is in the enum": {
+          "fail": 1,
+          "of": 3
+        },
+        "the new enum id eOpMax has a registry entry": {
+          "fail": 1,
+          "of": 3
+        },
+        "no registry entry disagrees with its position": {
+          "fail": 1,
+          "of": 3
+        }
+      }
+    }
+  },
+  "comparison": {
+    "A_pack_and_recipe": "12.33 (12-13)",
+    "C_pack_only": "15 (14-17)",
+    "B_bare": "13.67 (10-16)",
+    "delta_full_vs_bare": -1.34,
+    "delta_pack_only_vs_bare": 1.33,
+    "delta_recipe_over_pack": -2.67,
+    "noise_floor": 6,
+    "verdict": "see perArm: compare the mean against the noise floor",
+    "verdict_is_significant": false
+  }
+}
