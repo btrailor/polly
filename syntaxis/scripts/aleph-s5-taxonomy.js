@@ -74,7 +74,16 @@ const SHAPES = [
       // declaration ends with one), so the body cannot be matched with
       // `[^;]*` -- that stops at the first member and the typedef never
       // matches. The body is matched lazily with `[\s\S]*?` instead.
-      const defType = new Set([...text.matchAll(/typedef\s+struct\s+op_[A-Za-z0-9_]*_struct[\s\S]*?\}\s*(op_[A-Za-z0-9_]+_t)\s*;/g)].map(m => m[1]));
+      // The typedef may be TAGGED (`typedef struct op_max_struct { ... }
+      // op_max_t;`) or ANONYMOUS (`typedef struct { ... } op_max_t;`). Both
+      // are valid C, and the corpus contains both: arm C writes the tagged
+      // form and arm B writes the anonymous one. Requiring the tag
+      // reported arm B-s7 as a missing type when it defined one -- a false
+      // defect, and a false positive in the validation.
+      const defType = new Set([
+        ...[...text.matchAll(/typedef\s+struct(?:\s+[A-Za-z_]\w*)?\s*\{[\s\S]*?\}\s*(op_[A-Za-z0-9_]+_t)\s*;/g)].map(m => m[1]),
+        ...[...text.matchAll(/typedef\s+[\w\s*]+?\b(op_[A-Za-z0-9_]+_t)\s*;/g)].map(m => m[1]),
+      ]);
       const missing = [];
       for (const s2 of usedInit) if (!defInit.has(s2)) missing.push(s2);
       for (const s2 of usedType) if (!defType.has(s2)) missing.push(s2);

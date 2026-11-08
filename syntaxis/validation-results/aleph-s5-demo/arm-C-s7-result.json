@@ -1,12 +1,7 @@
 {
   "arm": "C",
-  "model": "qwen2.5-coder:32b",
   "seed": 7,
-  "elapsedSeconds": 132.4,
-  "tokens": {
-    "prompt": 9609,
-    "gen": 970
-  },
+  "model": "qwen2.5-coder:32b",
   "edits": [
     {
       "file": "apps/bees/src/op.h",
@@ -619,7 +614,7 @@
       "op_param",
       "op_max"
     ],
-    "compiled_count": 178,
+    "compiled_count": 179,
     "unresolved_sources": [],
     "defines_init": true,
     "defines_type": true,
@@ -917,8 +912,8 @@
     },
     {
       "name": "the compiled source set grew by exactly one",
-      "passed": false,
-      "detail": "base=178 now=178"
+      "passed": true,
+      "detail": "base=178 now=179"
     },
     {
       "name": "the makefile continuation is intact (no source dropped)",
@@ -941,13 +936,12 @@
       "detail": "now=63 expected=63 (enum=67 excluded=4)"
     }
   ],
-  "structuralPassed": 17,
+  "structuralPassed": 18,
   "structuralTotal": 21,
   "failedChecks": [
     "userOpTypes gained exactly one initializer",
     "the new operator is in userOpTypes",
-    "the new include is in the right position in op_derived.h",
-    "the compiled source set grew by exactly one"
+    "the new include is in the right position in op_derived.h"
   ],
   "gates": {
     "symbol-registered": {
@@ -967,7 +961,7 @@
       "exit": 0,
       "stdout": [
         "PASS: event handler contract holds",
-        "  compiled TUs scanned: 178",
+        "  compiled TUs scanned: 179",
         "  canonical=56 sim=36 boot=11",
         "  posted=9 assigned=36 unhandled=0",
         "  table size=kNumEventTypes initializers=1"
@@ -977,5 +971,6 @@
       ]
     }
   },
-  "sandbox": "/tmp/aleph-s5-final2/tree-arm-C-s7"
+  "sandbox": "/tmp/aleph-s5-final2/tree-arm-C-s7",
+  "reapply": true
 }

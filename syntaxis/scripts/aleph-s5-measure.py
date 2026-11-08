@@ -108,8 +108,14 @@ def main():
     #    error, and it is invisible to a count-based measurement.
     defines_init = defines(tree + '/apps/bees/src/ops/op_max.c',
                             [r'\bvoid\s+op_max_init\s*\('])
+    # The typedef may be TAGGED (`typedef struct op_max_struct { ... }
+    # op_max_t;`) or ANONYMOUS (`typedef struct { ... } op_max_t;`). Both
+    # are valid C, and the corpus contains both: arm C writes the tagged
+    # form and arm B writes the anonymous one. A measurement that requires
+    # the tag reports the anonymous form as a MISSING type when it is
+    # defined -- a false defect.
     defines_type = defines(tree + '/apps/bees/src/ops/op_max.h',
-                            [r'typedef\s+struct\s+op_max_struct[\s\S]*?\}\s*op_max_t\s*;'])
+                            [r'typedef\s+struct(?:\s+[A-Za-z_]\w*)?\s*\{[\s\S]*?\}\s*op_max_t\s*;'])
     sets_type_id = defines(tree + '/apps/bees/src/ops/op_max.c',
                             [r'\.type\s*=\s*eOpMax'])
 

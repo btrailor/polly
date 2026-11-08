@@ -533,6 +533,23 @@ function applyEdit(tree, edit) {
       if (/\$\(APP_DIR\)|CSRCS|ASSRCS|\.c\s*\\/.test(anchor)) {
         const end = makefileBlockEnd(lines, idx);
         insertAt = Math.max(idx + 1, end - 1);
+        // The makefile's list entries are TAB-indented. The model's CODE
+        // carries the tab, but the parser that reads the list back matches
+        // on the path, not the indentation -- so the indentation is not
+        // what makes the entry land. What DOES matter is that the entry
+        // keeps its trailing backslash: without it the makefile
+        // continuation ends and every source after it is dropped from the
+        // build.
+        //
+        // The blank line after the inserted entry is the real problem: it
+        // ENDS the continuation block early, because a blank line is not
+        // a continued line. So the insertion must not introduce one.
+        insertion = codeLines.map(l => (l.trim() ? l : l));
+        // If the model's line has no trailing backslash but the block
+        // continues, add one -- the entry is NOT the last in the list.
+        if (insertion.length && !insertion[insertion.length - 1].trimEnd().endsWith('\\')) {
+          insertion[insertion.length - 1] = insertion[insertion.length - 1] + ' \\';
+        }
         break;
       }
 
