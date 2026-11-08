@@ -161,6 +161,44 @@ answer is the artifact under test; the applier is the harness.** When the
 applier is fixed, the answers do not change, so the measurement must be
 recomputed from the saved answers — never regenerated.
 
+## Open inbox entries
+
+The stage brief asks for the open entries in `lexicon-inbox.md`. There are
+three inboxes, and the Aleph work touched none of them:
+
+| Inbox | Open | Belongs to |
+|---|---|---|
+| `~/.openclaw/workspace-the-lexicographer/lexicon-inbox.md` | 0 | this agent — the Aleph work produced no corrections to the Lexicographer's own methods |
+| `~/.openclaw/workspace-norns-specialist/lexicon-inbox.md` | 11 (+1 format line) | the norns domain — untouched by this work |
+| `~/.openclaw/workspace-creative-prose/lexicon-inbox.md` | 1 | the prose domain — untouched by this work |
+
+**There is no Aleph inbox, because there is no Aleph specialist.** That is
+the missing piece the proposal addresses: without a specialist, the Aleph
+pack has no correction channel, and the S6 checks were calibrated against
+nine direct-API answers rather than against an agent's working life.
+
+## The known cost of the compile gate, stated plainly
+
+**The compile gate is slow (minutes) and stateful**, and that breaks the
+"fast, cheap, deterministic" property the other gates have. The split:
+
+```
+capture_build.sh   (the ACTION)  ->  build_dir/meta.json, build.log,
+                                          artifacts/, tree/
+c-compile.py       (the GATE)    ->  reads the report, decides
+c-link.py          (the GATE)    ->  reads the map, decides
+```
+
+A gate gets a hard **15-second** timeout; an action gets **1800** for a
+container build. The cost is that **the gate is only as fresh as the last
+build** — so `c-compile` verifies the report still describes the tree as it
+is *now* (same git HEAD, same dirty state) and fails loudly when it does
+not. A stale report is a failure, not a pass.
+
+For a specialist this means the loop has two speeds: the parse-only
+actions (`list_operators`, `describe_focus_model`) finish in under a
+second and carry the inner loop; the container build is the outer loop.
+
 ## Honest limits
 
 - **n=3 per arm, one model, one task.** The arm differences are inside the
