@@ -1,7 +1,7 @@
 {
   "packId": "aleph-bees",
   "description": "The pack's DO NOT rules, each with a stable id. The ids let a check say which rule it verifies, so rule coverage is a lookup rather than an inference from prose. This file is framework bookkeeping: the model never sees it, and the injected pack text is unchanged. An id is derived from the rule's own opening clause, NOT from its position, so adding a rule does not renumber the others. A rule with a \"notCheckable\" note cannot be verified by the current measurement -- it says why.",
-  "ruleCount": 44,
+  "ruleCount": 52,
   "rules": [
     {
       "id": "R-aleph-avr32-build-omit-platform-linux",
@@ -27,6 +27,16 @@
       "id": "R-aleph-avr32-build-make-deploy-before",
       "source": "aleph-avr32-build.json",
       "text": "DO NOT run `make deploy` before the LDR exists — the `deploy` target depends on the `.ldr` and then runs the `desc` tool to produce the `.dsc` file."
+    },
+    {
+      "id": "R-aleph-bees-codemap-apps-bees-derived",
+      "source": "aleph-bees-codemap.json",
+      "text": "**`apps/bees/src/op_derived.h` — the includes are one per line, and they are alphabetical.** The block runs from `#include \"ops/op_add.h\"` down to `#include \"ops/op_ww.h\"`, and the file says so itself: *\"let's keep this list alphabetical so we can easily see whether something is included.\"* Add your include as its own line BETWEEN its alphabetical neighbours. Do not append to the end of the block, and do not add it after the blank line that follows the block."
+    },
+    {
+      "id": "R-aleph-bees-codemap-make-variable-write",
+      "source": "aleph-bees-codemap.json",
+      "text": "The `$(APP_DIR)` is a make variable — write it exactly. Do not write `$(SRC_PATH)`, and do not write a path relative to the repo root."
     },
     {
       "id": "R-aleph-bees-codemap-operator-class-without",
@@ -57,6 +67,36 @@
       "id": "R-aleph-bees-codemap-look-main-loop",
       "source": "aleph-bees-codemap.json",
       "text": "DO NOT look for a main loop in `apps/bees/src/*.c` — the loop is in libavr32; BEES entry point is `app_launch()` in `apps/bees/src/app_bees.c`."
+    },
+    {
+      "id": "R-aleph-bees-codemap-invent-declaration-anchor",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT invent a declaration to anchor an edit on — `op_registry[]` is `const op_desc_t op_registry[numOpClasses] = {` in `apps/bees/src/op.c`, `userOpTypes[]` is `const op_id_t userOpTypes[NUM_USER_OP_TYPES] = {`, and the enum sentinel is `numOpClasses` in `apps/bees/src/op.h`. An invented anchor names a file or a symbol that does not exist, and the edit lands nowhere or lands wrong."
+    },
+    {
+      "id": "R-aleph-bees-codemap-append-include-include",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT append a new `#include` to the end of the include block in `apps/bees/src/op_derived.h` — that list is alphabetical by design, and a new include belongs between its neighbours. Appending puts it outside the block and breaks the ordering the file is maintained for."
+    },
+    {
+      "id": "R-aleph-bees-codemap-write-compiled-source",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT write a compiled-source entry as a repo-root-relative path — the `CSRCS` list in `apps/bees/config.mk` uses the make variable `$(APP_DIR)`, tab-indented, with a trailing backslash. A path like `../../apps/bees/src/ops/op_foo.c` is not in the list's shape and the source will not be compiled."
+    },
+    {
+      "id": "R-aleph-bees-codemap-leave-compiled-source",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT leave the `src/` out of a compiled-source path — `$(APP_DIR)` is `apps/bees`, so the operator source path is `$(APP_DIR)/src/ops/op_foo.c`. `$(APP_DIR)/ops/op_foo.c` resolves to a directory that does not exist, and the source silently does not get compiled."
+    },
+    {
+      "id": "R-aleph-bees-codemap-write-positional-registry",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT write a positional `op_registry[]` entry — the registry entries use designated initializers (`.name = \"MAX\",` / `.size = sizeof(op_max_t),` / `.init = &op_max_init,` / `.deinit = NULL`), and a positional `{ \"MAX\", sizeof(op_max_t), ... }` does not compile against `op_desc_t`."
+    },
+    {
+      "id": "R-aleph-bees-codemap-edit-user-types",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT edit `NUM_USER_OP_TYPES` in `op.c` — the `#define NUM_USER_OP_TYPES (numOpClasses - 4)` line is in `apps/bees/src/op.h`, directly under the enum."
     },
     {
       "id": "R-aleph-bees-event-system-event-type-after",

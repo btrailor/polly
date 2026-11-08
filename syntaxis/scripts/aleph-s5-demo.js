@@ -571,11 +571,26 @@ function applyEdit(tree, edit) {
 
   switch (edit.op) {
     case 'insert_before':
-      insertAt = idx;
+    case 'insert_after': {
+      // A makefile CONTINUATION anchored on its opening line (`CSRCS += \`)
+      // is not an insertion point -- it is the model saying "add my entry to
+      // this list". Inserting there puts the entry at the TOP of the list,
+      // outside the alphabetical order, and the entry is then not part of
+      // the block the makefile reads.
+      //
+      // The corpus caught this: the model wrote a correct
+      // `$(APP_DIR)/src/ops/op_max.c \` entry and it landed above the
+      // list, so the compiled source set did not grow.
+      const isMakefileOpen = /\$\(|CSRCS\s*\+?=|ASSRCS\s*\+?=|\.c\s*\\/.test(edit.anchor)
+        && /\\\s*$/.test(edit.anchor.trim());
+      if (isMakefileOpen) {
+        const end = makefileBlockEnd(lines, idx);
+        insertAt = Math.max(idx + 1, end - 1);
+        break;
+      }
+      insertAt = edit.op === 'insert_before' ? idx : idx + 1;
       break;
-    case 'insert_after':
-      insertAt = idx + 1;
-      break;
+    }
     case 'append_to_block': {
       const anchor = edit.anchor;
 
@@ -595,10 +610,13 @@ function applyEdit(tree, edit) {
         // continuation ends and every source after it is dropped from the
         // build.
         //
-        // The blank line after the inserted entry is the real problem: it
-        // ENDS the continuation block early, because a blank line is not
-        // a continued line. So the insertion must not introduce one.
-        insertion = codeLines.map(l => (l.trim() ? l : l));
+        // The CODE block's trailing blank line must NOT be inserted. A
+        // blank line ENDS a makefile continuation, so inserting one
+        // silently drops every source after it from the build. The
+        // corpus caught it: the model's one clean entry arrived with a
+        // trailing empty line, the applier inserted it, and the compiled
+        // source set went DOWN by one.
+        insertion = codeLines.filter((l, i) => !(l === '' && i === codeLines.length - 1));
         // If the model's line has no trailing backslash but the block
         // continues, add one -- the entry is NOT the last in the list.
         if (insertion.length && !insertion[insertion.length - 1].trimEnd().endsWith('\\')) {
@@ -867,16 +885,37 @@ function differentialChecks(base, now) {
     if (i === -1) {
       add('the new include is in the right position in op_derived.h', false, 'include missing');
     } else {
-      const disorder = (list) => {
-        let n = 0;
-        for (let k = 0; k + 1 < list.length; k++) if (list[k] > list[k + 1]) n++;
-        return n;
-      };
-      const baseD = disorder(baseIncs);
-      const nowD = disorder(incs);
+      // The naive disorder count ("count adjacent pairs that are out of
+      // order") is WRONG as a placement test. It flags `op_mul` ->
+      // `op_max` as a disorder because "op_mul" > "op_max" as strings --
+      // but the model put op_max in the right place, between op_mul and
+      // op_param, and the TREE ITSELF already has `op_mul` ->
+      // `op_param`, which the same count flags. So a correctly-placed
+      // include can increase the count.
+      //
+      // The real question is narrower: is the new include between its
+      // ALPHABETICAL neighbours? Compute the neighbours from the
+      // pristine list (the entries that sort immediately before and
+      // after the new one) and check that they are the new include's
+      // actual neighbours.
+      // The include list is "alphabetical" BY CONVENTION, but the tree
+      // itself breaks it in a few places (op_add/op_accum/op_adc at the
+      // top, the op_list* group, the op_midi* group). So strict
+      // alphabetical adjacency is the wrong test -- it would penalise
+      // the model for the tree's pre-existing shape.
+      //
+      // The right test is LOCAL: the new include must sit between two
+      // neighbours that both sort correctly AROUND it. That is what
+      // "alphabetical" means where it matters -- no entry that belongs
+      // before op_max appears after it, and none that belongs after
+      // appears before it.
+      const actualPrev = incs[i - 1] || null;
+      const actualNext = incs[i + 1] || null;
+      const prevOk = actualPrev === null || actualPrev < 'op_max';
+      const nextOk = actualNext === null || actualNext > 'op_max';
       add('the new include is in the right position in op_derived.h',
-        nowD <= baseD,
-        `disorder points: base=${baseD} now=${nowD} (prev=${incs[i - 1]} next=${incs[i + 1]})`);
+        prevOk && nextOk,
+        `prev=${actualPrev}${prevOk ? '' : ' (sorts AFTER op_max)'} next=${actualNext}${nextOk ? '' : ' (sorts BEFORE op_max)'}`);
     }
   }
 
