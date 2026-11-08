@@ -1,0 +1,124 @@
+{
+  "schema": "aleph.s5-failure-taxonomy.v1",
+  "generatedAt": "2026-11-08T15:48:50.449Z",
+  "answers": 9,
+  "model": "qwen2.5-coder:32b",
+  "seeds": [
+    "101",
+    "42",
+    "7"
+  ],
+  "shapes": [
+    {
+      "id": "undefined-symbol",
+      "title": "The answer REFERENCES a symbol it never DEFINES",
+      "rationale": "A registry entry naming an init function and a struct type that the answer never defines is a compile error, and it is decidable from the answer text alone.",
+      "textDetectable": true,
+      "count": 5,
+      "of": 9,
+      "rate": 0.556,
+      "byArm": {
+        "A": "3/3",
+        "B": "2/3",
+        "C": "0/3"
+      },
+      "hits": [
+        "A-s101",
+        "A-s42",
+        "A-s7",
+        "B-s42",
+        "B-s7"
+      ]
+    },
+    {
+      "id": "enum-registry-not-grown-together",
+      "title": "The enum and the registry did not grow together",
+      "rationale": "op_registry[] is indexed by enum value, so a length mismatch means entry N does not describe enum value N.",
+      "textDetectable": false,
+      "count": 0,
+      "of": 9,
+      "rate": 0,
+      "byArm": {
+        "A": "0/3",
+        "B": "0/3",
+        "C": "0/3"
+      },
+      "hits": []
+    },
+    {
+      "id": "enum-member-not-counted",
+      "title": "The enum member is placed where the sentinel does not count it",
+      "rationale": "numOpClasses IS the operator count; a member after it is not counted, so every array sized by it is wrong.",
+      "textDetectable": true,
+      "count": 0,
+      "of": 9,
+      "rate": 0,
+      "byArm": {
+        "A": "0/3",
+        "B": "0/3",
+        "C": "0/3"
+      },
+      "hits": []
+    },
+    {
+      "id": "include-missing",
+      "title": "The new header is not included in op_derived.h",
+      "rationale": "A header that is not included means op.c cannot see the struct type the registry names.",
+      "textDetectable": true,
+      "count": 0,
+      "of": 9,
+      "rate": 0,
+      "byArm": {
+        "A": "0/3",
+        "B": "0/3",
+        "C": "0/3"
+      },
+      "hits": []
+    },
+    {
+      "id": "source-not-compiled",
+      "title": "The new source is not in the config.mk compiled list",
+      "rationale": "A source that is not in CSRCS is never compiled.",
+      "textDetectable": true,
+      "count": 0,
+      "of": 9,
+      "rate": 0,
+      "byArm": {
+        "A": "0/3",
+        "B": "0/3",
+        "C": "0/3"
+      },
+      "hits": []
+    },
+    {
+      "id": "makefile-path-not-app-dir",
+      "title": "The config.mk entry uses a path that is not $(APP_DIR)-relative",
+      "rationale": "The CSRCS list holds $(APP_DIR)-relative paths. A path written relative to the repo root does not resolve from the make working directory, so the source is silently not compiled.",
+      "textDetectable": true,
+      "count": 0,
+      "of": 9,
+      "rate": 0,
+      "byArm": {
+        "A": "0/3",
+        "B": "0/3",
+        "C": "0/3"
+      },
+      "hits": []
+    }
+  ],
+  "calibration": {
+    "common": [
+      "undefined-symbol"
+    ],
+    "rare": [
+      "enum-member-not-counted",
+      "include-missing",
+      "source-not-compiled",
+      "makefile-path-not-app-dir"
+    ],
+    "treeOnly": [
+      "enum-registry-not-grown-together"
+    ],
+    "note": "A confidence scorer sees the ANSWER TEXT ONLY. A shape decidable only against the patched tree is a GATE, not a confidence check. Every shape above is decidable from the text."
+  }
+}
