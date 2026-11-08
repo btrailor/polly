@@ -1,12 +1,7 @@
 {
   "arm": "A",
-  "model": "qwen2.5-coder:32b",
   "seed": 101,
-  "elapsedSeconds": 76.4,
-  "tokens": {
-    "prompt": 10205,
-    "gen": 232
-  },
+  "model": "qwen2.5-coder:32b",
   "edits": [
     {
       "file": "apps/bees/src/op.h",
@@ -978,5 +973,6 @@
       ]
     }
   },
-  "sandbox": "/tmp/aleph-s5-final2/tree-arm-A-s101"
+  "sandbox": "/tmp/aleph-s5-final2/tree-arm-A-s101",
+  "reapply": true
 }

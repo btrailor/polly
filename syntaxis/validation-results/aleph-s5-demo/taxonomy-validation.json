@@ -1,14 +1,14 @@
 {
   "schema": "aleph.s5-taxonomy-validation.v1",
-  "generatedAt": "2026-11-08T15:48:50.451Z",
+  "generatedAt": "2026-11-08T15:59:43.315Z",
   "answers": 9,
   "shapes": [
     {
       "id": "undefined-symbol",
       "title": "The answer REFERENCES a symbol it never DEFINES",
       "rationale": "A registry entry naming an init function and a struct type that the answer never defines is a compile error, and it is decidable from the answer text alone.",
-      "predictedCount": 5,
-      "measuredCount": 5,
+      "predictedCount": 4,
+      "measuredCount": 4,
       "precision": 1,
       "recall": 1,
       "reliable": true,
@@ -58,8 +58,8 @@
         {
           "label": "B-s7",
           "arm": "B",
-          "predicted": true,
-          "measured": true,
+          "predicted": false,
+          "measured": false,
           "agrees": true,
           "consistent": true
         },

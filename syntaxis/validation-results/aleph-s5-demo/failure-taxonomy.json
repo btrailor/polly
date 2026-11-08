@@ -1,6 +1,6 @@
 {
   "schema": "aleph.s5-failure-taxonomy.v1",
-  "generatedAt": "2026-11-08T15:48:50.449Z",
+  "generatedAt": "2026-11-08T15:59:43.313Z",
   "answers": 9,
   "model": "qwen2.5-coder:32b",
   "seeds": [
@@ -14,20 +14,19 @@
       "title": "The answer REFERENCES a symbol it never DEFINES",
       "rationale": "A registry entry naming an init function and a struct type that the answer never defines is a compile error, and it is decidable from the answer text alone.",
       "textDetectable": true,
-      "count": 5,
+      "count": 4,
       "of": 9,
-      "rate": 0.556,
+      "rate": 0.444,
       "byArm": {
         "A": "3/3",
-        "B": "2/3",
+        "B": "1/3",
         "C": "0/3"
       },
       "hits": [
         "A-s101",
         "A-s42",
         "A-s7",
-        "B-s42",
-        "B-s7"
+        "B-s42"
       ]
     },
     {

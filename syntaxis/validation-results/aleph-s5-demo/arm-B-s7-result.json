@@ -1,12 +1,7 @@
 {
   "arm": "B",
-  "model": "qwen2.5-coder:32b",
   "seed": 7,
-  "elapsedSeconds": 57.4,
-  "tokens": {
-    "prompt": 1651,
-    "gen": 487
-  },
+  "model": "qwen2.5-coder:32b",
   "edits": [
     {
       "file": "apps/bees/src/ops/op_max.h",
@@ -631,7 +626,7 @@
     "compiled_count": 179,
     "unresolved_sources": [],
     "defines_init": true,
-    "defines_type": false,
+    "defines_type": true,
     "sets_type_id": false,
     "on_disk": [
       "op_accum",
@@ -940,7 +935,7 @@
     },
     {
       "name": "the new header defines op_max_t",
-      "passed": false,
+      "passed": true,
       "detail": "typedef struct op_max_struct { ... } op_max_t;"
     },
     {
@@ -949,15 +944,14 @@
       "detail": "now=63 expected=63 (enum=67 excluded=4)"
     }
   ],
-  "structuralPassed": 15,
+  "structuralPassed": 16,
   "structuralTotal": 21,
   "failedChecks": [
     "the new enum id eOpMax has a registry entry",
     "every registry entry still resolves its enum id from source",
     "no registry entry disagrees with its position",
     "userOpTypes gained exactly one initializer",
-    "the new operator is in userOpTypes",
-    "the new header defines op_max_t"
+    "the new operator is in userOpTypes"
   ],
   "gates": {
     "symbol-registered": {
@@ -990,5 +984,6 @@
       ]
     }
   },
-  "sandbox": "/tmp/aleph-s5-final2/tree-arm-B-s7"
+  "sandbox": "/tmp/aleph-s5-final2/tree-arm-B-s7",
+  "reapply": true
 }
