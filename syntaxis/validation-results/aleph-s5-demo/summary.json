@@ -11,7 +11,10 @@
     {
       "arm": "A",
       "seed": 42,
-      "tokens": null,
+      "tokens": {
+        "prompt": 10205,
+        "gen": 237
+      },
       "editsParsed": 5,
       "editsApplied": 5,
       "editsFailed": 0,
@@ -36,7 +39,10 @@
     {
       "arm": "A",
       "seed": 7,
-      "tokens": null,
+      "tokens": {
+        "prompt": 10205,
+        "gen": 237
+      },
       "editsParsed": 5,
       "editsApplied": 5,
       "editsFailed": 0,
@@ -61,7 +67,10 @@
     {
       "arm": "A",
       "seed": 101,
-      "tokens": null,
+      "tokens": {
+        "prompt": 10205,
+        "gen": 232
+      },
       "editsParsed": 5,
       "editsApplied": 5,
       "editsFailed": 0,
@@ -85,7 +94,10 @@
     {
       "arm": "B",
       "seed": 42,
-      "tokens": null,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 188
+      },
       "editsParsed": 4,
       "editsApplied": 4,
       "editsFailed": 0,
@@ -112,7 +124,10 @@
     {
       "arm": "B",
       "seed": 7,
-      "tokens": null,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 487
+      },
       "editsParsed": 6,
       "editsApplied": 6,
       "editsFailed": 0,
@@ -133,7 +148,10 @@
     {
       "arm": "B",
       "seed": 101,
-      "tokens": null,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 691
+      },
       "editsParsed": 6,
       "editsApplied": 6,
       "editsFailed": 0,
@@ -154,7 +172,10 @@
     {
       "arm": "C",
       "seed": 42,
-      "tokens": null,
+      "tokens": {
+        "prompt": 9609,
+        "gen": 961
+      },
       "editsParsed": 6,
       "editsApplied": 6,
       "editsFailed": 0,
@@ -177,7 +198,10 @@
     {
       "arm": "C",
       "seed": 7,
-      "tokens": null,
+      "tokens": {
+        "prompt": 9609,
+        "gen": 970
+      },
       "editsParsed": 6,
       "editsApplied": 6,
       "editsFailed": 0,
@@ -196,7 +220,10 @@
     {
       "arm": "C",
       "seed": 101,
-      "tokens": null,
+      "tokens": {
+        "prompt": 9609,
+        "gen": 964
+      },
       "editsParsed": 6,
       "editsApplied": 6,
       "editsFailed": 0,
@@ -229,14 +256,14 @@
       "scoreTotal": 37,
       "totalPossible": 63,
       "promptTokens": [
-        null,
-        null,
-        null
+        10205,
+        10205,
+        10205
       ],
       "genTokens": [
-        null,
-        null,
-        null
+        237,
+        237,
+        232
       ],
       "editApplyRate": "15/15",
       "checkFailureFrequency": {
@@ -290,14 +317,14 @@
       "scoreTotal": 42,
       "totalPossible": 63,
       "promptTokens": [
-        null,
-        null,
-        null
+        1651,
+        1651,
+        1651
       ],
       "genTokens": [
-        null,
-        null,
-        null
+        188,
+        487,
+        691
       ],
       "editApplyRate": "16/16",
       "checkFailureFrequency": {
@@ -367,14 +394,14 @@
       "scoreTotal": 47,
       "totalPossible": 63,
       "promptTokens": [
-        null,
-        null,
-        null
+        9609,
+        9609,
+        9609
       ],
       "genTokens": [
-        null,
-        null,
-        null
+        961,
+        970,
+        964
       ],
       "editApplyRate": "18/18",
       "checkFailureFrequency": {
