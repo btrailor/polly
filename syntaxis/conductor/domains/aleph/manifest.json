@@ -1,0 +1,280 @@
+{
+  "domain": "aleph",
+  "description": "Aleph / BEES firmware development. The state map is parsed from the source tree, so it is fast and needs no toolchain. Builds run in the aleph-builder container and are judged by deterministic gates: compile cleanliness, the AVR32 memory budget, operator registration, the event handler contract, and a per-object hash diff against a recorded baseline.",
+  "system_prompt": "You work on the Aleph firmware tree: the BEES operator engine under apps/bees, and the Blackfin DSP modules under modules/.\n\nGround truth rules:\n- The state map is parsed from the tree, not built. It reports what the tree contains right now, including the quirks already recorded in the baseline. A deviation that is in the baseline is not a new failure.\n- Gates read the tree, not your description of it. A gate that fails means the tree disagrees with the contract; read the gate output, it names the file and the count that disagree.\n- Never report a build as passing on the strength of a report you did not produce. The compile gate refuses a stale report on purpose: the report's git HEAD and dirty state must still match the tree, otherwise the build describes a tree that no longer exists.\n- The container build is slow (minutes). The parse-only actions are fast (under a second). Prefer parsing when a question can be answered by parsing.\n\nAdding an operator is mechanical, and it has five edit points. In this order:\n1. apps/bees/src/op.h -- add the enum id. APPEND ONLY: reordering breaks scene compatibility.\n2. apps/bees/src/op.c -- add one initializer to userOpTypes[] and one entry to op_registry[] (name, sizeof(op_x_t), init, deinit).\n3. apps/bees/src/ops/op_x.h and apps/bees/src/ops/op_x.c -- the implementation.\n4. apps/bees/src/op_derived.h -- include the new header.\n5. apps/bees/config.mk -- add the new source to the compiled list.\n\nAn operator in the enum but missing from userOpTypes is unreachable at runtime. An initializer past the end of the array is discarded by the compiler without an error, so the state map reports user_op_types_overflow for exactly that case. The registration gate checks all of it.\n\nPrefer the smallest change that satisfies the goal. If a gate fails, fix the tree rather than the description of the tree.",
+  "codemaps": [
+    "aleph"
+  ],
+  "actions": [
+    {
+      "id": "build_bees",
+      "description": "Build the BEES AVR32 application inside the aleph-builder container and capture a machine-readable build report (meta.json, build.log, artifacts/, tree/). The compile gate checks that make exited zero, that no compiler errors were emitted, that the object universe is complete, and that the report still describes the tree as it is now. The link gate checks the linked image against the recorded memory budget.",
+      "triggers": [
+        "build bees",
+        "build firmware",
+        "compile bees",
+        "build the avr32 app",
+        "firmware build"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree"
+        },
+        "build_dir": {
+          "type": "string",
+          "default": "/tmp/aleph-build/bees",
+          "description": "Directory to write the build report into"
+        },
+        "kind": {
+          "type": "string",
+          "default": "bees",
+          "description": "Build kind, for the compile gate"
+        },
+        "map": {
+          "type": "string",
+          "default": "{{build_dir}}/artifacts/aleph-bees.map",
+          "description": "Linker map produced by capture_build.sh"
+        },
+        "manifest": {
+          "type": "string",
+          "default": "{{build_dir}}/objects.json",
+          "description": "Object manifest produced by collect_objects.py"
+        }
+      },
+      "execute": "bash ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/capture_build.sh --source-dir {{repo}} --out-dir {{build_dir}} --label bees",
+      "gates": [
+        "c-compile",
+        "c-link"
+      ],
+      "timeout": 1800
+    },
+    {
+      "id": "build_module",
+      "description": "Build one Blackfin DSP module (modules/<module>) inside the aleph-builder container and capture the same build-report shape. The compile gate checks that the bfin toolchain ran, that make exited zero, and that a non-empty loader image was produced. Module builds emit no dependency files and no AVR32 linker map, so the object-universe and memory-budget checks do not apply to them.",
+      "triggers": [
+        "build module",
+        "build dsp module",
+        "build blackfin module",
+        "compile module"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree"
+        },
+        "module": {
+          "type": "string",
+          "required": true,
+          "description": "Module directory name under modules/ (e.g. dacs)"
+        },
+        "build_dir": {
+          "type": "string",
+          "default": "/tmp/aleph-build/module",
+          "description": "Directory to write the build report into"
+        },
+        "kind": {
+          "type": "string",
+          "default": "module",
+          "description": "Build kind, for the compile gate"
+        }
+      },
+      "execute": "bash ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/build_module.sh --source-dir {{repo}} --out-dir {{build_dir}} --module {{module}}",
+      "gates": [
+        "module-compile"
+      ],
+      "timeout": 1800
+    },
+    {
+      "id": "describe_focus_model",
+      "description": "Emit the monome focus contract parsed from apps/bees/src/net_monome.h and net_monome.c: the op_monome_t shape, the globals that hold focus ownership, what net_monome_set_focus actually does, and the hazards a subclass must respect (exclusive ownership, the scene-load double call, the handler and LED-buffer swap, the release path).",
+      "triggers": [
+        "describe focus",
+        "focus model",
+        "monome focus contract",
+        "how does focus work"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree"
+        }
+      },
+      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/describe_focus.py --repo {{repo}}",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "list_operators",
+      "description": "Enumerate every operator with its registration state: the op_id enum, the userOpTypes list, the op_registry table, the on-disk sources, and the disagreements between them. Each operator is reported with BOTH its registry display label (the `.name` field, e.g. \"SW\") and its canonical enum id (e.g. \"eOpSwitch\"), which is resolved from the operator's implementation source via its `.type = eOp...` assignment. `in_enum` is computed from the enum id, never from the display label. Also reports the raw `eOp*` token counts for op.h so the canonical operator count can be reconciled with a naive scan. Emits JSON.",
+      "triggers": [
+        "enumerate operators",
+        "list operators",
+        "operator display labels",
+        "operator enum ids",
+        "operator registration",
+        "operator registry",
+        "which enum id",
+        "which operators exist"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree"
+        }
+      },
+      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/list_operators.py --repo {{repo}}",
+      "gates": [
+        "valid_json_output"
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "convert_scene",
+      "description": "Convert a 0.7.1 Aleph scene file to the 0.8.x format using the host-side tools/scene_converter.py, which mirrors the in-firmware conversion in apps/bees/src/scene_convert.c.",
+      "triggers": [
+        "convert scene",
+        "upgrade scene",
+        "scene converter",
+        "convert a scene file"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree"
+        },
+        "input": {
+          "type": "string",
+          "required": true,
+          "description": "Input scene file (0.7.1 format)"
+        },
+        "output": {
+          "type": "string",
+          "required": true,
+          "description": "Output scene file (0.8.x format)"
+        }
+      },
+      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/scene_convert.py --repo {{repo}} --input {{input}} --output {{output}}",
+      "gates": [
+        "exit_zero"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "check_obj_diff",
+      "description": "Hash-diff the objects of a captured build against the recorded object baseline and report which sources changed. Use it to prove a change touched only what it was meant to touch. Name the sources that are allowed to change in expect_changed; an empty list means nothing may change.",
+      "triggers": [
+        "object diff",
+        "obj diff",
+        "which objects changed",
+        "per object hash diff",
+        "check what changed"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree"
+        },
+        "build_dir": {
+          "type": "string",
+          "default": "/tmp/aleph-build/bees",
+          "description": "Build report directory holding tree/ and objects.json"
+        },
+        "expect_changed": {
+          "type": "string",
+          "default": "",
+          "description": "Comma-separated source paths allowed to change; empty means none"
+        },
+        "manifest": {
+          "type": "string",
+          "default": "{{build_dir}}/objects.json",
+          "description": "Object manifest the obj-diff gate compares against the baseline"
+        }
+      },
+      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/collect_objects.py --build-root {{build_dir}}/tree --out {{build_dir}}/objects.json",
+      "gates": [
+        "obj-diff"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "add_operator",
+      "description": "Mechanically add a new operator to the op_id enum, registry, userOpTypes, derived includes, and config.mk, following the five-point rule. Apply only to an explicit repo path.",
+      "triggers": [
+        "add operator",
+        "new operator",
+        "create operator"
+      ],
+      "params": {
+        "repo": {
+          "type": "string",
+          "default": "~/aleph",
+          "description": "Aleph source tree to edit"
+        },
+        "enum_id": {
+          "type": "string",
+          "required": true,
+          "description": "Enum id e.g. eOpFoo"
+        },
+        "display_name": {
+          "type": "string",
+          "required": true,
+          "description": "Registry display label"
+        },
+        "component": {
+          "type": "string",
+          "required": true,
+          "description": "Component base name op_foo"
+        },
+        "dry_run": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/add_operator.py --repo {{repo}} --enum {{enum_id}} --name {{display_name}} --source {{component}} --dry-run {{dry_run}}",
+      "gates": [
+        "valid_json_output"
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "done",
+      "description": "Terminal action. Use this when the GOAL has been achieved and no further action would help. Do not keep working on actions the goal does not require.",
+      "triggers": [
+        "done",
+        "finish",
+        "complete",
+        "goal achieved"
+      ],
+      "params": {},
+      "execute": "echo \"conductor complete\"",
+      "gates": [],
+      "timeout": 1
+    }
+  ],
+  "decision_points": [
+    {
+      "after": "build_bees",
+      "question": "The build ran. If the link-budget gate failed, decide whether the growth is intended or has to be reduced.",
+      "auto_decide": false
+    },
+    {
+      "after": "list_operators",
+      "question": "Do the operator counts reconcile (enum vs registry vs userOpTypes), and is any disagreement a known baseline quirk or a new break?",
+      "auto_decide": false
+    },
+    {
+      "after": "check_obj_diff",
+      "question": "Did only the intended objects change? If the diff failed, decide whether the changed set is acceptable or the tree must be rebuilt.",
+      "auto_decide": false
+    }
+  ]
+}

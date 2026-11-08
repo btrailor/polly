@@ -1,0 +1,117 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "packId": "aleph-bees",
+  "name": "Aleph BEES",
+  "description": "Pattern pack of Aleph/BEES firmware coding skills extracted from the monome/aleph source. Covers operator classes, the event system, monome focus, AVR32 build contracts, Blackfin DSP modules, and the scene format.",
+  "version": "0.1.0",
+  "type": "pattern",
+  "license": "MIT",
+  "author": "The Lexicographer",
+  "steward": "Brett Gershon / The Lexicographer",
+  "governance": {
+    "reviewPolicy": "human-gated",
+    "promotionThreshold": 0,
+    "deprecationPolicy": "deprecated entries remain readable for one major version",
+    "checksumAlgorithm": "sha256",
+    "growthMechanism": "extraction-from-failures"
+  },
+  "distribution": {
+    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/aleph-bees/",
+    "installedCopies": [],
+    "registry": "https://github.com/openclaw/syntaxis-packs"
+  },
+  "runtime": {
+    "moduleLoader": "node"
+  },
+  "entries": [
+    {
+      "id": "aleph-bees-codemap",
+      "name": "Aleph Bees Codemap",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_bees_codemap"
+      ],
+      "requires": [],
+      "file": "./patterns/aleph-bees-codemap.json",
+      "deprecated": false
+    },
+    {
+      "id": "aleph-bees-operator",
+      "name": "Aleph Bees Operator",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_bees_operator"
+      ],
+      "requires": [
+        "aleph-bees-codemap"
+      ],
+      "file": "./patterns/aleph-bees-operator.json",
+      "deprecated": false
+    },
+    {
+      "id": "aleph-bees-event-system",
+      "name": "Aleph Bees Event System",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_bees_event_system"
+      ],
+      "requires": [
+        "aleph-bees-operator"
+      ],
+      "file": "./patterns/aleph-bees-event-system.json",
+      "deprecated": false
+    },
+    {
+      "id": "aleph-bees-monome-focus",
+      "name": "Aleph Bees Monome Focus",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_bees_monome_focus"
+      ],
+      "requires": [
+        "aleph-bees-event-system"
+      ],
+      "file": "./patterns/aleph-bees-monome-focus.json",
+      "deprecated": false
+    },
+    {
+      "id": "aleph-avr32-build",
+      "name": "Aleph Avr32 Build",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_avr32_build"
+      ],
+      "requires": [
+        "aleph-bees-monome-focus"
+      ],
+      "file": "./patterns/aleph-avr32-build.json",
+      "deprecated": false
+    },
+    {
+      "id": "aleph-bfin-module",
+      "name": "Aleph Bfin Module",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_bfin_module"
+      ],
+      "requires": [
+        "aleph-avr32-build"
+      ],
+      "file": "./patterns/aleph-bfin-module.json",
+      "deprecated": false
+    },
+    {
+      "id": "aleph-scene-format",
+      "name": "Aleph Scene Format",
+      "type": "pattern",
+      "techniqueIds": [
+        "aleph_scene_format"
+      ],
+      "requires": [
+        "aleph-bfin-module"
+      ],
+      "file": "./patterns/aleph-scene-format.json",
+      "deprecated": false
+    }
+  ]
+}
