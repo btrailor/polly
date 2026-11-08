@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-11-08T21:37:17.241Z",
+  "model": "qwen2.5-coder:32b",
+  "seeds": [
+    42
+  ],
+  "outDir": "/tmp/aleph-s5-verify-all",
+  "arms": [
+    {
+      "arm": "A",
+      "seed": 42,
+      "tokens": {
+        "prompt": 12272,
+        "gen": 1014
+      },
+      "elapsedSeconds": 169.9,
+      "editsParsed": 7,
+      "editsApplied": 7,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "B",
+      "seed": 42,
+      "tokens": {
+        "prompt": 1651,
+        "gen": 188
+      },
+      "elapsedSeconds": 57.6,
+      "editsParsed": 4,
+      "editsApplied": 4,
+      "editsFailed": 0,
+      "structuralPassed": 10,
+      "structuralTotal": 21,
+      "failedChecks": [
+        "the new enum id eOpMax has a registry entry",
+        "every registry entry still resolves its enum id from source",
+        "no registry entry disagrees with its position",
+        "userOpTypes gained exactly one initializer",
+        "the new operator is in userOpTypes",
+        "the new source file exists",
+        "the new include is in the right position in op_derived.h",
+        "the compiled source set grew by exactly one",
+        "the makefile continuation is intact (no source dropped)",
+        "the new source defines op_max_init",
+        "the new header defines op_max_t"
+      ],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "FAIL"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 42,
+      "tokens": {
+        "prompt": 11676,
+        "gen": 1031
+      },
+      "elapsedSeconds": 222.5,
+      "editsParsed": 7,
+      "editsApplied": 7,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    }
+  ],
+  "perArm": {
+    "A": {
+      "seeds": [
+        42
+      ],
+      "scoreMean": 21,
+      "scoreMin": 21,
+      "scoreMax": 21,
+      "scoreTotal": 21,
+      "totalPossible": 21,
+      "promptTokens": [
+        12272
+      ],
+      "genTokens": [
+        1014
+      ],
+      "editApplyRate": "7/7",
+      "checkFailureFrequency": {}
+    },
+    "B": {
+      "seeds": [
+        42
+      ],
+      "scoreMean": 10,
+      "scoreMin": 10,
+      "scoreMax": 10,
+      "scoreTotal": 10,
+      "totalPossible": 21,
+      "promptTokens": [
+        1651
+      ],
+      "genTokens": [
+        188
+      ],
+      "editApplyRate": "4/4",
+      "checkFailureFrequency": {
+        "the new enum id eOpMax has a registry entry": {
+          "fail": 1,
+          "of": 1
+        },
+        "every registry entry still resolves its enum id from source": {
+          "fail": 1,
+          "of": 1
+        },
+        "no registry entry disagrees with its position": {
+          "fail": 1,
+          "of": 1
+        },
+        "userOpTypes gained exactly one initializer": {
+          "fail": 1,
+          "of": 1
+        },
+        "the new operator is in userOpTypes": {
+          "fail": 1,
+          "of": 1
+        },
+        "the new source file exists": {
+          "fail": 1,
+          "of": 1
+        },
+        "the new include is in the right position in op_derived.h": {
+          "fail": 1,
+          "of": 1
+        },
+        "the compiled source set grew by exactly one": {
+          "fail": 1,
+          "of": 1
+        },
+        "the makefile continuation is intact (no source dropped)": {
+          "fail": 1,
+          "of": 1
+        },
+        "the new source defines op_max_init": {
+          "fail": 1,
+          "of": 1
+        },
+        "the new header defines op_max_t": {
+          "fail": 1,
+          "of": 1
+        }
+      }
+    },
+    "C": {
+      "seeds": [
+        42
+      ],
+      "scoreMean": 21,
+      "scoreMin": 21,
+      "scoreMax": 21,
+      "scoreTotal": 21,
+      "totalPossible": 21,
+      "promptTokens": [
+        11676
+      ],
+      "genTokens": [
+        1031
+      ],
+      "editApplyRate": "7/7",
+      "checkFailureFrequency": {}
+    }
+  },
+  "comparison": {
+    "A_pack_and_recipe": "21 (21-21)",
+    "C_pack_only": "21 (21-21)",
+    "B_bare": "10 (10-10)",
+    "delta_full_vs_bare": 11,
+    "delta_pack_only_vs_bare": 11,
+    "delta_recipe_over_pack": 0,
+    "noise_floor": 0,
+    "verdict": "see perArm: compare the mean against the noise floor",
+    "verdict_is_significant": true
+  }
+}
