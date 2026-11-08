@@ -133,7 +133,14 @@ const SHAPES = [
       const addedRegistry = /\.name\s*=\s*"MAX"/.test(registry) ? 1 : 0;
       // A registry entry with no enum member, or an enum member with no
       // registry entry, is a misalignment.
-      return addedEnum !== addedRegistry;
+      if (addedEnum !== addedRegistry) return true;
+      // The enum edit anchored OUTSIDE the enum: the member lands after
+      // the enum's closing brace, so it is never counted and the registry
+      // no longer aligns with the enum. This is the shape that actually
+      // broke in the corpus -- and it is invisible to a check that only
+      // asks "does the answer mention the enum", because the answer DOES
+      // mention it, and says it added a member to it.
+      return /--- ANCHOR:\s*[^\n]*(?:function types)/.test(enumMembers);
     },
     measured(result) {
       const m = result.measured || {};

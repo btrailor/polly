@@ -2,6 +2,10 @@
   "arm": "C",
   "seed": 7,
   "model": "qwen2.5-coder:32b",
+  "tokens": {
+    "prompt": 9609,
+    "gen": 970
+  },
   "edits": [
     {
       "file": "apps/bees/src/op.h",
@@ -971,10 +975,6 @@
       ]
     }
   },
-  "sandbox": "/tmp/aleph-s5-final2/tree-arm-C-s7",
-  "reapply": true,
-  "tokens": {
-    "prompt": 9609,
-    "gen": 970
-  }
+  "sandbox": "/tmp/s5-reapply/tree-arm-C-s7",
+  "reapply": true
 }
