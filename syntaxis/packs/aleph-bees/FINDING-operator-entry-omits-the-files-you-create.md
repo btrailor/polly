@@ -56,7 +56,40 @@ the corpus, the highest-frequency defect class by a wide margin. That
 check's value is entirely in catching this shape, and the pack is not
 helping the model avoid it.
 
-## The fix
+## THE FIX — APPLIED 2026-11-08 (commit `676d9e0`)
+
+The correction was staged as a reviewable artifact
+(`staging/CORRECTION-operator-entry-five-points.md`), applied through
+`scripts/apply-correction.js`, and verified.
+
+**VERIFIED against the same task, same seed, with the corrected pack
+injected:**
+
+| | before | after |
+|---|---|---|
+| creates `op_max.h` | 0/9 | **yes** |
+| creates `op_max.c` | 3/9 (arm C only) | **yes** |
+| defines `op_max_init` | 3/9 | **yes** |
+| defines `op_max_t` | 3/9 | **yes** |
+| **dangling symbol (the failure shape)** | **6/9** | **0/1** |
+
+The model now writes a complete, correct operator implementation: the
+struct with `op_t super` first, `outs[0] = -1`, `.type = eOpMax`, and the
+pickle/unpickle pair.
+
+**IT NOW FAILS DIFFERENTLY, AND BETTER.** The new answer invents a
+surrounding codebase — `op_osc.c`, `eOpNumOps`, `$(SRC_PATH)`,
+`op_registry[eOpNumOps]` — none of which exist. That is a
+**hallucination** failure rather than an **omission** failure: the
+operator implementation is right, and the *context* is wrong.
+
+So the next correction is about **grounding the model in the real tree**,
+not about the operator recipe. The pack's codemap entry is the place
+that knowledge belongs — and note that this run answered with the pack
+injected, so the codemap was present and still did not prevent the
+invented files.
+
+## The original proposal, for the record
 
 Three changes, in order of leverage:
 
