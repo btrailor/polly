@@ -1,7 +1,7 @@
 {
   "packId": "aleph-bees",
   "description": "The pack's DO NOT rules, each with a stable id. The ids let a check say which rule it verifies, so rule coverage is a lookup rather than an inference from prose. This file is framework bookkeeping: the model never sees it, and the injected pack text is unchanged. An id is derived from the rule's own opening clause, NOT from its position, so adding a rule does not renumber the others. A rule with a \"notCheckable\" note cannot be verified by the current measurement -- it says why.",
-  "ruleCount": 43,
+  "ruleCount": 44,
   "rules": [
     {
       "id": "R-aleph-avr32-build-omit-platform-linux",
@@ -118,6 +118,11 @@
       "id": "R-aleph-bees-monome-focus-store-data-outside",
       "source": "aleph-bees-monome-focus.json",
       "text": "DO NOT store LED data outside `opLedBuffer` — `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`."
+    },
+    {
+      "id": "R-aleph-bees-operator-register-operator-without",
+      "source": "aleph-bees-operator.json",
+      "text": "DO NOT register an operator without creating its implementation — the registry entry names `op_foo_init` and `sizeof(op_foo_t)`, and neither exists until `apps/bees/src/ops/op_foo.c` and `apps/bees/src/ops/op_foo.h` are written. The source compiles without them and fails at link time."
     },
     {
       "id": "R-aleph-bees-operator-standard-when-saturation",
