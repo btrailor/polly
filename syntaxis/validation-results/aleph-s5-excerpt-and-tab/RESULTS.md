@@ -99,6 +99,23 @@ model output was never repaired — the harness was. The pack changes
 are the two that were genuinely the pack's: the anchor lines, and the
 tab character.
 
+**Three test suites in this repo fail, and none of them is from this
+work.** `scripts/test_ground_truth_harness.js` (the creative-prose
+corpus), `scripts/test_pattern_safety.js` (the creative-prose pack), and
+`scripts/test_rule_id_references.js` (a string literal in
+`scripts/aleph-check-evaluation.js`). Every file this work touched is
+under `packs/aleph-bees/`, is `scripts/aleph-s5-demo.js` or
+`scripts/apply-correction.js`, or is a validation-results directory —
+and none of those three suites reads any of them. The
+`aleph-check-evaluation.js` literals come from Brett's own commit
+`7327944` at 11:38, hours before this work began.
+
+The pack's own self-consistency checks pass for the entries this work
+touched: `check_pack_self_consistency.js` reports no affirmative hit
+for any codemap rule, and the two affirmative hits it does report are in
+`aleph-bees-monome-focus` and `aleph-avr32-build`, which this work did
+not touch.
+
 **The `symbol-registered` gate reports FAIL on these runs, and it is
 NOT a failure of the answers.** Read what it actually says:
 
