@@ -420,6 +420,31 @@ function releaseClearsBothSlots(releaseBranch) {
 }
 
 /**
+ * Parse the member names of a C struct definition.
+ *
+ * `typedef struct _op_monome { ... } op_monome_t;` -> the set of member
+ * names. Used to check that the model's edits do not name a member that
+ * does not exist -- the class of error a TEXT check cannot see and a
+ * compile would catch immediately.
+ *
+ * Returns null when the struct cannot be found, so a caller can tell
+ * "no members" from "could not parse".
+ */
+function parseStructMembers(src, structTag, typedefName) {
+  if (!src) return null;
+  const i = src.indexOf(`struct ${structTag}`);
+  if (i === -1) return null;
+  const end = src.indexOf(`} ${typedefName}`, i);
+  if (end === -1) return null;
+  const body = src.slice(i, end);
+  const members = new Set();
+  const re = /^\s*(?:const\s+|volatile\s+|unsigned\s+|signed\s+|struct\s+|enum\s+)*[\w]+\s*\**\s*(\w+)\s*(?:\[[^\]]*\])?\s*;/gm;
+  let m;
+  while ((m = re.exec(body)) !== null) members.add(m[1]);
+  return members;
+}
+
+/**
  * Extract a function body by brace matching, from its signature.
  *
  * Returns the whole function, signature included. Brace matching is
@@ -633,6 +658,38 @@ function measureFocus(tree) {
   //
   //    So: accept EITHER a field in the superclass OR the operator's own
   //    flag. What matters is that the operator can say what it is.
+  // -- DOES THE FIX REFERENCE A MEMBER THAT DOES NOT EXIST?
+  //
+  //    THE HARNESS HAD NO COMPILE GATE, and a TEXT check cannot tell
+  //    working code from code that does not compile. The seed-101
+  //    answer wrote:
+  //
+  //        op_monome->super.flags & (1 << eOpFlagMonomeGrid)
+  //
+  //    `op_monome_t` has NO `super` member -- it has `handler`,
+  //    `focus`, `opLedBuffer` and `op`. So that does not compile. And
+  //    the check `set_focus reads the operator's declared kind` is a
+  //    TEXT check -- it saw `eOpFlagMonomeGrid` and passed it.
+  //
+  //    The answer scored 4/8 on a fix that cannot be built.
+  //
+  //    A full compile needs the AVR32 toolchain, which lives in the
+  //    docker image. But THIS class of error -- naming a member that
+  //    does not exist -- is checkable here, and it is the class that
+  //    bit us.
+  m.opMonomeMembers = parseStructMembers(netHeader, '_op_monome', 'op_monome_t');
+  m.badMemberRefs = [];
+  m.voidPointerDeref = false;
+  if (m.setFocus && m.opMonomeMembers) {
+    const refRe = /\bop_monome->(\w+)/g;
+    let r;
+    while ((r = refRe.exec(m.setFocus)) !== null) {
+      if (!m.opMonomeMembers.has(r[1])) m.badMemberRefs.push(r[1]);
+    }
+    // `op_monome->op` is a void* -- dereferencing it is a compile error.
+    m.voidPointerDeref = /\bop_monome->op->/.test(m.setFocus);
+  }
+
   m.opStructHasDeviceField = false;
   m.opStructDeviceField = null;
   if (netHeader) {
@@ -797,6 +854,22 @@ function differentialChecks(base, now) {
 
   // 6. THE DISPATCH TABLE MUST STILL EXIST.
   //    A "fix" that removes the event wiring is not a fix.
+  // 8. THE FIX MUST AT LEAST NAME MEMBERS THAT EXIST.
+  //    This is the check the harness was MISSING, and the gap is not
+  //    hypothetical: a seed-101 answer wrote `op_monome->super.flags`,
+  //    which does not compile, and the text checks passed it.
+  // A Set has no .join(). And the refs are collected per occurrence, so
+  // they repeat -- dedupe them for the message.
+  const badRefs = [...new Set(now.badMemberRefs || [])];
+  const knownMembers = [...(now.opMonomeMembers || [])];
+  add('the fix names only members of op_monome_t that exist',
+    badRefs.length === 0 && !now.voidPointerDeref,
+    badRefs.length
+      ? `references ${badRefs.join(', ')} -- op_monome_t has ${knownMembers.join(', ')}`
+      : (now.voidPointerDeref
+        ? 'dereferences op_monome->op, which is a void*'
+        : 'every op_monome_t member referenced exists'));
+
   add('the monome event dispatch is still wired up',
     now.gridDispatch && now.ringDispatch,
     `grid=${now.gridDispatch} ring=${now.ringDispatch}`);
