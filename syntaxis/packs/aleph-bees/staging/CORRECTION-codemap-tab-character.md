@@ -164,3 +164,12 @@ node scripts/apply-correction.js --pack packs/aleph-bees \
 | Symptom | the compiled source set did not grow by one |
 | Cause | the entry was written without its leading TAB |
 | Score before | 62 / 63 |
+| Score after | **63 / 63** |
+
+**Verification:** `validation-results/aleph-s5-excerpt-and-tab/` — arm C,
+seeds 42 / 7 / 101, 21/21 on every seed, 23/23 edits applied, 17
+anchors with zero invented.
+
+**Related finding:** seed 101's failure was a HARNESS defect, not a pack
+defect — see
+`packs/aleph-bees/FINDING-seed101-defect-was-the-excerpt-not-the-pack.md`.
