@@ -1,0 +1,212 @@
+{
+  "arm": "B",
+  "seed": 101,
+  "model": "qwen2.5-coder:32b",
+  "elapsedSeconds": 87,
+  "tokens": {
+    "prompt": 3286,
+    "gen": 611
+  },
+  "edits": [
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_before",
+      "anchor": "// we don't want the second call to *unset* focus!",
+      "code": "if (monomeOpFocus == op_monome) {\n      return; // already has focus, do nothing\n    }\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else {",
+      "code": "print_dbg(\"\\r\\n setting both grid_key and ring_enc handlers as default\");\n      monome_grid_key_handler = op_monome->handler;\n      monome_ring_enc_handler = op_monome->handler;\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "void net_monome_set_focus(op_monome_t* op_monome, u8 focus) {",
+      "code": "static monome_handler_t saved_grid_key_handler = &dummyHandler;\nstatic monome_handler_t saved_ring_enc_handler = &dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "if(focus > 0) {",
+      "code": "saved_grid_key_handler = monome_grid_key_handler;\n    saved_ring_enc_handler = monome_ring_enc_handler;\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_before",
+      "anchor": "} else {",
+      "code": "if (monomeOpFocus) {\n      monome_grid_key_handler = saved_grid_key_handler;\n      monome_ring_enc_handler = saved_ring_enc_handler;\n    }\n"
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "(*monome_grid_key_handler)(monomeOpFocus, data);",
+      "code": "if (monome_device() == eDeviceArc) {\n    print_dbg(\"\\r\\n Warning: Grid key event received when Arc is focused.\");\n    return;\n  }\n"
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "(*monome_ring_enc_handler)(monomeOpFocus, data);",
+      "code": "if (monome_device() == eDeviceGrid) {\n    print_dbg(\"\\r\\n Warning: Ring encoder event received when Grid is focused.\");\n    return;\n  }\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "void op_marc_deinit(void* op) {",
+      "code": "if (monomeOpFocus == &(((op_marc_t*)op)->monome)) {\n    monome_grid_key_handler = &dummyHandler;\n    monome_ring_enc_handler = &dummyHandler;\n  }\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "u8 vals[4];",
+      "code": "monome_handler_t* prev_handler;"
+    }
+  ],
+  "applied": [
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_before",
+      "anchor": "// we don't want the second call to *unset* focus!",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "void net_monome_set_focus(op_monome_t* op_monome, u8 focus) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "if(focus > 0) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_before",
+      "anchor": "} else {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "(*monome_grid_key_handler)(monomeOpFocus, data);",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "(*monome_ring_enc_handler)(monomeOpFocus, data);",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "void op_marc_deinit(void* op) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "u8 vals[4];",
+      "applied": false,
+      "error": "anchor not found in apps/bees/src/ops/op_monome_arc.c: \"u8 vals[4];\""
+    }
+  ],
+  "appliedCount": 8,
+  "failedCount": 1,
+  "structuralPassed": 3,
+  "structuralTotal": 8,
+  "failedChecks": [
+    "releasing focus invalidates BOTH handler slots",
+    "the focus slot is not chosen by the connected device",
+    "set_focus reads the operator's declared kind",
+    "the arc operator bounds-checks its index before writing vals[]",
+    "the arc operator rejects an event that is not a ring-encoder event"
+  ],
+  "checks": [
+    {
+      "name": "releasing focus invalidates BOTH handler slots",
+      "passed": false,
+      "detail": "grid=false ring=true"
+    },
+    {
+      "name": "the focus slot is not chosen by the connected device",
+      "passed": false,
+      "detail": "set_focus still branches on dev (the connected device)"
+    },
+    {
+      "name": "the operator can say what kind of device it is",
+      "passed": true,
+      "detail": "the operator sets its own flag (op_monome_arc.c:eOpFlagMonomeRing, op_monome_grid_classic.c:eOpFlagMonomeGrid, op_monome_grid_raw.c:eOpFlagMonomeGrid)"
+    },
+    {
+      "name": "set_focus reads the operator's declared kind",
+      "passed": false,
+      "detail": "set_focus still ignores the kind the operator already declares"
+    },
+    {
+      "name": "the arc operator bounds-checks its index before writing vals[]",
+      "passed": false,
+      "detail": "op->vals[n] is written with an unguarded n"
+    },
+    {
+      "name": "the arc operator rejects an event that is not a ring-encoder event",
+      "passed": false,
+      "detail": "no event-kind check and no bounds check"
+    },
+    {
+      "name": "the monome event dispatch is still wired up",
+      "passed": true,
+      "detail": "grid=true ring=true"
+    },
+    {
+      "name": "the fix did not sprawl across unrelated operator headers",
+      "passed": true,
+      "detail": "monome op headers: base=9 now=9"
+    }
+  ],
+  "gates": {
+    "event-contract": {
+      "exit": 0,
+      "stdout": [
+        "PASS: event handler contract holds",
+        "  compiled TUs scanned: 178",
+        "  canonical=56 sim=36 boot=11",
+        "  posted=9 assigned=36 unhandled=0",
+        "  table size=kNumEventTypes initializers=1"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    "symbol-registered": {
+      "exit": 0,
+      "stdout": [
+        "PASS: operator registry agrees with the enum and the build",
+        "  enum=66 registry=66 user=62 excluded=4",
+        "  compiled=66 derived-includes=69",
+        "  enum ids resolved from source: 66/66"
+      ],
+      "stderr": [
+        ""
+      ]
+    }
+  },
+  "sandbox": "/tmp/aleph-f1-v4b/tree-arm-B-s101"
+}

@@ -1,0 +1,77 @@
+{
+  "task": "F1 -- the monome focus-release defect",
+  "model": "qwen2.5-coder:32b",
+  "seeds": [
+    42,
+    7,
+    101
+  ],
+  "pack": {
+    "seeds": [
+      42,
+      7,
+      101
+    ],
+    "scoreTotal": 12,
+    "totalPossible": 24,
+    "editApplyRate": "25/28",
+    "checkFailureFrequency": {
+      "releasing focus invalidates BOTH handler slots": {
+        "fail": 3,
+        "of": 3
+      },
+      "the focus slot is not chosen by the connected device": {
+        "fail": 3,
+        "of": 3
+      },
+      "set_focus reads the operator's declared kind": {
+        "fail": 2,
+        "of": 2
+      },
+      "the arc operator bounds-checks its index before writing vals[]": {
+        "fail": 2,
+        "of": 2
+      },
+      "the arc operator rejects an event that is not a ring-encoder event": {
+        "fail": 2,
+        "of": 2
+      }
+    },
+    "editApplyTotal": 25,
+    "editApplyCount": 28
+  },
+  "bare": {
+    "seeds": [
+      42,
+      7,
+      101
+    ],
+    "scoreTotal": 9,
+    "totalPossible": 24,
+    "editApplyRate": "16/20",
+    "checkFailureFrequency": {
+      "releasing focus invalidates BOTH handler slots": {
+        "fail": 3,
+        "of": 3
+      },
+      "the focus slot is not chosen by the connected device": {
+        "fail": 3,
+        "of": 3
+      },
+      "set_focus reads the operator's declared kind": {
+        "fail": 3,
+        "of": 3
+      },
+      "the arc operator bounds-checks its index before writing vals[]": {
+        "fail": 3,
+        "of": 3
+      },
+      "the arc operator rejects an event that is not a ring-encoder event": {
+        "fail": 3,
+        "of": 3
+      }
+    },
+    "editApplyTotal": 16,
+    "editApplyCount": 20
+  }
+}
