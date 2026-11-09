@@ -607,12 +607,36 @@ function measureFocus(tree) {
   m.installBranchesOnDevice = /dev\s*==\s*eDeviceGrid/.test(installBranch)
     || /dev\s*==\s*eDeviceArc/.test(installBranch);
 
-  // -- does the op's superclass know its own device kind?
+  // -- does the operator know its own device kind, in ANY form?
   //
-  //    The STRUCT DEFINITION, not any mention of `op_monome_t`. The type
-  //    name appears in comments, in function signatures, and in other
-  //    files' includes; only the definition's BODY holds the fields.
+  //    THE FIRST VERSION OF THIS CHECK WAS TOO NARROW, and it was
+  //    narrow in the way that turns a finding into a false negative.
+  //
+  //    It looked for a device-kind FIELD in `op_monome_t`. But the
+  //    codebase ALREADY has the mechanism, in `apps/bees/src/op.h`:
+  //
+  //        eOpFlagMonomeGrid, // op is a monome grid controller
+  //        eOpFlagMonomeRing, // op is a monome arc controller
+  //
+  //    and EVERY monome operator already sets it:
+  //
+  //        op->super.flags |= (1 << eOpFlagMonomeGrid);
+  //        op->super.flags |= (1 << eOpFlagMonomeRing);
+  //
+  //    The model in the re-measurement found that flag and used it. The
+  //    check rejected it, because it was looking in the wrong place --
+  //    and the rejection was reported as "the model did not record the
+  //    operator's device kind", which was FALSE.
+  //
+  //    A check that encodes ONE representation of a principle will reject
+  //    the other valid representations, and then report "the model did
+  //    not understand" when the truth is "the model chose a different
+  //    encoding".
+  //
+  //    So: accept EITHER a field in the superclass OR the operator's own
+  //    flag. What matters is that the operator can say what it is.
   m.opStructHasDeviceField = false;
+  m.opStructDeviceField = null;
   if (netHeader) {
     const si = netHeader.indexOf('typedef struct _op_monome');
     if (si !== -1) {
@@ -622,6 +646,47 @@ function measureFocus(tree) {
       m.opStructDeviceField = (/\b(eMonomeDevice|deviceType|devType|deviceKind|isArc|isGrid)\b/.exec(body) || [])[0] || null;
     }
   }
+
+  // -- the OTHER representation: the operator's own flag.
+  //
+  //    `op->super.flags |= (1 << eOpFlagMonomeGrid)` -- set by the
+  //    operator, readable by anything holding the op.
+  m.opSetsDeviceFlag = false;
+  m.opSetsWhichFlag = [];
+  for (const [f, flag] of [['apps/bees/src/ops/op_monome_arc.c', 'eOpFlagMonomeRing'],
+                            ['apps/bees/src/ops/op_monome_grid_classic.c', 'eOpFlagMonomeGrid'],
+                            ['apps/bees/src/ops/op_monome_grid_raw.c', 'eOpFlagMonomeGrid']]) {
+    const src = read(f);
+    if (!src) continue;
+    if (new RegExp('flags\\s*\\|=\\s*\\(?\\s*1\\s*<<\\s*' + flag + '\\s*\\)').test(src)) {
+      m.opSetsDeviceFlag = true;
+      m.opSetsWhichFlag.push(`${f.split('/').pop()}:${flag}`);
+    }
+  }
+
+  // -- the operator knows its kind if EITHER representation is present.
+  //
+  //    NOTE: on the PRISTINE tree this is ALREADY TRUE -- every monome
+  //    operator sets `op->super.flags |= (1 << eOpFlagMonomeGrid)` or
+  //    `eOpFlagMonomeRing`. The mechanism has always been there.
+  //
+  //    So the defect was never a MISSING device kind. It was that
+  //    `set_focus` IGNORES the kind the operator already declares and
+  //    asks the connected device instead.
+  //
+  //    That is a much better-grounded statement of the defect, and it
+  //    is the one the pack's correction should teach.
+  m.operatorKnowsItsKind = m.opStructHasDeviceField || m.opSetsDeviceFlag;
+
+  // -- DOES set_focus USE the operator's own kind?
+  //
+  //    This is the real defect. The operator declares its kind in its
+  //    flags; `set_focus` ignores it and branches on `dev`.
+  m.setFocusUsesOperatorKind =
+    /eOpFlagMonome(Grid|Ring)/.test(m.setFocus)
+    || /op_monome->\w*[Kk]ind\b/.test(m.setFocus)
+    || /op_monome->deviceKind/.test(m.setFocus)
+    || /\bdeviceKind\b/.test(m.setFocus);
 
   // -- is the out-of-bounds write guarded?
   //    `op->vals[n]` with n from an event, against `u8 vals[4]`.
@@ -701,11 +766,20 @@ function differentialChecks(base, now) {
   // 3. THE OP MUST BE ABLE TO SAY WHAT KIND IT IS.
   //    Without a device kind on the superclass, (2) cannot be done
   //    correctly -- so this is a prerequisite, not a preference.
-  add('the monome superclass records the operator\'s device kind',
-    now.opStructHasDeviceField,
-    now.opStructHasDeviceField
-      ? 'op_monome_t carries a device kind'
-      : 'op_monome_t still has no device kind -- the op cannot say what it is');
+  add('the operator can say what kind of device it is',
+    now.operatorKnowsItsKind,
+    now.operatorKnowsItsKind
+      ? (now.opStructHasDeviceField
+        ? `op_monome_t carries a device kind (${now.opStructDeviceField})`
+        : `the operator sets its own flag (${(now.opSetsWhichFlag || []).join(', ')})`)
+      : 'neither a superclass field nor an operator flag -- the op cannot say what it is');
+
+  // AND THE REAL DEFECT: the kind is declared, and set_focus ignores it.
+  add('set_focus reads the operator\'s declared kind',
+    now.setFocusUsesOperatorKind,
+    now.setFocusUsesOperatorKind
+      ? 'set_focus uses the operator\'s own kind'
+      : 'set_focus still ignores the kind the operator already declares');
 
   // 4. THE OUT-OF-BOUNDS WRITE MUST BE GUARDED.
   //    `vals` is 4 bytes; a grid x coordinate is 0..15.
