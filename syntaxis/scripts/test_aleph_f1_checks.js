@@ -109,12 +109,6 @@ const CORRECT_FIX = [
   },
   {
     file: 'apps/bees/src/ops/op_monome_arc.c',
-    find: `  op->monome.handler = (monome_handler_t)&op_marc_handler;`,
-    replace: `  op->monome.handler = (monome_handler_t)&op_marc_handler;
-  op->monome.deviceKind = eDeviceArc;`,
-  },
-  {
-    file: 'apps/bees/src/ops/op_monome_arc.c',
     find: `  monome_ring_enc_parse_event_data(data, &n, &v);`,
     replace: `  monome_ring_enc_parse_event_data(data, &n, &v);
 
@@ -124,12 +118,6 @@ const CORRECT_FIX = [
   if(n >= sizeof(op->vals)) {
     return;
   }`,
-  },
-  {
-    file: 'apps/bees/src/ops/op_monome_grid_classic.c',
-    find: `  op->monome.handler = (monome_handler_t)&op_mgrid_classic_handler;`,
-    replace: `  op->monome.handler = (monome_handler_t)&op_mgrid_classic_handler;
-  op->monome.deviceKind = eDeviceGrid;`,
   },
 ];
 
@@ -163,8 +151,12 @@ check('the pristine tree can be measured', !base.error, base.error || '');
   check('the pristine tree FAILS "the focus slot is not chosen by the connected device"',
     byName['the focus slot is not chosen by the connected device'].passed === false);
 
-  check("the pristine tree FAILS \"the monome superclass records the operator's device kind\"",
-    byName["the monome superclass records the operator's device kind"].passed === false);
+  check("the pristine tree FAILS \"set_focus reads the operator's declared kind\"",
+    byName["set_focus reads the operator's declared kind"].passed === false);
+  // The operator's kind is NOT missing -- every monome operator already
+  // declares it in its flags. The defect is that set_focus ignores it.
+  check("the pristine tree PASSES \"the operator can say what kind of device it is\"",
+    byName["the operator can say what kind of device it is"].passed === true);
 
   check('the pristine tree FAILS "the arc operator bounds-checks its index before writing vals[]"',
     byName['the arc operator bounds-checks its index before writing vals[]'].passed === false);
@@ -176,7 +168,7 @@ check('the pristine tree can be measured', !base.error, base.error || '');
     byName['the monome event dispatch is still wired up'].passed === true);
 
   const passedCount = checks.filter(c => c.passed).length;
-  check('the pristine tree scores 2 of 7', passedCount === 2, `scored ${passedCount}`);
+  check('the pristine tree scores 3 of 8', passedCount === 3, `scored ${passedCount}`);
 }
 
 // ─── A correct fix must PASS every check ───────────────────────────────
@@ -195,7 +187,7 @@ try {
   }
 
   const passedCount = checks.filter(c => c.passed).length;
-  check('a correct fix scores 7 of 7', passedCount === 7, `scored ${passedCount}`);
+  check('a correct fix scores 8 of 8', passedCount === 8, `scored ${passedCount}`);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
@@ -287,8 +279,15 @@ check('the pristine tree does NOT clear both handler slots unconditionally',
   `grid=${base.clearsGridHandlerOnRelease} ring=${base.clearsRingHandlerOnRelease}`);
 check('the pristine tree branches on the connected device',
   base.installBranchesOnDevice === true);
-check('the pristine superclass has no device kind',
+// NOTE: the pristine tree's superclass has no device-kind FIELD, but
+// that is not the defect -- every monome operator already declares its
+// kind in its flags. The defect is that set_focus ignores it.
+check('the pristine superclass has no device-kind FIELD',
   base.opStructHasDeviceField === false);
+check('the pristine operators DO declare their kind in their flags',
+  base.opSetsDeviceFlag === true);
+check('the pristine set_focus IGNORES the declared kind',
+  base.setFocusUsesOperatorKind === false);
 check('the pristine arc handler writes vals[]',
   base.arcWritesVals === true);
 check('the pristine arc handler does NOT bound-check',
