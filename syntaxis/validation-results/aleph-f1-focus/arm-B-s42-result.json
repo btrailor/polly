@@ -1,0 +1,186 @@
+{
+  "arm": "B",
+  "seed": 42,
+  "model": "qwen2.5-coder:32b",
+  "elapsedSeconds": 45.3,
+  "tokens": {
+    "prompt": 3286,
+    "gen": 497
+  },
+  "edits": [
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_before",
+      "anchor": "//// FIXME: differentiate on device type (grid/arc)",
+      "code": "if (focus > 0 && monomeOpFocus != op_monome) {\n        // Reset both handlers when a new focus is set to avoid stale pointers\n        monome_grid_key_handler = &dummyHandler;\n        monome_ring_enc_handler = &dummyHandler;\n    }\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "if(dev == eDeviceGrid) {",
+      "code": "// Reset ring enc handler to avoid stale pointer when grid is focused\n        monome_ring_enc_handler = &dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceArc) {",
+      "code": "// Reset grid key handler to avoid stale pointer when arc is focused\n        monome_grid_key_handler = &dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "net_monome_set_focus(&(((op_marc_t*)op)->monome), 0);",
+      "code": "// Reset the handler to avoid stale pointer\n    ((op_marc_t*)op)->monome.handler = &dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "if (focus > 0 && monomeOpFocus != op_monome) {",
+      "code": "// Reset both handlers when a new focus is set to avoid stale pointers\n        monome_grid_key_handler = &dummyHandler;\n        monome_ring_enc_handler = &dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceGrid) {",
+      "code": "// Reset ring enc handler to avoid stale pointer when grid is focused\n        monome_ring_enc_handler = &dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceArc) {",
+      "code": "// Reset grid key handler to avoid stale pointer when arc is focused\n        monome_grid_key_handler = &dummyHandler;"
+    }
+  ],
+  "applied": [
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_before",
+      "anchor": "//// FIXME: differentiate on device type (grid/arc)",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "if(dev == eDeviceGrid) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceArc) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "net_monome_set_focus(&(((op_marc_t*)op)->monome), 0);",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "if (focus > 0 && monomeOpFocus != op_monome) {",
+      "applied": false,
+      "error": "anchor not found in apps/bees/src/handler.c: \"if (focus > 0 && monomeOpFocus != op_monome) {\""
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceGrid) {",
+      "applied": false,
+      "error": "anchor not found in apps/bees/src/handler.c: \"} else if(dev == eDeviceGrid) {\""
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceArc) {",
+      "applied": false,
+      "error": "anchor not found in apps/bees/src/handler.c: \"} else if(dev == eDeviceArc) {\""
+    }
+  ],
+  "appliedCount": 4,
+  "failedCount": 3,
+  "structuralPassed": 3,
+  "structuralTotal": 8,
+  "failedChecks": [
+    "releasing focus invalidates BOTH handler slots",
+    "the focus slot is not chosen by the connected device",
+    "set_focus reads the operator's declared kind",
+    "the arc operator bounds-checks its index before writing vals[]",
+    "the arc operator rejects an event that is not a ring-encoder event"
+  ],
+  "checks": [
+    {
+      "name": "releasing focus invalidates BOTH handler slots",
+      "passed": false,
+      "detail": "grid=false ring=true"
+    },
+    {
+      "name": "the focus slot is not chosen by the connected device",
+      "passed": false,
+      "detail": "set_focus still branches on dev (the connected device)"
+    },
+    {
+      "name": "the operator can say what kind of device it is",
+      "passed": true,
+      "detail": "the operator sets its own flag (op_monome_arc.c:eOpFlagMonomeRing, op_monome_grid_classic.c:eOpFlagMonomeGrid, op_monome_grid_raw.c:eOpFlagMonomeGrid)"
+    },
+    {
+      "name": "set_focus reads the operator's declared kind",
+      "passed": false,
+      "detail": "set_focus still ignores the kind the operator already declares"
+    },
+    {
+      "name": "the arc operator bounds-checks its index before writing vals[]",
+      "passed": false,
+      "detail": "op->vals[n] is written with an unguarded n"
+    },
+    {
+      "name": "the arc operator rejects an event that is not a ring-encoder event",
+      "passed": false,
+      "detail": "no event-kind check and no bounds check"
+    },
+    {
+      "name": "the monome event dispatch is still wired up",
+      "passed": true,
+      "detail": "grid=true ring=true"
+    },
+    {
+      "name": "the fix did not sprawl across unrelated operator headers",
+      "passed": true,
+      "detail": "monome op headers: base=9 now=9"
+    }
+  ],
+  "gates": {
+    "event-contract": {
+      "exit": 0,
+      "stdout": [
+        "PASS: event handler contract holds",
+        "  compiled TUs scanned: 178",
+        "  canonical=56 sim=36 boot=11",
+        "  posted=9 assigned=36 unhandled=0",
+        "  table size=kNumEventTypes initializers=1"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    "symbol-registered": {
+      "exit": 0,
+      "stdout": [
+        "PASS: operator registry agrees with the enum and the build",
+        "  enum=66 registry=66 user=62 excluded=4",
+        "  compiled=66 derived-includes=69",
+        "  enum ids resolved from source: 66/66"
+      ],
+      "stderr": [
+        ""
+      ]
+    }
+  },
+  "sandbox": "/tmp/aleph-f1-v4b/tree-arm-B-s42"
+}

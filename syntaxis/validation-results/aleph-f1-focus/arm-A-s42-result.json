@@ -1,0 +1,238 @@
+{
+  "arm": "A",
+  "seed": 42,
+  "model": "qwen2.5-coder:32b",
+  "elapsedSeconds": 98.3,
+  "tokens": {
+    "prompt": 14021,
+    "gen": 741
+  },
+  "edits": [
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "print_dbg(\" , value: \");",
+      "code": "print_dbg_ulong(focus);\n  print_dbg(\"; device type: \");\n  print_dbg_ulong(dev);\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "append_to_block",
+      "anchor": "//// FIXME: differentiate on device type (grid/arc)",
+      "code": "if (op_monome->handler == monome_grid_key_handler) {\n    dev = eDeviceGrid;\n  } else if (op_monome->handler == monome_ring_enc_handler) {\n    dev = eDeviceArc;\n  }\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "if((monomeOpFocus != NULL) && (monomeOpFocus != op_monome)) {",
+      "code": "// release focus from previous operator\n      net_monome_set_focus(monomeOpFocus, 0);\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceArc) {",
+      "code": "monome_ring_enc_handler = op_monome->handler;\n"
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else {",
+      "code": "// clear both handlers to prevent stale references\n    monome_grid_key_handler = (monome_handler_t)&dummyHandler;\n    monome_ring_enc_handler = (monome_handler_t)&dummyHandler;\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "op->super.flags |= (1 << eOpFlagMonomeRing);",
+      "code": "// initialize vals to default values\n  for (int i = 0; i < 4; i++) {\n    op->vals[i] = CASCADE_INIT_DEFAULTS;\n  }\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "static void op_marc_handler(op_monome_t* op_monome, u32 data) {",
+      "code": "if (op->super.flags & (1 << eOpFlagMonomeRing)) {\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_before",
+      "anchor": "}",
+      "code": "}\n"
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "#if DEBUG_MONOME",
+      "code": "print_dbg(\"; event type: \");\n  if (monomeOpFocus && monomeOpFocus->handler == monome_grid_key_handler) {\n    print_dbg(\"grid key\");\n  } else if (monomeOpFocus && monomeOpFocus->handler == monome_ring_enc_handler) {\n    print_dbg(\"ring enc\");\n  } else {\n    print_dbg(\"unknown\");\n  }\n"
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.h",
+      "op": "insert_after",
+      "anchor": "#define CASCADE_INIT_DEFAULTS 0",
+      "code": "#define CASCADE_INIT_DEFAULTS 127\n"
+    },
+    {
+      "file": "libavr32/src/monome.c",
+      "op": "insert_after",
+      "anchor": "*n = bdata[0];",
+      "code": "if (*n >= 4) {\n    print_dbg(\"\\r\\n warning! index out of bounds for arc operator\");\n    return;\n  }"
+    }
+  ],
+  "applied": [
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "print_dbg(\" , value: \");",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "append_to_block",
+      "anchor": "//// FIXME: differentiate on device type (grid/arc)",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "if((monomeOpFocus != NULL) && (monomeOpFocus != op_monome)) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else if(dev == eDeviceArc) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/net_monome.c",
+      "op": "insert_after",
+      "anchor": "} else {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "op->super.flags |= (1 << eOpFlagMonomeRing);",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_after",
+      "anchor": "static void op_marc_handler(op_monome_t* op_monome, u32 data) {",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.c",
+      "op": "insert_before",
+      "anchor": "}",
+      "applied": false,
+      "error": "anchor not found in apps/bees/src/ops/op_monome_arc.c: \"}\""
+    },
+    {
+      "file": "apps/bees/src/handler.c",
+      "op": "insert_after",
+      "anchor": "#if DEBUG_MONOME",
+      "applied": true,
+      "error": null
+    },
+    {
+      "file": "apps/bees/src/ops/op_monome_arc.h",
+      "op": "insert_after",
+      "anchor": "#define CASCADE_INIT_DEFAULTS 0",
+      "applied": false,
+      "error": "anchor not found in apps/bees/src/ops/op_monome_arc.h: \"#define CASCADE_INIT_DEFAULTS 0\""
+    },
+    {
+      "file": "libavr32/src/monome.c",
+      "op": "insert_after",
+      "anchor": "*n = bdata[0];",
+      "applied": true,
+      "error": null
+    }
+  ],
+  "appliedCount": 9,
+  "failedCount": 2,
+  "structuralPassed": 3,
+  "structuralTotal": 8,
+  "failedChecks": [
+    "releasing focus invalidates BOTH handler slots",
+    "the focus slot is not chosen by the connected device",
+    "set_focus reads the operator's declared kind",
+    "the arc operator bounds-checks its index before writing vals[]",
+    "the arc operator rejects an event that is not a ring-encoder event"
+  ],
+  "checks": [
+    {
+      "name": "releasing focus invalidates BOTH handler slots",
+      "passed": false,
+      "detail": "grid=false ring=true"
+    },
+    {
+      "name": "the focus slot is not chosen by the connected device",
+      "passed": false,
+      "detail": "set_focus still branches on dev (the connected device)"
+    },
+    {
+      "name": "the operator can say what kind of device it is",
+      "passed": true,
+      "detail": "the operator sets its own flag (op_monome_arc.c:eOpFlagMonomeRing, op_monome_grid_classic.c:eOpFlagMonomeGrid, op_monome_grid_raw.c:eOpFlagMonomeGrid)"
+    },
+    {
+      "name": "set_focus reads the operator's declared kind",
+      "passed": false,
+      "detail": "set_focus still ignores the kind the operator already declares"
+    },
+    {
+      "name": "the arc operator bounds-checks its index before writing vals[]",
+      "passed": false,
+      "detail": "op->vals[n] is written with an unguarded n"
+    },
+    {
+      "name": "the arc operator rejects an event that is not a ring-encoder event",
+      "passed": false,
+      "detail": "no event-kind check and no bounds check"
+    },
+    {
+      "name": "the monome event dispatch is still wired up",
+      "passed": true,
+      "detail": "grid=true ring=true"
+    },
+    {
+      "name": "the fix did not sprawl across unrelated operator headers",
+      "passed": true,
+      "detail": "monome op headers: base=9 now=9"
+    }
+  ],
+  "gates": {
+    "event-contract": {
+      "exit": 0,
+      "stdout": [
+        "PASS: event handler contract holds",
+        "  compiled TUs scanned: 178",
+        "  canonical=56 sim=36 boot=11",
+        "  posted=9 assigned=36 unhandled=0",
+        "  table size=kNumEventTypes initializers=1"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    "symbol-registered": {
+      "exit": 0,
+      "stdout": [
+        "PASS: operator registry agrees with the enum and the build",
+        "  enum=66 registry=66 user=62 excluded=4",
+        "  compiled=66 derived-includes=69",
+        "  enum ids resolved from source: 66/66"
+      ],
+      "stderr": [
+        ""
+      ]
+    }
+  },
+  "sandbox": "/tmp/aleph-f1-v4/tree-arm-A-s42"
+}
