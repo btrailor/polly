@@ -249,7 +249,6 @@ function buildF1Excerpts(tree) {
     if (g !== -1) picks.push(...ls.slice(g, g + 8));
     if (r !== -1) picks.push(...ls.slice(r, r + 8));
     if (d !== -1) picks.push(...ls.slice(d, d + 2));
-    const enumIdx = lines('libavr32/src/monome.h').findIndex(l => l.includes('eDeviceGrid'));
     out['libavr32/src/monome.c'] = [
       '// ---- EXCERPT (this comment is NOT in the file) ----',
       '// how a grid key event and a ring encoder event are decoded -- note',
@@ -536,7 +535,7 @@ function extractReleaseBranch(setFocus) {
 function measureFocus(tree) {
   const read = p => {
     try { return fs.readFileSync(path.join(tree, p), 'utf-8'); }
-    catch (e) { return null; }
+    catch { return null; }
   };
 
   const netMonome = read('apps/bees/src/net_monome.c');
@@ -545,7 +544,6 @@ function measureFocus(tree) {
   const arcC = read('apps/bees/src/ops/op_monome_arc.c');
   const arcH = read('apps/bees/src/ops/op_monome_arc.h');
   const gridC = read('apps/bees/src/ops/op_monome_grid_classic.c');
-  const monomeC = read('libavr32/src/monome.c');
 
   if (!netMonome) return { error: 'net_monome.c not found' };
 
@@ -731,7 +729,7 @@ function measureFocus(tree) {
     ? fs.readdirSync(opsDir).filter(f => {
       try {
         return /op_monome_t\s+monome;/.test(fs.readFileSync(path.join(opsDir, f), 'utf-8'));
-      } catch (e) { return false; }
+      } catch { return false; }
     })
     : [];
 
