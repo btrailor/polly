@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-11-09T01:29:49.712Z",
+  "model": "qwen2.5-coder:32b",
+  "seeds": [
+    42,
+    7,
+    101
+  ],
+  "outDir": "/tmp/aleph-s5-both-fixes",
+  "arms": [
+    {
+      "arm": "C",
+      "seed": 42,
+      "tokens": {
+        "prompt": 13159,
+        "gen": 1012
+      },
+      "elapsedSeconds": 145.7,
+      "editsParsed": 7,
+      "editsApplied": 7,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 7,
+      "tokens": {
+        "prompt": 13159,
+        "gen": 1078
+      },
+      "elapsedSeconds": 169,
+      "editsParsed": 8,
+      "editsApplied": 8,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    },
+    {
+      "arm": "C",
+      "seed": 101,
+      "tokens": {
+        "prompt": 13159,
+        "gen": 1077
+      },
+      "elapsedSeconds": 245,
+      "editsParsed": 8,
+      "editsApplied": 8,
+      "editsFailed": 0,
+      "structuralPassed": 21,
+      "structuralTotal": 21,
+      "failedChecks": [],
+      "gates": {
+        "symbol-registered": "FAIL",
+        "event-contract": "PASS"
+      }
+    }
+  ],
+  "perArm": {
+    "C": {
+      "seeds": [
+        42,
+        7,
+        101
+      ],
+      "scoreMean": 21,
+      "scoreMin": 21,
+      "scoreMax": 21,
+      "scoreTotal": 63,
+      "totalPossible": 63,
+      "promptTokens": [
+        13159,
+        13159,
+        13159
+      ],
+      "genTokens": [
+        1012,
+        1078,
+        1077
+      ],
+      "editApplyRate": "23/23",
+      "checkFailureFrequency": {}
+    }
+  }
+}

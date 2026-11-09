@@ -172,20 +172,51 @@ function buildExcerpts(tree) {
     ].join('\n');
   }
 
-  // -- config.mk: the CSRCS block, head AND tail. The tail is the last
-  //    entry of the BLOCK, not the end of the file.
+  // -- config.mk: the CSRCS block, showing the WHOLE `ops/` group.
+  //
+  //    The excerpt used to show the block's head (6 lines) and tail
+  //    (4 lines) with the middle elided. The `ops/` group -- 66
+  //    entries, and the entire neighbourhood the new source has to be
+  //    placed in -- fell entirely inside the elided region.
+  //
+  //    So the task was NOT SATISFIABLE from the given context: the
+  //    model was told to add an entry among 66 lines it had never been
+  //    shown. Seed 101 resolved the impossibility by anchoring on
+  //    `op_linlin.c` and `op_list4.c` -- the only `op_*` names the
+  //    model HAD been shown, in the `op.c` excerpt's tail. It
+  //    transplanted one file's neighbours into another file's list.
+  //
+  //    The fix is to show the region the edit must land in. The
+  //    `op_derived.h` excerpt already does this (it shows the whole
+  //    include list), which is why the include edit succeeded and the
+  //    makefile edit did not.
   {
     const ls = lines('apps/bees/config.mk');
     const ci = ls.findIndex(l => /^\s*CSRCS\s*\+=/.test(l));
     let cend = ci;
     while (cend + 1 < ls.length && ls[cend + 1].trimEnd().endsWith('\\')) cend++;
     const block = ls.slice(ci, cend + 1);
-    out['apps/bees/config.mk'] = [
+    // The ops entries, and the lines that bracket them.
+    const opsIdx = block.map((l, i) => (/\/ops\//.test(l) ? i : -1)).filter(i => i >= 0);
+    const first = opsIdx.length ? opsIdx[0] : 0;
+    const last = opsIdx.length ? opsIdx[opsIdx.length - 1] : block.length - 1;
+    // Keep a little context either side of the group so its boundaries
+    // are visible, but elide the far head and tail of the block.
+    const from = Math.max(0, first - 2);
+    const to = Math.min(block.length, last + 3);
+    const head = block.slice(0, from);
+    const tail = block.slice(to);
+    const excerpt = [
       '// the CSRCS list (makefile continuation: every line ends with a backslash)',
-      ...block.slice(0, 6),
-      '  ... (more entries) ...',
-      ...block.slice(-4),
-    ].join('\n');
+      '// the ops/ group is shown IN FULL -- a new op_*.c entry goes among these,',
+      '// in alphabetical order, between its two alphabetical neighbours.',
+      ...head,
+      ...(head.length ? ['  ... (earlier entries) ...'] : []),
+      ...block.slice(from, to),
+      ...(tail.length ? ['  ... (later entries) ...'] : []),
+      ...tail,
+    ];
+    out['apps/bees/config.mk'] = excerpt.join('\n');
   }
 
   return out;

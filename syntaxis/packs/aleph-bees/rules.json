@@ -1,7 +1,7 @@
 {
   "packId": "aleph-bees",
   "description": "The pack's DO NOT rules, each with a stable id. The ids let a check say which rule it verifies, so rule coverage is a lookup rather than an inference from prose. This file is framework bookkeeping: the model never sees it, and the injected pack text is unchanged. An id is derived from the rule's own opening clause, NOT from its position, so adding a rule does not renumber the others. A rule with a \"notCheckable\" note cannot be verified by the current measurement -- it says why.",
-  "ruleCount": 52,
+  "ruleCount": 53,
   "rules": [
     {
       "id": "R-aleph-avr32-build-omit-platform-linux",
@@ -87,6 +87,11 @@
       "id": "R-aleph-bees-codemap-leave-compiled-source",
       "source": "aleph-bees-codemap.json",
       "text": "DO NOT leave the `src/` out of a compiled-source path — `$(APP_DIR)` is `apps/bees`, so the operator source path is `$(APP_DIR)/src/ops/op_foo.c`. `$(APP_DIR)/ops/op_foo.c` resolves to a directory that does not exist, and the source silently does not get compiled."
+    },
+    {
+      "id": "R-aleph-bees-codemap-leave-leading-compiled",
+      "source": "aleph-bees-codemap.json",
+      "text": "DO NOT leave the leading TAB off a compiled-source entry — every entry in the `CSRCS` list begins with a TAB character, then `$(APP_DIR)`, then the path, then a space, then a backslash. An entry written without that TAB is not in the list's shape, so the source is not compiled. TAB is a character, not a description: copy the line, do not retype it."
     },
     {
       "id": "R-aleph-bees-codemap-write-positional-registry",
