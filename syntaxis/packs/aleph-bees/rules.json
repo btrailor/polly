@@ -1,7 +1,7 @@
 {
   "packId": "aleph-bees",
   "description": "The pack's DO NOT rules, each with a stable id. The ids let a check say which rule it verifies, so rule coverage is a lookup rather than an inference from prose. This file is framework bookkeeping: the model never sees it, and the injected pack text is unchanged. An id is derived from the rule's own opening clause, NOT from its position, so adding a rule does not renumber the others. A rule with a \"notCheckable\" note cannot be verified by the current measurement -- it says why.",
-  "ruleCount": 53,
+  "ruleCount": 56,
   "rules": [
     {
       "id": "R-aleph-avr32-build-omit-platform-linux",
@@ -163,6 +163,21 @@
       "id": "R-aleph-bees-monome-focus-store-data-outside",
       "source": "aleph-bees-monome-focus.json",
       "text": "DO NOT store LED data outside `opLedBuffer` — `net_monome_set_focus()` points the global `monomeLedBuffer` at the operator's `opLedBuffer[MONOME_MAX_LED_BYTES]`."
+    },
+    {
+      "id": "R-aleph-bees-monome-focus-choose-focus-slot",
+      "source": "aleph-bees-monome-focus.json",
+      "text": "DO NOT choose the focus slot by the CONNECTED DEVICE — `net_monome_set_focus()` must decide which handler slot an operator occupies from the OPERATOR'S OWN KIND, not from `monome_device()`. `monome_device()` is a property of the SYSTEM; the operator's kind is a property of the OPERATOR, and only the operator can say what it is. Keying on the connected device means the mapping changes when a device is plugged or unplugged, and an arc operator then occupies the grid slot and receives grid key events."
+    },
+    {
+      "id": "R-aleph-bees-monome-focus-size-buffer-index",
+      "source": "aleph-bees-monome-focus.json",
+      "text": "DO NOT size the buffer to fit a bad index — a grid coordinate (0..15) reaching `op_marc_t.vals[4]` is a ROUTING error, not a sizing error. Widening `vals` to 16 hides the routing bug and costs 12 bytes of L1 per operator on a 64 KB part. Fix where the index comes from, or bound the index where it is used."
+    },
+    {
+      "id": "R-aleph-bees-monome-focus-clear-handler-through",
+      "source": "aleph-bees-monome-focus.json",
+      "text": "DO NOT clear a handler through the object that owns it — an operator being freed IS the dangling reference, so resetting its handler from its own deinit uses the defect to clean up after itself. The handler slots are globals; clear them as globals."
     },
     {
       "id": "R-aleph-bees-operator-register-operator-without",

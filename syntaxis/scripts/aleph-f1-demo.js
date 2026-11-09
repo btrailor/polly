@@ -937,14 +937,19 @@ async function writeSummary(results) {
     perArm[r.arm].seeds.push(r.seed);
     perArm[r.arm].scoreTotal += r.structuralPassed;
     perArm[r.arm].totalPossible += r.structuralTotal;
-    const applied = r.applied.filter(a => a.applied).length;
-    const total = r.applied.length;
-    perArm[r.arm].editApplyRate = `${applied}/${total}`;
+    // ACCUMULATE across seeds. The first version assigned, so the
+    // summary reported only the LAST seed's rate -- which reads as a
+    // rate for the whole arm.
+    perArm[r.arm].editApplyTotal = (perArm[r.arm].editApplyTotal || 0) + r.applied.filter(a => a.applied).length;
+    perArm[r.arm].editApplyCount = (perArm[r.arm].editApplyCount || 0) + r.applied.length;
     for (const c of r.failedChecks) {
       perArm[r.arm].checkFailureFrequency[c] = perArm[r.arm].checkFailureFrequency[c] || { fail: 0, of: 0 };
       perArm[r.arm].checkFailureFrequency[c].fail += 1;
       perArm[r.arm].checkFailureFrequency[c].of += 1;
     }
+  }
+  for (const a of Object.values(perArm)) {
+    a.editApplyRate = `${a.editApplyTotal}/${a.editApplyCount}`;
   }
   const summary = {
     generatedAt: new Date().toISOString(),
