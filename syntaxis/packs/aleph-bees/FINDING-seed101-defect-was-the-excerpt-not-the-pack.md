@@ -153,3 +153,13 @@ to land in.
 | Symptom | `the new source is in the config.mk CSRCS list` — 19/21 |
 | Cause | the `config.mk` excerpt showed 0 of the 66 `ops/` entries |
 | Fix | `scripts/aleph-s5-demo.js` — the excerpt shows the `ops/` group |
+
+**Verification:** `validation-results/aleph-s5-excerpt-and-tab/` — arm C,
+seeds 42 / 7 / 101, **63 / 63** (21/21 on every seed), 23/23 edits
+applied, 17 anchors with zero invented. The arc across the three
+corrections: 17/21 → 61/63 → 62/63 (after this fix) → 63/63 (after the
+TAB correction).
+
+**Companion correction:** the one remaining failure after this fix was a
+TAB, not an anchor — see
+`packs/aleph-bees/staging/CORRECTION-codemap-tab-character.md`.
