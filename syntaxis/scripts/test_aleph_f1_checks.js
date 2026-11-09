@@ -65,30 +65,59 @@ function check(name, ok, detail) {
 
 const CORRECT_FIX = [
   {
-    file: 'apps/bees/src/net_monome.h',
-    find: `typedef struct _op_monome {
-  // handler function, will connect to app event handler
-  monome_handler_t handler;`,
-    replace: `typedef struct _op_monome {
-  // handler function, will connect to app event handler
-  monome_handler_t handler;
-  // which kind of monome device this operator is for. the FOCUS SLOT is
-  // chosen by THIS, not by whichever device happens to be plugged in.
-  eMonomeDevice deviceKind;`,
+    // The reference fix uses the codebase's EXISTING mechanism: every
+    // monome operator already declares its kind in `op->super.flags`
+    // (`eOpFlagMonomeGrid` / `eOpFlagMonomeRing`, in `apps/bees/src/op.h`).
+    //
+    // ── WHY THIS IS THE THIRD VERSION, AND WHAT THE FIRST TWO GOT
+    //    WRONG ──────────────────────────────────────────────────────────
+    //
+    //    Version 1 read `op_monome->flags`. `op_monome_t` has no such
+    //    member -- it has `handler`, `focus`, `opLedBuffer` and `op`.
+    //
+    //    Version 2 added a `deviceKind` field to `op_monome_t` and read
+    //    that. But then NINE operators would have to set it, and the
+    //    reference fix did not set it -- so it read an uninitialised
+    //    field. It had the SAME defect as the model's answer: reading a
+    //    member that nothing ever assigns.
+    //
+    //    Version 3 reads the flag the operators already set. The
+    //    operator's kind is at `((op_t*)op_monome->op)->flags`:
+    //    `op_monome->op` is the SUBCLASS pointer, and the subclass's
+    //    first member is `op_t super`, which carries the flags. That is
+    //    the same offset-0 idiom `op_init()` relies on.
+    //
+    //    `op.h` has to be included for `op_t` and the flag enum. There is
+    //    no include cycle: `op.h` includes only `op_math.h`, `types.h`
+    //    and `util.h`, and none of those reach `net_monome.h`.
+    //
+    // ── WHY THE FIND STRINGS AVOID `print_dbg` ────────────────────────
+    //
+    //    The C source contains a LITERAL backslash-r inside the
+    //    `print_dbg` call: the file holds the two characters `\` and `r`,
+    //    not a carriage return. In a JavaScript TEMPLATE LITERAL, `\r`
+    //    is an escape that evaluates to a carriage return -- so a find
+    //    string written as `print_dbg("\r\n ...")` inside a template
+    //    literal does NOT match the file, and the patch silently fails
+    //    to apply.
+    //
+    //    That is why every find string below anchors on a line with no
+    //    escape sequences in it. It is the same class of bug as the
+    //    model's: a string that LOOKS right and does not match the
+    //    thing it is supposed to match.
+    file: 'apps/bees/src/net_monome.c',
+    find: '#include "net_monome.h"',
+    replace: '#include "net_monome.h"\n#include "op.h"',
   },
   {
     file: 'apps/bees/src/net_monome.c',
-    find: `    if(dev == eDeviceGrid) {
-      print_dbg("\\r\\n setting grid_key handler");`,
-    replace: `    if(op_monome->deviceKind == eDeviceGrid) {
-      print_dbg("\\r\\n setting grid_key handler");`,
+    find: '    if(dev == eDeviceGrid) {',
+    replace: '    if(((op_t*)op_monome->op)->flags & (1 << eOpFlagMonomeGrid)) {',
   },
   {
     file: 'apps/bees/src/net_monome.c',
-    find: `    } else if(dev == eDeviceArc) {
-      print_dbg("\\r\\n setting ring_enc handler");`,
-    replace: `    } else if(op_monome->deviceKind == eDeviceArc) {
-      print_dbg("\\r\\n setting ring_enc handler");`,
+    find: '    } else if(dev == eDeviceArc) {',
+    replace: '    } else if(((op_t*)op_monome->op)->flags & (1 << eOpFlagMonomeRing)) {',
   },
   {
     file: 'apps/bees/src/net_monome.c',
@@ -109,7 +138,7 @@ const CORRECT_FIX = [
   },
   {
     file: 'apps/bees/src/ops/op_monome_arc.c',
-    find: `  monome_ring_enc_parse_event_data(data, &n, &v);`,
+    find: '  monome_ring_enc_parse_event_data(data, &n, &v);',
     replace: `  monome_ring_enc_parse_event_data(data, &n, &v);
 
   // a grid key event also carries an index in the first byte, and that
@@ -166,9 +195,11 @@ check('the pristine tree can be measured', !base.error, base.error || '');
 
   check('the pristine tree PASSES "the monome event dispatch is still wired up"',
     byName['the monome event dispatch is still wired up'].passed === true);
+  check('the pristine tree PASSES "the fix names only members of op_monome_t that exist"',
+    byName['the fix names only members of op_monome_t that exist'].passed === true);
 
   const passedCount = checks.filter(c => c.passed).length;
-  check('the pristine tree scores 3 of 8', passedCount === 3, `scored ${passedCount}`);
+  check('the pristine tree scores 4 of 9', passedCount === 4, `scored ${passedCount}`);
 }
 
 // ─── A correct fix must PASS every check ───────────────────────────────
@@ -187,7 +218,7 @@ try {
   }
 
   const passedCount = checks.filter(c => c.passed).length;
-  check('a correct fix scores 8 of 8', passedCount === 8, `scored ${passedCount}`);
+  check('a correct fix scores 9 of 9', passedCount === 9, `scored ${passedCount}`);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }

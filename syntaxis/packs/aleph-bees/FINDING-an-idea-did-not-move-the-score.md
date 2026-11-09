@@ -303,3 +303,117 @@ accepted.
 **The bare arm has not been re-run against the corrected check**, so the
 arm comparison after the fix is unknown. It was 2 points out of 21
 before — noise — and it is not claimed to be anything else now.
+
+
+---
+
+# ADDENDUM: THE HARNESS HAD NO COMPILE GATE, AND THAT WAS A REAL GAP
+
+**Found while re-measuring with the member-existence check added.**
+
+The seed-101 answer wrote:
+
+```c
+} else if (op_monome->super.flags & (1 << eOpFlagMonomeGrid)) {
+  monome_grid_key_handler = op_monome->handler;
+}
+```
+
+**`op_monome_t` has no `super` member.** It has `handler`, `focus`,
+`opLedBuffer` and `op`. So that does not compile — and the answer scored
+**4/8** on it, because every check in the harness is a TEXT check. The
+check `set_focus reads the operator's declared kind` saw
+`eOpFlagMonomeGrid` and passed it.
+
+**Neither harness compiles the model's output.** The `c-compile` gate
+exists in the conductor domain, but it is wired to the `build_bees`
+action and requires the Docker toolchain, which is not available here.
+The S5 harness runs `symbol-registered` and `event-contract`; the F1
+harness runs the same two. Neither is a compiler.
+
+**So a fix that cannot be built scored 4/8.** That is the worst class of
+measurement defect: it reports success for code that does not exist.
+
+## What was added
+
+A ninth check: **the fix names only members of `op_monome_t` that
+exist.** The struct's members are parsed from the header, and every
+`op_monome->X` reference in the edited function is checked against them.
+It also rejects dereferencing `op_monome->op`, which is a `void*`.
+
+This is not a substitute for a compile gate — it catches one class of
+error, the class that bit us. A real compile gate needs the AVR32
+toolchain, and the honest statement is that **the F1 task is not
+compile-verified.** What it *is* is now free of the specific failure
+where a text check passes an unbuildable answer.
+
+**The corrected reference fix went through the same defect twice**, and
+that is the most instructive part:
+
+- Version 1 read `op_monome->flags` — a member that does not exist.
+- Version 2 added a `deviceKind` field to `op_monome_t` and read it —
+  but nothing ever SET it, so it read an uninitialised field. **The
+  same defect as the model's answer, in my own harness.**
+- Version 3 reads the flag the operators already set:
+  `((op_t*)op_monome->op)->flags & (1 << eOpFlagMonomeGrid)`.
+
+**Version 2 is the one worth remembering.** It "fixed" the check by
+adding a field, and the check passed — but the fix was incomplete in
+exactly the way the model's answer was: it read something nothing
+assigns. **A check that passes a reference fix is not proof the
+reference fix works.** The reference fix has to be *read*, not just
+applied.
+
+And a fourth version's worth of trap, this one in the patch strings
+themselves: the C source contains a LITERAL backslash-r inside
+`print_dbg("\r\n ...")`. In a JavaScript template literal `\r` is an
+escape that evaluates to a carriage return, so a find string written
+that way does not match the file — and the patch silently fails to
+apply. Every find string in the reference fix is now free of escape
+sequences.
+
+## The re-measurement, with the ninth check
+
+| Arm | Checks | Edits applied |
+|-----|---------|---------------|
+| **A (pack)** | **14 / 27** | 25 / 28 |
+| **B (bare)** | **12 / 27** | 16 / 20 |
+
+Per-check failures:
+
+| Check | pack | bare |
+|-------|------|------|
+| `releasing focus invalidates BOTH handler slots` | 3/3 | 3/3 |
+| `the focus slot is not chosen by the connected device` | 3/3 | 3/3 |
+| `set_focus reads the operator's declared kind` | **2/3** | 3/3 |
+| `the arc operator bounds-checks its index` | **2/3** | 3/3 |
+| `the arc operator rejects an event that is not a ring-encoder event` | **2/3** | 3/3 |
+| `the fix names only members of op_monome_t that exist` | **1/3** | 0/3 |
+| `the operator can say what kind of device it is` | 0/3 | 0/3 |
+| `the monome event dispatch is still wired up` | 0/3 | 0/3 |
+| `the fix did not sprawl across unrelated operator headers` | 0/3 | 0/3 |
+
+**The delta is 2 of 27** — and it is in the right direction: the pack
+arm now fails the three checks the correction targets 2/3 where the
+bare arm fails them 3/3. The pack's advantage is small and it is on the
+structural checks, not the local ones.
+
+**The release path still fails in 3/3 in both arms.** That is the
+sharpest remaining finding and it is unchanged: every seed clears the
+handler slots conditionally, keyed on the operator's kind, which is
+still conditional — and still leaves one slot pointing at freed memory.
+
+## The lesson
+
+> **A measurement that cannot distinguish working code from code that
+> does not compile reports success for code that does not exist.** And
+> the same defect appeared in the harness's own reference fix, twice,
+> before it was caught — which is the argument for requiring the
+> reference fix to be *read*, not merely applied.
+
+This is the third time in this line of work that a check's narrowness
+produced a false finding or a false pass, and the third time the
+correction was to *widen* the check rather than to tighten the
+correction. That pattern is worth stating as a practice: **when a
+correction does not move a measurement, widen the instrument before
+blaming the correction.**
