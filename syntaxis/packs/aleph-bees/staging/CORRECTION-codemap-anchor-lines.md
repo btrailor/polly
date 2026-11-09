@@ -129,7 +129,8 @@ wrong end of the list.
 
 **`apps/bees/config.mk` — the compiled-source list.** The header line is
 `CSRCS += \` and the entries below it are TAB-indented, one per line, and
-each ends with a backslash:
+each ends with a backslash. Copy this entry EXACTLY — the character
+before `$(APP_DIR)` is a TAB, and it is required:
 
 ```
 	$(APP_DIR)/src/ops/op_add.c \
@@ -230,6 +231,7 @@ REPLACE:
 - DO NOT append a new `#include` to the end of the include block in `apps/bees/src/op_derived.h` — that list is alphabetical by design, and a new include belongs between its neighbours. Appending puts it outside the block and breaks the ordering the file is maintained for.
 - DO NOT write a compiled-source entry as a repo-root-relative path — the `CSRCS` list in `apps/bees/config.mk` uses the make variable `$(APP_DIR)`, tab-indented, with a trailing backslash. A path like `../../apps/bees/src/ops/op_foo.c` is not in the list's shape and the source will not be compiled.
 - DO NOT leave the `src/` out of a compiled-source path — `$(APP_DIR)` is `apps/bees`, so the operator source path is `$(APP_DIR)/src/ops/op_foo.c`. `$(APP_DIR)/ops/op_foo.c` resolves to a directory that does not exist, and the source silently does not get compiled.
+- DO NOT leave the leading TAB off a compiled-source entry — every entry in the `CSRCS` list begins with a TAB character, then `$(APP_DIR)`, then the path, then a space, then a backslash. An entry written without that TAB is not in the list's shape, so the source is not compiled. TAB is a character, not a description: copy the line, do not retype it.
 - DO NOT write a positional `op_registry[]` entry — the registry entries use designated initializers (`.name = "MAX",` / `.size = sizeof(op_max_t),` / `.init = &op_max_init,` / `.deinit = NULL`), and a positional `{ "MAX", sizeof(op_max_t), ... }` does not compile against `op_desc_t`.
 - DO NOT edit `NUM_USER_OP_TYPES` in `op.c` — the `#define NUM_USER_OP_TYPES (numOpClasses - 4)` line is in `apps/bees/src/op.h`, directly under the enum.
 ```
@@ -251,12 +253,26 @@ gives both at once.
 **`CSRCS += \` is quoted with its backslash** because that backslash is
 the whole difference between a makefile continuation and a broken build.
 
-**The compiled-list entry shows its TAB.** The `config.mk` entries are
-tab-indented and the tab is part of the line. A model that writes
-`$(APP_DIR)/src/ops/op_max.c` without the tab produces a line that does
-not match the list's shape — and the pack's build entry never showed a
-`CSRCS` line at all (`CSRCS` appears nowhere in it), so the model had
-nothing to copy.
+**The compiled-list entry starts with a TAB CHARACTER.** The
+`config.mk` entries are tab-indented and the tab is part of the line. A
+model that writes `$(APP_DIR)/src/ops/op_max.c` without the tab
+produces a line that does not match the list's shape — and the pack's
+build entry never showed a `CSRCS` line at all (`CSRCS` appears nowhere
+in it), so the model had nothing to copy.
+
+**A TAB is invisible, so saying "tab-indented" is not enough.** The
+word TAB in prose does not tell a model WHICH CHARACTER to type. It has
+to be told what the character is, in a form it can copy. So the entry
+is spelled out, character by character:
+
+- a TAB character
+- then `$(APP_DIR)`
+- then `/src/ops/op_<name>.c`
+- then a space
+- then a backslash
+
+Copy the line from the example above rather than retyping it. A TAB
+that is merely DESCRIBED is not copyable.
 
 **Every anchor is a CONCRETE line, never a template.** The first
 version of this table said `#include "ops/op_<name>.h"`, and the model
