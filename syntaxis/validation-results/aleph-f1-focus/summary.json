@@ -12,8 +12,8 @@
       7,
       101
     ],
-    "scoreTotal": 12,
-    "totalPossible": 24,
+    "scoreTotal": 14,
+    "totalPossible": 27,
     "editApplyRate": "25/28",
     "checkFailureFrequency": {
       "releasing focus invalidates BOTH handler slots": {
@@ -35,6 +35,10 @@
       "the arc operator rejects an event that is not a ring-encoder event": {
         "fail": 2,
         "of": 2
+      },
+      "the fix names only members of op_monome_t that exist": {
+        "fail": 1,
+        "of": 1
       }
     },
     "editApplyTotal": 25,
@@ -46,8 +50,8 @@
       7,
       101
     ],
-    "scoreTotal": 9,
-    "totalPossible": 24,
+    "scoreTotal": 12,
+    "totalPossible": 27,
     "editApplyRate": "16/20",
     "checkFailureFrequency": {
       "releasing focus invalidates BOTH handler slots": {
