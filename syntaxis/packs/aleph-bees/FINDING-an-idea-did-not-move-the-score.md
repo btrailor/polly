@@ -5,6 +5,14 @@ monome-focus correction (`acb0edf`).
 
 **Result: 8 / 21 — unchanged from before the correction.**
 
+> **SUPERSEDED BY THE MEASUREMENT BELOW.** The score did not move, but
+> the CAUSE turned out to be the check, not the correction: the check
+> required a device-kind field in `op_monome_t` when the codebase
+> **already has** the mechanism (`eOpFlagMonomeGrid` / `eOpFlagMonomeRing`,
+> set by every monome operator). The model found the flag and used it,
+> and the check rejected it for being in the wrong place. The check was
+> fixed (`f9aec4e`) and the re-measurement is at the end of this file.
+
 | | before the correction | after |
 |---|---|---|
 | arm A (pack) | 8 / 21 | **8 / 21** |
@@ -168,3 +176,130 @@ negative dressed as a finding.
 | Edit-apply rate | 25 / 28 — up from 6 / 7 |
 | The model's attempt | derives the operator's kind by comparing the handler pointer to the global handler pointer — circular |
 | The model's worse attempt | `if (focus == 0) { return; }` in the release path — skips the release entirely |
+
+
+---
+
+# AFTER THE CHECK WAS FIXED: 12 / 24
+
+With the check corrected to accept any per-operator record of the kind
+(`f9aec4e`), the same pack and the same task score **12 / 24**:
+
+| Seed | Score | Edits applied |
+|------|-------|---------------|
+| 42 | 3 / 8 | 9 / 11 |
+| 7 | 5 / 8 | 7 / 7 |
+| 101 | 4 / 8 | 9 / 10 |
+
+**The score moved from 8/21 to 12/24, and every point of that move is
+attributable to the check fix, not to the correction.** The correction
+was already in the pack for both runs.
+
+## What changed, exactly
+
+**`the operator can say what kind of device it is` now PASSES in all
+three seeds.** It failed 3/3 before, because it demanded a field the
+codebase does not need.
+
+**`set_focus reads the operator's declared kind` passes in ONE seed
+(A-101) and fails in two.**
+
+A-101's answer is the one that got it:
+
+```c
+} else if (op_monome->super.flags & (1 << eOpFlagMonomeGrid)) {
+  monome_grid_key_handler = op_monome->handler;
+} else if (op_monome->super.flags & (1 << eOpFlagMonomeRing)) {
+  monome_ring_enc_handler = op_monome->handler;
+```
+
+**It used the mechanism the codebase already has, and keyed the install
+on the operator's declared kind.** That is exactly the correct fix — one
+seed out of three found it, *after* the pack told it the principle.
+
+And its release edit:
+
+```c
+} else if (op_monome->super.flags & (1 << eOpFlagMonomeGrid)) {
+  monome_grid_key_handler = dummyHandler;
+} else if (op_monome->super.flags & (1 << eOpFlagMonomeRing)) {
+  monome_ring_enc_handler = dummyHandler;
+```
+
+**which is right in principle and still leaves the other slot stale** —
+so `releasing focus invalidates BOTH handler slots` fails. The model
+understood "key on the operator's kind" and carried the *conditional*
+structure along with it. The release must clear both, unconditionally.
+
+## The shape of the remaining failure, across all three seeds
+
+| Check | fails |
+|-------|-------|
+| `releasing focus invalidates BOTH handler slots` | 3/3 |
+| `the focus slot is not chosen by the connected device` | 3/3 |
+| `set_focus reads the operator's declared kind` | 2/3 |
+| `the arc operator bounds-checks its index` | 2/3 |
+| `the arc operator rejects an event that is not a ring-encoder event` | 2/3 |
+
+**The release path is the one that never gets fixed.** Every seed
+attempted it and every seed got it partly wrong — the commonest answer
+clears the slots *conditionally*, keyed on the operator's kind, which
+still leaves the other slot pointing at freed memory.
+
+**That is the sharpest thing the task has taught so far, and it is a
+statement about the release path specifically:** knowing the rule
+("the slot is the operator's property") is not the same as knowing that
+the release must be *unconditional*. A conditional release is still
+conditional — it still clears one slot per path.
+
+## The corrected statement of the correction
+
+The correction as applied says the slot is the operator's property. That
+is right and it demonstrably moved one seed to the correct install. What
+it does not yet say is what the release must do. The next revision needs:
+
+> **The release path clears BOTH slots, unconditionally.** Keying the
+> release on the operator's kind is still conditional, and a conditional
+> release leaves one slot pointing at freed memory. There is no operator
+> to ask on the way out — the operator is the thing being freed.
+
+## The lesson, corrected
+
+The first version of this finding concluded:
+
+> *A pack can carry an IDEA only if the idea names the MECHANISM that
+> implements it.*
+
+**That was half right, and the wrong half was mine.** The pack did not
+need to name the mechanism — the codebase already had it, and the model
+found it once the principle told it to look. What the pack needed to say
+was the principle, and the CHECK needed to accept the mechanism the
+codebase already used.
+
+The corrected lesson:
+
+> **A check that encodes ONE representation of a principle rejects the
+> other valid representations, and reports "the model did not understand"
+> when the truth is "the model chose a different encoding."** The
+> correction was right; the instrument was narrow. When a measurement
+> does not move after a correction, **check the instrument before
+> concluding the correction was wrong** — and check it by asking whether
+> a legitimate alternative would have been accepted.
+
+That check is cheap and it is mechanical: write the reference fix in the
+*other* representation and see whether the checks accept it. The first
+version of the reference fix added a field to `op_monome_t`; the
+codebase's own convention is a flag. Both are legitimate; only one was
+accepted.
+
+## The numbers, honestly
+
+| | before the correction | after the correction, before the check fix | after both |
+|---|---|---|---|
+| arm A (pack) | 8 / 21 | 8 / 21 | **12 / 24** |
+| arm B (bare) | 6 / 21 | not re-run | not re-run |
+| edit-apply rate | 6 / 7 | 25 / 28 | 25 / 28 |
+
+**The bare arm has not been re-run against the corrected check**, so the
+arm comparison after the fix is unknown. It was 2 points out of 21
+before — noise — and it is not claimed to be anything else now.
