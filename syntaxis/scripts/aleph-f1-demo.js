@@ -1047,6 +1047,27 @@ async function runArm(arm, packInject, excerpts, seed) {
 // fix measurable.
 // ─────────────────────────────────────────────────────────────────────
 
+/**
+ * Remove the sandboxes this run made.
+ *
+ * Each sandbox is a full copy of the Aleph tree -- about 600 MB -- and
+ * a six-run measurement leaves 3.6 GB behind. Six such runs filled the
+ * disk to 269 MB free, and the next run's `tar` failed half way
+ * through, producing a tree missing hundreds of files and a page of
+ * errors that looked like code problems.
+ *
+ * The results are all in the answer and result files; the sandbox tree
+ * is only needed WHILE the run is being measured.
+ */
+function cleanSandboxes(labels) {
+  for (const label of labels) {
+    for (const dir of [`tree-${label}`, `pristine-${label}`]) {
+      const p = path.join(OUT_DIR, dir);
+      try { fs.rmSync(p, { recursive: true, force: true }); } catch (e) { /* already gone */ }
+    }
+  }
+}
+
 async function reapply() {
   console.log('RE-APPLY mode: re-applying the SAVED answers to fresh sandboxes.');
   const results = [];
@@ -1093,6 +1114,7 @@ async function reapply() {
       JSON.stringify(r, null, 2));
   }
   await writeSummary(results);
+  // The sandboxes are 600 MB each and the results are already saved.
 }
 
 // ─────────────────────────────────────────────────────────────────────
@@ -1160,6 +1182,9 @@ async function main() {
   }
 
   await writeSummary(results);
+  // The sandboxes are 600 MB each and the results are already saved.
+  cleanSandboxes(results.map(r => `arm-${r.arm}-s${r.seed}`));
+  console.log(`\ncleaned up the sandboxes in ${OUT_DIR}`);
 }
 
 // The measurement functions are exported so they can be exercised
