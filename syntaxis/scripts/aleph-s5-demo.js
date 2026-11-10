@@ -353,8 +353,42 @@ async function ollamaChat(messages, options = {}) {
   }
 }
 
+/**
+ * How much free space does the volume have?
+ *
+ * Every sandbox is a full copy of the Aleph tree -- about 600 MB. A
+ * measurement run makes several of them, and they are NOT cleaned up
+ * afterwards. Six runs filled the disk to 269 MB free, and the next run's
+ * `tar` failed with "No space left on device" half way through --
+ * which produced a tree missing hundreds of files and a page of
+ * confusing errors that looked like a code problem.
+ *
+ * So the harness checks first, and refuses rather than producing a
+ * broken tree.
+ */
+function freeSpaceMb(dir) {
+  try {
+    const st = fs.statfsSync(dir);
+    return Math.floor((st.bavail * st.bsize) / (1024 * 1024));
+  } catch (e) {
+    return Infinity; // cannot tell -- do not block
+  }
+}
+
+/** The space one sandbox needs, with room to spare. */
+const SANDBOX_MB = 1200;
+
 function makeSandbox(tag) {
   const dest = path.join(OUT_DIR, `tree-${tag}`);
+  // Refuse rather than produce a half-extracted tree.
+  const free = freeSpaceMb(OUT_DIR);
+  if (free < SANDBOX_MB) {
+    throw new Error(
+      `only ${free} MB free where the sandbox goes, and a sandbox needs `
+      + `about ${SANDBOX_MB} MB. Clean up the old sandboxes in ${OUT_DIR} `
+      + `before running -- a half-extracted tree produces errors that look `
+      + `like code problems but are not.`);
+  }
   fs.rmSync(dest, { recursive: true, force: true });
   fs.mkdirSync(dest, { recursive: true });
   const tar = spawnSync('tar', ['-x', '-C', dest], {
@@ -1284,6 +1318,17 @@ async function main() {
   }
 
   await writeSummary(results);
+  // Each sandbox is a full copy of the Aleph tree -- about 600 MB -- and
+  // the results are already saved. Leaving them behind filled the disk
+  // once, and the next run's `tar` failed half way through, producing a
+  // tree missing hundreds of files and a page of errors that looked like
+  // code problems.
+  for (const r of results) {
+    for (const dir of [`tree-arm-${r.arm}-s${r.seed}`, `pristine-arm-${r.arm}-s${r.seed}`]) {
+      try { fs.rmSync(path.join(OUT_DIR, dir), { recursive: true, force: true }); } catch (e) { /* gone */ }
+    }
+  }
+  console.log(`\ncleaned up the sandboxes in ${OUT_DIR}`);
 }
 
 
