@@ -8,25 +8,21 @@
   ],
   "pack": {
     "seeds": [
-      42,
-      7,
-      101
+      "101",
+      "42",
+      "7"
     ],
-    "scoreTotal": 14,
+    "scoreTotal": 15,
     "totalPossible": 27,
     "editApplyRate": "25/28",
     "checkFailureFrequency": {
       "releasing focus invalidates BOTH handler slots": {
-        "fail": 3,
-        "of": 3
+        "fail": 2,
+        "of": 2
       },
       "the focus slot is not chosen by the connected device": {
         "fail": 3,
         "of": 3
-      },
-      "set_focus reads the operator's declared kind": {
-        "fail": 2,
-        "of": 2
       },
       "the arc operator bounds-checks its index before writing vals[]": {
         "fail": 2,
@@ -39,6 +35,10 @@
       "the fix names only members of op_monome_t that exist": {
         "fail": 1,
         "of": 1
+      },
+      "set_focus reads the operator's declared kind": {
+        "fail": 2,
+        "of": 2
       }
     },
     "editApplyTotal": 25,
@@ -46,9 +46,9 @@
   },
   "bare": {
     "seeds": [
-      42,
-      7,
-      101
+      "101",
+      "42",
+      "7"
     ],
     "scoreTotal": 12,
     "totalPossible": 27,
@@ -77,5 +77,6 @@
     },
     "editApplyTotal": 16,
     "editApplyCount": 20
-  }
+  },
+  "instrument": "9 checks; content-based anchor resolution; event-contract gate only"
 }

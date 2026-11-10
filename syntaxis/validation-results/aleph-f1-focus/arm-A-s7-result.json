@@ -1,12 +1,6 @@
 {
   "arm": "A",
-  "seed": 7,
-  "model": "qwen2.5-coder:32b",
-  "elapsedSeconds": 143.4,
-  "tokens": {
-    "prompt": 14021,
-    "gen": 506
-  },
+  "seed": "7",
   "edits": [
     {
       "file": "apps/bees/src/net_monome.c",
@@ -104,8 +98,8 @@
   ],
   "appliedCount": 7,
   "failedCount": 0,
-  "structuralPassed": 5,
-  "structuralTotal": 8,
+  "structuralPassed": 6,
+  "structuralTotal": 9,
   "failedChecks": [
     "releasing focus invalidates BOTH handler slots",
     "the focus slot is not chosen by the connected device",
@@ -143,6 +137,11 @@
       "detail": "guarded by a bounds check"
     },
     {
+      "name": "the fix names only members of op_monome_t that exist",
+      "passed": true,
+      "detail": "every op_monome_t member referenced exists"
+    },
+    {
       "name": "the monome event dispatch is still wired up",
       "passed": true,
       "detail": "grid=true ring=true"
@@ -166,19 +165,7 @@
       "stderr": [
         ""
       ]
-    },
-    "symbol-registered": {
-      "exit": 0,
-      "stdout": [
-        "PASS: operator registry agrees with the enum and the build",
-        "  enum=66 registry=66 user=62 excluded=4",
-        "  compiled=66 derived-includes=69",
-        "  enum ids resolved from source: 66/66"
-      ],
-      "stderr": [
-        ""
-      ]
     }
   },
-  "sandbox": "/tmp/aleph-f1-v4/tree-arm-A-s7"
+  "sandbox": "/tmp/aleph-f1-final/tree-arm-A-s7"
 }

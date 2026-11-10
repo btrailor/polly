@@ -1,12 +1,6 @@
 {
   "arm": "A",
-  "seed": 42,
-  "model": "qwen2.5-coder:32b",
-  "elapsedSeconds": 98.3,
-  "tokens": {
-    "prompt": 14021,
-    "gen": 741
-  },
+  "seed": "42",
   "edits": [
     {
       "file": "apps/bees/src/net_monome.c",
@@ -156,10 +150,9 @@
   ],
   "appliedCount": 9,
   "failedCount": 2,
-  "structuralPassed": 3,
-  "structuralTotal": 8,
+  "structuralPassed": 5,
+  "structuralTotal": 9,
   "failedChecks": [
-    "releasing focus invalidates BOTH handler slots",
     "the focus slot is not chosen by the connected device",
     "set_focus reads the operator's declared kind",
     "the arc operator bounds-checks its index before writing vals[]",
@@ -168,8 +161,8 @@
   "checks": [
     {
       "name": "releasing focus invalidates BOTH handler slots",
-      "passed": false,
-      "detail": "grid=false ring=true"
+      "passed": true,
+      "detail": "grid=true ring=true"
     },
     {
       "name": "the focus slot is not chosen by the connected device",
@@ -197,6 +190,11 @@
       "detail": "no event-kind check and no bounds check"
     },
     {
+      "name": "the fix names only members of op_monome_t that exist",
+      "passed": true,
+      "detail": "every op_monome_t member referenced exists"
+    },
+    {
       "name": "the monome event dispatch is still wired up",
       "passed": true,
       "detail": "grid=true ring=true"
@@ -220,19 +218,7 @@
       "stderr": [
         ""
       ]
-    },
-    "symbol-registered": {
-      "exit": 0,
-      "stdout": [
-        "PASS: operator registry agrees with the enum and the build",
-        "  enum=66 registry=66 user=62 excluded=4",
-        "  compiled=66 derived-includes=69",
-        "  enum ids resolved from source: 66/66"
-      ],
-      "stderr": [
-        ""
-      ]
     }
   },
-  "sandbox": "/tmp/aleph-f1-v4/tree-arm-A-s42"
+  "sandbox": "/tmp/aleph-f1-final/tree-arm-A-s42"
 }
