@@ -16,10 +16,10 @@ tested on one part of the codebase.
 
 | Arm | Structural checks | Edits applied |
 |-----|-------------------|---------------|
-| **A (pack)** | **14 / 27** | 25 / 28 |
+| **A (pack)** | **15 / 27** | 25 / 28 |
 | **B (bare)** | **12 / 27** | 16 / 20 |
 
-**Delta: 2 of 27.** And it is concentrated in exactly the checks the
+**Delta: 3 of 27.** And it is concentrated in exactly the checks the
 correction targets:
 
 | Check | pack fails | bare fails |
@@ -30,6 +30,7 @@ correction targets:
 | `the arc operator bounds-checks its index` | **2/3** | 3/3 |
 | `the arc operator rejects an event that is not a ring-encoder event` | **2/3** | 3/3 |
 | `the fix names only members of op_monome_t that exist` | **1/3** | 0/3 |
+| `releasing focus invalidates BOTH handler slots` | 2/3 | 3/3 |
 | `the operator can say what kind of device it is` | 0/3 | 0/3 |
 | `the monome event dispatch is still wired up` | 0/3 | 0/3 |
 | `the fix did not sprawl across unrelated operator headers` | 0/3 | 0/3 |
@@ -41,12 +42,47 @@ that exist` fails for one pack seed — because that answer wrote
 **That code does not compile**, and every other check is a TEXT check,
 so it was passing. See the "no compile gate" section below.
 
-**Both arms fail the release path in 3/3.** That is the sharpest thing
-the task has taught: every seed attempted the release and every seed
-cleared the slots *conditionally*, keyed on the operator's kind — which
-is still conditional, and still leaves one slot pointing at freed
-memory. There is no operator to ask on the way out; the operator is the
-thing being freed.
+**Both arms still fail the release path most of the time** — 2/3 with
+the pack, 3/3 bare. That is the sharpest thing the task has taught: the
+failing seeds cleared the slots *conditionally*, keyed on the operator's
+kind — which is still conditional, and still leaves one slot pointing at
+freed memory. **There is no operator to ask on the way out; the operator
+is the thing being freed.**
+
+One seed (A-42) got it right: clear both slots, unconditionally. It
+scored as a failure for a while, and the reason was the harness, not the
+model — see the anchor-ambiguity finding below.
+
+## 11% of every edit was placed by a guess
+
+**The edit format asks the model to name the line its edit is positioned
+against. The applier took the FIRST line that matched — and an anchor
+that matches four lines is not an anchor.**
+
+Measured across every answer in every corpus (the S5 corpora and the F1
+corpus, 129 edits): **14 had an anchor matching more than one line.**
+
+The clearest cost is A-42, which wrote a **correct** fix — clear both
+handler slots, unconditionally — and anchored it on `} else {`, which
+appears four times in `net_monome_set_focus()`. The applier took the
+first, which is in the **install** branch, so the fix landed in the
+wrong place and the model was scored for a defect **the applier
+introduced**.
+
+The applier now resolves an ambiguous anchor by the **edit's own
+content**: the candidate whose neighbourhood contains the most of the
+code being inserted wins. That is the same principle the generic-anchor
+path already used — resolve by the code, not by position. The ambiguity
+is also recorded per edit, so a measurement can tell "the model put the
+fix in the wrong place" from "the model specified the fix ambiguously".
+
+**No regression on S5** — the 63/63 record is unchanged at 21/21.
+
+Two further harness gaps found alongside: the re-apply mode never
+persisted its per-run result files (so the JSON in the output directory
+was the *previous* run's — a stale number that looked fresh), and the
+F1 harness ran `symbol-registered`, which compares against the baseline
+and so can never pass on a task whose whole point is adding an operator.
 
 ## The harness had NO compile gate, and that was a real gap
 
@@ -79,7 +115,8 @@ the number above meant anything.
 | first run | 8/21 | 6/21 | the task as built |
 | after the pack correction | 8/21 | — | the correction did **not** move it |
 | after the check fix | 12/24 | 9/24 | the check was narrow, not the correction |
-| after the member-existence check | **14/27** | **12/27** | the harness had no compile gate |
+| after the member-existence check | 14/27 | 12/27 | the harness had no compile gate |
+| after the anchor resolver | **15/27** | **12/27** | **11% of edits were placed by a guess** |
 
 **The middle row is the important one.** A correction that does not move
 a score is normally taken as evidence the correction was wrong. Here the
@@ -157,6 +194,7 @@ information lives*.
 | `packs/aleph-bees/FINDING-the-bare-model-guards-the-symptom.md` | the bare model guards the symptom at runtime instead of fixing the cause |
 | `packs/aleph-bees/FINDING-the-three-failing-checks-are-one-idea.md` | the three failing checks are one idea, and the pack had no rule of the form "this information belongs to the object, not to the system" |
 | `packs/aleph-bees/FINDING-an-idea-did-not-move-the-score.md` | the correction did not move the score, and the reason was the instrument, not the correction — plus the addendum on the missing compile gate |
+| `packs/aleph-bees/FINDING-eleven-percent-of-edits-had-an-ambiguous-anchor.md` | the applier guessed where 11% of edits went, and the instrument's guess was reported as the model's failure |
 
 ---
 
