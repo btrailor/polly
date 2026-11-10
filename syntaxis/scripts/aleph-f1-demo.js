@@ -890,9 +890,23 @@ function differentialChecks(base, now) {
 // The gates. The existing conductor gates, plus the compile gate.
 // ─────────────────────────────────────────────────────────────────────
 
+/**
+ * The gates for the F1 task.
+ *
+ * NOT `symbol-registered`. That gate compares the patched tree against
+ * the BASELINE and reports ANY difference as a failure -- including the
+ * enum and the registry growing by one, which is exactly what adding an
+ * operator does. It is the right gate for a MERGE (an operator must be
+ * registered deliberately) and the wrong gate for a PROPOSED CHANGE,
+ * where adding an operator is the whole point of the task.
+ *
+ * `event-contract` is the one that belongs here: it checks that the
+ * event handler table stayed consistent, which a focus change must not
+ * disturb.
+ */
 function runGates(tree) {
   const out = {};
-  for (const g of ['event-contract', 'symbol-registered']) {
+  for (const g of ['event-contract']) {
     const r = spawnSync('python3', [path.join(DOMAIN, 'gates', `${g}.py`)], {
       env: { ...process.env, GATE_PARAM_REPO: tree },
       encoding: 'utf-8',
