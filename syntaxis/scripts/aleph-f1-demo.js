@@ -1060,14 +1060,23 @@ async function reapply() {
     const passed = checks.filter(c => c.passed).length;
     console.log(`  ${label}: ${passed}/${checks.length}  edits ${applied.filter(a => a.applied).length}/${edits.length}`);
     for (const c of checks) if (!c.passed) console.log(`    [FAIL] ${c.name} -- ${c.detail}`);
-    results.push({
+    const r = {
       arm, seed, edits, applied,
       appliedCount: applied.filter(a => a.applied).length,
       failedCount: applied.filter(a => !a.applied).length,
       structuralPassed: passed, structuralTotal: checks.length,
       failedChecks: checks.filter(c => !c.passed).map(c => c.name),
       checks, gates: runGates(sandbox), sandbox,
-    });
+    };
+    results.push(r);
+    // PERSIST IT. Without this the re-apply leaves the OLD generation
+    // run's JSON in the output directory, so anything that reads the
+    // results files gets the PREVIOUS measurement -- which is exactly
+    // how a stale number gets reported as a fresh one. The console is
+    // authoritative; the files have to match it.
+    fs.writeFileSync(
+      path.join(OUT_DIR, `arm-${arm}-s${seed}-result.json`),
+      JSON.stringify(r, null, 2));
   }
   await writeSummary(results);
 }

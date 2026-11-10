@@ -449,6 +449,75 @@ function parseEdits(text) {
  */
 const GENERIC_ANCHORS = new Set(['};', '}', '};', '});']);
 
+/**
+ * Every line index an anchor matches.
+ *
+ * 1 means the anchor identifies a UNIQUE location -- which is what the
+ * edit format asks for. More than 1 means the anchor is ambiguous, and
+ * the applier has to choose.
+ */
+function allAnchorMatches(lines, anchor) {
+  const out = [];
+  if (!anchor) return out;
+  const a = anchor.trim();
+  if (!a) return out;
+  if (GENERIC_ANCHORS.has(a)) return out; // resolved by content, not by text
+  if (a.includes('\n')) {
+    const anchorLines = a.split('\n').map(l => l.trim()).filter(l => l.length);
+    if (anchorLines.length) {
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].trim() !== anchorLines[0]) continue;
+        let ok = true;
+        for (let k = 1; k < anchorLines.length; k++) {
+          if ((lines[i + k] || '').trim() !== anchorLines[k]) { ok = false; break; }
+        }
+        if (ok) out.push(i);
+      }
+      return out;
+    }
+  }
+  for (let i = 0; i < lines.length; i++) if (lines[i].includes(a)) out.push(i);
+  return out;
+}
+
+function countAnchorMatches(lines, anchor) {
+  return allAnchorMatches(lines, anchor).length;
+}
+
+/**
+ * Resolve an AMBIGUOUS anchor by the edit's OWN CONTENT.
+ *
+ * When an anchor matches several lines, the applier has to choose.
+ * Choosing the FIRST is a guess, and the F1 corpus shows what a guess
+ * costs: two answers wrote a CORRECT fix -- clear both handler slots,
+ * unconditionally -- and anchored it on `} else {`, which appears FOUR
+ * times in `net_monome_set_focus()`. The first match is in the INSTALL
+ * branch, so the fix landed in the wrong place and the model was scored
+ * for a defect THE APPLIER introduced.
+ *
+ * The resolution: score each candidate by how much of the edit's own
+ * content appears NEAR it, and take the best. An edit that says
+ * `dummyHandler` belongs beside the other `dummyHandler` lines. This is
+ * the same principle the generic-anchor path already uses -- resolve by
+ * the code, not by position.
+ */
+function resolveAmbiguousAnchor(lines, anchor, code, fallback) {
+  const candidates = allAnchorMatches(lines, anchor);
+  if (candidates.length <= 1) return fallback;
+  const tokens = (code || '').split(/\W+/).filter(w => w.length >= 4);
+  if (!tokens.length) return fallback;
+  let best = fallback, bestScore = -1;
+  for (const c of candidates) {
+    const from = Math.max(0, c - 6);
+    const to = Math.min(lines.length, c + 7);
+    const window = lines.slice(from, to).join('\n');
+    let score = 0;
+    for (const t of tokens) if (window.includes(t)) score++;
+    if (score > bestScore) { bestScore = score; best = c; }
+  }
+  return best;
+}
+
 function findAnchorLine(lines, anchor) {
   if (!anchor) return -1;
   const a = anchor.trim();
@@ -489,6 +558,23 @@ function findAnchorLine(lines, anchor) {
   }
 
   // -- exact single-line match.
+  //
+  //    AN AMBIGUOUS ANCHOR IS A DEFECT IN THE EDIT, not a detail to
+  //    resolve silently.
+  //
+  //    When the anchor matches more than one line, taking the first is
+  //    a guess. The F1 corpus caught what that costs: two answers wrote
+  //    a CORRECT fix -- clear both handler slots, unconditionally -- and
+  //    anchored it on `} else {`, which appears FOUR times in
+  //    `net_monome_set_focus()`. The applier took the first, which is in
+  //    the INSTALL branch, so the fix landed in the wrong place and the
+  //    model was scored for a defect THE APPLIER introduced.
+  //
+  //    `findAnchorLine` still returns the first match -- the edit has to
+  //    land somewhere -- but the ambiguity is RECORDED, so the
+  //    measurement can tell "the model put the fix in the wrong place"
+  //    from "the model specified the fix ambiguously". Those are
+  //    different failures and they teach different things.
   for (let i = 0; i < lines.length; i++) if (lines[i].includes(a)) return i;
 
   // -- distinctive-words fallback.
@@ -544,6 +630,7 @@ function applyEdit(tree, edit) {
   const result = {
     file: edit.file, op: edit.op, anchor: edit.anchor,
     applied: false, error: null,
+    anchorMatches: 0, ambiguousAnchor: false,
   };
 
   if (edit.op === 'create') {
@@ -557,7 +644,24 @@ function applyEdit(tree, edit) {
     return result;
   }
   const lines = fs.readFileSync(abs, 'utf-8').split('\n');
+  // How many lines does the anchor match? More than one means the
+  // applier is guessing where the edit goes.
+  const anchorMatches = countAnchorMatches(lines, edit.anchor);
+  const ambiguous = anchorMatches > 1;
+
   let idx = findAnchorLine(lines, edit.anchor);
+  // An ambiguous anchor is resolved by the edit's own CONTENT, not by
+  // taking the first match.
+  //
+  // The F1 corpus shows what a guess costs: two answers wrote a CORRECT
+  // fix -- clear both handler slots, unconditionally -- and anchored it
+  // on `} else {`, which appears FOUR times in `net_monome_set_focus()`.
+  // The first match is in the INSTALL branch, so the fix landed in the
+  // wrong place and the model was scored for a defect THE APPLIER
+  // introduced.
+  if (ambiguous && idx !== -1) {
+    idx = resolveAmbiguousAnchor(lines, edit.anchor, edit.code, idx);
+  }
 
   // A generic anchor (`};`) resolves to the FIRST closing brace, which is
   // usually the wrong collection -- and `findAnchorLine` refuses it
@@ -744,6 +848,8 @@ function applyEdit(tree, edit) {
   fs.writeFileSync(abs, lines.join('\n'));
   result.applied = true;
   result.insertedAtLine = insertAt + 1;
+    result.anchorMatches = anchorMatches;
+    result.ambiguousAnchor = ambiguous;
   return result;
 }
 
@@ -1298,6 +1404,8 @@ if (require.main === module) {
 // A measurement that is never checked against a known-good tree is a
 // measurement you cannot trust.
 module.exports = {
+  countAnchorMatches,
+  allAnchorMatches,
   measure,
   differentialChecks,
   buildExcerpts,
