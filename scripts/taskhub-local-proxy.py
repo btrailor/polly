@@ -133,6 +133,33 @@ class ProxyHandler(BaseHTTPRequestHandler):
     do_HEAD = _proxy
     do_OPTIONS = _proxy
 
+    # CalDAV/WebDAV verbs.
+    #
+    # BaseHTTPRequestHandler answers any method without a do_<METHOD> handler
+    # with "501 Unsupported method" -- it never reaches the upstream. Radicale
+    # advertises PROPFIND, REPORT, MKCALENDAR, MKCOL, MOVE and PROPPATCH in
+    # its OPTIONS response, so a client that trusts that advertisement and
+    # then tries one of them gets a 501 from this proxy instead of the real
+    # answer from the server.
+    #
+    # That broke two things on the Supernote Task Hub plugin:
+    #   * "Find collections" issues PROPFIND, so discovery found nothing and
+    #     the plugin reported "No task lists found".
+    #   * Listing calendars issues REPORT, so a collection that was added by
+    #     hand could be ticked but never populated.
+    #
+    # These are just the same tunnel with a different verb, so they reuse
+    # _proxy unchanged.
+    do_PROPFIND = _proxy
+    do_REPORT = _proxy
+    do_PROPPATCH = _proxy
+    do_MKCOL = _proxy
+    do_MKCALENDAR = _proxy
+    do_MOVE = _proxy
+    do_COPY = _proxy
+    do_LOCK = _proxy
+    do_UNLOCK = _proxy
+
 
 def main() -> int:
     parser = argparse.ArgumentParser()
