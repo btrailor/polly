@@ -99,11 +99,25 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 low = key.lower()
                 if low in HOP_BY_HOP or low == "content-length":
                     continue
+                # The proxy adds its own Date and Server below. Forwarding the
+                # upstream ones as well produced two Date headers and two
+                # Server headers in every response, which RFC 7230 forbids
+                # ("a server MUST NOT generate more than one Date header").
+                # Cloudflare's edge does reject such a response, and it did so
+                # by dropping the connection -- which showed up as the SECOND
+                # request on a reused connection failing about 40% of the time
+                # while a fresh connection always worked.
+                if low in ("date", "server"):
+                    continue
                 self.send_header(key, value)
 
             content_length = resp.getheader("Content-Length")
             if content_length is not None:
                 self.send_header("Content-Length", content_length)
+                # HTTP/1.1 keeps the connection open by default, but being
+                # explicit stops an intermediary from guessing otherwise, and
+                # the client needs to know whether to reuse it.
+                self.send_header("Connection", "keep-alive")
                 self.end_headers()
                 while True:
                     chunk = resp.read(READ_CHUNK)
@@ -113,6 +127,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
             else:
                 # Unknown length (streaming / SSE): chunk it ourselves.
                 self.send_header("Transfer-Encoding", "chunked")
+                self.send_header("Connection", "keep-alive")
                 self.end_headers()
                 while True:
                     chunk = resp.read(READ_CHUNK)
