@@ -23,12 +23,19 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import http.client
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DEFAULT_PORT = 8080
 DEFAULT_UPSTREAM = "192.168.1.199:9090"
+
+#: Where the hashed-credential log is written. Only SHA-256 prefixes of the
+#: Basic-auth value land here -- never the credential itself.
+AUTH_LOG_PATH = "/Users/brettgershon/.openclaw/workspace/main/logs/taskhub-auth-hash.log"
 
 # Headers that describe a single hop and must not be copied to the upstream.
 HOP_BY_HOP = {
@@ -63,7 +70,57 @@ class ProxyHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:  # noqa: A003
         sys.stderr.write("%s %s\n" % (self.address_string(), fmt % args))
 
+    def _log_auth(self) -> None:
+        """Log a HASH of the credential the caller presented, never the value.
+
+        The Supernote plugin was rejecting good credentials, and the only way
+        to tell "wrong password" from "right password sent wrongly" is to
+        compare what arrived against what was expected. A SHA-256 prefix of
+        the Basic-auth value answers that question without putting the
+        secret in a log file, a transcript, or the proxy's stderr.
+
+        Written to a separate file so it can be watched without the noise of
+        the access log.
+        """
+        auth = self.headers.get("Authorization")
+        if not auth:
+            # NO credential at all is itself a finding: a client that has the
+            # server URL but no password sends nothing, and the 401 it gets
+            # back is indistinguishable from a wrong password unless this is
+            # recorded explicitly.
+            self._write_auth_line("user=<none> pw-sha=<no-header>")
+            return
+        digest = hashlib.sha256(auth.encode()).hexdigest()[:12]
+        # The username is not a secret -- it is half of what the caller
+        # believes it is sending, and seeing "brett" versus an email address
+        # is often the whole answer.
+        user = ""
+        if auth.startswith("Basic "):
+            try:
+                user = base64.b64decode(auth.split(" ", 1)[1]).decode(
+                    "utf-8", "replace"
+                ).split(":", 1)[0]
+            except Exception:  # noqa: BLE001
+                user = "<undecodable>"
+        self._write_auth_line(f"user={user} pw-sha={digest}")
+
+    def _write_auth_line(self, detail: str) -> None:
+        try:
+            with open(AUTH_LOG_PATH, "a") as fh:
+                fh.write(
+                    "%s %s %s %s\n"
+                    % (
+                        time.strftime("%Y-%m-%d %H:%M:%S"),
+                        self.command,
+                        self.path,
+                        detail,
+                    )
+                )
+        except OSError:
+            pass
+
     def _proxy(self) -> None:
+        self._log_auth()
         try:
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
