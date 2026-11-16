@@ -384,15 +384,83 @@ def call_model(
         raise FlowError("MODEL_UNREACHABLE", f"Cannot reach router at {router_url}: {e}") from e
 
     try:
-        content = body["choices"][0]["message"]["content"]
+        message = body["choices"][0]["message"]
+        content = message.get("content") or ""
     except Exception as e:
         raise FlowError("MODEL_BAD_RESPONSE", f"Unexpected response shape: {str(body)[:300]}") from e
+
+    # 2026-11-15: a reasoning model can burn the ENTIRE max_tokens budget on
+    # reasoning_content and return an EMPTY content field with
+    # finish_reason="length". Muse Glimmer at maxTokens=512 does exactly this
+    # for short structured asks, which made every `review_note` infer step
+    # fail with MODEL_BAD_JSON on an empty string.
+    #
+    # When content is empty and there IS reasoning text, the reasoning text IS
+    # the model's answer for a step that asked for prose in a JSON envelope
+    # (the runner's fallback then wraps it). We prefer a real answer over a
+    # hard failure, but we also make the condition visible so it is not
+    # silently masked.
+    reasoning = message.get("reasoning_content") or message.get("reasoning") or ""
+    finish_reason = (body.get("choices") or [{}])[0].get("finish_reason")
+
+    if not content.strip() and reasoning.strip():
+        print(
+            f"  [warn] model returned empty content (finish_reason={finish_reason}); "
+            f"using reasoning_content as the answer",
+            file=sys.stderr,
+        )
+        content = reasoning
 
     return {
         "content": content,
         "model": body.get("model", "unknown"),
         "usage": body.get("usage", {}),
+        "finishReason": finish_reason,
+        "usedReasoningFallback": bool(not message.get("content") and reasoning.strip()),
     }
+
+
+def _salvage_json(text: str):
+    """Extract the last balanced JSON object from a reasoning-wrapped response.
+
+    A reasoning model emits prose (often containing braces) before its JSON
+    answer. The generic regex in parse_model_json matches the FIRST brace
+    span, which can land inside the reasoning text. Here we walk the string
+    and return the last complete, balanced {...} that parses as JSON.
+    """
+    best = None
+    depth = 0
+    start = -1
+    in_str = False
+    esc = False
+    for i, ch in enumerate(text):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "}":
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and start >= 0:
+                    try:
+                        candidate = json.loads(text[start:i + 1])
+                    except Exception:
+                        start = -1
+                        continue
+                    if isinstance(candidate, dict):
+                        best = candidate
+                    start = -1
+    return best
 
 
 def parse_model_json(content: str, output_schema: dict) -> dict:
@@ -800,12 +868,47 @@ class FlowRunner:
         )
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
+        # 2026-11-15: a reasoning model (muse-glimmer-30b) spends tokens on
+        # reasoning_content BEFORE it emits any answer. With a small
+        # max_tokens budget it burns the whole budget on reasoning and returns
+        # an EMPTY content field (finish_reason="length"). The step then
+        # failed schema validation on an empty string.
+        #
+        # The fix is to give the model room for BOTH: reasoning plus a JSON
+        # answer. We ask for a generous ceiling, and if the response still
+        # comes back truncated with no usable content, we retry ONCE with a
+        # much larger ceiling before giving up.
+        #
+        # This is a runner-level fix on purpose: raising the budget inside the
+        # flow spec would change the spec hash and invalidate the operator's
+        # approval record (FLOW_APPROVAL_STALE), which is a human gate and
+        # must not be bypassed by a script edit.
+        base_max_tokens = max_tokens
+        reasoning_floor = 1024
+        if base_max_tokens < reasoning_floor:
+            base_max_tokens = reasoning_floor
+
         try:
             resp = call_model(
                 self.router_url, tier, model, self.flow_id, step["id"],
-                messages, max_tokens, float(self.args.temperature),
+                messages, base_max_tokens, float(self.args.temperature),
                 local_only=not self.args.allow_cloud,
             )
+            # Retry once with a much larger ceiling if the model ran out of
+            # tokens mid-reasoning and produced nothing usable.
+            content = (resp.get("content") or "").strip()
+            if not content or resp.get("finishReason") == "length":
+                print(
+                    f"  [retry] model returned {len(content)} chars "
+                    f"(finish_reason={resp.get('finishReason')}); "
+                    f"retrying with max_tokens={base_max_tokens * 4}",
+                    file=sys.stderr,
+                )
+                resp = call_model(
+                    self.router_url, tier, model, self.flow_id, step["id"],
+                    messages, base_max_tokens * 4, float(self.args.temperature),
+                    local_only=not self.args.allow_cloud,
+                )
         except FlowError as e:
             print(f"  MODEL ERROR: {e}")
             return {
@@ -826,13 +929,33 @@ class FlowRunner:
         try:
             parsed = parse_model_json(resp["content"], step.get("output"))
         except FlowError as e:
-            print(f"  PARSE ERROR: {e}")
-            return {
-                "step": step["id"], "kind": "infer", "passed": False,
-                "gates": [], "exit_code": -1, "duration": 0,
-                "emits": step["emits"], "output": None,
-                "failure_detail": str(e),
-            }
+            # A reasoning model often emits its JSON AFTER a reasoning
+            # preamble, e.g. "Let me think... {"summary": ...}". The regex
+            # in parse_model_json only looks for a brace-delimited span, which
+            # should catch that, but the reasoning text itself can contain
+            # braces and win the greedy match. Try the LAST brace-balanced
+            # span before giving up.
+            salvaged = _salvage_json(resp.get("content") or "")
+            if salvaged is not None:
+                try:
+                    parsed = parse_model_json(json.dumps(salvaged), step.get("output"))
+                    print("  [ok] salvaged JSON from a reasoning-wrapped response")
+                except FlowError:
+                    print(f"  PARSE ERROR: {e}")
+                    return {
+                        "step": step["id"], "kind": "infer", "passed": False,
+                        "gates": [], "exit_code": -1, "duration": 0,
+                        "emits": step["emits"], "output": None,
+                        "failure_detail": str(e),
+                    }
+            else:
+                print(f"  PARSE ERROR: {e}")
+                return {
+                    "step": step["id"], "kind": "infer", "passed": False,
+                    "gates": [], "exit_code": -1, "duration": 0,
+                    "emits": step["emits"], "output": None,
+                    "failure_detail": str(e),
+                }
 
         print(f"  output: {json.dumps(parsed)[:200]}")
         return {

@@ -30,7 +30,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -67,6 +69,55 @@ def parse_review(path: Path) -> dict:
     return out
 
 
+def _icloud_sources(icloud: Path) -> list:
+    """List iCloud staging artifacts WITHOUT hanging on a wedged CloudDocs mount.
+
+    Reading `~/Library/Mobile Documents/com~apple~CloudDocs/...` can block
+    forever: `Path.exists()` returns, but `os.scandir` on that path never
+    does (measured 2026-11-15: the directory lists 0 entries via `ls`, yet
+    `os.scandir` hung past a 30s timeout and `pathlib.glob` past 60s).
+
+    So the listing runs in a child process with a hard wall-clock bound. If
+    the child times out we fall back to no iCloud sources and say so on
+    stderr -- a degraded queue is strictly better than a hung step that
+    silently stops rebuilding.
+    """
+    timeout = float(os.environ.get("SYNTAXIS_ICLOUD_TIMEOUT", "20"))
+    code = (
+        "import os,sys\n"
+        "try:\n"
+        "    for e in sorted(os.scandir(sys.argv[1]), key=lambda x: x.name):\n"
+        "        if e.name.startswith('Syntaxis-') and e.name.endswith('-staging-.md'):\n"
+        "            print(e.path)\n"
+        "except Exception as exc:\n"
+        "    print('ERR', exc, file=sys.stderr)\n"
+    )
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-c", code, str(icloud)],
+            capture_output=True, text=True, timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        print(
+            f"  iCloud review dir not readable within {timeout:.0f}s -- "
+            f"skipping iCloud sources ({icloud})",
+            file=sys.stderr,
+        )
+        return []
+    except Exception as exc:
+        print(f"  iCloud review dir unreadable ({exc}) -- skipping", file=sys.stderr)
+        return []
+
+    out = []
+    for line in proc.stdout.splitlines():
+        line = line.strip()
+        if line and line.startswith("/"):
+            out.append(Path(line))
+    if not out and proc.stderr.strip():
+        print(f"  iCloud review dir: {proc.stderr.strip()[:200]}", file=sys.stderr)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build a consolidated Syntaxis review queue")
     ap.add_argument("--pack", default=str(DEFAULT_PACK))
@@ -97,8 +148,18 @@ def main() -> int:
         )
     icloud = Path.home() / (
         "Library/Mobile Documents/com~apple~CloudDocs/Documents/_review")
-    if icloud.exists():
-        sources.extend(sorted(icloud.glob("Syntaxis-*staging-*.md")))
+    # 2026-11-15: reading this CloudDocs directory HANGS. `icloud.exists()`
+    # returns, but `os.scandir` on it never returns -- the CloudDocs daemon
+    # does not answer for this path and the syscall blocks indefinitely.
+    # That made build-review-queue.py exceed 5 minutes and blow its 120s
+    # flow-step timeout, so the "rebuild the queue" step silently stopped
+    # running (the flow's on_fail is "warn", so it kept going and the queue
+    # went stale).
+    #
+    # The fix is to bound the access in a SUBPROCESS with a hard timeout, so
+    # a hung CloudDocs mount degrades to "no iCloud sources" instead of
+    # hanging the whole step. Set SYNTAXIS_ICLOUD_TIMEOUT to change the bound.
+    sources.extend(_icloud_sources(icloud))
 
     for src in sources:
         found = parse_review(src)
