@@ -24,9 +24,42 @@ function parseArgs() {
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--pack') opts.pack = args[++i];
-    else if (a === '--count') opts.count = parseInt(args[++i], 10);
-    else if (a === '--seed') opts.seed = parseInt(args[++i], 10);
-    else if (a === '--threshold') opts.threshold = parseFloat(args[++i]);
+    else if (a === '--count') {
+      const parsed = parseInt(args[++i], 10);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        console.error(`--count "${args[i]}" is not a positive number; using default ${opts.count}`);
+      } else {
+        opts.count = parsed;
+      }
+    }
+    else if (a === '--seed') {
+      // parseInt of an empty or non-numeric string is NaN, and NaN is not
+      // falsy-checked by the `seed !== undefined && seed !== null` guard in
+      // reviewFileName() -- so a NaN seed used to reach the filename and
+      // produce "…-seedNaN.md". Measured 2026-11-16: the flow runner
+      // substitutes ${SYNTAXIS_PARAM_SEED} from a step param that resolves
+      // to "" when the seed is not supplied, and an empty --seed produced
+      // exactly that artifact.
+      //
+      // Fall back to the default seed when the value does not parse, so a
+      // missing or malformed seed can never poison the artifact name.
+      const raw = args[++i];
+      const parsed = parseInt(raw, 10);
+      if (!Number.isFinite(parsed)) {
+        console.error(`--seed "${raw}" is not a number; using default seed ${opts.seed}`);
+        opts.seed = opts.seed;
+      } else {
+        opts.seed = parsed;
+      }
+    }
+    else if (a === '--threshold') {
+      const parsed = parseFloat(args[++i]);
+      if (!Number.isFinite(parsed)) {
+        console.error(`--threshold "${args[i]}" is not a number; using the pack default`);
+      } else {
+        opts.threshold = parsed;
+      }
+    }
     else if (a === '--review-dir') opts.reviewDir = args[++i];
     else if (a === '--dry-run') opts.dryRun = true;
     else {
@@ -54,7 +87,9 @@ function findReviewDir(requested) {
  */
 function reviewFileName(seed) {
   const stamp = new Date().toISOString().split('T')[0];
-  const suffix = (seed !== undefined && seed !== null) ? `-seed${seed}` : '';
+  // Number.isFinite guards against NaN as well as undefined/null: NaN is
+  // neither undefined nor null, so the old check let "seedNaN" through.
+  const suffix = Number.isFinite(seed) ? `-seed${seed}` : '';
   return `Syntaxis-Spatial-Composition-staging-${stamp}${suffix}.md`;
 }
 

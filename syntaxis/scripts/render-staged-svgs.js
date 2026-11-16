@@ -27,7 +27,19 @@ function parseArgs() {
     if (args[i] === '--pack') opts.pack = args[++i];
     else if (args[i] === '--width') opts.width = parseInt(args[++i], 10);
     else if (args[i] === '--height') opts.height = parseInt(args[++i], 10);
-    else if (args[i] === '--seed') opts.seed = parseInt(args[++i], 10);
+    else if (args[i] === '--seed') {
+      // parseInt of an empty/non-numeric string is NaN, and NaN propagates
+      // into SeededRandom below, producing non-deterministic renders. Fall
+      // back to the default seed instead. Same fix as stage-and-review.js
+      // (2026-11-16).
+      const raw = args[++i];
+      const parsed = parseInt(raw, 10);
+      if (!Number.isFinite(parsed)) {
+        console.error(`--seed "${raw}" is not a number; using default seed ${opts.seed}`);
+      } else {
+        opts.seed = parsed;
+      }
+    }
   }
   return opts;
 }
