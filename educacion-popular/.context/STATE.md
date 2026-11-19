@@ -13,8 +13,10 @@ English, technique by technique, from page images/pastes supplied by Brett.
 - **Brett's physical copy:** **7th edition** (ALFORJA 1992) — body text
   verified identical to ours (see the edition comparison below).
 - **Techniques extracted:** 91 files, 350,190 chars (97% of the book).
-- **Translated:** 91/91, every one QA PASS.
-- **Published:** 91 notes in `03-Scrolls`, linked from
+- **Translated:** 95/95 documents QA PASS — the 91 techniques plus 4 front-matter
+  sections (Introduction, The Role We Give to Participatory Techniques, Things to
+  Keep in Mind When Using the Techniques, Types of Techniques).
+- **Published:** 95 notes in `03-Scrolls`, linked from
   `Popular Education Theory Corpus.md`.
 - **Last updated:** 2026-11-19
 
@@ -245,16 +247,20 @@ projects/educacion-popular/
 
 ## Open items
 - [x] Translate all 91 techniques; QA PASS for each.
+- [x] Translate the front matter (4 sections); QA PASS for each.
 - [x] Publish all of them to `03-Scrolls` and regenerate the corpus-note
       link block.
 - [ ] Consider translating the 7th/8th edition's added preface (the editors'
       "balance" of participatory practice) — Brett's physical copy is the
       source. The body text we have is the same as the 7th's.
+- [ ] The Chilean foreword ("Presentación a la edición chilena", CIDE, July
+      1987) is present in the 1st-edition scan but not in our later printing.
+      It is short and states the book is published "respetando su versión
+      original". Brett's physical copy may carry an equivalent; worth
+      including as a translator's preface.
 - [ ] Review the glossary-diff reports for terms worth locking; several seeded
       technique titles were wrong in isolation and had to be corrected against
       their bodies (see "Seeded glossary corrections" below).
-- [ ] The book's front matter (Introducción, Tipos de técnicas, the Chilean
-      foreword) is not yet translated — only the 91 techniques are.
 
 ## Seeded glossary corrections
 Seeding translated each technique title in isolation, without its procedure,
