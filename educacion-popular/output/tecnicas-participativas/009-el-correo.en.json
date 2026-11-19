@@ -1,0 +1,67 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: Warm-up",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "II. MATERIAL: Sillas.",
+    "translation": "II. MATERIALS: Chairs.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se forma un círculo con todas las sillas, una para cada participante; se saca una silla y el compañero que se queda de pie inicia el juego, parado en medio del círculo.",
+    "translation": "Arrange all the chairs in a circle, one for each participant; remove one chair, and the participant left standing starts the game, standing in the middle of the circle.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Este dice, por ejemplo: \"traigo una carta para todos los compañeros que tienen bigotes\"; todos los compañeros que tengan bigote deben cambiar de sitio. El que se queda sin sitio pasa al centro y hace lo mismo, inventando una característica nueva, por ejemplo: \"traigo una carta para todos los que usan zapatos negros\", etc.",
+    "translation": "This person says, for example: \"I bring a letter for all the compañeros who have mustaches\"; all the compañeros who have mustaches must change places. The one left without a seat goes to the center and does the same, inventing a new characteristic, for example: \"I bring a letter for everyone wearing black shoes,\" and so on.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Esta dinámica también puede ser utilizada para ubicar diferentes características como: tipo de trabajo, procedencia, etc.",
+    "translation": "This dynamic can also be used to identify different characteristics such as: type of work, place of origin, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Ejemplo: \"traigo una carta para los pobladores que no tienen agua\" \"traigo una carta para los que son ambulantes\" \"traigo una carta para los que son obreros\", etc.",
+    "translation": "Example: \"I bring a letter for the community members who don't have water\" \"I bring a letter for those who are street vendors\" \"I bring a letter for those who are workers,\" and so on.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

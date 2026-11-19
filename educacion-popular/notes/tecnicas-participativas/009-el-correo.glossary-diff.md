@@ -1,0 +1,20 @@
+# Glossary diff
+
+Proposed Spanish -> English pairs not yet in glossary.json:
+- `por ejemplo` -> `for example` (count: 2)
+- `forma un círculo con todas las sillas` -> `Form a circle with all the chairs` (count: 1)
+- `una para cada participante` -> `One for each participant` (count: 1)
+- `saca una silla` -> `Pull up a chair` (count: 1)
+- `compañero que se queda de pie inicia el juego` -> `The standing teammate starts the game` (count: 1)
+- `parado en medio del círculo` -> `standing in the middle of the circle` (count: 1)
+- `este dice` -> `This says` (count: 1)
+- `traigo una carta para todos los compañeros que tienen bigotes` -> `mustaches` (count: 1)
+- `todos los compañeros que tengan bigote deben cambiar de sitio` -> `mustache` (count: 1)
+- `que se queda sin sitio pasa al centro` -> _(untranslated)_ (count: 1)
+- `hace lo mismo` -> `does the same` (count: 1)
+- `inventando una característica nueva` -> `inventing a new feature` (count: 1)
+- `traigo una carta para todos los que usan zapatos negros` -> `I Bring a Letter for All Those Who Wear Black Shoes` (count: 1)
+- `tipo de trabajo` -> `type of work` (count: 1)
+- `traigo una carta para los pobladores que no tienen agua` -> `letter` (count: 1)
+- `traigo una carta para los que son ambulantes` -> _(untranslated)_ (count: 1)
+- `traigo una carta para los que son obreros` -> `workers` (count: 1)
