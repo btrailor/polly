@@ -8,9 +8,9 @@
     },
     {
       "n": 2,
-      "title": "Amiyo secreto",
+      "title": "Amigo secreto",
       "status": "pass",
-      "page_id": "002-amiyo-secreto"
+      "page_id": "002-amigo-secreto"
     },
     {
       "n": 3,
@@ -63,22 +63,434 @@
     {
       "n": 11,
       "title": "La doble rueda",
-      "status": "pass",
+      "status": "qa_failed",
       "page_id": "011-la-doble-rueda"
     },
     {
       "n": 12,
-      "title": "Unhombre de principios",
+      "title": "Un hombre de principios",
       "status": "pass",
-      "page_id": "012-unhombre-de-principios"
+      "page_id": "012-un-hombre-de-principios"
     },
     {
       "n": 13,
       "title": "Cuerpos expresivos",
       "status": "pass",
       "page_id": "013-cuerpos-expresivos"
+    },
+    {
+      "n": 14,
+      "title": "Se murió Chicho",
+      "status": "pass",
+      "page_id": "014-se-murio-chicho"
+    },
+    {
+      "n": 15,
+      "title": "El asesino",
+      "status": "missing"
+    },
+    {
+      "n": 16,
+      "title": "Caos",
+      "status": "pass",
+      "page_id": "016-caos"
+    },
+    {
+      "n": 17,
+      "title": "Quítame la cola",
+      "status": "pass",
+      "page_id": "017-quitame-la-cola"
+    },
+    {
+      "n": 18,
+      "title": "El puente",
+      "status": "pass",
+      "page_id": "018-el-puente"
+    },
+    {
+      "n": 19,
+      "title": "Pobrecito gatito",
+      "status": "pass",
+      "page_id": "019-pobrecito-gatito"
+    },
+    {
+      "n": 20,
+      "title": "Calles V avenidas",
+      "status": "pass",
+      "page_id": "020-calles-v-avenidas"
+    },
+    {
+      "n": 21,
+      "title": "Conversando con números",
+      "status": "pass",
+      "page_id": "021-conversando-con-numeros"
+    },
+    {
+      "n": 22,
+      "title": "Mar adentro mar afuera",
+      "status": "pass",
+      "page_id": "022-mar-adentro-mar-afuera"
+    },
+    {
+      "n": 23,
+      "title": "El alambre pelado",
+      "status": "pass",
+      "page_id": "023-el-alambre-pelado"
+    },
+    {
+      "n": 24,
+      "title": "Alto y siga",
+      "status": "pass",
+      "page_id": "024-alto-y-siga"
+    },
+    {
+      "n": 25,
+      "title": "Guiñando el ojo",
+      "status": "pass",
+      "page_id": "025-guinando-el-ojo"
+    },
+    {
+      "n": 26,
+      "title": "¿Quién empezó el movimiento?",
+      "status": "pass",
+      "page_id": "026-quien-empezo-el-movimiento"
+    },
+    {
+      "n": 27,
+      "title": "Levántense y siéntense",
+      "status": "pass",
+      "page_id": "027-levantense-y-sientense"
+    },
+    {
+      "n": 28,
+      "title": "El bum",
+      "status": "pass",
+      "page_id": "028-el-bum"
+    },
+    {
+      "n": 29,
+      "title": "Esto me recuerda",
+      "status": "pass",
+      "page_id": "029-esto-me-recuerda"
+    },
+    {
+      "n": 30,
+      "title": "El mundo",
+      "status": "pass",
+      "page_id": "030-el-mundo"
+    },
+    {
+      "n": 31,
+      "title": "El pueblo manda",
+      "status": "pass",
+      "page_id": "031-el-pueblo-manda"
+    },
+    {
+      "n": 32,
+      "title": "Números chinos",
+      "status": "pass",
+      "page_id": "032-numeros-chinos"
+    },
+    {
+      "n": 33,
+      "title": "Chocoljitos",
+      "status": "missing"
+    },
+    {
+      "n": 34,
+      "title": "El sociodrama",
+      "status": "missing"
+    },
+    {
+      "n": 35,
+      "title": "Juego de roles",
+      "status": "pass",
+      "page_id": "035-juego-de-roles"
+    },
+    {
+      "n": 36,
+      "title": "La pantomima",
+      "status": "missing"
+    },
+    {
+      "n": 37,
+      "title": "Cuento dramatizado",
+      "status": "pass",
+      "page_id": "037-cuento-dramatizado"
+    },
+    {
+      "n": 38,
+      "title": "Lluvia de ideas",
+      "status": "pass",
+      "page_id": "038-lluvia-de-ideas"
+    },
+    {
+      "n": 39,
+      "title": "Afiche",
+      "status": "pass",
+      "page_id": "039-afiche"
+    },
+    {
+      "n": 40,
+      "title": "Papelógrafo",
+      "status": "missing"
+    },
+    {
+      "n": 41,
+      "title": "Philips 66",
+      "status": "missing"
+    },
+    {
+      "n": 42,
+      "title": "Discusión de gabinete",
+      "status": "missing"
+    },
+    {
+      "n": 43,
+      "title": "Estudio de casos",
+      "status": "missing"
+    },
+    {
+      "n": 44,
+      "title": "Jurado 13",
+      "status": "missing"
+    },
+    {
+      "n": 45,
+      "title": "Noticiero popular",
+      "status": "missing"
+    },
+    {
+      "n": 46,
+      "title": "En un revuelto ganancia de pescadores",
+      "status": "missing"
+    },
+    {
+      "n": 47,
+      "title": "La ley del mar",
+      "status": "missing"
+    },
+    {
+      "n": 48,
+      "title": "La Pecera",
+      "status": "missing"
+    },
+    {
+      "n": 49,
+      "title": "La piñata",
+      "status": "missing"
+    },
+    {
+      "n": 50,
+      "title": "Lectura de cartas",
+      "status": "missing"
+    },
+    {
+      "n": 51,
+      "title": "Pozo de la realidad",
+      "status": "missing"
+    },
+    {
+      "n": 52,
+      "title": "El dominó",
+      "status": "missing"
+    },
+    {
+      "n": 53,
+      "title": "Lotería",
+      "status": "missing"
+    },
+    {
+      "n": 54,
+      "title": "La liga del saber",
+      "status": "missing"
+    },
+    {
+      "n": 55,
+      "title": "Sombras chinas",
+      "status": "missing"
+    },
+    {
+      "n": 56,
+      "title": "¿Qué sabemos?",
+      "status": "missing"
+    },
+    {
+      "n": 57,
+      "title": "La búsqueda del tesoro",
+      "status": "missing"
+    },
+    {
+      "n": 58,
+      "title": "Puro cuento",
+      "status": "missing"
+    },
+    {
+      "n": 59,
+      "title": "La carta",
+      "status": "missing"
+    },
+    {
+      "n": 60,
+      "title": "Las figuras",
+      "status": "missing"
+    },
+    {
+      "n": 61,
+      "title": "La historia",
+      "status": "missing"
+    },
+    {
+      "n": 62,
+      "title": "Descripción objetiva y subjetiva",
+      "status": "missing"
+    },
+    {
+      "n": 63,
+      "title": "Palabras claves",
+      "status": "missing"
+    },
+    {
+      "n": 64,
+      "title": "Laberintos",
+      "status": "missing"
+    },
+    {
+      "n": 65,
+      "title": "Cadena de asociaciones",
+      "status": "missing"
+    },
+    {
+      "n": 66,
+      "title": "La última letra",
+      "status": "missing"
+    },
+    {
+      "n": 67,
+      "title": "Conexiones",
+      "status": "missing"
+    },
+    {
+      "n": 68,
+      "title": "Telegrama corto",
+      "status": "missing"
+    },
+    {
+      "n": 69,
+      "title": "Objeto y numero",
+      "status": "missing"
+    },
+    {
+      "n": 70,
+      "title": "Lectura eficiente",
+      "status": "missing"
+    },
+    {
+      "n": 71,
+      "title": "Yo lo miro así",
+      "status": "missing"
+    },
+    {
+      "n": 72,
+      "title": "Idioma, lenguaje, expresión",
+      "status": "missing"
+    },
+    {
+      "n": 73,
+      "title": "El rumor",
+      "status": "missing"
+    },
+    {
+      "n": 74,
+      "title": "Comunicación cifrada",
+      "status": "missing"
+    },
+    {
+      "n": 75,
+      "title": "Doble personalidad",
+      "status": "missing"
+    },
+    {
+      "n": 76,
+      "title": "¿Es así?",
+      "status": "missing"
+    },
+    {
+      "n": 77,
+      "title": "Comunicación sin hablar, sin ver, sin oír",
+      "status": "missing"
+    },
+    {
+      "n": 78,
+      "title": "La persona particular",
+      "status": "missing"
+    },
+    {
+      "n": 79,
+      "title": "Rompecabezas",
+      "status": "missing"
+    },
+    {
+      "n": 80,
+      "title": "El muro",
+      "status": "missing"
+    },
+    {
+      "n": 81,
+      "title": "Reconstrucción",
+      "status": "missing"
+    },
+    {
+      "n": 82,
+      "title": "La gente pide",
+      "status": "missing"
+    },
+    {
+      "n": 83,
+      "title": "Zapatos perdidos",
+      "status": "missing"
+    },
+    {
+      "n": 84,
+      "title": "El pueblo necesita",
+      "status": "missing"
+    },
+    {
+      "n": 85,
+      "title": "Uno para todos",
+      "status": "missing"
+    },
+    {
+      "n": 86,
+      "title": "Remover obstáculos",
+      "status": "missing"
+    },
+    {
+      "n": 87,
+      "title": "Campos de fuerza",
+      "status": "missing"
+    },
+    {
+      "n": 88,
+      "title": "Miremos más allá",
+      "status": "missing"
+    },
+    {
+      "n": 89,
+      "title": "El tiro al blanco",
+      "status": "missing"
+    },
+    {
+      "n": 90,
+      "title": "El juego de la planificación",
+      "status": "missing"
+    },
+    {
+      "n": 91,
+      "title": "La baraja de la planificación",
+      "status": "missing"
     }
   ],
-  "passed": 13,
-  "total": 13
+  "passed": 34,
+  "total": 91
 }

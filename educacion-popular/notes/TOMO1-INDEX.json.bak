@@ -1,0 +1,931 @@
+{
+  "source": "Tecnicas participativas para la educacion popular, Tomo I. 2da edicion, CIDE Santiago de Chile, 1989. 279 pp.",
+  "section_offsets": {
+    "1": 17,
+    "2": 79,
+    "3": 175,
+    "4": 199,
+    "5": 221
+  },
+  "techniques": [
+    {
+      "n": 1,
+      "section": 1,
+      "code": "1.1",
+      "title_es": "Presentación por parejas",
+      "printed_page": 1,
+      "pdf_page": 16,
+      "file": "s1-01-presentacionporparejas.txt",
+      "chars": 2025
+    },
+    {
+      "n": 2,
+      "section": 1,
+      "code": "1.3",
+      "title_es": "Amiyo secreto",
+      "printed_page": 3,
+      "pdf_page": 20,
+      "file": "s1-02-amiyosecreto.txt",
+      "chars": 8526
+    },
+    {
+      "n": 3,
+      "section": 1,
+      "code": null,
+      "title_es": "Baile de presentación",
+      "printed_page": null,
+      "pdf_page": 21,
+      "file": "s1-x-bailedepresentacion.txt",
+      "chars": 2081,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 4,
+      "section": 1,
+      "code": null,
+      "title_es": "Los nombres escritos",
+      "printed_page": null,
+      "pdf_page": 22,
+      "file": "s1-x-losnombresescritos.txt",
+      "chars": 3730,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 5,
+      "section": 1,
+      "code": null,
+      "title_es": "Canasta revuelta",
+      "printed_page": null,
+      "pdf_page": 24,
+      "file": "s1-x-canastarevuelta.txt",
+      "chars": 1159,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 6,
+      "section": 1,
+      "code": "1.9",
+      "title_es": "La telaraña",
+      "printed_page": 9,
+      "pdf_page": 26,
+      "file": "s1-03-latelarana.txt",
+      "chars": 1152
+    },
+    {
+      "n": 7,
+      "section": 1,
+      "code": "1.10",
+      "title_es": "Los refranes",
+      "printed_page": 10,
+      "pdf_page": 27,
+      "file": "s1-04-losrefranes.txt",
+      "chars": 1883
+    },
+    {
+      "n": 8,
+      "section": 1,
+      "code": "1.12",
+      "title_es": "Las lanchas",
+      "printed_page": 12,
+      "pdf_page": 29,
+      "file": "s1-05-laslanchas.txt",
+      "chars": 1583
+    },
+    {
+      "n": 9,
+      "section": 1,
+      "code": "1.14",
+      "title_es": "El correo",
+      "printed_page": 14,
+      "pdf_page": 31,
+      "file": "s1-06-elcorreo.txt",
+      "chars": 1097
+    },
+    {
+      "n": 10,
+      "section": 1,
+      "code": "1.15",
+      "title_es": "Cola de vaca",
+      "printed_page": 15,
+      "pdf_page": 32,
+      "file": "s1-07-coladevaca.txt",
+      "chars": 1097
+    },
+    {
+      "n": 11,
+      "section": 1,
+      "code": "1.16",
+      "title_es": "La doble rueda",
+      "printed_page": 16,
+      "pdf_page": 33,
+      "file": "s1-08-ladoblerueda.txt",
+      "chars": 2959
+    },
+    {
+      "n": 12,
+      "section": 1,
+      "code": "1.18",
+      "title_es": "Unhombre de principios",
+      "printed_page": 18,
+      "pdf_page": 35,
+      "file": "s1-09-unhombredeprincipios.txt",
+      "chars": 740
+    },
+    {
+      "n": 13,
+      "section": 1,
+      "code": "1.19",
+      "title_es": "Cuerpos expresivos",
+      "printed_page": 19,
+      "pdf_page": 36,
+      "file": "s1-10-cuerposexpresivos.txt",
+      "chars": 1349
+    },
+    {
+      "n": 14,
+      "section": 1,
+      "code": "1.20",
+      "title_es": "Se murióChoche",
+      "printed_page": 20,
+      "pdf_page": 37,
+      "file": "s1-11-semuriochoche.txt",
+      "chars": 1495
+    },
+    {
+      "n": 15,
+      "section": 1,
+      "code": "1.22",
+      "title_es": "El asesino",
+      "printed_page": 22,
+      "pdf_page": 39,
+      "file": "s1-12-elasesino.txt",
+      "chars": 3729
+    },
+    {
+      "n": 16,
+      "section": 1,
+      "code": "1.24",
+      "title_es": "Caos",
+      "printed_page": 24,
+      "pdf_page": 41,
+      "file": "s1-13-caos.txt",
+      "chars": 1237
+    },
+    {
+      "n": 17,
+      "section": 1,
+      "code": "1.25",
+      "title_es": "Qui'tame la cola",
+      "printed_page": 25,
+      "pdf_page": 42,
+      "file": "s1-14-quitamelacola.txt",
+      "chars": 993
+    },
+    {
+      "n": 18,
+      "section": 1,
+      "code": "1.26",
+      "title_es": "El puente",
+      "printed_page": 26,
+      "pdf_page": 43,
+      "file": "s1-15-elpuente.txt",
+      "chars": 927
+    },
+    {
+      "n": 19,
+      "section": 1,
+      "code": "1.27",
+      "title_es": "Pobrecito gatito",
+      "printed_page": 27,
+      "pdf_page": 44,
+      "file": "s1-16-pobrecitogatito.txt",
+      "chars": 1081
+    },
+    {
+      "n": 20,
+      "section": 1,
+      "code": "1.28",
+      "title_es": "Calles V avenidas",
+      "printed_page": 28,
+      "pdf_page": 45,
+      "file": "s1-17-callesvavenidas.txt",
+      "chars": 686
+    },
+    {
+      "n": 21,
+      "section": 1,
+      "code": "1.29",
+      "title_es": "Conversando con números",
+      "printed_page": 29,
+      "pdf_page": 46,
+      "file": "s1-18-conversandoconnumeros.txt",
+      "chars": 2261
+    },
+    {
+      "n": 22,
+      "section": 1,
+      "code": "1.30",
+      "title_es": "Mar adentro mar afuera",
+      "printed_page": 30,
+      "pdf_page": 47,
+      "file": "s1-19-maradentromarafuera.txt",
+      "chars": 574
+    },
+    {
+      "n": 23,
+      "section": 1,
+      "code": "1.31",
+      "title_es": "El alambre pelado",
+      "printed_page": 31,
+      "pdf_page": 48,
+      "file": "s1-20-elalambrepelado.txt",
+      "chars": 1220
+    },
+    {
+      "n": 24,
+      "section": 1,
+      "code": "1.32",
+      "title_es": "Altoy siga",
+      "printed_page": 32,
+      "pdf_page": 49,
+      "file": "s1-21-altoysiga.txt",
+      "chars": 1895
+    },
+    {
+      "n": 25,
+      "section": 1,
+      "code": "1.34",
+      "title_es": "Guiñando el ojo",
+      "printed_page": 34,
+      "pdf_page": 51,
+      "file": "s1-22-guinandoelojo.txt",
+      "chars": 1157
+    },
+    {
+      "n": 26,
+      "section": 1,
+      "code": "1.36",
+      "title_es": "¿Quién empezó el movimiento ?",
+      "printed_page": 36,
+      "pdf_page": 53,
+      "file": "s1-23-quienempezoelmovimiento.txt",
+      "chars": 1891
+    },
+    {
+      "n": 27,
+      "section": 1,
+      "code": "1.38",
+      "title_es": "Levántense y siéntense",
+      "printed_page": 38,
+      "pdf_page": 55,
+      "file": "s1-24-levantenseysientense.txt",
+      "chars": 887
+    },
+    {
+      "n": 28,
+      "section": 1,
+      "code": "1.39",
+      "title_es": "El bum",
+      "printed_page": 39,
+      "pdf_page": 56,
+      "file": "s1-25-elbum.txt",
+      "chars": 1315
+    },
+    {
+      "n": 29,
+      "section": 1,
+      "code": "1.40",
+      "title_es": "Esto me recuerda",
+      "printed_page": 40,
+      "pdf_page": 57,
+      "file": "s1-26-estomerecuerda.txt",
+      "chars": 418
+    },
+    {
+      "n": 30,
+      "section": 1,
+      "code": "1.41",
+      "title_es": "El mundo",
+      "printed_page": 41,
+      "pdf_page": 58,
+      "file": "s1-27-elmundo.txt",
+      "chars": 1383
+    },
+    {
+      "n": 31,
+      "section": 1,
+      "code": "1.42",
+      "title_es": "El pueblo manda",
+      "printed_page": 42,
+      "pdf_page": 59,
+      "file": "s1-28-elpueblomanda.txt",
+      "chars": 6913
+    },
+    {
+      "n": 32,
+      "section": 1,
+      "code": "1.49",
+      "title_es": "Números chinos .",
+      "printed_page": 49,
+      "pdf_page": 66,
+      "file": "s1-29-numeroschinos.txt",
+      "chars": 6080
+    },
+    {
+      "n": 33,
+      "section": 1,
+      "code": "1.57",
+      "title_es": "Chocoljít'jtio",
+      "printed_page": 57,
+      "pdf_page": 74,
+      "file": "s1-30-chocoljitjtio.txt",
+      "chars": 13525
+    },
+    {
+      "n": 34,
+      "section": 2,
+      "code": null,
+      "title_es": "El sociodrama",
+      "printed_page": null,
+      "pdf_page": 82,
+      "file": "s2-x-elsociodrama.txt",
+      "chars": 1271,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 35,
+      "section": 2,
+      "code": null,
+      "title_es": "Juego de roles",
+      "printed_page": null,
+      "pdf_page": 84,
+      "file": "s2-x-juegoderoles.txt",
+      "chars": 3498,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 36,
+      "section": 2,
+      "code": "2.9",
+      "title_es": "I a pantomim.)",
+      "printed_page": 9,
+      "pdf_page": 88,
+      "file": "s2-31-iapantomim.txt",
+      "chars": 8729
+    },
+    {
+      "n": 37,
+      "section": 2,
+      "code": "2.16",
+      "title_es": "Cuimto dramatizado",
+      "printed_page": 16,
+      "pdf_page": 95,
+      "file": "s2-32-cuimtodramatizado.txt",
+      "chars": 3090
+    },
+    {
+      "n": 38,
+      "section": 2,
+      "code": "2.18",
+      "title_es": "Lluvia de ideas",
+      "printed_page": 18,
+      "pdf_page": 97,
+      "file": "s2-33-lluviadeideas.txt",
+      "chars": 12401
+    },
+    {
+      "n": 39,
+      "section": 2,
+      "code": "2.24",
+      "title_es": "Afiche",
+      "printed_page": 24,
+      "pdf_page": 103,
+      "file": "s2-34-afiche.txt",
+      "chars": 4456
+    },
+    {
+      "n": 40,
+      "section": 2,
+      "code": "2.27",
+      "title_es": "Papelógrafo",
+      "printed_page": 27,
+      "pdf_page": 106,
+      "file": "s2-35-papelografo.txt",
+      "chars": 4843
+    },
+    {
+      "n": 41,
+      "section": 2,
+      "code": "2.31",
+      "title_es": "Philips 66",
+      "printed_page": 31,
+      "pdf_page": 110,
+      "file": "s2-36-philips.txt",
+      "chars": 807
+    },
+    {
+      "n": 42,
+      "section": 2,
+      "code": "2.33",
+      "title_es": "Discusión de gabinete",
+      "printed_page": 33,
+      "pdf_page": 111,
+      "file": "s2-37-discusiondegabinete.txt",
+      "chars": 8852
+    },
+    {
+      "n": 43,
+      "section": 2,
+      "code": "2.38",
+      "title_es": "Estudio de casos",
+      "printed_page": 38,
+      "pdf_page": 117,
+      "file": "s2-38-estudiodecasos.txt",
+      "chars": 2983
+    },
+    {
+      "n": 44,
+      "section": 2,
+      "code": "2.40",
+      "title_es": "Jurado 13",
+      "printed_page": 40,
+      "pdf_page": 119,
+      "file": "s2-39-jurado.txt",
+      "chars": 9033
+    },
+    {
+      "n": 45,
+      "section": 2,
+      "code": "2.46",
+      "title_es": "Noticiero popular",
+      "printed_page": 46,
+      "pdf_page": 125,
+      "file": "s2-40-noticieropopular.txt",
+      "chars": 5450
+    },
+    {
+      "n": 46,
+      "section": 2,
+      "code": "2.49",
+      "title_es": "En n o revuelto ganancia de pescadores",
+      "printed_page": 49,
+      "pdf_page": 128,
+      "file": "s2-41-ennorevueltogananciadepescadores.txt",
+      "chars": 3884
+    },
+    {
+      "n": 47,
+      "section": 2,
+      "code": "2.52",
+      "title_es": "La ley del mar",
+      "printed_page": 52,
+      "pdf_page": 131,
+      "file": "s2-42-laleydelmar.txt",
+      "chars": 3243
+    },
+    {
+      "n": 48,
+      "section": 2,
+      "code": "2.55",
+      "title_es": "La Pecera",
+      "printed_page": 55,
+      "pdf_page": 134,
+      "file": "s2-43-lapecera.txt",
+      "chars": 8094
+    },
+    {
+      "n": 49,
+      "section": 2,
+      "code": "2.58",
+      "title_es": "La piñata",
+      "printed_page": 58,
+      "pdf_page": 137,
+      "file": "s2-44-lapinata.txt",
+      "chars": 5809
+    },
+    {
+      "n": 50,
+      "section": 2,
+      "code": "2.61",
+      "title_es": "Lectura de cartas",
+      "printed_page": 61,
+      "pdf_page": 140,
+      "file": "s2-45-lecturadecartas.txt",
+      "chars": 9646
+    },
+    {
+      "n": 51,
+      "section": 2,
+      "code": "2.66",
+      "title_es": "Pozo de la realidad",
+      "printed_page": 66,
+      "pdf_page": 145,
+      "file": "s2-46-pozodelarealidad.txt",
+      "chars": 3203
+    },
+    {
+      "n": 52,
+      "section": 2,
+      "code": "2.67",
+      "title_es": "El dominó",
+      "printed_page": 67,
+      "pdf_page": 146,
+      "file": "s2-47-eldomino.txt",
+      "chars": 4587
+    },
+    {
+      "n": 53,
+      "section": 2,
+      "code": "2.70",
+      "title_es": "Lotería",
+      "printed_page": 70,
+      "pdf_page": 149,
+      "file": "s2-48-loteria.txt",
+      "chars": 3252
+    },
+    {
+      "n": 54,
+      "section": 2,
+      "code": "2.72",
+      "title_es": "La liga del saber",
+      "printed_page": 72,
+      "pdf_page": 151,
+      "file": "s2-49-laligadelsaber.txt",
+      "chars": 4972
+    },
+    {
+      "n": 55,
+      "section": 2,
+      "code": "2.74",
+      "title_es": "Sombras chinas",
+      "printed_page": 74,
+      "pdf_page": 153,
+      "file": "s2-50-sombraschinas.txt",
+      "chars": 2913
+    },
+    {
+      "n": 56,
+      "section": 2,
+      "code": "2.77",
+      "title_es": "¿Qué sabemos?",
+      "printed_page": 77,
+      "pdf_page": 156,
+      "file": "s2-51-quesabemos.txt",
+      "chars": 6688
+    },
+    {
+      "n": 57,
+      "section": 2,
+      "code": "2.82",
+      "title_es": "La búsqueda del tesoro",
+      "printed_page": 82,
+      "pdf_page": 161,
+      "file": "s2-52-labusquedadeltesoro.txt",
+      "chars": 20534
+    },
+    {
+      "n": 58,
+      "section": 2,
+      "code": "2.91",
+      "title_es": "Puro cuento",
+      "printed_page": 91,
+      "pdf_page": 170,
+      "file": "s2-53-purocuento.txt",
+      "chars": 3526
+    },
+    {
+      "n": 59,
+      "section": 2,
+      "code": "2.94",
+      "title_es": "La carta",
+      "printed_page": 94,
+      "pdf_page": 173,
+      "file": "s2-54-lacarta.txt",
+      "chars": 2142
+    },
+    {
+      "n": 60,
+      "section": 3,
+      "code": "3.1",
+      "title_es": "Las figuras",
+      "printed_page": 1,
+      "pdf_page": 176,
+      "file": "s3-55-lasfiguras.txt",
+      "chars": 2992
+    },
+    {
+      "n": 61,
+      "section": 3,
+      "code": "3.5",
+      "title_es": "Ls historia",
+      "printed_page": 5,
+      "pdf_page": 180,
+      "file": "s3-56-lshistoria.txt",
+      "chars": 5819
+    },
+    {
+      "n": 62,
+      "section": 3,
+      "code": "3.9",
+      "title_es": "Descripción objetiva y subjetiva",
+      "printed_page": 9,
+      "pdf_page": 184,
+      "file": "s3-57-descripcionobjetivaysubjetiva.txt",
+      "chars": 2672
+    },
+    {
+      "n": 63,
+      "section": 3,
+      "code": "3.11",
+      "title_es": "Palabras claves",
+      "printed_page": 11,
+      "pdf_page": 186,
+      "file": "s3-58-palabrasclaves.txt",
+      "chars": 1684
+    },
+    {
+      "n": 64,
+      "section": 3,
+      "code": "3.13",
+      "title_es": "Laberintos",
+      "printed_page": 13,
+      "pdf_page": 188,
+      "file": "s3-59-laberintos.txt",
+      "chars": 4224
+    },
+    {
+      "n": 65,
+      "section": 3,
+      "code": null,
+      "title_es": "Cadena de asociaciones",
+      "printed_page": null,
+      "pdf_page": 189,
+      "file": "s3-x-cadenadeasociaciones.txt",
+      "chars": 1256,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 66,
+      "section": 3,
+      "code": "3.15",
+      "title_es": "La última letra",
+      "printed_page": 15,
+      "pdf_page": 190,
+      "file": "s3-60-laultimaletra.txt",
+      "chars": 1656
+    },
+    {
+      "n": 67,
+      "section": 3,
+      "code": "3.16",
+      "title_es": "Conexiones",
+      "printed_page": 16,
+      "pdf_page": 191,
+      "file": "s3-61-conexiones.txt",
+      "chars": 1197
+    },
+    {
+      "n": 68,
+      "section": 3,
+      "code": "3.17",
+      "title_es": "Telegrama corto",
+      "printed_page": 17,
+      "pdf_page": 192,
+      "file": "s3-62-telegramacorto.txt",
+      "chars": 526
+    },
+    {
+      "n": 69,
+      "section": 3,
+      "code": "3.18",
+      "title_es": "Objeto y numero",
+      "printed_page": 18,
+      "pdf_page": 193,
+      "file": "s3-63-objetoynumero.txt",
+      "chars": 1775
+    },
+    {
+      "n": 70,
+      "section": 3,
+      "code": "3.20",
+      "title_es": "Lectura eficiente",
+      "printed_page": 20,
+      "pdf_page": 195,
+      "file": "s3-64-lecturaeficiente.txt",
+      "chars": 26027
+    },
+    {
+      "n": 71,
+      "section": 4,
+      "code": "4.1",
+      "title_es": "Yo lo miro así",
+      "printed_page": 1,
+      "pdf_page": 200,
+      "file": "s4-01-yolomiroasi.txt",
+      "chars": 1326
+    },
+    {
+      "n": 72,
+      "section": 4,
+      "code": "4.3",
+      "title_es": "Idioma, lenguaje, expresión",
+      "printed_page": 3,
+      "pdf_page": 202,
+      "file": "s4-02-idiomalenguajeexpresion.txt",
+      "chars": 2189
+    },
+    {
+      "n": 73,
+      "section": 4,
+      "code": "4.5",
+      "title_es": "El rumor",
+      "printed_page": 5,
+      "pdf_page": 204,
+      "file": "s4-03-elrumor.txt",
+      "chars": 1326
+    },
+    {
+      "n": 74,
+      "section": 4,
+      "code": "4.7",
+      "title_es": "Comunicación cifrada",
+      "printed_page": 7,
+      "pdf_page": 206,
+      "file": "s4-04-comunicacioncifrada.txt",
+      "chars": 5079
+    },
+    {
+      "n": 75,
+      "section": 4,
+      "code": "4.11",
+      "title_es": "Doble personalidad",
+      "printed_page": 11,
+      "pdf_page": 210,
+      "file": "s4-05-doblepersonalidad.txt",
+      "chars": 2516
+    },
+    {
+      "n": 76,
+      "section": 4,
+      "code": "4.14",
+      "title_es": "¿Es así?",
+      "printed_page": 14,
+      "pdf_page": 213,
+      "file": "s4-06-esasi.txt",
+      "chars": 819
+    },
+    {
+      "n": 77,
+      "section": 4,
+      "code": "4.15",
+      "title_es": "Comunicación sin hablar, sin ver, sin oír",
+      "printed_page": 15,
+      "pdf_page": 214,
+      "file": "s4-07-comunicacionsinhablarsinversinoir.txt",
+      "chars": 3134
+    },
+    {
+      "n": 78,
+      "section": 4,
+      "code": "4.19",
+      "title_es": "La persona particular",
+      "printed_page": 19,
+      "pdf_page": 218,
+      "file": "s4-08-lapersonaparticular.txt",
+      "chars": 1412
+    },
+    {
+      "n": 79,
+      "section": 5,
+      "code": "5.5",
+      "title_es": "Rompecabezas",
+      "printed_page": 5,
+      "pdf_page": 226,
+      "file": "s5-65-rompecabezas.txt",
+      "chars": 2588
+    },
+    {
+      "n": 80,
+      "section": 5,
+      "code": "5.8",
+      "title_es": "El muro",
+      "printed_page": 8,
+      "pdf_page": 229,
+      "file": "s5-66-elmuro.txt",
+      "chars": 3433
+    },
+    {
+      "n": 81,
+      "section": 5,
+      "code": "5.12",
+      "title_es": "Reconstrucción .",
+      "printed_page": 12,
+      "pdf_page": 232,
+      "file": "s5-67-reconstruccion.txt",
+      "chars": 4079
+    },
+    {
+      "n": 82,
+      "section": 5,
+      "code": "5.16",
+      "title_es": "La gente pide",
+      "printed_page": 16,
+      "pdf_page": 237,
+      "file": "s5-68-lagentepide.txt",
+      "chars": 1715
+    },
+    {
+      "n": 83,
+      "section": 5,
+      "code": "5.18",
+      "title_es": "Zapatos perdidos",
+      "printed_page": 18,
+      "pdf_page": 239,
+      "file": "s5-69-zapatosperdidos.txt",
+      "chars": 2127
+    },
+    {
+      "n": 84,
+      "section": 5,
+      "code": "5.22",
+      "title_es": "El pueblo necesita",
+      "printed_page": 22,
+      "pdf_page": 243,
+      "file": "s5-70-elpueblonecesita.txt",
+      "chars": 4938
+    },
+    {
+      "n": 85,
+      "section": 5,
+      "code": "5.25",
+      "title_es": "Uno para todos",
+      "printed_page": 25,
+      "pdf_page": 246,
+      "file": "s5-71-unoparatodos.txt",
+      "chars": 587
+    },
+    {
+      "n": 86,
+      "section": 5,
+      "code": "5.33",
+      "title_es": "Remover obstáculos",
+      "printed_page": 33,
+      "pdf_page": 249,
+      "file": "s5-72-removerobstaculos.txt",
+      "chars": 2960
+    },
+    {
+      "n": 87,
+      "section": 5,
+      "code": "5.36",
+      "title_es": "Campos de fuerza",
+      "printed_page": 36,
+      "pdf_page": 257,
+      "file": "s5-73-camposdefuerza.txt",
+      "chars": 3280
+    },
+    {
+      "n": 88,
+      "section": 5,
+      "code": "5.38",
+      "title_es": "Miremos más allá",
+      "printed_page": 38,
+      "pdf_page": 259,
+      "file": "s5-74-miremosmasalla.txt",
+      "chars": 11909
+    },
+    {
+      "n": 89,
+      "section": 5,
+      "code": null,
+      "title_es": "El tiro al blanco",
+      "printed_page": null,
+      "pdf_page": 265,
+      "file": "s5-x-eltiroalblanco.txt",
+      "chars": 5235,
+      "recovered": "manual body read"
+    },
+    {
+      "n": 90,
+      "section": 5,
+      "code": "5.48",
+      "title_es": "El Luche de la planificación",
+      "printed_page": 48,
+      "pdf_page": 268,
+      "file": "s5-75-elluchedelaplanificacion.txt",
+      "chars": 1626
+    },
+    {
+      "n": 91,
+      "section": 5,
+      "code": "5.50",
+      "title_es": "La baraja de la planificación",
+      "printed_page": 50,
+      "pdf_page": 270,
+      "file": "s5-76-labarajadelaplanificacion.txt",
+      "chars": 11130
+    }
+  ],
+  "count": 91,
+  "chars_covered": 350190
+}

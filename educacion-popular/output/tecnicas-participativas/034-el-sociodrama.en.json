@@ -1,0 +1,49 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "UTILIZACIÓN",
+    "translation": "USE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "La podemos utilizar:",
+    "translation": "We can use it:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "source": "• Para empezar a estudiar un tema: como diagnóstico o para conocer lo que sabemos de un tema.",
+    "translation": "• To begin studying a topic: as a diagnosis or to find out what we know about a topic.",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "source": "• Para analizar un aspecto de un tema. En el caso que estemos estudiando un tema y queramos profundizar uno de sus aspectos.",
+    "translation": "• To analyze one aspect of a topic. When we are studying a topic and want to delve deeper into one of its aspects.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "• Al finalizar el estudio de un tema (como conclusión o síntesis). En este caso, lo haríamos para ver qué hemos comprendido de lo estudiado, o a qué conclusiones hemos llegado.",
+    "translation": "• Upon completing the study of a topic (as a conclusion or synthesis). In this case, we would do so to see what we have understood from what we studied, or what conclusions we have reached.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

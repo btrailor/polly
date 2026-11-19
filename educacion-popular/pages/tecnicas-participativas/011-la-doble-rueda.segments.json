@@ -88,17 +88,24 @@
     "kind": "body",
     "title": null,
     "group": null,
-    "source": "Las parejas que salen van formando luego el jurado que determinará qué pareja pierde cada vez. La dinámica continúa sucesivamente hasta que queda una pareja sola al centro, que es la ganadora."
+    "source": "Las parejas que salen van formando luego el jurado que determinará qué pareja pierde cada vez."
   },
   {
     "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "La dinámica continúa sucesivamente hasta que queda una pareja sola al centro, que es la ganadora."
+  },
+  {
+    "id": "seg-015",
     "kind": "heading",
     "title": null,
     "group": null,
     "source": "IV. RECOMENDACIONES"
   },
   {
-    "id": "seg-015",
+    "id": "seg-016",
     "kind": "body",
     "title": null,
     "group": null,

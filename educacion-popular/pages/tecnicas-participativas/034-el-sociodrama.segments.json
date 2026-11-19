@@ -1,0 +1,37 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "UTILIZACIÓN"
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "La podemos utilizar:"
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "• Para empezar a estudiar un tema: como diagnóstico o para conocer lo que sabemos de un tema."
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "• Para analizar un aspecto de un tema. En el caso que estemos estudiando un tema y queramos profundizar uno de sus aspectos."
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "• Al finalizar el estudio de un tema (como conclusión o síntesis). En este caso, lo haríamos para ver qué hemos comprendido de lo estudiado, o a qué conclusiones hemos llegado."
+  }
+]
