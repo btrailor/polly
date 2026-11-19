@@ -158,7 +158,7 @@
     "kind": "body",
     "title": null,
     "group": null,
-    "source": "4.— Sale otro compañero que añade otras estatuas y explica por qué las añadió."
+    "source": "4.— Sale otro compañero que agrega otras estatuas y explica por qué las añadió."
   },
   {
     "id": "seg-024",
@@ -193,13 +193,6 @@
     "kind": "list",
     "title": null,
     "group": null,
-    "source": "* Cambios por quitar estatuas"
-  },
-  {
-    "id": "seg-029",
-    "kind": "list",
-    "title": null,
-    "group": null,
-    "source": "* Cambios por añadir nuevas estatuas"
+    "source": "* Cambios por nuevas estatuas."
   }
 ]

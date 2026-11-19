@@ -63,7 +63,7 @@
     {
       "n": 11,
       "title": "La doble rueda",
-      "status": "qa_failed",
+      "status": "pass",
       "page_id": "011-la-doble-rueda"
     },
     {
@@ -87,7 +87,8 @@
     {
       "n": 15,
       "title": "El asesino",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "015-el-asesino"
     },
     {
       "n": 16,
@@ -491,6 +492,6 @@
       "status": "missing"
     }
   ],
-  "passed": 34,
+  "passed": 36,
   "total": 91
 }

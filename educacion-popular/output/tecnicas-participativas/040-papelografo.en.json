@@ -1,0 +1,187 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES",
+    "translation": "MATERIALS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Papeles grandes, marcadores (si es posible de diferente colores)",
+    "translation": "Large sheets of paper, markers (different colors if possible)",
+    "error": null,
+    "glossary_hits": [
+      "marcador"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO.",
+    "translation": "II. DEVELOPMENT.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se escribe en los papeles ordenadamente y con letra grande los acuerdos a que ha llegado un grupo en la discusión de cualquier tema.",
+    "translation": "The agreements reached by a group in discussing any topic are written on the sheets of paper in an orderly manner and in large letters.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "acuerdos",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "LA PARTICIPACIÓN",
+    "translation": "PARTICIPATION",
+    "error": null,
+    "glossary_hits": [
+      "participacion"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "La utilización:",
+    "translation": "Its use:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "El papelógrafo es un instrumento muy útil porque permite que todo lo que se ha ido discutiendo a lo largo de una jornada de capacitación quede por escrito y los participantes puedan retornar a los elementos o síntesis que se han ido haciendo. El papelógrafo puede utilizarse en cualquier fase del proceso siendo fundamentalmente un instrumento del cálculo colectivo que permite recoger en síntesis lo central de las reflexiones del grupo.",
+    "translation": "The flip chart is a very useful instrument because it allows everything discussed throughout a capacity building session to be recorded in writing, and participants can return to the elements or syntheses that have been developed. The flip chart can be used at any stage of the process, serving fundamentally as an instrument of collective calculation that captures in summary form the core of the group's reflections.",
+    "error": null,
+    "glossary_hits": [
+      "capacitacion",
+      "grupo",
+      "papelografo",
+      "participantes",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Su utilización para un diagnóstico:",
+    "translation": "Its use for a diagnosis:",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Se le puede pedir a un grupo que en un papelógrafo identifique los problemas más sentidos que ellos crean que hay en su comunidad.",
+    "translation": "A group can be asked to identify on a flip chart the most deeply felt problems they believe exist in their community.",
+    "error": null,
+    "glossary_hits": [
+      "comunidad",
+      "grupo",
+      "papelografo"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Trabajando en grupos: los problemas del barrio.",
+    "translation": "Working in groups: the neighborhood's problems.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "En el grupo hemos visto los siguientes problemas como los más resaltantes...",
+    "translation": "In the group we have identified the following as the most prominent problems...",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Su utilización para recoger las conclusiones sobre un tema:",
+    "translation": "Its use for gathering conclusions on a topic:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede al plenario, después de haber aplicado cualquier otra técnica o dinámica específica para analizar un tema, que cada grupo o el plenario haga un papelógrafo con las conclusiones que al respecto se han sacado de la discusión.",
+    "translation": "In plenary, after having applied any other specific technique or dynamic to analyze a topic, each group or the plenary can prepare a flip chart with the conclusions drawn from the discussion.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "grupo",
+      "papelografo",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "Pero tenemos que ver que también hay problemas que son típicos de nuestro barrio.",
+    "translation": "But we have to recognize that there are also problems that are typical of our neighborhood.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Creo que hay que intentar el mejoramiento...",
+    "translation": "I think we need to strive for improvement...",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "Su utilización para planificar trabajos:",
+    "translation": "Its use for planning work:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Se le pide al grupo que escriba en un papelógrafo los pasos o actividades que va a llevar a cabo.",
+    "translation": "The group is asked to write on a flip chart the steps or activities it will carry out.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "papelografo"
+    ]
+  }
+]
