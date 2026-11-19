@@ -21,6 +21,7 @@ is printed + offset.
 
 Output: books/tomo1-text/section-<n>-<NN>-<slug>.txt plus notes/TOMO1-INDEX.json
 """
+import difflib
 import json
 import re
 import unicodedata
@@ -78,8 +79,16 @@ def main():
     page_of = []
     page = 1
     for ln in lines:
+        # pdftotext emits page breaks as form feeds, sometimes several on one
+        # line and sometimes wrapping the line's text:
+        #   "\x0c\x0c  heading text"
+        # Leading breaks advance the page BEFORE this line's text is assigned;
+        # trailing breaks advance it AFTER. The text between two breaks
+        # therefore belongs to the page that follows the first break.
+        leading = len(ln) - len(ln.lstrip("\x0c"))
+        page += leading
         page_of.append(page)
-        page += ln.count("\x0c")
+        page += ln.count("\x0c") - leading
 
     page_start = {}
     for i, p in enumerate(page_of):
@@ -172,6 +181,46 @@ def main():
 
     print(f"located: {len(placed)}")
 
+    # Display headings often sit on a page of their own, one page BEFORE the
+    # printed page the footer refers to. Look back for the title so the slice
+    # includes the technique's name.
+    def find_heading(entry, start_line, lookback_lines=170):
+        target = fold(entry["title_es"])
+        if len(target) < 5:
+            return None
+        best = None
+        best_score = 0.0
+        for j in range(max(0, start_line - lookback_lines), start_line):
+            s = lines[j].strip()
+            if not s or len(s) > 70:
+                continue
+            f = fold(s)
+            if len(f) < 5:
+                continue
+            score = difflib.SequenceMatcher(None, target, f).ratio()
+            if len(target) >= 7 and any(target[i:i + 7] in f for i in range(len(target) - 6)):
+                score = max(score, 0.80)
+            # Prefer the CLOSEST match to the content page: a heading sits on
+            # its own page just before the content, so among equally good
+            # candidates take the latest one.
+            if score > best_score or (score == best_score and best is not None and j > best):
+                best_score = score
+                best = j
+        if best is not None and best_score >= 0.78:
+            return best
+        return None
+
+    heading_hits = 0
+    for p in placed:
+        content_start = page_start.get(p["pdf_page"], 0)
+        h = find_heading(p, content_start)
+        if h is not None and h < content_start:
+            p["content_line"] = content_start
+            p["pdf_page"] = page_of[h]
+            placed.sort(key=lambda x: x["pdf_page"])
+            heading_hits += 1
+    print(f"headings pulled in from the preceding page: {heading_hits}")
+
     # ---------- slice ----------
     if OUTDIR.exists():
         for f in OUTDIR.glob("*.txt"):
@@ -180,7 +229,7 @@ def main():
 
     index = []
     for i, p in enumerate(placed):
-        start_line = page_start.get(p["pdf_page"], 0)
+        start_line = p.get("content_line", page_start.get(p["pdf_page"], 0))
         end_line = page_start.get(placed[i + 1]["pdf_page"], len(lines)) if i + 1 < len(placed) else len(lines)
         body = "\n".join(lines[start_line:end_line]).strip()
         if len(body) < 150:

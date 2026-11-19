@@ -35,8 +35,16 @@ def main():
     page_of = []
     page = 1
     for ln in lines:
+        # pdftotext emits page breaks as form feeds, sometimes several on one
+        # line and sometimes wrapping the line's text:
+        #   "\x0c\x0c  heading text"
+        # Leading breaks advance the page BEFORE this line's text is assigned;
+        # trailing breaks advance it AFTER. The text between two breaks
+        # therefore belongs to the page that follows the first break.
+        leading = len(ln) - len(ln.lstrip("\x0c"))
+        page += leading
         page_of.append(page)
-        page += ln.count("\x0c")
+        page += ln.count("\x0c") - leading
 
     # code -> list of pdf pages where it appears
     occurrences = {}

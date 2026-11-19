@@ -52,6 +52,11 @@ MANUAL = [
     ("Juego de roles", 84, 87, 2),
     ("Idioma, lenguaje, expresión", 202, 203, 4),
     ("Tareas", 243, 246, 5),
+    # Display headings that the TOC page arithmetic could not reach because
+    # their footers were damaged. "CAD6WA DE ASOCIACIONES" heads pdf p189;
+    # "El tiro al blanco" (the whiteboards technique) runs pdf p265-268.
+    ("Cadena de asociaciones", 189, 190, 3),
+    ("El tiro al blanco", 265, 269, 5),
 ]
 
 
@@ -77,8 +82,16 @@ def main():
     page_of = []
     page = 1
     for ln in lines:
+        # pdftotext emits page breaks as form feeds, sometimes several on one
+        # line and sometimes wrapping the line's text:
+        #   "\x0c\x0c  heading text"
+        # Leading breaks advance the page BEFORE this line's text is assigned;
+        # trailing breaks advance it AFTER. The text between two breaks
+        # therefore belongs to the page that follows the first break.
+        leading = len(ln) - len(ln.lstrip("\x0c"))
+        page += leading
         page_of.append(page)
-        page += ln.count("\x0c")
+        page += ln.count("\x0c") - leading
 
     page_start = {}
     for i, p in enumerate(page_of):
@@ -125,6 +138,16 @@ def main():
             }
         )
         print(f"recovered {title!r}: pdf p{p_start}-{p_end}, {len(body)} chars")
+
+    # Drop any technique already present at the same section and page: the
+    # section-specific extractors may already have claimed it.
+    existing_keys = {
+        (t["section"], t.get("pdf_page")) for t in index["techniques"]
+    }
+    added = [
+        a for a in added
+        if (a["section"], a.get("pdf_page")) not in existing_keys
+    ]
 
     index["techniques"].extend(added)
     index["techniques"].sort(key=lambda t: (t["section"], t.get("pdf_page") or 0))
