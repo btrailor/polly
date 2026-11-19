@@ -5,22 +5,55 @@ Translate **"Técnicas Participativas para la Educación Popular"** (Spanish) in
 English, technique by technique, from page images/pastes supplied by Brett.
 
 ## Current status
-- **Stage:** pipeline implemented, verified end-to-end, awaiting first real technique.
-- **Book location:** not yet on disk (Brett supplies scans/pastes in chat).
-- **Techniques translated:** 0 real ones. The fixture technique (Group Dynamics)
-  ran clean through the full chain as the verification case.
+- **Stage:** pipeline proven on real scanned book text; book fully located and sliced.
+- **Book:** COMPLETE text-layer copy found — `books/tomo1-COMPLETE.pdf`, CIDE 2nd ed.
+  (Santiago de Chile, 1989), 279 pp., 227k chars of extractable Spanish. **No OCR
+  needed for this edition.**
+- **Techniques identified:** 77 of ~89 (12 not yet matched to body text).
+- **Techniques translated end to end:** 1 ("El correo", code 1.10).
 - **Last updated:** 2026-11-19
 
+## Book identity (confirmed)
+- **Título:** *Técnicas participativas para la educación popular*, Tomo I
+- **Autoras:** Laura Vargas Vargas y Graciela Bustillos de Núñez
+- **Ilustraciones:** Miguel Marfán
+- **Editorial:** ALFORJA, Programa Coordinado de Educación Popular (San José, Costa Rica)
+- **Ediciones:** 1ª CEP 1984 · 8ª ALFORJA 1999 (279 p., ISBN 9977-926-01-8) ·
+  CIDE Chile 2ª ed. 1989 (ISBN 9977-926-00-X) — the copy we have
+- **Tomo II** (1988) covers structural, economic, political and ideological analysis.
+
+**Five sections / ~89 techniques:**
+1. Dinámicas de animación (1.x) — ~42
+2. Técnicas de análisis general (2.x) — ~24
+3. Ejercicios de abstracción (3.x) — ~11
+4. Ejercicios de comunicación (4.x) — ~7
+5. Dinámicas de organización y planificación (5.x) — ~16
+
+## Sources for the book
+- Complete text-layer PDF: evalparticipativa.net (279 pp.) → `books/tomo1-COMPLETE.pdf`
+- Excerpt scan (61 pp., image-only): Red Alforja Mediateca Google Drive
+  → `books/tomo1-drive.pdf`. **Confirmed an excerpt** — technique codes jump
+  2.2 → 2.24 and 5.54 → 5.71.
+- Research reports: `notes/BOOK-RESEARCH.md`, `notes/FINAL-REPORT.md`
+
 ## Pipeline
-`scripts/pipeline.py` — six subcommands: `repair`, `segment`, `translate`,
-`qa`, `emit`, `glossary-diff`, plus `render` (runs the whole chain).
+`scripts/pipeline.py` — subcommands: `ocr`, `repair`, `segment`, `translate`,
+`qa`, `emit`, `glossary-diff`, `render`.
 `RUNBOOK.md` has the per-technique command sequence.
 
-Models: repair + glossary-diff use `minimax-m3.1-flash`; translate uses
-`glm-5.2`.
+Models (benchmarked, 5 runs each on a real scanned page):
+| Stage | Model | Why |
+|---|---|---|
+| repair | `gemma4:31b` | only model that reliably finished a full page: 3/3 |
+| translate | `glm-5.2` | best naturalness; text is short enough that reasoning fits |
+| glossary-diff | `minimax-m3.1-flash` | one term at a time |
+| ocr | tesseract `spa` | Spanish pack installed at `/opt/homebrew/share/tessdata/` |
+
+**Do not use** `minimax-m3.1-flash` or `kimi-k2.7-code` for repair: they burn
+the whole token budget on reasoning and return an empty string (0/3).
 
 ### Defects found and fixed during verification
-The first implementation passed a naive read but failed under test. Seven
+The first implementation passed a naive read but failed under test. Nine
 fixes were applied and each was re-verified:
 
 1. **Segmentation split paragraphs mid-sentence.** The segmenter emitted one
@@ -44,11 +77,15 @@ fixes were applied and each was re-verified:
 6. **Token truncation produced silent empties.** A short `max_tokens` made the
    model finish with `finish_reason=length` and empty content, which the
    pipeline accepted as a successful empty translation. `api_call` now raises
-   on truncation and on empty responses, and the term-lookup call has enough
-   headroom.
+   on truncation and on empty responses.
 7. **QA structure parity was hardcoded to "ok"** and `render` crashed with
    `'Namespace' object has no attribute 'resume'`. Both fixed; the parity
    check now compares ids and order against the sibling segments file.
+8. **`render` did not forward `--resume`.** Added, plus namespace normalisation
+   so every inner stage sees the flags it expects.
+9. **The repair model could not finish a real page.** Reasoning-heavy models
+   exhausted the token budget on a full technique page and returned nothing.
+   Benchmarked four models and switched repair to `gemma4:31b`.
 
 ### Verification
 Both QA gates were proven able to fail: a deliberately dropped segment produced
@@ -100,9 +137,15 @@ projects/educacion-popular/
 ```
 
 ## Open items
-- [ ] First real technique translated and Brett-reviewed.
+- [ ] Match the remaining 12 techniques whose TOC titles did not align to body
+      text (El bum, Chocoljít'jtio, Cuinto dramatizado, La liga del saber,
+      Sombras chinas, La búsqueda del tesoro, Lectura eficiente,
+      Yo lo miro así, Miremos más allá, El tiro al blanco, + 2 OCR-garbled).
+- [ ] Translate the remaining techniques; QA must report PASS for each.
 - [ ] Capture where Brett wants finished translations filed long-term (vault path).
       Likely `03-Scrolls` — the vault conventions place "pedagogical theory,
       educational design, Freire, popular education" in the Scrolls domain.
-- [ ] Book structure research (delegated) — whether a digital copy exists with
-      extractable text, and the full technique list.
+      Note: `03-Scrolls/Popular Education Theory Corpus.md` already indexes
+      Brett's related source PDFs.
+- [ ] Grow the glossary from the book itself (the ~89 technique titles plus
+      recurring vocabulary).
