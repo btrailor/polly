@@ -65,8 +65,16 @@ def strip_accents(text):
 
 
 def title_case(name):
-    """Title Case with spaces, keeping small words lowercase."""
+    """Title Case with spaces, keeping small words lowercase.
+
+    Handles a leading inverted question mark: "¿quién empezó el movimiento"
+    becomes "¿Quién Empezó el Movimiento", not "¿quién Empezó el Movimiento".
+    """
     small = {"a", "an", "the", "de", "del", "la", "el", "y", "en", "por", "para", "con", "sin"}
+    prefix = ""
+    if name.startswith(("¿", "¡")):
+        prefix = name[0]
+        name = name[1:]
     words = name.split()
     out = []
     for i, w in enumerate(words):
@@ -75,7 +83,7 @@ def title_case(name):
             out.append(low)
         else:
             out.append(low.capitalize())
-    return " ".join(out)
+    return prefix + " ".join(out)
 
 
 def safe_filename(name):
