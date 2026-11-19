@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "un hombre de principio",
+    "translation": "a man of principle",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "list",
+    "title": null,
+    "source": "I OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: WARM-UP",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Todos los participantes se sientan en círculo. El coordinador en el centro, inicia el juego narrando cualquier historia donde todo debe empezar con una letra determinada.",
+    "translation": "All the participants sit in a circle. The coordinator, in the center, starts the game by telling any story in which everything must begin with a certain letter.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "El que se equivoca o tarda más de cuatro segundos en responder pasa al centro y / o da una prenda. Después de un rato se varía la letra. Deben hacerse las preguntas rápidamente.",
+    "translation": "Whoever makes a mistake or takes more than four seconds to answer goes to the center and/or forfeits a personal item. After a while the letter is changed. The questions should be asked quickly.",
+    "error": null,
+    "glossary_hits": []
+  }
+]
