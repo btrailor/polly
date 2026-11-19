@@ -1,0 +1,105 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: Dar elementos de análisis sobre un tema.",
+    "translation": "I. OBJECTIVE: To provide elements for analysis on a given topic.",
+    "error": null,
+    "glossary_hits": [
+      "analisis"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO",
+    "translation": "II. PROCEDURE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "1. Sobre cualquier tema general, se prepara un cuento, o una historia.",
+    "translation": "1. On any general topic, a story or narrative is prepared.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "2. Se escoge una cantidad de participantes según el número de personajes de la historia, para que la representen en forma de mímica, mientras el coordinador o uno de los participantes va leyendo el texto.",
+    "translation": "2. A number of participants are selected according to the number of characters in the story, so they can act it out in mime while the coordinator or one of the participants reads the text aloud.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Una vez que se ha ensayado, se presenta al conjunto de los participantes.",
+    "translation": "3. Once it has been rehearsed, it is presented to the entire group of participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "source": "4. Siguiendo los mismos pasos que las otras técnicas de actuación, se realiza la discusión.",
+    "translation": "4. Following the same steps as the other acting techniques, the discussion is held.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. RECOMENDACIONES:",
+    "translation": "IV. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Los temas más generales como, por ejemplo, \"La pobreza\", \"El machismo\", \"La religión\", \"La organización de la sociedad\", etc. se prestan para realizar una historia que permita profundizar en el desarrollo histórico.",
+    "translation": "Broad themes such as \"Poverty,\" \"Machismo,\" \"Religion,\" \"The organization of society,\" and so on lend themselves to creating a story that allows for a deeper exploration of historical development.",
+    "error": null,
+    "glossary_hits": [
+      "la organizacion",
+      "organizacion",
+      "sociedad"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Es necesario dominar bien el tema para la redacción de la historia y ubicar los puntos históricos más importantes.",
+    "translation": "It is necessary to have a thorough command of the subject in order to write the history and identify the most important historical points.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Recoger anécdotas o cuentos que tengan toda una enseñanza o moraleja.",
+    "translation": "Collect anecdotes or stories that carry a whole teaching or moral lesson.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

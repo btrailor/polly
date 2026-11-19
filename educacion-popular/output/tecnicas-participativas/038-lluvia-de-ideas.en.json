@@ -1,0 +1,364 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO:",
+    "translation": "OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Poner en común el conjunto de ideas o conocimientos que cada uno de los participantes tiene sobre un tema y colectivamente llegar a una síntesis, conclusiones o acuerdos comunes.",
+    "translation": "To share the set of ideas or knowledge that each of the participants has on a topic and collectively arrive at a synthesis, conclusions, or common agreements.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "acuerdos",
+      "conocimiento",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO:",
+    "translation": "PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador debe hacer una pregunta clara, que exprese el objetivo que se persigue. La pregunta debe permitir que los participantes puedan responder a partir de su realidad, de su experiencia, luego, cada participante debe decir una idea a la vez sobre lo que piensa acerca del tema.",
+    "translation": "The coordinator should ask a clear question that expresses the objective being pursued. The question must allow the participants to respond based on their reality, on their experience; then, each participant should state one idea at a time about what they think regarding the topic.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "experiencia",
+      "participantes",
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Solamente se le pide al compañero que aclare lo que dice en caso de que no se le haya comprendido. La cantidad de ideas que cada participante puede dar es limitada.",
+    "translation": "Participants are only asked to clarify what they have said if it was not understood. The number of ideas each participant can contribute is limited.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Mientras los participantes van expresando sus ideas, la anotación de la lluvia de ideas puede hacerse tal como van surgiendo, en desorden, si el objetivo es conocer la opinión que el grupo tiene de un tema específico; una vez terminado este paso se discute para escoger aquellas ideas que resuman la opinión de la mayoría del grupo, o se elaboran en grupo las conclusiones, realizándose un proceso de eliminación o recorte de ideas.",
+    "translation": "As participants express their ideas, the Brainstorming can be recorded just as the ideas emerge, in no particular order, if the goal is to learn the group's opinion on a specific topic. Once this step is completed, the group discusses the ideas in order to select those that best summarize the opinion of the majority, or the group draws conclusions together through a process of eliminating or narrowing down ideas.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "lluvia de ideas",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "b.- Si el objetivo es analizar los diferentes aspectos de un problema, o hacer el diagnóstico de una situación importante ir anotando las ideas con cierto orden.",
+    "translation": "b.- If the goal is to analyze the different aspects of a problem, or to carry out the diagnosis of an important situation, the ideas should be recorded in a certain order.",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Al final se obtendrán varias columnas o conjuntos de ideas que nos indicarán dónde se concentra la mayoría de las opiniones del grupo, o cuál constituye el punto predominando cada aspecto del tema a lo largo de la discusión o proceso de formación.",
+    "translation": "At the end, several columns or clusters of ideas will have been produced, indicating where the majority of the group's opinions are concentrated, or which point predominates in each aspect of the topic throughout the discussion or training process.",
+    "error": null,
+    "glossary_hits": [
+      "formacion",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "Lluvia de ideas",
+    "translation": "Brainstorming",
+    "error": null,
+    "glossary_hits": [
+      "lluvia de ideas"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "heading",
+    "title": null,
+    "source": "I. MATERIALES:",
+    "translation": "I. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Papeles pequeños, lápices, cinta adhesiva o masking tape.",
+    "translation": "Small pieces of paper, pencils, adhesive tape or masking tape.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Lo mismo que la anterior, solo que las ideas se escriben en tarjetas, una idea por tarjeta.",
+    "translation": "Same as the previous one, except that the ideas are written on cards, one idea per card.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "Las tarjetas pueden elaborarse en forma individual o en grupos, cada participante lee su tarjeta y luego se van pegando en forma ordenada en una pared o en un papel.",
+    "translation": "The cards can be produced individually or in groups; each participant reads their card aloud, and then the cards are posted in an orderly fashion on a wall or on a sheet of paper.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Formas de clasificar las tarjetas:",
+    "translation": "Ways to sort the cards:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "list",
+    "title": null,
+    "source": "- Identificar el tema o aspecto central y se van colocando juntas todas las que salgan sobre el mismo tema o aspecto, sucesivamente hasta que se hayan clasificado todas las tarjetas.",
+    "translation": "- Identify the central theme or aspect, and group together all the cards that come up on that same theme or aspect, proceeding successively until all the cards have been sorted.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "list",
+    "title": null,
+    "source": "- Si hay varias columnas, se puede poner un título a la columna que sintetice la idea central que se quiere expresar en ella.",
+    "translation": "- If there are several columns, a heading can be given to each column that synthesizes the central idea to be expressed in it.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "En esta etapa el papel del coordinador es el de llevar al grupo a sintetizar el conjunto de tarjetas, de tal forma que se obtenga una visión ordenada y unificada de los diversos aspectos que se desprenden de un tema.",
+    "translation": "At this stage the role of the coordinator is to guide the group in synthesizing the set of cards, so as to obtain an orderly and unified overview of the various aspects that emerge from a topic.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez hechas las columnas y tituladas, puede realizarse una votación por columna para establecer el orden de importancia que el grupo le da a cada uno de los aspectos del tema que se está tratando.",
+    "translation": "Once the columns have been created and given headings, a vote can be taken by column to establish the order of importance that the group assigns to each of the aspects of the topic under discussion.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-020",
+    "kind": "body",
+    "title": null,
+    "source": "Lo importante en esta técnica es el ordenamiento que se va haciendo en las tarjetas para que al final se tenga una visión clara de lo que el grupo piensa, quedando gráficamente expresado en qué aspectos se concentra la mayor cantidad de ideas del grupo.",
+    "translation": "What matters in this technique is the ordering that is carried out with the cards, so that in the end there is a clear view of what the group thinks, with a graphic representation showing on which aspects the greatest number of the group's ideas are concentrated.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-021",
+    "kind": "heading",
+    "title": null,
+    "source": "ESTA TÉCNICA SE PUEDE UTILIZAR:",
+    "translation": "THIS TECHNIQUE CAN BE USED:",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-022",
+    "kind": "body",
+    "title": null,
+    "source": "a.- Para realizar un diagnóstico sobre lo que el grupo conoce o piensa de un tema particular, que se discutirá y profundizará en la discusión de forma colectiva.",
+    "translation": "a.- To carry out a diagnosis of what the group knows or thinks about a particular topic, which will be discussed and explored further through collective discussion.",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-023",
+    "kind": "body",
+    "title": null,
+    "source": "b.- Para elaborar las conclusiones sobre un tema que se haya discutido.",
+    "translation": "b.- To draw conclusions on a topic that has been discussed.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-024",
+    "kind": "body",
+    "title": null,
+    "source": "c.- Para planificar acciones concretas.",
+    "translation": "c.- To plan concrete actions.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-025",
+    "kind": "body",
+    "title": null,
+    "source": "d.- Para evaluar trabajos realizados.",
+    "translation": "d.- To evaluate completed work.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-026",
+    "kind": "heading",
+    "title": null,
+    "source": "NOTA",
+    "translation": "NOTE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-027",
+    "kind": "body",
+    "title": null,
+    "source": "En estas ideas, cuando hay varios aspectos es importante que la lluvia de ideas se vaya realizando por puntos: los logros, luego las dificultades, etc.",
+    "translation": "In these ideas, when there are several aspects, it is important that the Brainstorming be carried out point by point: the achievements, then the difficulties, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "lluvia de ideas"
+    ]
+  },
+  {
+    "id": "seg-028",
+    "kind": "heading",
+    "title": null,
+    "source": "RECOMENDACIONES:",
+    "translation": "RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-029",
+    "kind": "heading",
+    "title": null,
+    "source": "ES ÚTIL UN GRUPO LLUVIA DE IDEAS CUANDO SE TRATA DE PEQUEÑOS GRUPOS, PREPARANDO UN TEMA QUE SE VA A PRESENTAR O EVALUAR.",
+    "translation": "A Brainstorming group is useful when working with small groups, to prepare a topic that will be presented or evaluated.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "lluvia de ideas"
+    ]
+  },
+  {
+    "id": "seg-030",
+    "kind": "heading",
+    "title": null,
+    "source": "ES UNA TÉCNICA EXCELENTE PARA UN GRUPO QUE QUIERA REALIZAR UN TRABAJO MÁS ORGANIZADO Y ÚTIL.",
+    "translation": "It is an excellent technique for a group that wants to carry out more organized and useful work.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-031",
+    "kind": "body",
+    "title": null,
+    "source": "Esta es una técnica que requiere bastante concentración por parte de todos; para que se vayan escuchando ordenadamente las opiniones de cada uno de los participantes.",
+    "translation": "This is a technique that requires considerable concentration from everyone, so that each of the participants' opinions can be heard in an orderly fashion.",
+    "error": null,
+    "glossary_hits": [
+      "participantes",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-032",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador debe preguntar constantemente al plenario si está de acuerdo en la ubicación de cada tarjeta y hacer breves síntesis sobre un conjunto de opiniones dichas.",
+    "translation": "The coordinator should constantly ask the plenary whether it agrees with the placement of each card and provide brief summaries of the set of opinions expressed.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-033",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador debe estar muy atento a que cada tarjeta sea ubicada correctamente; en caso de que no haya acuerdo sobre alguna, dejar que se discuta para llegar colectivamente a un acuerdo.",
+    "translation": "The coordinator must pay close attention to ensure that each card is placed correctly; if there is no agreement on a particular card, allow it to be discussed so that the group can collectively reach an agreement.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-034",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador no debe ubicar las tarjetas según su criterio, sino siempre hacer preguntar a los participantes los que indiquen dónde creen que corresponden. Esto lleva a que los participantes asuman plenamente un papel activo y participativo.",
+    "translation": "The coordinator should not place the cards according to their own judgment, but rather always ask the participants where they believe each one belongs. This ensures that the participants fully take on an active and participatory role.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  }
+]

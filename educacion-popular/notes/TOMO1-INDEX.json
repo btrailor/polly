@@ -22,11 +22,12 @@
       "n": 2,
       "section": 1,
       "code": "1.3",
-      "title_es": "Amiyo secreto",
+      "title_es": "Amigo secreto",
       "printed_page": 3,
       "pdf_page": 20,
       "file": "s1-02-amiyosecreto.txt",
-      "chars": 8526
+      "chars": 8526,
+      "title_es_original": "Amiyo secreto"
     },
     {
       "n": 3,
@@ -125,11 +126,12 @@
       "n": 12,
       "section": 1,
       "code": "1.18",
-      "title_es": "Unhombre de principios",
+      "title_es": "Un hombre de principios",
       "printed_page": 18,
       "pdf_page": 35,
       "file": "s1-09-unhombredeprincipios.txt",
-      "chars": 740
+      "chars": 740,
+      "title_es_original": "Unhombre de principios"
     },
     {
       "n": 13,
@@ -145,11 +147,12 @@
       "n": 14,
       "section": 1,
       "code": "1.20",
-      "title_es": "Se murióChoche",
+      "title_es": "Se murió Chicho",
       "printed_page": 20,
       "pdf_page": 37,
       "file": "s1-11-semuriochoche.txt",
-      "chars": 1495
+      "chars": 1495,
+      "title_es_original": "Se murióChoche"
     },
     {
       "n": 15,
@@ -175,11 +178,12 @@
       "n": 17,
       "section": 1,
       "code": "1.25",
-      "title_es": "Qui'tame la cola",
+      "title_es": "Quítame la cola",
       "printed_page": 25,
       "pdf_page": 42,
       "file": "s1-14-quitamelacola.txt",
-      "chars": 993
+      "chars": 993,
+      "title_es_original": "Qui'tame la cola"
     },
     {
       "n": 18,
@@ -245,11 +249,12 @@
       "n": 24,
       "section": 1,
       "code": "1.32",
-      "title_es": "Altoy siga",
+      "title_es": "Alto y siga",
       "printed_page": 32,
       "pdf_page": 49,
       "file": "s1-21-altoysiga.txt",
-      "chars": 1895
+      "chars": 1895,
+      "title_es_original": "Altoy siga"
     },
     {
       "n": 25,
@@ -265,11 +270,12 @@
       "n": 26,
       "section": 1,
       "code": "1.36",
-      "title_es": "¿Quién empezó el movimiento ?",
+      "title_es": "¿Quién empezó el movimiento?",
       "printed_page": 36,
       "pdf_page": 53,
       "file": "s1-23-quienempezoelmovimiento.txt",
-      "chars": 1891
+      "chars": 1891,
+      "title_es_original": "¿Quién empezó el movimiento ?"
     },
     {
       "n": 27,
@@ -325,21 +331,23 @@
       "n": 32,
       "section": 1,
       "code": "1.49",
-      "title_es": "Números chinos .",
+      "title_es": "Números chinos",
       "printed_page": 49,
       "pdf_page": 66,
       "file": "s1-29-numeroschinos.txt",
-      "chars": 6080
+      "chars": 6080,
+      "title_es_original": "Números chinos ."
     },
     {
       "n": 33,
       "section": 1,
       "code": "1.57",
-      "title_es": "Chocoljít'jtio",
+      "title_es": "Chocoljitos",
       "printed_page": 57,
       "pdf_page": 74,
       "file": "s1-30-chocoljitjtio.txt",
-      "chars": 13525
+      "chars": 13525,
+      "title_es_original": "Chocoljít'jtio"
     },
     {
       "n": 34,
@@ -367,21 +375,23 @@
       "n": 36,
       "section": 2,
       "code": "2.9",
-      "title_es": "I a pantomim.)",
+      "title_es": "La pantomima",
       "printed_page": 9,
       "pdf_page": 88,
       "file": "s2-31-iapantomim.txt",
-      "chars": 8729
+      "chars": 8729,
+      "title_es_original": "I a pantomim.)"
     },
     {
       "n": 37,
       "section": 2,
       "code": "2.16",
-      "title_es": "Cuimto dramatizado",
+      "title_es": "Cuento dramatizado",
       "printed_page": 16,
       "pdf_page": 95,
       "file": "s2-32-cuimtodramatizado.txt",
-      "chars": 3090
+      "chars": 3090,
+      "title_es_original": "Cuimto dramatizado"
     },
     {
       "n": 38,
@@ -467,11 +477,12 @@
       "n": 46,
       "section": 2,
       "code": "2.49",
-      "title_es": "En n o revuelto ganancia de pescadores",
+      "title_es": "En un revuelto ganancia de pescadores",
       "printed_page": 49,
       "pdf_page": 128,
       "file": "s2-41-ennorevueltogananciadepescadores.txt",
-      "chars": 3884
+      "chars": 3884,
+      "title_es_original": "En n o revuelto ganancia de pescadores"
     },
     {
       "n": 47,
@@ -617,11 +628,12 @@
       "n": 61,
       "section": 3,
       "code": "3.5",
-      "title_es": "Ls historia",
+      "title_es": "La historia",
       "printed_page": 5,
       "pdf_page": 180,
       "file": "s3-56-lshistoria.txt",
-      "chars": 5819
+      "chars": 5819,
+      "title_es_original": "Ls historia"
     },
     {
       "n": 62,
@@ -818,11 +830,12 @@
       "n": 81,
       "section": 5,
       "code": "5.12",
-      "title_es": "Reconstrucción .",
+      "title_es": "Reconstrucción",
       "printed_page": 12,
       "pdf_page": 232,
       "file": "s5-67-reconstruccion.txt",
-      "chars": 4079
+      "chars": 4079,
+      "title_es_original": "Reconstrucción ."
     },
     {
       "n": 82,
@@ -909,11 +922,12 @@
       "n": 90,
       "section": 5,
       "code": "5.48",
-      "title_es": "El Luche de la planificación",
+      "title_es": "El juego de la planificación",
       "printed_page": 48,
       "pdf_page": 268,
       "file": "s5-75-elluchedelaplanificacion.txt",
-      "chars": 1626
+      "chars": 1626,
+      "title_es_original": "El Luche de la planificación"
     },
     {
       "n": 91,
