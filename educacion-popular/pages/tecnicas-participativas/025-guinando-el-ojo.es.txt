@@ -1,0 +1,20 @@
+guiñando el ojo
+I. OBJETIVO: ANIMACIÓN
+
+II. MATERIALES: Sillas en número que corresponda a la mitad de los participantes más una.
+
+III. DESARROLLO:
+
+Se dividen los participantes en dos grupos. (El segundo grupo con un participante más).
+El primer grupo representa a los "prisioneros", los cuales están sentados en las sillas.
+Hay una silla que queda vacía.
+
+El segundo grupo representa a los "guardianes" que deberán estar de pie, atrás de cada silla.
+
+La silla vacía tiene un "guardián".
+
+Este "guardián" debe guiñarle el ojo a cualquiera de los prisioneros, el cual tiene que salir rápidamente de su silla a ocupar la silla vacía sin ser tocado por su "guardián". Si es tocado debe permanecer en su lugar.
+
+Si el prisionero logra salir, el guardián que se quede con la silla vacía es al que le toca guiñar el ojo a otro prisionero.
+
+Debe hacerse con rapidez.

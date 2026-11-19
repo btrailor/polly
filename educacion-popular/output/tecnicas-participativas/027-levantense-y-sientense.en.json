@@ -1,0 +1,69 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "¡levántese y siéntese!",
+    "translation": "Stand up and sit down!",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. ANIMACIÓN, CONCENTRACIÓN",
+    "translation": "I. WARM-UP, CONCENTRATION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Todos sentados en círculo. El coordinador empieza contando cualquier historia inventada. Cuando dentro del relato dice la palabra \"quien\" todos se deben levantar, y cuando dice la palabra \"no\", todos deben sentarse.",
+    "translation": "Everyone seated in a circle. The coordinator begins by telling any made-up story. Whenever the word \"who\" comes up in the story, everyone must stand up, and when the word \"no\" is said, everyone must sit down.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Cuando alguien no se levanta o no se sienta en el momento en que se dice \"quien\" o \"no\", sale del juego o da una prenda.",
+    "translation": "If someone fails to stand up or sit down at the moment \"whoever\" or \"not\" is called out, they leave the game or forfeit an item.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador puede iniciar la historia y señalar a cualquier participante para que la continúe y así sucesivamente.",
+    "translation": "The coordinator can begin the story and point to any participant to continue it, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "El que narra la historia debe hacerlo rápidamente para darle agilidad, si no lo hace, también pierde.",
+    "translation": "The person telling the story must do so quickly to keep it lively; if they fail to do so, they also lose.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "ALTO Y SIGA",
+    "translation": "STOP AND GO",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: ENERGIZER",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se divide a los participantes en cuatro grupos. Se colocan lo más separado posible unos de otros, representando los puntos cardinales. Ejemplo: El equipo Norte frente al equipo Sur, el Equipo Este, frente al Equipo Oeste.",
+    "translation": "The participants are divided into four groups. They position themselves as far apart from one another as possible, representing the cardinal directions. For example: the North team faces the South team, and the East team faces the West team.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Al conteo de TRES, los equipos deben intercambiarse de sitio; los que estaban al Norte, con los del sur y los del Este con los del Oeste. Gana el equipo que llegue primero con el mayor número de sus integrantes. Un compañero hace de policía y otro de vigilante; el policía en cualquier momento da una voz de ¡alto! y todos deben parar inmediatamente: aquellos que no lo hacen quedan fuera del juego y significan bajas para su equipo. El policía y el vigilante deciden quiénes son los que no obedecieron la voz de alto. Una vez hecho esto, el policía da la voz de ¡siga! y continúa la carrera.",
+    "translation": "On the count of THREE, the teams must switch places: those in the North with those in the South, and those in the East with those in the West. The winning team is the one that arrives first with the most members. One member plays the role of police officer and another that of watchman; at any moment the police officer shouts \"Stop!\" and everyone must freeze immediately. Those who fail to do so are out of the game and count as losses for their team. The police officer and the watchman decide who did not obey the command to stop. Once this is done, the police officer shouts \"Go!\" and the race continues.",
+    "error": null,
+    "glossary_hits": [
+      "integrante",
+      "integrantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador u otro participante hace el papel de juez para declarar los ganadores.",
+    "translation": "The coordinator or another participant acts as judge to declare the winners.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "RECOMENDACIONES:",
+    "translation": "RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "El policía debe estar atento para dar la voz de alto en los momentos precisos permitiendo a los jugadores correr y llegar a la meta. Se recomienda hacer un pequeño ensayo para ver si se han comprendido bien las instrucciones.",
+    "translation": "The police officer must be alert to call \"Stop!\" at the right moments, while still allowing the players to run and reach the finish line. It is recommended to do a brief rehearsal to check whether the instructions have been clearly understood.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

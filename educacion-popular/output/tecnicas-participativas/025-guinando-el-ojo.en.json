@@ -1,0 +1,121 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "guiñando el ojo",
+    "translation": "Winking",
+    "error": null,
+    "glossary_hits": [
+      "guinando el ojo"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: ENERGIZER",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIALES: Sillas en número que corresponda a la mitad de los participantes más una.",
+    "translation": "II. MATERIALS: Chairs numbering one more than half the participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Se dividen los participantes en dos grupos. (El segundo grupo con un participante más).",
+    "translation": "The participants are divided into two groups. (The second group has one more participant.)",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El primer grupo representa a los \"prisioneros\", los cuales están sentados en las sillas.",
+    "translation": "The first group represents the \"prisoners,\" who are seated in the chairs.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Hay una silla que queda vacía.",
+    "translation": "There is one chair left empty.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "El segundo grupo representa a los \"guardianes\" que deberán estar de pie, atrás de cada silla.",
+    "translation": "The second group represents the \"guards,\" who must stand behind each chair.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "La silla vacía tiene un \"guardián\".",
+    "translation": "The empty chair has a \"guardian.\"",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Este \"guardián\" debe guiñarle el ojo a cualquiera de los prisioneros, el cual tiene que salir rápidamente de su silla a ocupar la silla vacía sin ser tocado por su \"guardián\". Si es tocado debe permanecer en su lugar.",
+    "translation": "This \"guardian\" must wink at any of the prisoners, who then has to quickly leave their seat to take the empty chair without being tagged by their \"guardian.\" If they are tagged, they must stay in place.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Si el prisionero logra salir, el guardián que se quede con la silla vacía es al que le toca guiñar el ojo a otro prisionero.",
+    "translation": "If the prisoner manages to get out, the guardian who is left with the empty chair is the one who must wink at another prisoner.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Debe hacerse con rapidez.",
+    "translation": "This must be done quickly.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

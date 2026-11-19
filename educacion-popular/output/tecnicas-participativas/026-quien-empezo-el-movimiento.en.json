@@ -1,0 +1,126 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "¿Quién empezó el movimiento?",
+    "translation": "Who started the movement?",
+    "error": null,
+    "glossary_hits": [
+      "movimiento"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I.    OBJETIVO: ANIMACIÓN, CONCENTRACIÓN",
+    "translation": "I.    OBJECTIVE: WARM-UP AND CONCENTRATION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II.   DESARROLLO:",
+    "translation": "II.   PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Los participantes se sientan en círculo (en sillas o en el suelo).",
+    "translation": "The participants sit in a circle (in chairs or on the floor).",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Se escoge un compañero para que salga del salón. El grupo acuerda quién va a iniciar el movimiento. Este compañero inicia un movimiento y todos deben seguirlo; por ejemplo mover la cabeza, hacer una mueca, mover el pie, tocar diferentes tipos de instrumentos musicales, etc.",
+    "translation": "A participant is chosen to leave the room. The group agrees on who will initiate the movement. That person starts a movement and everyone must follow it; for example, moving their head, making a face, tapping their foot, playing different types of musical instruments, etc.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "movimiento"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El compañero que salió del salón ingresa nuevamente, debe descubrir quién inició el movimiento y tiene tres oportunidades de identificarlo, si falla las tres veces el grupo le impone realizar algún tipo de acción o actuación. También cuenta con un tiempo limitado para averiguar quién inicia el movimiento, de tres minutos aproximadamente.",
+    "translation": "The participant who left the room comes back in and must figure out who initiated the movement. They have three chances to identify that person; if they fail all three times, the group requires them to perform some kind of action or skit. They also have a limited time to find out who initiated the movement, approximately three minutes.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "movimiento"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "III.   RECOMENDACIONES:",
+    "translation": "III.   RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "El tiempo es un factor de presión en el juego, que lo hace más dinámico, el coordinador debe saber utilizarlo para hacer el juego más ágil. Ejemplo; pasa un minuto o más y el compañero no acusa a nadie, el coordinador empieza a decir faltan dos minutos... etc.",
+    "translation": "Time is a pressure factor in the game that makes it more dynamic. The coordinator should know how to use it to keep the game moving briskly. For example, if a minute or more passes and the participant hasn't accused anyone, the coordinator starts saying 'two minutes left...' etc.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.    VARIACIONES:",
+    "translation": "IV. VARIATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "heading",
+    "title": null,
+    "source": "1. Con el mismo desarrollo, sólo que no hay un solo movimiento designado sino que se convienen algunas series de movimientos (por ejemplo, primero la cabeza, luego la boca, después los hombros, etc, etc.).",
+    "translation": "1. Following the same procedure, except there is no single designated movement; instead, several series of movements are agreed upon (for example, first the head, then the mouth, then the shoulders, etc., etc.).",
+    "error": null,
+    "glossary_hits": [
+      "movimiento"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "2. Con el mismo desarrollo, pero quien inicia el movimiento (sin saberlo) es el compañero que salió, imitando todos los movimientos que él haga, cuando regrese.",
+    "translation": "2. Following the same procedure, but the person who initiates the movement (without knowing it) is the person who stepped out; everyone imitates all the movements they make when they return.",
+    "error": null,
+    "glossary_hits": [
+      "movimiento"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Esta variante puede hacerse de pie.",
+    "translation": "This variation can be done standing up.",
+    "error": null,
+    "glossary_hits": []
+  }
+]
