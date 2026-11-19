@@ -4,7 +4,7 @@
 
 ## II. PROCEDURE:
 
-The coordinators give instructions that we will do Paired introductions and that each pair should exchange certain information of interest to everyone, for example: name, interest in the course, expectations, information about their work, where they are from, and some personal detail.
+The coordinators give instructions for Paired introductions, indicating that each pair should exchange certain information of interest to everyone, for example: name, interest in the course, expectations, information about their work, where they are from, and a personal detail.
 
 The duration of this dynamic will depend on the number of participants; as a general rule, a maximum of three minutes per pair is set for the presentation in plenary.
 

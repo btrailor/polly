@@ -3,7 +3,7 @@
     "id": "seg-001",
     "kind": "body",
     "title": null,
-    "source": "¡cola de vaca!",
+    "source": "¡Cola de vaca!",
     "translation": "Dragon's tail!",
     "error": null,
     "glossary_hits": [
@@ -33,7 +33,7 @@
     "kind": "body",
     "title": null,
     "source": "Sentados en círculo, el coordinador se queda en el centro y empieza haciendo una pregunta a cualquiera de los participantes. La respuesta debe ser siempre \"la cola de vaca\". Todo el grupo puede reírse, menos el que está respondiendo. Si se ríe, pasa al centro y da una prenda.",
-    "translation": "Seated in a circle, the coordinator stands in the center and begins by asking a question to any of the participants. The answer must always be \"Dragon's tail.\" The whole group may laugh, except the person who is answering. If they laugh, they go to the center and pay a forfeit.",
+    "translation": "Seated in a circle, the coordinator stands in the center and begins by asking a question to any of the participants. The answer must always be \"the Dragon's tail.\" The whole group may laugh, except the person answering. If they laugh, they go to the center and give up a personal item.",
     "error": null,
     "glossary_hits": [
       "cola de vaca",
@@ -47,7 +47,7 @@
     "kind": "body",
     "title": null,
     "source": "Si el compañero que está al centro se tarda mucho en preguntar da una prenda.",
-    "translation": "If the person in the middle takes too long to ask a question, they give a forfeit.",
+    "translation": "If the person in the middle takes too long to ask a question, they give up a token.",
     "error": null,
     "glossary_hits": []
   },
@@ -65,7 +65,7 @@
     "kind": "list",
     "title": null,
     "source": "- El grupo puede variar la respuesta \"cola de vaca\" por cualquier cosa que sea más identificada con el grupo o el lugar.",
-    "translation": "- The group can replace the response \"Dragon's tail\" with anything that is more closely identified with the group or the locale.",
+    "translation": "- The group can replace the response \"Dragon's tail\" with anything that is more closely identified with the group or the place.",
     "error": null,
     "glossary_hits": [
       "cola de vaca",
