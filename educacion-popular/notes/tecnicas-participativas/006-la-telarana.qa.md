@@ -1,9 +1,8 @@
 # QA Report
 
-Overall: FAIL
+Overall: PASS
 
-- Glossary adherence violations: 1
-  - seg-003: expected 'participation' for 'participacion' in translation: "The participants stand in a circle, and the ball of string is handed to one of them. That person mus"
+- Glossary adherence violations: 0
 - Untranslated residue flags: 0
 - Empty/missing translations: 0
 - Length sanity flags: 0

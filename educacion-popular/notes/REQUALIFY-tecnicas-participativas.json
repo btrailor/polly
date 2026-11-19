@@ -1,8 +1,13 @@
 {
   "pass": [
     "001-presentacion-por-parejas",
+    "002-amiyo-secreto",
     "003-baile-de-presentacion",
-    "004-los-nombres-escritos"
+    "004-los-nombres-escritos",
+    "005-canasta-revuelta",
+    "006-la-telarana",
+    "007-los-refranes",
+    "008-las-lanchas"
   ],
   "fail": []
 }

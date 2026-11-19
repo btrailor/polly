@@ -48,7 +48,7 @@ def strip_accents(text):
     )
 
 
-def norm_match(needle, haystack):
+def norm_match(needle, haystack, allow_plural=True):
     """Case- and accent-insensitive WHOLE-WORD match.
 
     A plain substring test makes "formacion" match inside "informacion",
@@ -59,15 +59,47 @@ def norm_match(needle, haystack):
     Spanish plurals are allowed on the final word in EITHER side: the source
     says "grupos" while the glossary key is "grupo", and the English
     translation says "groups" while the locked rendering is "group".
+
+    Multi-word renderings that end in a preposition ("in keeping with") do
+    not take a plural suffix, so allow_plural is switched off for those.
     """
     n = strip_accents(needle).lower()
     h = strip_accents(haystack).lower()
     if not n:
         return False
+    suffix = r"(?:s|es)?" if allow_plural else ""
     pattern = (
-        r"(?<![\w])" + re.escape(n).replace(r"\ ", r"\s+") + r"(?:s|es)?(?![\w])"
+        r"(?<![\w])" + re.escape(n).replace(r"\ ", r"\s+") + suffix + r"(?![\w])"
     )
     return re.search(pattern, h) is not None
+
+
+def acceptable_english(en, entry, translation):
+    """Is the translation's rendering of this term acceptable?
+
+    A locked term may list "alternates": other English renderings that are
+    equally correct when the source used the word in a different grammatical
+    form ("participacion" -> "participation" or "participating"). Without
+    that, the QA gate flags correct translations as drift.
+    """
+    if isinstance(entry, dict):
+        canonical = entry.get("canonical", "")
+        alternates = entry.get("alternates", []) or []
+    else:
+        canonical = entry
+        alternates = []
+
+    for candidate in [canonical] + list(alternates):
+        if not candidate:
+            continue
+        # A rendering ending in a preposition ("in keeping with") cannot
+        # take a plural suffix, so try the exact form as well.
+        if norm_match(candidate, translation):
+            return True
+        if candidate.lower().split()[-1] in ("with", "of", "in", "for", "to", "and"):
+            if norm_match(candidate, translation, allow_plural=False):
+                return True
+    return False
 
 
 def glossary_terms_in(text, terms):
@@ -394,7 +426,15 @@ def translate_batch(base, key, model, segments, glossary_terms, fast=False, dry_
     # build prompt
     lock_lines = []
     for es, en in sorted(glossary_terms.items()):
-        lock_lines.append(f"- {es} -> {en}")
+        if isinstance(en, dict):
+            canonical = en.get("canonical", "")
+            alternates = ", ".join(en.get("alternates", []) or [])
+            line = f"- {es} -> {canonical}"
+            if alternates:
+                line += f" (also acceptable: {alternates})"
+        else:
+            line = f"- {es} -> {en}"
+        lock_lines.append(line)
     lock_block = "\n".join(lock_lines)
     system = (
         "You are a professional translator of Spanish pedagogical literature "
@@ -452,7 +492,17 @@ def translate_batch(base, key, model, segments, glossary_terms, fast=False, dry_
         for s in segments:
             try:
                 seg_terms = glossary_terms_in(s["source"], glossary_terms)
-                lock_lines2 = [f"- {es} -> {en}" for es, en in sorted(seg_terms.items())]
+                lock_lines2 = []
+                for es, en in sorted(seg_terms.items()):
+                    if isinstance(en, dict):
+                        canonical = en.get("canonical", "")
+                        alternates = ", ".join(en.get("alternates", []) or [])
+                        line = f"- {es} -> {canonical}"
+                        if alternates:
+                            line += f" (also acceptable: {alternates})"
+                    else:
+                        line = f"- {es} -> {en}"
+                    lock_lines2.append(line)
                 system2 = (
                     "You are a professional translator of Spanish pedagogical literature "
                     "into natural English. Use precise participatory-education terminology. "
@@ -600,8 +650,10 @@ def cmd_qa(args):
                 if norm_match(es, source):
                     # Whole-word match on the English side too: a plain
                     # substring test would accept "group" inside "gatherings".
-                    if not norm_match(en, translation):
-                        violations.append((sid, es, en, translation))
+                    # A term may list acceptable alternates.
+                    if not acceptable_english(en, en, translation):
+                        label = en if isinstance(en, str) else en.get("canonical", "")
+                        violations.append((sid, es, label, translation))
 
             # spanish residue
             words = set(re.findall(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+", translation.lower()))

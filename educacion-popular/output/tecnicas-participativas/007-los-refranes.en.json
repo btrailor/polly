@@ -1,0 +1,163 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "list",
+    "title": null,
+    "source": "I - OBJETIVO.",
+    "translation": "I - OBJECTIVE.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Presentación y Animación",
+    "translation": "Introduction and Warm-up",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Tarjetas en las que previamente se han escrito fragmentos de refranes populares; es decir, que cada refrán se escribe en dos tarjetas, el comienzo en una de ellas y su complemento en otra.",
+    "translation": "Cards on which fragments of popular proverbs have been written beforehand; that is, each proverb is written on two cards, the beginning on one and its complement on another.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Esta dinámica se usa en combinación con la presentación por parejas. Se reparten las tarjetas entre los asistentes y se les pide que busquen a la persona que tiene la otra parte del refrán; de esta manera, se van formando las parejas que intercambiarán la información a utilizar en la presentación.",
+    "translation": "This dynamics is used in combination with Paired introductions. The cards are distributed among the participants, and they are asked to find the person who has the other half of the proverb; in this way, the pairs are formed who will exchange the information to be used in the presentation.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "presentacion por parejas"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- RECOMENDACIONES:",
+    "translation": "IV. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede tratar de buscar refranes poco comunes para darlos a conocer.",
+    "translation": "You may try to find uncommon proverbs to share with the group.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "list",
+    "title": null,
+    "source": "I - OBJETIVO.",
+    "translation": "I - OBJECTIVE.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "heading",
+    "title": null,
+    "source": "Presentación, ambientación",
+    "translation": "Presentation, warm-up",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "list",
+    "title": null,
+    "source": "- Tarjetas",
+    "translation": "- Cards",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "list",
+    "title": null,
+    "source": "- Alfileres o masking tape",
+    "translation": "- Pins or masking tape",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Unos doce participantes forman un círculo y cada uno de ellos se prende en el pecho una tarjeta con su nombre. Se da un tiempo prudencial para que cada quien trate de memorizar el nombre de los demás compañeros. Al terminarse el tiempo estipulado, todo mundo se quita la tarjeta y la hace circular hacia la derecha durante unos minutos, y se detiene el movimiento.",
+    "translation": "About twelve participants form a circle, and each one pins a name tag to their chest. A reasonable amount of time is given for everyone to try to memorize the names of the other participants. When the allotted time is up, everyone takes off their tag and passes it to the right for a few minutes, and the movement stops.",
+    "error": null,
+    "glossary_hits": [
+      "movimiento",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "Como cada persona se queda con una tarjeta que no es la suya, debe buscar a su dueño y entregársela, en menos de diez segundos. El que se quede con una tarjeta ajena, da prenda.",
+    "translation": "Since each person ends up with a tag that is not their own, they must find its owner and return it in under ten seconds. Anyone left holding someone else's tag pays a forfeit.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "El ejercicio continúa hasta que todos los participantes se aprendan los nombres de sus compañeros.",
+    "translation": "The exercise continues until all the participants have learned the names of their fellow participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  }
+]
