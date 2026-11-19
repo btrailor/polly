@@ -1,0 +1,12 @@
+# Book source material and derived binaries are large; keep them out of git.
+# The scripts that produce them ARE tracked.
+books/*.pdf
+books/*.jpg
+books/*.png
+books/ocr-tomo1/
+books/ocr-tomo1-txt/
+books/tomo1-text/
+books/tomo1-full.txt
+books/tomo1-ocr.txt
+__pycache__/
+*.pyc

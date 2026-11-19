@@ -1,0 +1,650 @@
+{
+  "source": "Tecnicas participativas para la educacion popular, Tomo I. 2da edicion, CIDE Santiago de Chile, 1989. 279 pp.",
+  "techniques": [
+    {
+      "n": 1,
+      "section": 1,
+      "code": null,
+      "title_es": "Baile de presentación",
+      "file": "s1-01-bailedepresentacion.txt",
+      "chars": 2121,
+      "match_score": 0.848
+    },
+    {
+      "n": 2,
+      "section": 5,
+      "code": "5.8",
+      "title_es": "El muro",
+      "file": "s5-02-elmuro.txt",
+      "chars": 560,
+      "match_score": 0.93
+    },
+    {
+      "n": 3,
+      "section": 5,
+      "code": null,
+      "title_es": "Tareas",
+      "file": "s5-03-tareas.txt",
+      "chars": 821,
+      "match_score": 0.93
+    },
+    {
+      "n": 4,
+      "section": 1,
+      "code": "1.3",
+      "title_es": "Amiyo secreto",
+      "file": "s1-04-amiyosecreto.txt",
+      "chars": 4025,
+      "match_score": 0.846
+    },
+    {
+      "n": 5,
+      "section": 2,
+      "code": "2.66",
+      "title_es": "Pozo de la realidad",
+      "file": "s2-05-pozodelarealidad.txt",
+      "chars": 632,
+      "match_score": 0.667
+    },
+    {
+      "n": 6,
+      "section": 2,
+      "code": "2.24",
+      "title_es": "Afiche",
+      "file": "s2-06-afiche.txt",
+      "chars": 1898,
+      "match_score": 0.93
+    },
+    {
+      "n": 7,
+      "section": 1,
+      "code": null,
+      "title_es": "Canasta revuelta",
+      "file": "s1-07-canastarevuelta.txt",
+      "chars": 3135,
+      "match_score": 0.812
+    },
+    {
+      "n": 8,
+      "section": 1,
+      "code": "1.10",
+      "title_es": "Los refranes",
+      "file": "s1-08-losrefranes.txt",
+      "chars": 2382,
+      "match_score": 0.6
+    },
+    {
+      "n": 9,
+      "section": 3,
+      "code": "3.5",
+      "title_es": "Ls historia",
+      "file": "s3-09-lshistoria.txt",
+      "chars": 1088,
+      "match_score": 0.889
+    },
+    {
+      "n": 10,
+      "section": 1,
+      "code": "1.14",
+      "title_es": "El correo",
+      "file": "s1-10-elcorreo.txt",
+      "chars": 724,
+      "match_score": 1.0
+    },
+    {
+      "n": 11,
+      "section": 5,
+      "code": "5.18",
+      "title_es": "Zapatos perdidos",
+      "file": "s5-11-zapatosperdidos.txt",
+      "chars": 370,
+      "match_score": 0.71
+    },
+    {
+      "n": 12,
+      "section": 1,
+      "code": "1.15",
+      "title_es": "Cola de vaca",
+      "file": "s1-12-coladevaca.txt",
+      "chars": 1097,
+      "match_score": 1.0
+    },
+    {
+      "n": 13,
+      "section": 1,
+      "code": "1.16",
+      "title_es": "La doble rueda",
+      "file": "s1-13-ladoblerueda.txt",
+      "chars": 2408,
+      "match_score": 1.0
+    },
+    {
+      "n": 14,
+      "section": 2,
+      "code": "2.52",
+      "title_es": "La ley del mar",
+      "file": "s2-14-laleydelmar.txt",
+      "chars": 417,
+      "match_score": 0.615
+    },
+    {
+      "n": 16,
+      "section": 3,
+      "code": "3.9",
+      "title_es": "Descripción objetiva y subjetiva",
+      "file": "s3-16-descripcionobjetivaysubjetiva.txt",
+      "chars": 129,
+      "match_score": 0.623
+    },
+    {
+      "n": 17,
+      "section": 1,
+      "code": "1.18",
+      "title_es": "Unhombre de principios",
+      "file": "s1-17-unhombredeprincipios.txt",
+      "chars": 740,
+      "match_score": 0.93
+    },
+    {
+      "n": 18,
+      "section": 1,
+      "code": "1.19",
+      "title_es": "Cuerpos expresivos",
+      "file": "s1-18-cuerposexpresivos.txt",
+      "chars": 2726,
+      "match_score": 1.0
+    },
+    {
+      "n": 20,
+      "section": 1,
+      "code": "1.22",
+      "title_es": "El asesino",
+      "file": "s1-20-elasesino.txt",
+      "chars": 3729,
+      "match_score": 1.0
+    },
+    {
+      "n": 21,
+      "section": 1,
+      "code": "1.24",
+      "title_es": "Caos",
+      "file": "s1-21-caos.txt",
+      "chars": 1237,
+      "match_score": 1.0
+    },
+    {
+      "n": 22,
+      "section": 1,
+      "code": "1.25",
+      "title_es": "Qui'tame la cola",
+      "file": "s1-22-quitamelacola.txt",
+      "chars": 2206,
+      "match_score": 1.0
+    },
+    {
+      "n": 23,
+      "section": 1,
+      "code": "1.27",
+      "title_es": "Pobrecito gatito",
+      "file": "s1-23-pobrecitogatito.txt",
+      "chars": 899,
+      "match_score": 0.933
+    },
+    {
+      "n": 24,
+      "section": 1,
+      "code": "1.28",
+      "title_es": "Calles V avenidas",
+      "file": "s1-24-callesvavenidas.txt",
+      "chars": 1107,
+      "match_score": 0.867
+    },
+    {
+      "n": 25,
+      "section": 1,
+      "code": "1.29",
+      "title_es": "Conversando con números",
+      "file": "s1-25-conversandoconnumeros.txt",
+      "chars": 1819,
+      "match_score": 1.0
+    },
+    {
+      "n": 26,
+      "section": 1,
+      "code": "1.30",
+      "title_es": "Mar adentro mar afuera",
+      "file": "s1-26-maradentromarafuera.txt",
+      "chars": 574,
+      "match_score": 1.0
+    },
+    {
+      "n": 27,
+      "section": 1,
+      "code": "1.31",
+      "title_es": "El alambre pelado",
+      "file": "s1-27-elalambrepelado.txt",
+      "chars": 1298,
+      "match_score": 0.897
+    },
+    {
+      "n": 28,
+      "section": 1,
+      "code": "1.32",
+      "title_es": "Altoy siga",
+      "file": "s1-28-altoysiga.txt",
+      "chars": 1816,
+      "match_score": 1.0
+    },
+    {
+      "n": 29,
+      "section": 1,
+      "code": "1.34",
+      "title_es": "Guiñando el ojo",
+      "file": "s1-29-guinandoelojo.txt",
+      "chars": 1157,
+      "match_score": 1.0
+    },
+    {
+      "n": 30,
+      "section": 1,
+      "code": "1.36",
+      "title_es": "¿Quién empezó el movimiento ?",
+      "file": "s1-30-quienempezoelmovimiento.txt",
+      "chars": 1891,
+      "match_score": 1.0
+    },
+    {
+      "n": 31,
+      "section": 1,
+      "code": "1.38",
+      "title_es": "Levántense y siéntense",
+      "file": "s1-31-levantenseysientense.txt",
+      "chars": 2212,
+      "match_score": 0.947
+    },
+    {
+      "n": 32,
+      "section": 1,
+      "code": "1.40",
+      "title_es": "Esto me recuerda",
+      "file": "s1-32-estomerecuerda.txt",
+      "chars": 1806,
+      "match_score": 0.692
+    },
+    {
+      "n": 33,
+      "section": 2,
+      "code": null,
+      "title_es": "JuiMjo (i(! rolf.'s",
+      "file": "s2-33-juimjoirolfs.txt",
+      "chars": 926,
+      "match_score": 0.6
+    },
+    {
+      "n": 35,
+      "section": 1,
+      "code": "1.42",
+      "title_es": "El pueblo manda",
+      "file": "s1-35-elpueblomanda.txt",
+      "chars": 366,
+      "match_score": 0.93
+    },
+    {
+      "n": 36,
+      "section": 5,
+      "code": "5.12",
+      "title_es": "Reconstrucción .",
+      "file": "s5-36-reconstruccion.txt",
+      "chars": 554,
+      "match_score": 0.667
+    },
+    {
+      "n": 38,
+      "section": 3,
+      "code": "3.18",
+      "title_es": "Objeto y numero",
+      "file": "s3-38-objetoynumero.txt",
+      "chars": 4047,
+      "match_score": 0.6
+    },
+    {
+      "n": 39,
+      "section": 2,
+      "code": "2.77",
+      "title_es": "¿Qué sabemos?",
+      "file": "s2-39-quesabemos.txt",
+      "chars": 2119,
+      "match_score": 0.93
+    },
+    {
+      "n": 40,
+      "section": 2,
+      "code": "2.94",
+      "title_es": "La carta",
+      "file": "s2-40-lacarta.txt",
+      "chars": 9549,
+      "match_score": 0.93
+    },
+    {
+      "n": 41,
+      "section": 2,
+      "code": null,
+      "title_es": "El sociodrama",
+      "file": "s2-41-elsociodrama.txt",
+      "chars": 3426,
+      "match_score": 0.93
+    },
+    {
+      "n": 42,
+      "section": 5,
+      "code": "5.16",
+      "title_es": "La gente pide",
+      "file": "s5-42-lagentepide.txt",
+      "chars": 6642,
+      "match_score": 0.778
+    },
+    {
+      "n": 43,
+      "section": 2,
+      "code": "2.31",
+      "title_es": "Philips 66",
+      "file": "s2-43-philips.txt",
+      "chars": 3155,
+      "match_score": 0.6
+    },
+    {
+      "n": 44,
+      "section": 2,
+      "code": "2.38",
+      "title_es": "Estudio de casos",
+      "file": "s2-44-estudiodecasos.txt",
+      "chars": 6145,
+      "match_score": 0.645
+    },
+    {
+      "n": 45,
+      "section": 2,
+      "code": "2.70",
+      "title_es": "Lotería",
+      "file": "s2-45-loteria.txt",
+      "chars": 6071,
+      "match_score": 0.667
+    },
+    {
+      "n": 46,
+      "section": 2,
+      "code": "2.18",
+      "title_es": "Lluvia de ideas",
+      "file": "s2-46-lluviadeideas.txt",
+      "chars": 14235,
+      "match_score": 0.75
+    },
+    {
+      "n": 47,
+      "section": 5,
+      "code": "5.33",
+      "title_es": "Remover obstáculos",
+      "file": "s5-47-removerobstaculos.txt",
+      "chars": 5340,
+      "match_score": 0.69
+    },
+    {
+      "n": 48,
+      "section": 2,
+      "code": "2.33",
+      "title_es": "Discusión de gabinete",
+      "file": "s2-48-discusiondegabinete.txt",
+      "chars": 11839,
+      "match_score": 1.0
+    },
+    {
+      "n": 49,
+      "section": 2,
+      "code": "2.40",
+      "title_es": "Jurado 13",
+      "file": "s2-49-jurado.txt",
+      "chars": 9033,
+      "match_score": 1.0
+    },
+    {
+      "n": 50,
+      "section": 2,
+      "code": "2.46",
+      "title_es": "Noticiero popular",
+      "file": "s2-50-noticieropopular.txt",
+      "chars": 10090,
+      "match_score": 0.72
+    },
+    {
+      "n": 51,
+      "section": 2,
+      "code": "2.49",
+      "title_es": "En n o revuelto ganancia de pescadores",
+      "file": "s2-51-ennorevueltogananciadepescadores.txt",
+      "chars": 4104,
+      "match_score": 0.72
+    },
+    {
+      "n": 52,
+      "section": 3,
+      "code": "3.13",
+      "title_es": "Laberintos",
+      "file": "s3-52-laberintos.txt",
+      "chars": 5462,
+      "match_score": 0.667
+    },
+    {
+      "n": 53,
+      "section": 2,
+      "code": "2.67",
+      "title_es": "El dominó",
+      "file": "s2-53-eldomino.txt",
+      "chars": 14023,
+      "match_score": 0.64
+    },
+    {
+      "n": 54,
+      "section": 1,
+      "code": "1.12",
+      "title_es": "Las lanchas",
+      "file": "s1-54-laslanchas.txt",
+      "chars": 5539,
+      "match_score": 0.706
+    },
+    {
+      "n": 55,
+      "section": 2,
+      "code": "2.61",
+      "title_es": "Lectura de cartas",
+      "file": "s2-55-lecturadecartas.txt",
+      "chars": 11714,
+      "match_score": 0.625
+    },
+    {
+      "n": 56,
+      "section": 5,
+      "code": "5.36",
+      "title_es": "Campos de fuerza",
+      "file": "s5-56-camposdefuerza.txt",
+      "chars": 4407,
+      "match_score": 0.643
+    },
+    {
+      "n": 57,
+      "section": 3,
+      "code": "3.16",
+      "title_es": "Conexiones",
+      "file": "s3-57-conexiones.txt",
+      "chars": 5600,
+      "match_score": 0.7
+    },
+    {
+      "n": 58,
+      "section": 2,
+      "code": "2.27",
+      "title_es": "Papelógrafo",
+      "file": "s2-58-papelografo.txt",
+      "chars": 21224,
+      "match_score": 0.957
+    },
+    {
+      "n": 59,
+      "section": 2,
+      "code": "2.91",
+      "title_es": "Puro cuento",
+      "file": "s2-59-purocuento.txt",
+      "chars": 6578,
+      "match_score": 0.667
+    },
+    {
+      "n": 60,
+      "section": 3,
+      "code": "3.1",
+      "title_es": "Las figuras",
+      "file": "s3-60-lasfiguras.txt",
+      "chars": 10593,
+      "match_score": 0.8
+    },
+    {
+      "n": 61,
+      "section": 3,
+      "code": "3.11",
+      "title_es": "Palabras claves",
+      "file": "s3-61-palabrasclaves.txt",
+      "chars": 5890,
+      "match_score": 0.93
+    },
+    {
+      "n": 62,
+      "section": 3,
+      "code": "3.14",
+      "title_es": "Cadena de asociaciones",
+      "file": "s3-62-cadenadeasociaciones.txt",
+      "chars": 608,
+      "match_score": 0.923
+    },
+    {
+      "n": 63,
+      "section": 1,
+      "code": "1.9",
+      "title_es": "La telaraña",
+      "file": "s1-63-latelarana.txt",
+      "chars": 639,
+      "match_score": 0.696
+    },
+    {
+      "n": 64,
+      "section": 3,
+      "code": "3.15",
+      "title_es": "La última letra",
+      "file": "s3-64-laultimaletra.txt",
+      "chars": 2893,
+      "match_score": 1.0
+    },
+    {
+      "n": 65,
+      "section": 3,
+      "code": "3.17",
+      "title_es": "Telegrama corto",
+      "file": "s3-65-telegramacorto.txt",
+      "chars": 3030,
+      "match_score": 1.0
+    },
+    {
+      "n": 68,
+      "section": 2,
+      "code": "2.9",
+      "title_es": "I a pantomim.)",
+      "file": "s2-68-iapantomim.txt",
+      "chars": 1235,
+      "match_score": 0.625
+    },
+    {
+      "n": 69,
+      "section": 1,
+      "code": "1.11",
+      "title_es": "Los nombres escritos",
+      "file": "s1-69-losnombresescritos.txt",
+      "chars": 3978,
+      "match_score": 0.625
+    },
+    {
+      "n": 70,
+      "section": 4,
+      "code": null,
+      "title_es": "Idioma lenquaie expri'sión",
+      "file": "s4-70-idiomalenquaieexprision.txt",
+      "chars": 15395,
+      "match_score": 0.844
+    },
+    {
+      "n": 71,
+      "section": 5,
+      "code": "5.29",
+      "title_es": "La organización",
+      "file": "s5-71-laorganizacion.txt",
+      "chars": 5198,
+      "match_score": 0.857
+    },
+    {
+      "n": 72,
+      "section": 5,
+      "code": "5.5",
+      "title_es": "Rompecabezas",
+      "file": "s5-72-rompecabezas.txt",
+      "chars": 6740,
+      "match_score": 0.615
+    },
+    {
+      "n": 73,
+      "section": 1,
+      "code": "1.41",
+      "title_es": "El mundo",
+      "file": "s1-73-elmundo.txt",
+      "chars": 9292,
+      "match_score": 0.93
+    },
+    {
+      "n": 74,
+      "section": 5,
+      "code": "5.22",
+      "title_es": "El pueblo necesita",
+      "file": "s5-74-elpueblonecesita.txt",
+      "chars": 4938,
+      "match_score": 0.875
+    },
+    {
+      "n": 75,
+      "section": 5,
+      "code": "5.25",
+      "title_es": "Uno para todos",
+      "file": "s5-75-unoparatodos.txt",
+      "chars": 33359,
+      "match_score": 0.75
+    },
+    {
+      "n": 77,
+      "section": 5,
+      "code": "5.50",
+      "title_es": "La baraja de la planificación",
+      "file": "s5-77-labarajadelaplanificacion.txt",
+      "chars": 8244,
+      "match_score": 0.75
+    }
+  ],
+  "count": 70,
+  "missed": [
+    "El bum",
+    "Chocoljít'jtio",
+    "Cuimto dramatizado",
+    "La liga del saber",
+    "Sombras chinas",
+    "La búsqueda del tesoro",
+    "Lectura eficiente",
+    "Yo lo miro así",
+    "Miremos más allá",
+    "El tiro al blanco",
+    "?AR.Te. DB UA",
+    "7¿DE QUÉ HUEv/A EOUCACldM"
+  ]
+}
