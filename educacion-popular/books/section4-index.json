@@ -1,0 +1,85 @@
+{
+  "techniques": [
+    {
+      "n": 1,
+      "section": 4,
+      "code": "4.1",
+      "title_es": "Yo lo miro así",
+      "printed_page": 1,
+      "pdf_page": 200,
+      "file": "s4-01-yolomiroasi.txt",
+      "chars": 1285
+    },
+    {
+      "n": 2,
+      "section": 4,
+      "code": "4.3",
+      "title_es": "Idioma, lenguaje, expresión",
+      "printed_page": 3,
+      "pdf_page": 202,
+      "file": "s4-02-idiomalenguajeexpresion.txt",
+      "chars": 2228
+    },
+    {
+      "n": 3,
+      "section": 4,
+      "code": "4.5",
+      "title_es": "El rumor",
+      "printed_page": 5,
+      "pdf_page": 204,
+      "file": "s4-03-elrumor.txt",
+      "chars": 1362
+    },
+    {
+      "n": 4,
+      "section": 4,
+      "code": "4.7",
+      "title_es": "Comunicación cifrada",
+      "printed_page": 7,
+      "pdf_page": 206,
+      "file": "s4-04-comunicacioncifrada.txt",
+      "chars": 5049
+    },
+    {
+      "n": 5,
+      "section": 4,
+      "code": "4.11",
+      "title_es": "Doble personalidad",
+      "printed_page": 11,
+      "pdf_page": 210,
+      "file": "s4-05-doblepersonalidad.txt",
+      "chars": 2580
+    },
+    {
+      "n": 6,
+      "section": 4,
+      "code": "4.14",
+      "title_es": "¿Es así?",
+      "printed_page": 14,
+      "pdf_page": 213,
+      "file": "s4-06-esasi.txt",
+      "chars": 777
+    },
+    {
+      "n": 7,
+      "section": 4,
+      "code": "4.15",
+      "title_es": "Comunicación sin hablar, sin ver, sin oír",
+      "printed_page": 15,
+      "pdf_page": 214,
+      "file": "s4-07-comunicacionsinhablarsinversinoir.txt",
+      "chars": 3063
+    },
+    {
+      "n": 8,
+      "section": 4,
+      "code": "4.19",
+      "title_es": "La persona particular",
+      "printed_page": 19,
+      "pdf_page": 218,
+      "file": "s4-08-lapersonaparticular.txt",
+      "chars": 1414
+    }
+  ],
+  "count": 8
+}

@@ -2,16 +2,24 @@
 """Slice the full book text into one file per technique.
 
 The table of contents carries the clean, complete list of technique titles in
-book order, but the body scan is noisy: OCR mangles both the titles and the
-section markers. So the TOC is used as the authority on *what* the techniques
-are and in *what order*, and the body is used for the actual prose.
+book order; the body scan is noisy. So the TOC is the authority on *what* the
+techniques are and in *what order*, and the body supplies the prose.
 
-Method:
-  1. Parse the TOC for titles in document order (and their section).
-  2. For each title, find the best matching line in the body text using
-     difflib over accent-folded, letter-spaced-normalised forms. Constrain
-     the search to the page range implied by the neighbouring TOC entries.
-  3. Slice the body from one technique's anchor to the next.
+Matching TOC titles to body lines is the hard part. The body line can be
+badly damaged by OCR ("e l amigo secreto", "eanaífi^ta revuelta"), and for
+some techniques the TOC title is damaged too ("Chocoljít'jtio"), so no text
+similarity can connect them.
+
+Approach: score every (TOC entry, body candidate) pair independently, then
+choose the set of pairs that is consistent with book order, using a
+weighted longest-increasing-subsequence over body positions. This is
+order-preserving and globally optimal, so one bad match cannot shift every
+entry after it the way a greedy cursor does.
+
+Scoring combines:
+  * difflib ratio over accent-folded, letter-spacing-normalised forms
+  * a prefix bonus (body line may carry trailing junk)
+  * a containment bonus (OCR may corrupt the middle of the title)
 
 Output: books/tomo1-text/section-<n>-<NN>-<slug>.txt per technique, plus an
 index JSON.
@@ -36,10 +44,10 @@ SECTION_KEYS = {
     "DINAMICASDEORGANIZACIONYPLANIFICACION": (5, "5. Dinamicas de organizacion y planificacion"),
 }
 
+THRESHOLD = 0.58
+
 
 def fold(text):
-    """Lowercase, strip accents and everything but letters - kills OCR noise
-    like letter-spacing, punctuation damage and stray marks."""
     up = unicodedata.normalize("NFD", text.lower())
     up = "".join(c for c in up if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z]", "", up)
@@ -67,31 +75,73 @@ def parse_code(raw):
     return f"{sec}.{pg}"
 
 
+def score_pair(target, ftext):
+    """Similarity between a folded TOC title and a folded body line."""
+    if not target or not ftext:
+        return 0.0
+    best = difflib.SequenceMatcher(None, target, ftext).ratio()
+    if len(target) >= 6 and ftext.startswith(target[: len(target) - 3]):
+        best = max(best, 0.93)
+    # containment: a contiguous run of the title appears inside the body line
+    if len(target) >= 7:
+        for size in (9, 8, 7):
+            if len(target) < size:
+                continue
+            for start in range(0, len(target) - size + 1):
+                if target[start:start + size] in ftext:
+                    return max(best, 0.72 + 0.02 * size)
+    return best
+
+
+def weighted_lis(pairs):
+    """Longest increasing subsequence by body position, weighted by score.
+
+    pairs: list of (toc_index, body_pos, score), sorted by toc_index.
+    Returns the chosen pairs in order.
+    """
+    n = len(pairs)
+    if n == 0:
+        return []
+    # dp[i] = best total score of an increasing subsequence ending at i
+    dp = [0.0] * n
+    prev = [-1] * n
+    for i in range(n):
+        dp[i] = pairs[i][2]
+        for j in range(i):
+            if pairs[j][1] < pairs[i][1] and dp[j] + pairs[i][2] > dp[i]:
+                dp[i] = dp[j] + pairs[i][2]
+                prev[i] = j
+    # reconstruct
+    best_i = max(range(n), key=lambda i: dp[i])
+    chain = []
+    while best_i != -1:
+        chain.append(pairs[best_i])
+        best_i = prev[best_i]
+    chain.reverse()
+    return chain
+
+
 def main():
     lines = TXT.read_text(encoding="utf-8", errors="replace").split("\n")
 
-    # ---------- page map ----------
-    page_of = []
-    page = 1
-    for ln in lines:
-        page_of.append(page)
-        page += ln.count("\x0c")
-
-    # ---------- TOC ----------
     start = None
     for i, ln in enumerate(lines):
         if re.match(r"^\s*[\u00cdI]NDICE\s*$", ln):
             start = i
             break
-    toc = []          # list of dicts: section, code, title
+    if start is None:
+        raise SystemExit("no INDICE heading found")
+
+    # ---------- TOC ----------
+    toc = []
     current_sec = None
     for ln in lines[start:]:
         if not ln.strip():
             continue
-        squashed = fold(ln).upper()
+        sq = fold(ln).upper()
         matched = None
         for key, (order, label) in SECTION_KEYS.items():
-            if squashed.startswith(key):
+            if sq.startswith(key):
                 matched = order
                 break
         if matched:
@@ -114,77 +164,73 @@ def main():
             }
         )
 
-    print(f"TOC entries: {len(toc)}")
-
-    # ---------- body candidate lines ----------
-    # A technique title in the body is a short line near the top of a page.
-    candidates = []  # (line_index, folded_text, display_text)
-    for i, ln in enumerate(lines):
-        s = ln.strip()
-        if not (3 <= len(s) <= 60):
-            continue
-        if re.search(r"\b(OBJETIVO|DESARROLLO|MATERIAL|RECOMENDACIONES|VARIACIONES)\b", s, re.IGNORECASE):
-            continue
-        candidates.append((i, fold(s), s))
-
-    # ---------- match TOC titles to body lines ----------
-    # Body region only: after the introduction, before the TOC. The front
-    # matter mentions technique names in passing and the TOC itself lists
-    # them all, so both would produce false matches.
+    # ---------- body candidates ----------
     body_start = 0
     for i, ln in enumerate(lines):
         if re.search(r"1\s*din[a\u00e1]micas\s*$", ln.strip(), re.IGNORECASE):
             body_start = i
             break
-    body_candidates = [c for c in candidates if body_start < c[0] < start]
+
+    candidates = []
+    for i, ln in enumerate(lines):
+        s = ln.strip()
+        if not (2 <= len(s) <= 70):
+            continue
+        if re.search(r"\b(OBJETIVO|DESARROLLO|MATERIAL|RECOMENDACIONES|VARIACIONES)\b", s, re.IGNORECASE):
+            continue
+        if body_start < i < start:
+            candidates.append((i, fold(s), s))
+
+    # ---------- score every pair independently ----------
+    scored = []
+    for ti, entry in enumerate(toc):
+        target = entry["folded"]
+        if len(target) < 4:
+            continue
+        best = None
+        for (i, ftext, disp) in candidates:
+            s = score_pair(target, ftext)
+            if best is None or s > best[0]:
+                best = (s, i, disp)
+        if best and best[0] >= THRESHOLD:
+            scored.append((ti, best[1], best[0]))
+
+    # ---------- order-preserving global selection ----------
+    chosen = weighted_lis(scored)
+    chosen_toc = {ti for ti, _pos, _s in chosen}
 
     anchors = []
     misses = []
-
-    for entry in toc:
-        target = entry["folded"]
-        if len(target) < 4:
-            misses.append({**entry, "best_score": 0.0})
-            continue
-        best = None
-        best_score = 0.0
-        for (i, ftext, disp) in body_candidates:
-            if not ftext:
-                continue
-            score = difflib.SequenceMatcher(None, target, ftext).ratio()
-            # a body line may carry trailing junk, so allow a prefix match
-            if len(target) >= 6 and ftext.startswith(target[: len(target) - 3]):
-                score = max(score, 0.93)
-            if score > best_score:
-                best_score = score
-                best = (i, disp)
-        if best and best_score >= 0.60:
-            anchors.append({**entry, "line": best[0], "score": round(best_score, 3)})
+    for ti, entry in enumerate(toc):
+        if ti in chosen_toc:
+            pos, score = next((p, s) for (t, p, s) in chosen if t == ti)
+            anchors.append({**entry, "line": pos, "score": round(score, 3)})
         else:
-            misses.append({**entry, "best_score": round(best_score, 3)})
+            misses.append(entry)
 
-    # Order anchors by their position in the book, not by TOC order.
-    anchors.sort(key=lambda a: a["line"])
-
-    print(f"matched {len(anchors)}/{len(toc)}  (misses: {len(misses)})")
-    for m in misses[:12]:
-        print(f"   MISS {m['section']}. {m['title_es']!r} best={m['best_score']}")
+    print(f"TOC={len(toc)} matched={len(anchors)} missed={len(misses)}")
+    for m in misses:
+        print(f"   MISS [{m['section']}] {m['title_es']!r}")
 
     # ---------- slice ----------
+    if OUTDIR.exists():
+        for f in OUTDIR.glob("*.txt"):
+            f.unlink()
     OUTDIR.mkdir(parents=True, exist_ok=True)
+
     index = []
     for i, a in enumerate(anchors):
         start_line = a["line"]
         end_line = anchors[i + 1]["line"] if i + 1 < len(anchors) else len(lines)
         body = "\n".join(lines[start_line:end_line]).strip()
-        if len(body) < 120:
+        if len(body) < 150:
             continue
         slug = re.sub(r"[^a-z0-9]+", "-", fold(a["title_es"])).strip("-")[:48]
         fname = f"s{a['section']}-{i + 1:02d}-{slug}.txt"
         (OUTDIR / fname).write_text(body, encoding="utf-8")
         index.append(
             {
-                "n": i + 1,
+                "n": len(index) + 1,
                 "section": a["section"],
                 "code": a["code"],
                 "title_es": a["title_es"],
@@ -201,7 +247,7 @@ def main():
                 "2da edicion, CIDE Santiago de Chile, 1989. 279 pp.",
                 "techniques": index,
                 "count": len(index),
-                "missed": [m["title_es"] for m in misses],
+                "missed": [{"section": m["section"], "title_es": m["title_es"]} for m in misses],
             },
             ensure_ascii=False,
             indent=2,
@@ -209,8 +255,6 @@ def main():
         encoding="utf-8",
     )
     print(f"\nwrote {len(index)} technique files -> {OUTDIR}")
-    for t in index[:20]:
-        print(f"  {t['n']:>3}. [{t['section']}] {t['title_es'][:48]:<50} {t['chars']:>6} chars  {t['match_score']}")
 
 
 if __name__ == "__main__":
