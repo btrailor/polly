@@ -5,6 +5,8 @@ import argparse
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import unicodedata
@@ -18,6 +20,10 @@ GLOSSARY_PATH = PROJECT_ROOT / "glossary" / "glossary.json"
 OLLAMA_BASE = "https://ollama.com/v1"
 SPEED_MODEL = "minimax-m3.1-flash"
 QUALITY_MODEL = "glm-5.2"
+# Repair and other mechanical passes: gemma4:31b was the only model that
+# reliably finished a full scanned page (3/3) without exhausting its
+# token budget on reasoning and returning an empty response.
+REPAIR_MODEL = "gemma4:31b"
 
 SPANISH_STOPWORDS = {
     "de", "la", "el", "que", "en", "y", "los", "las", "un", "una",
@@ -153,19 +159,21 @@ def cmd_repair(args):
             "You are repairing Spanish text extracted by iPhone OCR. "
             "Restore dropped diacritics/accent marks, rejoin words split across line breaks "
             "(for example 'parci-\\npa' -> 'parcialpa'), fix obvious scan artifacts, "
-            "and normalize whitespace. Do NOT translate, summarize, or paraphrase. "
+            "and normalize whitespace. Drop stray text that belongs to an "
+            "illustration (captions, lettering, fragments of artwork). "
+            "Do NOT translate, summarize, or paraphrase. "
             "Do NOT add or remove sentences. Output ONLY the repaired Spanish text, nothing else.\n\n"
             + text
         )
         repaired = api_call(
             OLLAMA_BASE,
             key,
-            SPEED_MODEL,
+            REPAIR_MODEL,
             [
                 {"role": "system", "content": "Output only repaired Spanish text."},
                 {"role": "user", "content": prompt},
             ],
-            max_tokens=4000,
+            max_tokens=12000,
             temperature=0.1,
         )
         repaired = repaired.strip()
@@ -798,6 +806,86 @@ def cmd_glossary_diff(args):
         return False
 
 
+def cmd_ocr(args):
+    """OCR a scanned PDF into per-page Spanish text.
+
+    Uses pdftoppm to rasterise pages and tesseract with the 'spa' language
+    pack to read them. Writes pages/<book>/ocr/<stem>/p-NN.txt and a
+    combined .txt alongside it.
+    """
+    try:
+        pdf_path = Path(args.input).expanduser().resolve()
+        if not pdf_path.exists():
+            raise RuntimeError(f"input not found: {pdf_path}")
+
+        for tool in ("pdftoppm", "tesseract"):
+            if not shutil.which(tool):
+                raise RuntimeError(f"required tool missing: {tool}")
+
+        # Verify the Spanish language pack is actually installed, otherwise
+        # tesseract fails per page and leaves empty output.
+        try:
+            langs = subprocess.run(
+                ["tesseract", "--list-langs"],
+                capture_output=True, text=True, timeout=60,
+            ).stdout.lower()
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError(f"could not list tesseract languages: {exc}") from exc
+        if "spa" not in langs:
+            raise RuntimeError(
+                "tesseract Spanish pack (spa) not installed; "
+                "fetch spa.traineddata into the tessdata dir"
+            )
+
+        out_dir = PROJECT_ROOT / "pages" / args.book / "ocr" / pdf_path.stem
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        first = args.first or 1
+        last = args.last
+        pdftoppm = [
+            "pdftoppm", "-r", str(args.dpi), "-jpeg",
+            "-f", str(first),
+        ]
+        if last:
+            pdftoppm += ["-l", str(last)]
+        pdftoppm += [str(pdf_path), str(out_dir / "p")]
+
+        eprint(f"rasterising {pdf_path.name} (dpi={args.dpi}) ...")
+        proc = subprocess.run(pdftoppm, capture_output=True, text=True, timeout=1800)
+        if proc.returncode != 0:
+            raise RuntimeError(f"pdftoppm failed: {proc.stderr[:400]}")
+
+        images = sorted(out_dir.glob("p-*.jpg"))
+        if not images:
+            raise RuntimeError("pdftoppm produced no images")
+
+        done = 0
+        for img in images:
+            txt = img.with_suffix(".txt")
+            if txt.exists() and txt.stat().st_size > 0:
+                done += 1
+                continue
+            subprocess.run(
+                ["tesseract", str(img), str(txt.with_suffix("")), "-l", "spa"],
+                capture_output=True, timeout=600,
+            )
+            done += 1
+            eprint(f"  ocr {done}/{len(images)} {img.name}")
+
+        combined = out_dir / f"{pdf_path.stem}.txt"
+        parts = []
+        for txt in sorted(out_dir.glob("p-*.txt")):
+            parts.append(txt.read_text(encoding="utf-8", errors="replace"))
+        combined.write_text("\n\n".join(parts), encoding="utf-8")
+
+        total_chars = len(combined.read_text(encoding="utf-8"))
+        stage_summary("ocr", True, f"{done} pages -> {out_dir} ({total_chars} chars)")
+        return True
+    except Exception as e:
+        stage_summary("ocr", False, str(e))
+        return False
+
+
 def cmd_render(args):
     """Run repair -> segment -> translate -> qa -> emit -> glossary-diff.
 
@@ -832,6 +920,12 @@ def build_parser():
     parser = argparse.ArgumentParser(prog="pipeline.py", description="educacion-popular translation pipeline")
     parser.add_argument("--book", default="tecnicas-participativas")
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    p_ocr = subparsers.add_parser("ocr", help="OCR a scanned PDF into page text")
+    p_ocr.add_argument("--input", required=True)
+    p_ocr.add_argument("--dpi", type=int, default=200)
+    p_ocr.add_argument("--first", type=int)
+    p_ocr.add_argument("--last", type=int)
 
     p_repair = subparsers.add_parser("repair", help="OCR repair")
     p_repair.add_argument("--input", required=True)
@@ -874,6 +968,8 @@ def build_parser():
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "ocr":
+        return 0 if cmd_ocr(args) else 1
     if args.command == "repair":
         return 0 if cmd_repair(args) else 1
     if args.command == "segment":
