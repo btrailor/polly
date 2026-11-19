@@ -11,7 +11,8 @@ English, technique by technique, from page images/pastes supplied by Brett.
   `books/tomo1-COMPLETE.pdf`.
 - **Brett's physical copy:** **7th edition** (ALFORJA 1992). Not yet consulted.
 - **Techniques extracted:** 91 files, 350,190 chars (97% of the book).
-- **Translated so far:** in progress; 4 emitted, QA PASS.
+- **Translated:** in progress; first six published to the vault as a proof of
+  the full path (repair → segment → translate → QA → emit → publish → link).
 - **Last updated:** 2026-11-19
 
 ## Edition decision (confirmed by Brett, 2026-11-19)
@@ -240,14 +241,28 @@ projects/educacion-popular/
 ```
 
 ## Open items
-- [ ] Translate the 95 techniques; QA must report PASS for each.
-- [ ] Capture where Brett wants finished translations filed long-term (vault path).
-      Likely `03-Scrolls` — the vault conventions place "pedagogical theory,
-      educational design, Freire, popular education" in the Scrolls domain.
-      Note: `03-Scrolls/Popular Education Theory Corpus.md` already indexes
-      Brett's related source PDFs.
-- [ ] Grow the glossary from the book itself (the 95 technique titles plus
-      recurring vocabulary).
-- [ ] Confirm translation register with Brett: faithful to the 1984 original
-      vs. faithful to this 1989 edition (which carries the editors' political
-      critique of "participation" under neoliberalism).
+- [ ] Finish translating all 91 techniques; QA must report PASS for each.
+- [ ] Publish all of them to `03-Scrolls` and regenerate the corpus-note
+      link block (`scripts/publish_to_vault.py`, `scripts/link_corpus_note.py`).
+- [ ] Consider translating the 7th/8th edition's added preface (the editors'
+      "balance" of participatory practice) — Brett's physical copy is the
+      source. The body text we have is the same as the 7th's.
+- [ ] Grow the glossary from the batch's glossary-diff reports; several seeded
+      technique titles were wrong in isolation and had to be corrected against
+      their bodies (see "Seeded glossary corrections" below).
+
+## Seeded glossary corrections
+Seeding translated each technique title in isolation, without its procedure,
+which produced wrong renderings for five terms. All corrected against the
+body text:
+| Spanish | Seeded | Corrected | Why |
+|---|---|---|---|
+| el asesino | Wink murder | the murderer | the seed reached for the game's mechanic |
+| canasta revuelta | Mixed basket | the jumbled basket | it is a fruit-basket game |
+| pozo de la realidad | reality well | the well of reality | reads as a typo |
+| la doble rueda | Concentric circles | the double wheel | drops the wheel |
+| el alambre pelado | the bare wire | (unchanged) | verified correct |
+
+Correcting titles changes their slugs, which orphans the files already
+written for them. `scripts/renumber_outputs.py` re-maps every artefact by
+technique number (which does not change).
