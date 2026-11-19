@@ -1,0 +1,64 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO: ANIMACIÓN",
+    "translation": "OBJECTIVE: WARM-UP",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIALES: Lápiz y papel",
+    "translation": "II. MATERIALS: Pencil and paper",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se reparten una serie de papeles (tantos como participantes hay) en los que el coordinador ha escrito una serie de acciones. Cada participante debe actuar en el momento indicado, de acuerdo a lo que indica el papel que recibió.",
+    "translation": "A series of slips of paper (as many as there are participants) are handed out, on which the coordinator has written a series of actions. Each participant must act at the indicated moment, according to what the slip they received says.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador, una vez explicado lo anterior, da una señal, todos empiezan a actuar y a otra señal todos paran la actuación y así por varias veces.",
+    "translation": "Once the above has been explained, the coordinator gives a signal and everyone begins to act; at another signal everyone stops acting, and this is repeated several times.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "VARIACIONES: Se pueden preparar una serie de papelitos donde la acción que indica necesite encontrar a otro u otros compañeros que la complementen. Ejemplo: Vaca, ordeñando, etc. Para esta variación se debe dar un tiempo más largo para que se encuentren los diferentes participantes que conforman la acción.",
+    "translation": "VARIATIONS: A series of slips of paper can be prepared in which the indicated action requires finding another participant or other participants to complete it. Example: cow, milking, etc. For this variation, more time should be allowed for the different participants who make up the action to find each other.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  }
+]
