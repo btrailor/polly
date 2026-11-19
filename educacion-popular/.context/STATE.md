@@ -9,7 +9,8 @@ English, technique by technique, from page images/pastes supplied by Brett.
 - **Book:** COMPLETE text-layer copy found — `books/tomo1-COMPLETE.pdf`, CIDE 2nd ed.
   (Santiago de Chile, 1989), 279 pp., 227k chars of extractable Spanish. **No OCR
   needed for this edition.**
-- **Techniques identified:** 77 of ~89 (12 not yet matched to body text).
+- **Techniques identified:** 95 extracted into individual files covering 365,402
+  chars — 99% of the book's 368,715.
 - **Techniques translated end to end:** 1 ("El correo", code 1.10).
 - **Last updated:** 2026-11-19
 
@@ -35,6 +36,39 @@ English, technique by technique, from page images/pastes supplied by Brett.
   → `books/tomo1-drive.pdf`. **Confirmed an excerpt** — technique codes jump
   2.2 → 2.24 and 5.54 → 5.71.
 - Research reports: `notes/BOOK-RESEARCH.md`, `notes/FINAL-REPORT.md`
+
+## How the book was sliced
+
+The decisive discovery: the running footer on every body page carries
+`<Category> <section>.<printed page>`, and the PDF page relates to the printed
+page by a **constant offset per section** — measured from the data, not
+assumed:
+
+| Section | Offset | Evidence |
+|---|---|---|
+| 1. Dinámicas de animación | +17 | 45 footers agree, runner-up 2 |
+| 2. Técnicas de análisis general | +79 | 8 agree |
+| 3. Ejercicios de abstracción | +175 | 12 agree |
+| 4. Ejercicios de comunicación | +199 | 12 agree |
+| 5. Dinámicas de organización y planificación | +221 | 7 agree |
+
+This beat title matching decisively. OCR had damaged titles on *both* sides —
+the TOC gave "e l amigo secreto" while the body gave "e l amigo secreto", and
+some TOC titles were garbled beyond repair ("Chocoljít'jtio", "JuiMjo (i(!
+rolf.'s"). Fuzzy matching over titles produced 44–79 matches depending on the
+method and could not be trusted; the page arithmetic located 89 of 89 TOC
+entries deterministically.
+
+Three extraction passes produce the final set:
+1. `books/slice_final.py` — TOC-driven, covers sections 1, 2, 3, 5 (80 files).
+2. `books/extract_section4.py` — section 4, whose TOC page codes were OCR
+   garbage ("^^", "'*'"); start pages read from the body footers (8 files).
+3. `books/extract_missing.py` — 7 techniques whose TOC entries were too damaged
+   to slice automatically; boundaries read directly from the body.
+
+**Lesson recorded:** when a scanned book's structure resists text matching,
+look for a numeric invariant between the scan and the original pagination.
+Page offsets survive OCR damage far better than words do.
 
 ## Pipeline
 `scripts/pipeline.py` — subcommands: `ocr`, `repair`, `segment`, `translate`,
@@ -137,15 +171,14 @@ projects/educacion-popular/
 ```
 
 ## Open items
-- [ ] Match the remaining 12 techniques whose TOC titles did not align to body
-      text (El bum, Chocoljít'jtio, Cuinto dramatizado, La liga del saber,
-      Sombras chinas, La búsqueda del tesoro, Lectura eficiente,
-      Yo lo miro así, Miremos más allá, El tiro al blanco, + 2 OCR-garbled).
-- [ ] Translate the remaining techniques; QA must report PASS for each.
+- [ ] Translate the 95 techniques; QA must report PASS for each.
 - [ ] Capture where Brett wants finished translations filed long-term (vault path).
       Likely `03-Scrolls` — the vault conventions place "pedagogical theory,
       educational design, Freire, popular education" in the Scrolls domain.
       Note: `03-Scrolls/Popular Education Theory Corpus.md` already indexes
       Brett's related source PDFs.
-- [ ] Grow the glossary from the book itself (the ~89 technique titles plus
+- [ ] Grow the glossary from the book itself (the 95 technique titles plus
       recurring vocabulary).
+- [ ] Confirm translation register with Brett: faithful to the 1984 original
+      vs. faithful to this 1989 edition (which carries the editors' political
+      critique of "participation" under neoliberalism).
