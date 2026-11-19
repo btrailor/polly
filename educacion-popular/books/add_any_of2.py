@@ -55,6 +55,19 @@ ANY_OF = {
         "any_of": ["group", "groups", "deck", "card game", "hand of cards",
                    "board", "panel", "team", "committee"],
     },
+    "practica": {
+        "any_of": ["practice", "practical", "practical implications",
+                   "experienced", "lived experience"],
+        "note": "adjective form 'recomendaciones practicas' = 'practical "
+                "recommendations'; 'implicancias practicas' = 'practical "
+                "implications'",
+    },
+    "audiovisuales": {
+        "any_of": ["audiovisual", "audiovisual materials", "audiovisuals",
+                   "auditory and audiovisual"],
+        "note": "in 'Tecnicas Auditivas y Audiovisuales' the adjective "
+                "qualifies the techniques, not the materials",
+    },
 }
 
 

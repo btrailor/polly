@@ -90,7 +90,11 @@
     "088-miremos-mas-alla",
     "089-el-tiro-al-blanco",
     "090-el-juego-de-la-planificacion",
-    "091-la-baraja-de-la-planificacion"
+    "091-la-baraja-de-la-planificacion",
+    "fm-01-introduccion",
+    "fm-02-uso-y-papel-de-las-tecnicas",
+    "fm-03-elementos-a-tomar-en-cuenta",
+    "fm-04-tipos-de-tecnicas"
   ],
   "fail": []
 }

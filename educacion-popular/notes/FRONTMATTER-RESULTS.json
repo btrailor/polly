@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "n": 1,
+      "slug": "introduccion",
+      "title": "Introduction",
+      "status": "pass",
+      "page_id": "fm-01-introduccion"
+    },
+    {
+      "n": 2,
+      "slug": "uso-y-papel-de-las-tecnicas",
+      "title": "The Role We Give to Participatory Techniques",
+      "status": "pass",
+      "page_id": "fm-02-uso-y-papel-de-las-tecnicas"
+    },
+    {
+      "n": 3,
+      "slug": "elementos-a-tomar-en-cuenta",
+      "title": "Things to Keep in Mind When Using the Techniques",
+      "status": "pass",
+      "page_id": "fm-03-elementos-a-tomar-en-cuenta"
+    },
+    {
+      "n": 4,
+      "slug": "tipos-de-tecnicas",
+      "title": "Types of Techniques",
+      "status": "pass",
+      "page_id": "fm-04-tipos-de-tecnicas"
+    }
+  ]
+}

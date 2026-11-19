@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "description": "Terminology lock for Tecnicas Participativas para la Educacion Popular. Spanish source term -> canonical English rendering. The translator is instructed to use these renderings verbatim for consistency across the whole book.",
   "core_terms": {
     "educacion popular": "popular education",
@@ -69,7 +69,17 @@
     "objeto pasivo": "passive object",
     "experiencia": "experience",
     "practicum": "practice",
-    "practica": "practice",
+    "practica": {
+      "canonical": "practice",
+      "alternates": [],
+      "any_of": [
+        "practice",
+        "practical",
+        "practical implications",
+        "experienced",
+        "lived experience"
+      ]
+    },
     "formacion": {
       "canonical": "training",
       "alternates": [
@@ -209,7 +219,16 @@
     "fotocopia": "photocopy",
     "diapositiva": "slide",
     "proyector": "projector",
-    "audiovisuales": "audiovisual materials",
+    "audiovisuales": {
+      "canonical": "audiovisual materials",
+      "alternates": [],
+      "any_of": [
+        "audiovisual",
+        "audiovisual materials",
+        "audiovisuals",
+        "auditory and audiovisual"
+      ]
+    },
     "dinamizador social": "social animator",
     "presentacion por parejas": "Paired introductions",
     "amiyo secreto": "Secret Friend",

@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {
+      "n": 1,
+      "slug": "introduccion",
+      "file": "01-introduccion.txt",
+      "chars": 1397,
+      "first_line": "INTRODUCCIÓN"
+    },
+    {
+      "n": 2,
+      "slug": "uso-y-papel-de-las-tecnicas",
+      "file": "02-uso-y-papel-de-las-tecnicas.txt",
+      "chars": 3902,
+      "first_line": "u s o Y PAPEL QUE LfcS DAMOS A LAS TÉCNICAS PARTICIPATIVAS."
+    },
+    {
+      "n": 3,
+      "slug": "elementos-a-tomar-en-cuenta",
+      "file": "03-elementos-a-tomar-en-cuenta.txt",
+      "chars": 7665,
+      "first_line": "ELEMENTOS A TOMAR EN CUENTA EN LA U T I L I Z A C I Ó N DE L"
+    },
+    {
+      "n": 4,
+      "slug": "tipos-de-tecnicas",
+      "file": "04-tipos-de-tecnicas.txt",
+      "chars": 13497,
+      "first_line": "TIPOS DE TÉCNICAS"
+    }
+  ]
+}
