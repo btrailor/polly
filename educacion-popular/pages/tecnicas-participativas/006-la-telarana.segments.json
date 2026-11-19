@@ -1,0 +1,30 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "II.-MATERIALES: Una bola de cordel, ovillo de lana, etc."
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "III.-DESARROLLO:"
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Los participantes se colocan de pie formando un círculo y se le entrega a uno de ellos la bola de cordel; el cual tiene que decir su nombre, procedencia, tipo de trabajo que desempeña, interés de su participación, etc. Luego, éste toma la punta del cordel y lanza la bola a otro compañero, quien a su vez debe presentarse de la misma manera. La acción se repite hasta que todos los participantes quedan enlazados en una especie de telaraña."
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Una vez que todos se han presentado, quien se quedó con la bola debe regresarla al que se la envió, repitiendo los datos dados por su compañero. Este a su vez, hace lo mismo de tal forma que la bola va recorriendo la misma trayectoria pero en sentido inverso, hasta que regresa al compañero que inicialmente la lanzó. Hay que advertir a los participantes la importancia de estar atentos a la presentación de cada uno, pues no se sabe a quien va a lanzarse la bola y posteriormente deberá repetir los datos del lanzador."
+  }
+]
