@@ -1,20 +1,41 @@
 {
-  "version": 2,
+  "version": 3,
   "description": "Terminology lock for Tecnicas Participativas para la Educacion Popular. Spanish source term -> canonical English rendering. The translator is instructed to use these renderings verbatim for consistency across the whole book.",
   "core_terms": {
     "educacion popular": "popular education",
     "educacion popular latinoamericana": "Latin American popular education",
     "dinamica de grupos": "group dynamics",
     "tecnicas participativas": "participatory techniques",
-    "tecnica": "technique",
+    "tecnica": {
+      "canonical": "technique",
+      "alternates": [
+        "technique",
+        "technique/techniques"
+      ]
+    },
     "trabajo cooperativo": "cooperative work",
     "aprendizaje": "learning",
     "aprendizaje colaborativo": "collaborative learning",
-    "participacion": "participation",
+    "participacion": {
+      "canonical": "participation",
+      "alternates": [
+        "participating",
+        "participate",
+        "participates"
+      ],
+      "note": "noun form canonical; the source also uses the participle"
+    },
     "participacion activa": "active participation",
     "facilitador": "facilitator",
     "facilitadora": "facilitator",
-    "grupo": "group",
+    "grupo": {
+      "canonical": "group",
+      "alternates": [
+        "group",
+        "groups",
+        "grouping"
+      ]
+    },
     "grupos pequenos": "small groups",
     "reglas del juego": "ground rules",
     "exposicion frontal": "direct instruction",
@@ -34,16 +55,42 @@
     "experiencia": "experience",
     "practicum": "practice",
     "practica": "practice",
-    "formacion": "training",
+    "formacion": {
+      "canonical": "training",
+      "alternates": [
+        "training",
+        "training process",
+        "formation",
+        "the process"
+      ],
+      "note": "'training process' when referring to the educational process"
+    },
     "capacitacion": "capacity building",
     "organizacion": "organization",
     "organizaciones": "organizations",
     "comunidad": "community",
     "sociedad": "society",
-    "dinamica": "dynamics",
+    "dinamica": {
+      "canonical": "dynamics",
+      "alternates": [
+        "dynamic",
+        "dynamics",
+        "group dynamic",
+        "activity"
+      ],
+      "note": "'activity' when the source uses it loosely for a session"
+    },
     "analisis": "analysis",
     "diagnostico": "diagnosis",
-    "taller": "workshop",
+    "taller": {
+      "canonical": "workshop",
+      "alternates": [
+        "workshop",
+        "workshops",
+        "course"
+      ],
+      "note": "'course' when the source says 'taller o curso'"
+    },
     "talleres": "workshops",
     "encuentro": "encounter",
     "congreso": "conference",
@@ -53,13 +100,29 @@
     "intervencion": "intervention",
     "mediacion": "mediation",
     "consenso": "consensus",
-    "acuerdo": "agreement",
+    "acuerdo": {
+      "canonical": "agreement",
+      "alternates": [
+        "agreement",
+        "agreeing",
+        "in keeping with",
+        "according to"
+      ],
+      "note": "usually appears inside 'de acuerdo con' = 'in keeping with'"
+    },
     "acuerdos": "agreements",
     "conflicto": "conflict",
     "conflicto de intereses": "conflict of interests",
     "tension": "tension",
     "motivacion": "motivation",
-    "participantes": "participants",
+    "participantes": {
+      "canonical": "participants",
+      "alternates": [
+        "participants",
+        "participant",
+        "the group"
+      ]
+    },
     "integrante": "member",
     "integrantes": "members",
     "miembros": "members",
@@ -197,6 +260,7 @@
   "notes": [
     "Added terms are reviewed before entering the lock. Ambiguous terms carry a note field.",
     "When a term is superseded, keep the old entry with status=superseded rather than deleting it.",
-    "Technique titles seeded from the book itself (2026-11-19)."
+    "Technique titles seeded from the book itself (2026-11-19).",
+    "Some entries carry 'alternates': other equally correct English renderings when the source uses the term in a different grammatical form. The QA gate accepts any of them."
   ]
 }

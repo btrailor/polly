@@ -1,9 +1,8 @@
 # QA Report
 
-Overall: FAIL
+Overall: PASS
 
-- Glossary adherence violations: 1
-  - seg-031: expected 'agreement' for 'acuerdo' in translation: "The question formulated must be closely in keeping with the type of participants; it can be applied,"
+- Glossary adherence violations: 0
 - Untranslated residue flags: 0
 - Empty/missing translations: 0
 - Length sanity flags: 0

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "las lanchas (El número de participantes es indefinido; se recomienda un mínimo de 15)",
+    "translation": "Lifeboats (The number of participants is open; a minimum of 15 is recommended)",
+    "error": null,
+    "glossary_hits": [
+      "las lanchas",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN.",
+    "translation": "I. OBJECTIVE: ENERGIZER.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Todos los participantes se ponen de pie. El coordinador entonces, cuenta la siguiente historia:",
+    "translation": "All participants stand up. The coordinator then tells the following story:",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "\"Estamos navegando en un enorme buque, pero vino una tormenta que está hundiendo el barco. Para salvarse, hay que subirse en unas lanchas salvavidas. Pero en cada lancha solo pueden entrar (se dice un número)... personas\"",
+    "translation": "\"We are sailing on an enormous ship, but a storm has come that is sinking the boat. To save yourselves, you have to get into the lifeboats. But only (a number is announced)... people can fit in each lifeboat.\"",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El grupo tiene entonces que formar círculos en los que esté el número exacto de personas que pueden entrar en cada lancha. Si tienen más personas o menos, se declara hundida la lancha y esos participantes se tienen que sentar.",
+    "translation": "The group then has to form circles with the exact number of people who can fit in each lifeboat. If there are more or fewer people, the lifeboat is declared sunk and those participants have to sit down.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Inmediatamente, se cambia el número de personas que pueden entrar en cada lancha, se van eliminando a los \"ahogados\" y así se prosigue hasta que quede un pequeño grupo que serán los sobrevivientes del naufragio.",
+    "translation": "Immediately, the number of people who can fit in each lifeboat is changed, the \"drowned\" are eliminated, and so it continues until a small group remains who will be the survivors of the shipwreck.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "heading",
+    "title": null,
+    "source": "RECOMENDACIONES:",
+    "translation": "RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Debe darse unos cinco segundos para que se formen las lanchas, antes de declarar los hundidos.",
+    "translation": "Allow about five seconds for the Lifeboats to form before declaring who has sunk.",
+    "error": null,
+    "glossary_hits": [
+      "las lanchas"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Como en toda dinámica de animación, deben darse las órdenes rápidamente para hacerla ágil y sorpresiva.",
+    "translation": "As in any energizer dynamics, the commands should be given quickly to make it agile and surprising.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica"
+    ]
+  }
+]
