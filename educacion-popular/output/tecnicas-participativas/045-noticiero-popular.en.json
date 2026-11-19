@@ -1,0 +1,215 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "noticiero popular",
+    "translation": "popular newsletter",
+    "error": null,
+    "glossary_hits": [
+      "noticiero popular"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "UNA EXPERIENCIA",
+    "translation": "AN EXPERIENCE",
+    "error": null,
+    "glossary_hits": [
+      "experiencia"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "source": "• Lápiz",
+    "translation": "• Pencil",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "• Papeles pequeños",
+    "translation": "• Small slips of paper",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO",
+    "translation": "PROCEDURE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Sobre un determinado tema, se divide a los participantes en pequeños grupos (5 ó 6 personas), y se les pide que elaboren \"cables periodísticos\" de lo que ellos conocen o saben al respecto (los hechos concretos).",
+    "translation": "1. On a given topic, participants are divided into small groups (5 or 6 people) and asked to write \"news wire reports\" about what they know regarding the topic (the concrete facts).",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Información de varios ciudadanos confirman que en el barrio Las Totoras los buses pasan cada dos horas, lo cual dificulta la movilización de los pobladores.",
+    "translation": "Reports from several residents confirm that in the Las Totoras neighborhood, buses run every two hours, which makes it difficult for residents to get around.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Se pasa al plenario donde se comunican todos los \"cables\" elaborados, en forma de noticiero.",
+    "translation": "The group moves to the plenary, where all the prepared \"news items\" are presented in the form of a news broadcast.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "En horas de la mañana, momento cúlmine de traslado de la gente para su centro de trabajo, dos de los microbuses que trabajan en este sector tuvieron fallas mecánicas, impidiendo que varios pobladores pudieran acudir a su trabajo a la hora precisa, causándoles sanciones y descuentos en su salario.",
+    "translation": "In the morning hours, at the peak time when people are heading to their workplaces, two of the minibuses serving this area broke down, preventing several residents from arriving at work on time and causing them penalties and deductions in their wages.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "La Sra. Vilma Paredes se torció un tobillo y sufrió varios golpes en el trayecto de su centro de trabajo a su casa, ya que el transporte colectivo en el cual viajaba estaba sobrecargado de gente. La apretaron, la empujaron y al bajar quedó tirada, ya que el responsable de la unidad de transporte no tiene visibilidad ni tiempo para cuidar de sus pasajeros.",
+    "translation": "Mrs. Vilma Paredes twisted her ankle and suffered several bruises on her way home from work, because the public transportation vehicle she was riding in was overcrowded. She was squeezed, pushed, and when she got off she fell to the ground, since the person in charge of the vehicle has neither visibility nor time to look after the passengers.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "El grupo anota si hay informaciones que ellos no conocían. Si hay alguna información en el plenario que no es correcta, se discute y se acepta o no.",
+    "translation": "The group notes down any information they were not previously aware of. If any information presented in the plenary is incorrect, it is discussed and either accepted or rejected.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Se vuelve a trabajar en grupos, con el conjunto de \"cables\" (información propia y recibida), y cada grupo debe elaborar un \"editorial\" (una interpretación) de la situación o problema que están tratando.",
+    "translation": "The group works again in small groups, with the full set of \"cables\" (their own and received information), and each group must draft an \"editorial\" (an interpretation) of the situation or problem they are addressing.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "source": "VARIACIONES",
+    "translation": "VARIATIONS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Esta técnica se puede elaborar por partes a lo largo de la jornada de capacitación, según el objetivo con el que se le aplique. Por ejemplo: Primero, se elaboran todos los cables y se realiza un ordenamiento inicial de la información. Luego se pasa a una fase de profundización o de búsqueda de más información y después a la redacción de los \"editoriales\".",
+    "translation": "This technique can be developed in stages throughout the capacity building session, depending on the objective for which it is applied. For example: First, all the cables are drafted and an initial sorting of the information is carried out. Then the process moves to a phase of deepening or seeking additional information, and afterward to the writing of the \"editorials.\"",
+    "error": null,
+    "glossary_hits": [
+      "capacitacion",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "Los \"editoriales\" pueden intercambiarse entre los grupos para su análisis.",
+    "translation": "The \"editorials\" can be exchanged among the groups for analysis.",
+    "error": null,
+    "glossary_hits": [
+      "analisis",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Sobre un tema se puede dividir el tipo de información que se quiere entre los grupos, como otra forma de realizar el diagnóstico de una situación o hecho.",
+    "translation": "On a given topic, the type of information sought can be divided among the groups as another way of carrying out a diagnosis of a situation or event.",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-018",
+    "kind": "heading",
+    "title": null,
+    "source": "RECOMENDACIONES:",
+    "translation": "RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Debe quedar claro que la redacción de \"cables\" noticiosos deben ser sobre hechos concretos y redactados como tales.",
+    "translation": "It should be clear that the writing of news \"wires\" must be about concrete events and written as such.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-020",
+    "kind": "body",
+    "title": null,
+    "source": "Se debe crear el ambiente de un \"centro noticioso\" (el plenario) con sus sucursales informativas (que son los grupos). Sin embargo, tener cuidado que la forma no supere al contenido (que es lo central).",
+    "translation": "The atmosphere of a \"news center\" (the plenary) should be created, with its information branches (the groups). However, care should be taken that the form does not overshadow the content, which is the central element.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-021",
+    "kind": "body",
+    "title": null,
+    "source": "Es bueno después de la lectura de unos cuantos cables, pedir a cualquiera de los otros grupos que haga un \"resumen noticioso\" rápido de los elementos iniciales. Esto permite mantener la concentración del grupo.",
+    "translation": "After reading a few news dispatches, it is a good idea to ask any of the other groups to give a quick \"news summary\" of the initial elements. This helps keep the group focused.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  }
+]

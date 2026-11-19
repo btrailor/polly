@@ -1,0 +1,454 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO:",
+    "translation": "PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "El \"Jurado\" utiliza los mismos roles que un jurado tradicional, el juez, el jurado, testigos, fiscal, defensor, y el acusado; y tiene la misma mecánica que un juicio.",
+    "translation": "The \"Jury\" uses the same roles as a traditional jury: the judge, the jury, the witnesses, the prosecutor, the defense attorney, and the defendant; and follows the same mechanics as a trial.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "1- Sobre un determinado tema se preparará una \"Acta de Acusación\" donde se plantea por qué se está enjuiciando el acusado. El acusado es el problema que se va a tratar.",
+    "translation": "1- For a given topic, an \"Indictment\" is prepared, stating why the defendant is being put on trial. The defendant is the problem to be addressed.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "2- Una vez elaborada el acta de acusación (ya sea por los coordinadores o por un grupo de participantes), se reparten los siguientes papeles entre los participantes:",
+    "translation": "2- Once the indictment has been prepared (either by the coordinators or by a group of participants), the following roles are distributed among the participants:",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "Un juez",
+    "translation": "A judge",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Dos secretarios de actas (toman notas para que conste cada participación) al servicio del juez y del jurado.",
+    "translation": "Two recording secretaries (they take notes so that each participation is recorded) serving the judge and the jury.",
+    "error": null,
+    "glossary_hits": [
+      "participacion"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Cinco a siete jurados (darán un veredicto, en base a la acusación y las notas de los secretarios).",
+    "translation": "Five to seven jurors (they will deliver a verdict based on the accusation and the secretaries' notes).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "El resto de los participantes se divide en dos grupos: uno que defenderá al acusado y el otro que estará contra él.",
+    "translation": "The rest of the participants are divided into two groups: one that will defend the accused and another that will be against them.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "El número de jurados, testigos, fiscales o defensores puede variar según el número de participantes.",
+    "translation": "The number of jurors, witnesses, prosecutors, or defense attorneys may vary depending on the number of participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "El grupo que está a favor deberá: Nombrar a la Defensa (abogado defensor) (uno o dos defensores).",
+    "translation": "The group in favor must: Appoint the Defense (defense attorney) (one or two defenders).",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Escoger pruebas y testigos, éstos representarán un papel que el grupo crea importante para sustentar su posición, el papel que representen debe basarse en hechos reales, (cinco testigos).",
+    "translation": "Select evidence and witnesses; these will play a role that the group considers important for supporting its position. The role they play must be based on real facts (five witnesses).",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "El grupo que está en contra (el que acusa) deberá: Nombrar al Fiscal (abogado acusador) (uno o dos fiscales).",
+    "translation": "The group opposed (the accusing side) must: Appoint the Prosecutor (prosecuting attorney) (one or two prosecutors).",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Preparar sus testigos y pruebas. Los testigos igualmente deben preparar el papel que jugarán (cinco testigos).",
+    "translation": "Prepare their witnesses and evidence. The witnesses must likewise prepare the role they will play (five witnesses).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "3- Los grupos se reúnen para discutir y preparar su participación en el jurado, deben contar con material escrito, visual o auditivo que les permita preparar y tener elementos de análisis para la discusión, y el acta de acusación.",
+    "translation": "3- The groups meet to discuss and prepare their participation in the jury. They should have written, visual, or audio materials that allow them to prepare and have elements of analysis for the discussion, as well as the indictment.",
+    "error": null,
+    "glossary_hits": [
+      "analisis",
+      "grupo",
+      "participacion"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "El jurado y el juez deben revisar el acta de acusación en detalle.",
+    "translation": "The jury and the judge must review the indictment in detail.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez preparados los grupos (el tiempo lo determinará el coordinador), se inicia el juicio. Se sugiere que sea en el siguiente día útil, sesión donde se pondrán los roles o papeles asignados a cada uno de los participantes.",
+    "translation": "Once the groups are prepared (the coordinator will determine the time), the trial begins. It is suggested that this take place on the following working day, in a session where the roles assigned to each of the participants will be put into play.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "grupo",
+      "participantes",
+      "sesion"
+    ]
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Se inicia el juicio.",
+    "translation": "The trial begins.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "El Juez leerá el Acta de Acusación y el Reglamento de uso de la palabra.",
+    "translation": "The Judge will read the Indictment and the Rules for Taking the Floor.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Acta de acusación Considerando que el hombre es el que impide un desarrollo completo de la mujer en nuestra sociedad, él es el culpable del Machismo. Fundamentamos esta acusación en los siguientes hechos:",
+    "translation": "Indictment: Whereas man is the one who prevents women's full development in our society, he is guilty of Machismo. We base this accusation on the following facts:",
+    "error": null,
+    "glossary_hits": [
+      "sociedad"
+    ]
+  },
+  {
+    "id": "seg-020",
+    "kind": "body",
+    "title": null,
+    "source": "1- En la mayoría de los hogares el hombre es el que manda, la mujer tiene un papel secundario.",
+    "translation": "1. In most households, the man is the one in charge; the woman plays a secondary role.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-021",
+    "kind": "body",
+    "title": null,
+    "source": "2- El hombre tiene derecho de llegar o no a su casa cuando quiere; a la mujer se le castiga si lo hace.",
+    "translation": "2- A man has the right to come home or not whenever he wants; a woman is punished if she does the same.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-022",
+    "kind": "body",
+    "title": null,
+    "source": "3- A la mujer se le tiene para atender a los hijos y la casa, y se considera que eso no es trabajo.",
+    "translation": "3- A woman is expected to take care of the children and the house, and this is not considered work.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-023",
+    "kind": "body",
+    "title": null,
+    "source": "4- No tiene derechos porque no es la que lleva el dinero al hogar; el hombre dispone de todo porque él es el que da el dinero.",
+    "translation": "4- She has no rights because she is not the one who brings money into the household; the man controls everything because he is the one who provides the money.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-024",
+    "kind": "body",
+    "title": null,
+    "source": "5- El hombre incurre en una serie de actos como el beber, andar con mujeres, irse con los amigos, etc., sin ser acusado de irresponsable, la mujer si incurre en uno de esos actos es castigada y acusada por todos.",
+    "translation": "5- A man engages in a series of behaviors such as drinking, seeing other women, going out with friends, etc., without being called irresponsible; if a woman engages in any of these behaviors, she is punished and judged by everyone.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-025",
+    "kind": "body",
+    "title": null,
+    "source": "Por lo tanto, pedimos se juzgue al acusado en base a lo expuesto y se de un veredicto final.",
+    "translation": "Therefore, we ask that the accused be judged on the basis of what has been presented and that a final verdict be rendered.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-026",
+    "kind": "heading",
+    "title": null,
+    "source": "REGLAMENTO",
+    "translation": "RULES",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-027",
+    "kind": "body",
+    "title": null,
+    "source": "Tanto el Fiscal como la Defensa tendrán 10 minutos para la primera exposición, y 10 minutos para la segunda, puede usar menos tiempo pero no más.",
+    "translation": "Both the Prosecutor and the Defense shall have 10 minutes for their first presentation and 10 minutes for their second; they may use less time but not more.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-028",
+    "kind": "body",
+    "title": null,
+    "source": "Primero hablará el Fiscal, después la Defensa.",
+    "translation": "The Prosecutor will speak first, then the Defense.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-029",
+    "kind": "body",
+    "title": null,
+    "source": "El interrogatorio a los testigos se hará alternadamente. Dispondrán de 3 minutos para interrogar a cada uno de sus propios testigos y tres minutos para interrogar a los testigos de la otra parte.",
+    "translation": "Witness questioning will be conducted alternately. Each side will have 3 minutes to question each of their own witnesses and three minutes to question the opposing party's witnesses.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-030",
+    "kind": "body",
+    "title": null,
+    "source": "Luego que todos los testigos hayan sido interrogados se darán 5 minutos de receso, para que cada una de las partes prepare su argumentación final y 5 minutos para que la expongan.",
+    "translation": "After all witnesses have been questioned, a 5-minute recess will be called for each side to prepare their closing arguments, and 5 minutes to present them.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-031",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez expuestas las argumentaciones finales, el jurado dispondrá de 10 minutos para deliberar y llegar a un veredicto (a encontrar culpable o inocente al acusado y en base a qué sustentan su posición).",
+    "translation": "Once the closing arguments have been presented, the jury will have 10 minutes to deliberate and reach a verdict (to find the accused guilty or innocent and on what basis they support their position).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-032",
+    "kind": "body",
+    "title": null,
+    "source": "El juez decidirá si acepta o no las protestas que ocasionalmente presenten el Fiscal o el Defensor.",
+    "translation": "The judge will decide whether to accept or reject any objections raised by the Prosecutor or the Defense.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-033",
+    "kind": "body",
+    "title": null,
+    "source": "Cualquier otra variación, en el tiempo, en los recesos, en tiempos adicionales, serán decididos por el juez.",
+    "translation": "Any other variation regarding time, breaks, or additional time will be decided by the judge.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-034",
+    "kind": "body",
+    "title": null,
+    "source": "El veredicto será leído por uno del jurado.",
+    "translation": "The verdict will be read by a member of the jury.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-035",
+    "kind": "body",
+    "title": null,
+    "source": "El juez hará un resumen del juicio, de los elementos centrales, retomará la decisión del jurado y en base a ella dictará sentencia.",
+    "translation": "The judge will summarize the trial and its central elements, will take up the jury's decision, and based on it will issue the ruling.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-036",
+    "kind": "body",
+    "title": null,
+    "source": "Después de dado \"el veredicto\" se pasa a una discusión plenaria sobre lo debatido para relacionarlo con la realidad y precisar conclusiones.",
+    "translation": "After the verdict is delivered, a plenary discussion is held on what was debated in order to connect it with reality and draw conclusions.",
+    "error": null,
+    "glossary_hits": [
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-037",
+    "kind": "heading",
+    "title": null,
+    "source": "UTILIZACIÓN.",
+    "translation": "USE.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-038",
+    "kind": "body",
+    "title": null,
+    "source": "Es conveniente utilizar esta técnica para profundizar en un tema que se ha venido tratando, permite consolidar los conceptos que se han venido trabajando.",
+    "translation": "It is advisable to use this technique to delve deeper into a topic that has been under discussion; it helps consolidate the concepts that have been developed.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-039",
+    "kind": "body",
+    "title": null,
+    "source": "Sirve para evaluar el manejo del tema por parte del conjunto del grupo.",
+    "translation": "It is useful for assessing the group's overall grasp of the topic.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-040",
+    "kind": "heading",
+    "title": null,
+    "source": "RECOMENDACIONES:",
+    "translation": "RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-041",
+    "kind": "body",
+    "title": null,
+    "source": "Debe prepararse de antemano todo lo necesario tomando en cuenta el grupo, su nivel y el tiempo disponible.",
+    "translation": "Everything needed should be prepared in advance, taking into account the group, its level, and the available time.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-042",
+    "kind": "body",
+    "title": null,
+    "source": "Es conveniente utilizar los diferentes materiales que sobre el tema se han trabajado en sesiones anteriores.",
+    "translation": "It is helpful to use the various materials on the topic that have been worked with in previous sessions.",
+    "error": null,
+    "glossary_hits": [
+      "sesion"
+    ]
+  },
+  {
+    "id": "seg-043",
+    "kind": "body",
+    "title": null,
+    "source": "Se pueden realizar varias sesiones, con intermedios o días de receso, que se dedican para buscar más información y preparar con más cuidado las respuestas y las pruebas a partir de cómo se va dando la discusión.",
+    "translation": "Several sessions can be held, with breaks or days off in between, which are used to seek out more information and to prepare responses and supporting evidence more carefully, based on how the discussion unfolds.",
+    "error": null,
+    "glossary_hits": [
+      "sesion"
+    ]
+  },
+  {
+    "id": "seg-044",
+    "kind": "body",
+    "title": null,
+    "source": "Las personas que coordinan pueden tener previstos, folletos, libros audiovisuales testimonios o visitas a barrios o comunidades que permitan un proceso de investigación y estudio sobre el tema.",
+    "translation": "The facilitators can have ready pamphlets, books, audiovisual materials, testimonies, or visits to neighborhoods or communities that allow for a process of research and study on the topic.",
+    "error": null,
+    "glossary_hits": [
+      "audiovisuales",
+      "comunidad",
+      "visita"
+    ]
+  },
+  {
+    "id": "seg-045",
+    "kind": "body",
+    "title": null,
+    "source": "Los coordinadores deben estar muy atentos para anotar todos los importantes detalles de la discusión, para retomarlos en la reflexión final, o para apoyar al juez si las discusiones se apartan del tema.",
+    "translation": "The coordinators must be very attentive in order to note down all the important details of the discussion, so they can be taken up again in the final reflection, or to support the judge if the discussions stray from the topic.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "reflexion"
+    ]
+  }
+]

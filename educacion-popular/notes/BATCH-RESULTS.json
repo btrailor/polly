@@ -234,12 +234,14 @@
     {
       "n": 40,
       "title": "Papelógrafo",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "040-papelografo"
     },
     {
       "n": 41,
       "title": "Philips 66",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "041-philips-66"
     },
     {
       "n": 42,
@@ -259,7 +261,8 @@
     {
       "n": 45,
       "title": "Noticiero popular",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "045-noticiero-popular"
     },
     {
       "n": 46,
@@ -492,6 +495,6 @@
       "status": "missing"
     }
   ],
-  "passed": 36,
+  "passed": 39,
   "total": 91
 }

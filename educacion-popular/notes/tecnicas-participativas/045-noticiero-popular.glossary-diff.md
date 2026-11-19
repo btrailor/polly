@@ -1,0 +1,20 @@
+# Glossary diff
+
+Proposed Spanish -> English pairs not yet in glossary.json:
+- `bajar quedó tirada` -> `went down and lay down` (count: 1)
+- `búsqueda de más información` -> `search for more information` (count: 1)
+- `cables periodísticos` -> `wire reports` (count: 1)
+- `causándoles sanciones` -> `causing sanctions to be imposed on them` (count: 1)
+- `centro noticioso` -> `news center` (count: 1)
+- `descuentos en su salario` -> `payroll deductions` (count: 1)
+- `forma de noticiero` -> `newscast format` (count: 1)
+- `hora precisa` -> `precise time` (count: 1)
+- `horas de la mañana` -> `morning hours` (count: 1)
+- `información propia` -> `own information` (count: 1)
+- `los hechos concretos` -> `the concrete facts` (count: 1)
+- `papeles pequeños` -> `minor roles` (count: 1)
+- `redacción de los` -> `writing of the` (count: 1)
+- `resumen noticioso` -> `news summary` (count: 1)
+- `saben al respecto` -> `they know about it` (count: 1)
+- `una fase de profundización` -> `an in-depth phase` (count: 1)
+- `una interpretación` -> `an interpretation` (count: 1)

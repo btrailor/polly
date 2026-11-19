@@ -1,0 +1,135 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar las causas internas y externas, y las consecuencias de un problema determinado.",
+    "translation": "To analyze the internal and external causes, and the consequences of a given problem.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "II.-DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Los coordinadores de la técnica hacen un listado de las consecuencias de un determinado problema y de las causas que lo producen.",
+    "translation": "The coordinators of the technique make a list of the consequences of a given problem and the causes that produce it.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez hecho el listado se anota en los peces de la siguiente manera: se recortan peces de 3 tamaños; en los grandes se anotan las causas externas (internacional o nacional); en los medianos se anotan las causas internas (nacional o local), y en los pequeños las consecuencias.",
+    "translation": "Once the list is made, it is written on the fish as follows: fish are cut out in three sizes; on the large ones the external causes are written (international or national); on the medium ones the internal causes are written (national or local); and on the small ones, the consequences.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Para pescar se sigue el mismo procedimiento de la Técnica \"En río revuelto ganancia de pescadores\"",
+    "translation": "To fish, follow the same procedure as in the technique \"In a troubled river, fishermen profit.\"",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez terminada la pesca, los coordinadores han debido analizar las causas y explican el sentido de cada uno de ellos.",
+    "translation": "Once the fishing is finished, the coordinators should have analyzed the causes and explain the meaning of each one.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Cada participante colocará cada uno de los pescados en el círculo que considere correcto, diciendo el por qué lo ha colocado en determinado círculo; el resto de los participantes deben estar de acuerdo en la ubicación de cada pescado.",
+    "translation": "Each participant will place each of the fish in the circle they consider correct, explaining why they placed it in that particular circle; the rest of the participants must agree on the placement of each fish.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "6.- Una vez colocados todos los peces, se dividen los participantes en 3 grupos, cada grupo analizará uno de los círculos con mayor detalle y se regresa a plenario para colectivizar los acuerdos de cada grupo y ver la interrelación que se da entre las diferentes causas y las consecuencias.",
+    "translation": "6. Once all the fish have been placed, the participants are divided into 3 groups. Each group will analyze one of the circles in greater detail, and then return to plenary to share the agreements of each group and examine the interrelationship among the different causes and consequences.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "acuerdos",
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Es conveniente aplicarla cuando ya se ha analizado el tema, ya que esta técnica es para profundizar en el análisis y requiere que los participantes dominen el tema.",
+    "translation": "It is advisable to apply it once the topic has already been analyzed, since this technique is meant to deepen the analysis and requires that the participants have a command of the topic.",
+    "error": null,
+    "glossary_hits": [
+      "analisis",
+      "participantes",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Es necesario un proceso de investigación previa sobre causas y consecuencias por parte de los coordinadores o puede realizarse conjuntamente con los participantes.",
+    "translation": "A prior research process on causes and consequences by the coordinators is necessary, or it can be carried out jointly with the participants.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- RECOMENDACIONES:",
+    "translation": "III. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Los términos \"causas externas\", \"internas\" y \"consecuencias\", debe aplicarse de acuerdo al manejo que de esos términos tenga el grupo.",
+    "translation": "The terms \"external causes,\" \"internal causes,\" and \"consequences\" should be applied according to the group's familiarity with those terms.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "grupo"
+    ]
+  }
+]
