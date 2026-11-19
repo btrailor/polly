@@ -52,6 +52,12 @@ def main():
     ap.add_argument("--start", type=int, default=1, help="1-based index to start at")
     ap.add_argument("--only", help="translate just this index number")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--reprocess",
+        action="store_true",
+        help="redo repair/segment/translate for techniques that already have "
+             "output (use after a pipeline fix changes the segmentation)",
+    )
     args = ap.parse_args()
 
     index = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -87,7 +93,7 @@ def main():
         # Lets a re-run continue where it stopped without redoing work.
         existing_md = PROJECT / "output" / BOOK / f"{page_id}.en.md"
         existing_qa = PROJECT / "notes" / BOOK / f"{page_id}.qa.md"
-        if existing_md.exists() and existing_qa.exists():
+        if existing_md.exists() and existing_qa.exists() and not args.reprocess:
             if "Overall: PASS" in existing_qa.read_text(encoding="utf-8"):
                 print(f"[{n}] SKIP {title!r} (already translated, QA PASS)")
                 results.append({"n": n, "title": title, "status": "pass",

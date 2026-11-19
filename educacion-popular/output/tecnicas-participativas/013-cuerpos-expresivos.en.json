@@ -1,0 +1,82 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "cuerpos expresivos",
+    "translation": "Expressive bodies",
+    "error": null,
+    "glossary_hits": [
+      "cuerpos expresivos"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: WARM-UP",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIAL:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Papeles pequeños.",
+    "translation": "Small slips of paper.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Se escriben en los papelitos nombres de animales (macho y hembra), ejemplo: león en un papelito, en otro Leona (tantos papeles como participantes).",
+    "translation": "Write the names of animals (male and female) on small slips of paper — for example, \"lion\" on one slip and \"lioness\" on another (as many slips as there are participants).",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Se distribuyen los papelitos y se dice que, durante 5 minutos, sin hacer sonidos deben actuar como el animal que les tocó y buscar a su pareja. Cuando creen que la han encontrado, se toman del brazo y se quedan en silencio alrededor del grupo; no se puede decir a su pareja qué animal es.",
+    "translation": "Distribute the slips and explain that, for five minutes, without making any sounds, participants must act out the animal they were given and search for their mate. When they believe they have found their match, they link arms and stand silently around the group; they may not tell their partner which animal they are.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez que todos tienen su pareja, dice qué animal estaba representando cada uno, para ver si acertaron. También puede hacerse que la pareja vuelva a actuar y el resto de los participantes decir qué animal representan y si forman la pareja correcta",
+    "translation": "Once everyone has found their partner, have each person say which animal they were portraying, to see whether they guessed correctly. Alternatively, the pair can act out their animals again while the rest of the participants say which animals they are representing and whether they form the correct pair.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  }
+]

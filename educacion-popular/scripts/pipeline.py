@@ -237,6 +237,16 @@ def cmd_repair(args):
 
 
 NUMBERED_HEADING_RE = re.compile(r"^(\d{1,3})[.)]\s+([A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ\s\'\-]{2,})$")
+# "I. OBJETIVO:", "II MATERIAL:", "III. DESARROLLO:" - the book's own
+# section markers. The repair pass may drop the period, so the separator is
+# permissive.
+ROMAN_SECTION_RE = re.compile(
+    r"^(?:I{1,3}V?|IV|VI{0,3})[\s\.,;:\-–—\|]{0,3}\s*"
+    r"(OBJETIVO|OBJETIVOS|DESARROLLO|MATERIAL(?:ES)?|RECOMENDACIONES|"
+    r"VARIACIONES|CUANDO SE UTILIZA|UTILIZACI[ÓO]N|DISCUSI[ÓO]N|"
+    r"EJEMPLO|NOTA|INTRODUCCI[ÓO]N|ANEXO|PARTICIPANTES)\b",
+    re.IGNORECASE | re.UNICODE,
+)
 TECHNIQUE_HEADING_RE = re.compile(
     r"^(T[ÉE]CNICAS?|T[ÉE]CNICA)\s+(\d{1,3})\s*[:.-]?\s*(.*)$", re.IGNORECASE | re.UNICODE
 )
@@ -284,8 +294,9 @@ def detect_kind(line, standalone=False):
     """Classify a logical unit as heading, list, or body."""
     stripped = line.strip()
 
-    # Bullet markers are always list items.
-    if re.match(r"^[-*•]\s", stripped):
+    # Bullet markers are always list items. The book uses "-", "*", "•" and
+    # the em dash "—".
+    if re.match(r"^[-*•—–]\s", stripped):
         return "list"
 
     # Numbered marker: heading when the word after it is capitalised
@@ -301,6 +312,11 @@ def detect_kind(line, standalone=False):
 
     # "TECNICA 3" style is always a heading.
     if TECHNIQUE_HEADING_RE.match(stripped):
+        return "heading"
+
+    # The book's own section markers: "I. OBJETIVO:", "II MATERIAL:" ... The
+    # repair pass can drop the period, so allow any separator.
+    if ROMAN_SECTION_RE.match(stripped):
         return "heading"
 
     if re.match(r"^[a-z]\)\s", stripped, re.IGNORECASE):
@@ -409,6 +425,30 @@ def extract_json_array(text):
         if text[i] == "[" and (i == 0 or text[i - 1] != "\\"):
             depth += 1
         elif text[i] == "]" and (i == 0 or text[i - 1] != "\\"):
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(text[start:i + 1])
+                except json.JSONDecodeError:
+                    return None
+    return None
+
+
+def extract_json_object(text):
+    """Extract the outermost JSON object from text using brace matching."""
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n", "", text)
+        text = re.sub(r"\n```\s*$", "", text)
+        text = text.strip()
+    start = text.find("{")
+    if start == -1:
+        return None
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "{" and (i == 0 or text[i - 1] != "\\"):
+            depth += 1
+        elif text[i] == "}" and (i == 0 or text[i - 1] != "\\"):
             depth -= 1
             if depth == 0:
                 try:
@@ -758,10 +798,15 @@ def cmd_emit(args):
                     heading_seen = True
                 else:
                     prefix = "##"
+                head = translation
+                # The repair pass lower-cases the technique's own title.
+                # Present a heading in title case rather than all lower case.
+                if head and head == head.lower() and len(head) > 1:
+                    head = head[0].upper() + head[1:]
                 if title:
-                    lines.append(f"{prefix} {translation} — {title}")
+                    lines.append(f"{prefix} {head} — {title}")
                 else:
-                    lines.append(f"{prefix} {translation}")
+                    lines.append(f"{prefix} {head}")
                 lines.append("")
             elif kind == "list":
                 # normalize marker to '-'
@@ -792,6 +837,100 @@ def cmd_emit(args):
         return False
 
 
+MAX_GLOSSARY_PROPOSALS = 25
+
+# Words that mark a phrase as a clause fragment rather than a term.
+_NOT_TERM_WORDS = {
+    "se", "que", "y", "o", "pero", "como", "cuando", "donde", "porque",
+    "para", "por", "con", "sin", "sobre", "entre", "desde", "hasta",
+    "este", "esta", "esto", "ese", "esa", "eso", "aqui", "alli",
+    "no", "si", "ya", "mas", "menos", "muy", "todo", "toda", "todos",
+    "todas", "otro", "otra", "mismo", "misma", "siguiente", "anterior",
+}
+
+
+def is_term_like(phrase):
+    """Is this Spanish phrase plausibly a term rather than a clause fragment?
+
+    A term is a short noun phrase. Clauses contain verbs, pronouns, and
+    prepositions - "origen se remonta", "los trabajos de kurt lewin en la
+    década de" - which are not reusable terminology.
+    """
+    words = [w for w in phrase.lower().split() if w]
+    if not (2 <= len(words) <= 4):
+        return False
+    for w in words:
+        bare = w.strip(",.;:()")
+        if bare in _NOT_TERM_WORDS:
+            return False
+        # A word ending in -ando/-iendo/-ar/-er/-ir/-ió is a verb form.
+        if re.search(r"(ando|iendo|aron|ieron|aron|ió|ieron|ía|aban)$", bare):
+            return False
+    return True
+
+
+def translate_term_batch(key, phrases, batch_size=8):
+    """Translate several Spanish terms in ONE API call per batch.
+
+    Returns {spanish: english}. Any term a batch did not answer gets its own
+    call, so nothing is silently dropped.
+    """
+    if not phrases:
+        return {}
+    out = {}
+    for start_i in range(0, len(phrases), batch_size):
+        chunk = phrases[start_i:start_i + batch_size]
+        listing = "\n".join(f"- {p}" for p in chunk)
+        prompt = (
+            "Translate each Spanish term from popular-education literature "
+            "into its canonical English term.\n\n"
+            + listing
+            + "\n\nReturn a JSON object mapping each Spanish term to its "
+            "English term. Output only the JSON object."
+        )
+        try:
+            content = api_call(
+                OLLAMA_BASE, key, SPEED_MODEL,
+                [
+                    {"role": "system", "content": "Output only a JSON object."},
+                    {"role": "user", "content": prompt},
+                ],
+                # The model reasons before answering; give it room or it
+                # truncates into an empty response.
+                max_tokens=12000, temperature=0.1, json_mode=True,
+            )
+            obj = extract_json_object(content)
+            if obj:
+                for k, v in obj.items():
+                    out[str(k).lower().strip()] = str(v).strip()
+        except Exception as exc:  # noqa: BLE001
+            eprint(f"glossary-diff: batch term lookup failed: {exc}")
+
+    missing = [p for p in phrases if p.lower().strip() not in out]
+    for phrase in missing:
+        try:
+            en = api_call(
+                OLLAMA_BASE, key, SPEED_MODEL,
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "Translate a single Spanish term from popular-education "
+                            "literature into its canonical English term. "
+                            "Output only the English term, no quotes, no explanation."
+                        ),
+                    },
+                    {"role": "user", "content": phrase},
+                ],
+                max_tokens=1000, temperature=0.1,
+            ).strip().strip('"').strip("'")
+            out[phrase.lower().strip()] = en
+        except Exception as exc:  # noqa: BLE001
+            eprint(f"glossary-diff: term lookup failed for {phrase!r}: {exc}")
+            out[phrase.lower().strip()] = ""
+    return out
+
+
 def cmd_glossary_diff(args):
     try:
         glossary = load_glossary()
@@ -808,43 +947,29 @@ def cmd_glossary_diff(args):
             source = seg.get("source", "")
             for phrase in re.findall(r"\b([a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]{3,}(?:\s+[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]{2,})+)\b", source):
                 phrase = phrase.lower().strip()
-                if len(phrase.split()) < 2:
+                words = phrase.split()
+                if not (2 <= len(words) <= 4):
+                    continue
+                if not is_term_like(phrase):
                     continue
                 if any(norm_match(phrase, t) or norm_match(t, phrase) for t in locked):
                     continue
                 candidates.setdefault(phrase, 0)
                 candidates[phrase] += 1
 
+        # Keep the most frequent candidates only: this stage is advisory.
+        top = sorted(candidates.items(), key=lambda x: (-x[1], x[0]))[:MAX_GLOSSARY_PROPOSALS]
+
         proposals = {}
-        if candidates:
+        if top:
             key = os.environ.get("OLLAMA_PRO_API_KEY")
             if key:
-                for phrase, count in sorted(candidates.items(), key=lambda x: -x[1]):
-                    try:
-                        en = api_call(
-                            OLLAMA_BASE, key, SPEED_MODEL,
-                            [
-                                {
-                                    "role": "system",
-                                    "content": (
-                                        "Translate a single Spanish term from popular-education "
-                                        "literature into its canonical English term. "
-                                        "Output only the English term, no quotes, no explanation."
-                                    ),
-                                },
-                                {"role": "user", "content": phrase},
-                            ],
-                            # The model reasons before answering; a small
-                            # max_tokens truncates it into an empty response.
-                            max_tokens=1000, temperature=0.1,
-                        ).strip().strip('"').strip("'")
-                    except Exception as exc:  # noqa: BLE001
-                        eprint(f"glossary-diff: term lookup failed for {phrase!r}: {exc}")
-                        en = ""
-                    proposals[phrase] = {"count": count, "translation": en}
+                translated = translate_term_batch(key, [p for p, _ in top])
+                for phrase, count in top:
+                    proposals[phrase] = {"count": count, "translation": translated.get(phrase, "")}
             else:
                 eprint("glossary-diff: OLLAMA_PRO_API_KEY not set; emitting terms without renderings.")
-                for phrase, count in candidates.items():
+                for phrase, count in top:
                     proposals[phrase] = {"count": count, "translation": ""}
 
         lines = ["# Glossary diff", ""]
