@@ -1,0 +1,138 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO:",
+    "translation": "OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Ubicar los problemas al interior de un grupo o un trabajo.",
+    "translation": "To locate problems within a group or a piece of work.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO:",
+    "translation": "PROCESS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Permite hacer una mejor planificación del trabajo al ver con qué elementos se cuenta y qué dificultades hay que enfrentar. Basándose en la realidad concreta del grupo (sus problemas, planes de trabajo, integrantes), se prepara material que apoye la identificación de los problemas.",
+    "translation": "It enables better planning of the work by revealing what resources are available and what difficulties must be faced. Based on the group's concrete reality (its problems, work plans, members), materials are prepared to support the identification of problems.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "integrante",
+      "integrantes",
+      "planificacion",
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Se prepara de antemano una serie de preguntas básicas que permita ubicar los \"obstáculos\" que han habido para realizar el plan de trabajo y el funcionamiento del grupo. Y ya sea en forma individual o en grupos (se ve el número de participantes y tiempo) se debe responder de forma honesta y crítica.",
+    "translation": "A series of basic questions is prepared in advance to help identify the \"obstacles\" that have arisen in carrying out the work plan and in the functioning of the group. Then, either individually or in groups (depending on the number of participants and the time available), each person should respond honestly and critically.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Los grupos o personas escriben en las tarjetas sus opiniones. Una opinión por tarjeta.",
+    "translation": "3. The groups or individuals write their opinions on the cards. One opinion per card.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Se hace una clasificación de las tarjetas. Empezando por la primera pregunta y así sucesivamente.",
+    "translation": "4. The cards are sorted and classified. Starting with the first question and proceeding in order.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez clasificada una pregunta, se ve cuál es el obstáculo central, lo mismo con las siguientes.",
+    "translation": "Once the responses to a question have been classified, identify the central obstacle, and do the same for each of the following questions.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Luego de la clasificación se pasa, utilizando la misma mecánica a sugerir posibles soluciones a los obstáculos centrales.",
+    "translation": "After the classification, using the same procedure, participants move on to suggesting possible solutions to the central obstacles.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "heading",
+    "title": null,
+    "source": "UTILIZACIÓN:",
+    "translation": "USE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Es muy útil para evaluar y corregir errores en un grupo de personas que trabajan colectivamente. Permite iniciar un proceso de planificación.",
+    "translation": "It is very useful for evaluating and correcting errors in a group of people who work collectively. It makes it possible to begin a planning process.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "heading",
+    "title": null,
+    "source": "RECOMENDACIÓN:",
+    "translation": "RECOMMENDATION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Es importante que el que coordina fomente la discusión, aclaración y sustentación de las propuestas y problemas que se plantean.",
+    "translation": "It is important that the facilitator encourage discussion, clarification, and substantiation of the proposals and problems that are raised.",
+    "error": null,
+    "glossary_hits": [
+      "propuesta",
+      "propuestas"
+    ]
+  }
+]

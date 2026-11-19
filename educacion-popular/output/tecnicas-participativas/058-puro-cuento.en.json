@@ -1,0 +1,105 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIALES",
+    "translation": "II. MATERIALS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Papel y lápiz",
+    "translation": "Paper and pencil",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO:",
+    "translation": "PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador prepara un \"cuento\" o una \"charla\", el cual contiene fallas en cuanto a utilización de conceptos o de interpretación del tema que se ha venido tratando. Luego lo lee lentamente en voz alta. Todos los participantes están sentados. Cuando encuentran algo que creen que es falso se levantan. La persona que coordina pregunta a los que se pusieron de pie por qué creen que es falso, y también a quienes se quedaron sentados por qué creen que es verdadero.",
+    "translation": "The coordinator prepares a \"story\" or \"talk\" that contains errors in the use of concepts or in the interpretation of the topic that has been discussed. Then he or she reads it slowly aloud. All the participants are seated. When they find something they believe is false, they stand up. The coordinator asks those who stood up why they believe it is false, and also asks those who remained seated why they believe it is true.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. PROCEDIMIENTO:",
+    "translation": "IV. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El texto puede sacarse en mimeógrafo y darle a cada participante una copia para que vaya subrayando errores. Cada participante anota lo que cree que está incorrecto. Luego se discute lo que se ha subrayado. Cada uno debe fundamentar por qué cree que eso es incorrecto y todos opinan al respecto. Al final se obtiene una conclusión general, o una nueva redacción.",
+    "translation": "The text can be mimeographed and each participant given a copy so they can underline errors as they go. Each participant notes down what they believe is incorrect. Then the underlined portions are discussed. Each person must explain why they believe it is incorrect, and everyone shares their opinion on the matter. At the end, a general conclusion or a new wording is reached.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador prepara una serie de \"afirmaciones\", unas falsas y otras verdaderas. Estas afirmaciones pueden ser elaboradas a partir de lo que los participantes han dicho en el transcurso de la jornada de capacitación.",
+    "translation": "The coordinator prepares a series of \"statements,\" some false and others true. These statements can be drawn from what the participants have said over the course of the capacity building session.",
+    "error": null,
+    "glossary_hits": [
+      "capacitacion",
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "heading",
+    "title": null,
+    "source": "V. RECOMENDACIONES:",
+    "translation": "V. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Es conveniente anotar cada afirmación en la pizarra, o en papeles grandes, mientras se está discutiendo, y escribir la modificación a la que se llegue.",
+    "translation": "It is advisable to write down each statement on the blackboard, or on large sheets of paper, while it is being discussed, and to write down the modification that is reached.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Si se trabaja con un grupo muy grande y hay mucha indecisión en relación a una afirmación, es conveniente dividir en grupos pequeños para que los grupos lleguen a un acuerdo.",
+    "translation": "If working with a very large group and there is a great deal of indecision regarding a statement, it is advisable to divide into small groups so that the groups can reach an agreement.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "grupo",
+      "grupos pequenos"
+    ]
+  }
+]

@@ -1,0 +1,514 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "1-OBJETIVOS:",
+    "translation": "1-OBJECTIVES:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "list",
+    "title": null,
+    "source": "— Conocer los pasos de un proceso de investigación y ejercitarse en su aplicación.",
+    "translation": "— To learn the steps of a research process and practice applying them.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "source": "— Iniciar una reflexión sobre qué es una investigación participativa.",
+    "translation": "— To begin a reflection on what participatory research is.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "2-MATERIALES:",
+    "translation": "2-MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "- Un espacio bastante amplio (jardín, parque, local grande)",
+    "translation": "- A fairly large space (garden, park, large hall)",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "source": "- Un mínimo de 24 participantes",
+    "translation": "- A minimum of 24 participants",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "list",
+    "title": null,
+    "source": "- 20 sobres",
+    "translation": "- 20 envelopes",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "list",
+    "title": null,
+    "source": "- 56 hojas de papel tamaño carta",
+    "translation": "- 56 sheets of letter-size paper",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "list",
+    "title": null,
+    "source": "- 56 tarjetas",
+    "translation": "- 56 cards",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "list",
+    "title": null,
+    "source": "- Una bolsa de caramelos u otros objetos que sirvan como \"tesoro escondido\" (que se pueda compartir entre todos).",
+    "translation": "- A bag of candies or other objects to serve as a \"hidden treasure\" (something that can be shared among everyone).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "3-DESARROLLO:",
+    "translation": "3- Procedure:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Se trata de una competencia entre dos equipos, con el objeto de encontrar un \"tesoro\". Para ello, cada equipo deberá seguir una ruta establecida de antemano que conduce a él. Esta ruta tiene 10 paradas (que son los pasos de un proceso de investigación).",
+    "translation": "This is a competition between two teams, with the goal of finding a \"treasure.\" To do so, each team must follow a predetermined route that leads to it. This route has 10 stops (which represent the steps of a research process).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "En cada parada, los equipos se encontrarán con tareas a realizar y pistas para llegar al siguiente paso. Pero tendrán que escoger cuál de las tareas es la correcta entre tres alternativas. Si lo hacen, encontrarán la pista para avanzar. Si se equivocan, tendrán que regresar a realizar la correcta y perderán tiempo, dándole ventaja al otro equipo.",
+    "translation": "At each stop, the teams will find Tasks to complete and clues to reach the next step. But they will have to choose which of the Tasks is the correct one from among three alternatives. If they get it right, they will find the clue to move forward. If they get it wrong, they will have to go back and complete the correct one, losing time and giving the other team an advantage.",
+    "error": null,
+    "glossary_hits": [
+      "tareas"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "A lo largo del recorrido, que puede durar de 4 a 8 horas, los equipos tendrán que hacer realmente un proceso de investigación, aunque de manera sencilla, descubriendo en la práctica cuáles son los pasos correctos en una investigación.",
+    "translation": "Throughout the route, which can last from 4 to 8 hours, the teams will actually carry out a research process, albeit in a simple way, discovering in practice what the correct steps in a research process are.",
+    "error": null,
+    "glossary_hits": [
+      "practica"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Para hacerse con los materiales, se requieren varias horas de trabajo. Consiste en lo siguiente:",
+    "translation": "Preparing the materials requires several hours of work. It consists of the following:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "list",
+    "title": null,
+    "source": "A) Diseñar las tareas a realizar (pasos de la investigación)",
+    "translation": "A) Design the Tasks to be completed (steps of the research)",
+    "error": null,
+    "glossary_hits": [
+      "tareas"
+    ]
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Hay que preparar dos juegos de 28 hojas de papel cada uno, distribuidas como sigue: 10 hojas conteniendo indicaciones sobre los pasos de la investigación a realizar.",
+    "translation": "Prepare two sets of 28 sheets of paper each, distributed as follows: 10 sheets containing instructions on the steps of the research to be carried out.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "18 hojas conteniendo indicaciones que no corresponden a los pasos correctos de una investigación.",
+    "translation": "18 sheets containing instructions that do not correspond to the correct steps of a research process.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-019",
+    "kind": "heading",
+    "title": null,
+    "source": "1. Definir el tema.",
+    "translation": "1. Define the topic.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "source": "2. Definir objetivos.",
+    "translation": "2. Define the objectives.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-021",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Definir los sujetos de la investigación.",
+    "translation": "3. Define the subjects of the research.",
+    "error": null,
+    "glossary_hits": [
+      "sujeto"
+    ]
+  },
+  {
+    "id": "seg-022",
+    "kind": "heading",
+    "title": null,
+    "source": "4. Recolección de las fuentes.",
+    "translation": "4. Collection of sources.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-023",
+    "kind": "heading",
+    "title": null,
+    "source": "5. Recoger la información.",
+    "translation": "5. Gather the information.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-024",
+    "kind": "heading",
+    "title": null,
+    "source": "6. Organizar la información.",
+    "translation": "6. Organize the information.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-025",
+    "kind": "heading",
+    "title": null,
+    "source": "7. Análisis e interpretación.",
+    "translation": "7. Analysis and interpretation.",
+    "error": null,
+    "glossary_hits": [
+      "analisis"
+    ]
+  },
+  {
+    "id": "seg-026",
+    "kind": "heading",
+    "title": null,
+    "source": "8. Dar a conocer los resultados a la comunidad.",
+    "translation": "8. Share the results with the community.",
+    "error": null,
+    "glossary_hits": [
+      "comunidad"
+    ]
+  },
+  {
+    "id": "seg-027",
+    "kind": "heading",
+    "title": null,
+    "source": "9. Propuesta de soluciones y acciones.",
+    "translation": "9. Proposal of solutions and actions.",
+    "error": null,
+    "glossary_hits": [
+      "propuesta"
+    ]
+  },
+  {
+    "id": "seg-028",
+    "kind": "heading",
+    "title": null,
+    "source": "10. Evaluación de la investigación.",
+    "translation": "10. Evaluation of the research.",
+    "error": null,
+    "glossary_hits": [
+      "evaluacion"
+    ]
+  },
+  {
+    "id": "seg-029",
+    "kind": "list",
+    "title": null,
+    "source": "B) Diseñar el recorrido que conduce al \"tesoro\"",
+    "translation": "B) Design the route that leads to the \"treasure\"",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-030",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez elaborados los dos juegos de hojas, hay que diseñar el \"camino\" que lleva al tesoro. Esto hay que hacerlo recorriendo el terreno.",
+    "translation": "Once the two sets of sheets have been prepared, you need to design the \"path\" that leads to the treasure. This must be done by walking through the terrain.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-031",
+    "kind": "body",
+    "title": null,
+    "source": "El camino deberá tener once paradas: diez que correspondan a los pasos de la investigación y una más que es el lugar donde se encuentra el \"tesoro\".",
+    "translation": "The path should have eleven stops: ten corresponding to the steps of the investigation, plus one more that is the place where the \"treasure\" is located.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-032",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez diseñado el camino, se escriben las indicaciones en \"clave\", en las tarjetas que irán detrás de las hojas que indican los pasos correctos.",
+    "translation": "Once the path has been designed, write the directions in \"code\" on the cards that will go on the back of the sheets indicating the correct steps.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-033",
+    "kind": "list",
+    "title": null,
+    "source": "C) Redactar las tarjetas de control",
+    "translation": "C) Write the control cards",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-034",
+    "kind": "body",
+    "title": null,
+    "source": "Estas tarjetas irán detrás de las hojas que contienen pasos FALSOS, para que el grupo sepa sin discusión si se equivocó.",
+    "translation": "These cards go behind the sheets containing the FALSE steps, so the group knows without discussion whether it made a mistake.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-035",
+    "kind": "list",
+    "title": null,
+    "source": "D) Ordenar los sobres y colocarlos en el recorrido",
+    "translation": "D) Sort the envelopes and place them along the route",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-036",
+    "kind": "body",
+    "title": null,
+    "source": "Teniendo ya todas las hojas y tarjetas escritas, se ordenan de la manera siguiente:",
+    "translation": "Once all the sheets and cards have been written, they are arranged in the following order:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-037",
+    "kind": "heading",
+    "title": null,
+    "source": "1) Se colocan las tarjetas de recorrido, dobladas y pegadas con cinta adhesiva, en la parte de atrás de las hojas con los pasos correctos.",
+    "translation": "1) Place the route cards, folded and taped, on the back of the sheets with the correct steps.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-038",
+    "kind": "heading",
+    "title": null,
+    "source": "2) Se colocan las tarjetas de control detrás de las hojas con pasos falsos, igualmente pegadas con cinta.",
+    "translation": "2) Place the control cards behind the sheets with false steps, likewise taped.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-039",
+    "kind": "heading",
+    "title": null,
+    "source": "3) Se colocan las tres hojas de cada paso dentro de un sobre y se cierra.",
+    "translation": "3) Place the three sheets for each step inside an envelope and seal it.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-040",
+    "kind": "heading",
+    "title": null,
+    "source": "4-IMPLEMENTACION:",
+    "translation": "4-IMPLEMENTATION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-041",
+    "kind": "body",
+    "title": null,
+    "source": "Se forman, entre los participantes, dos equipos de 12 personas cada uno.",
+    "translation": "Two teams of 12 people each are formed among the participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-042",
+    "kind": "body",
+    "title": null,
+    "source": "En cada equipo habrá: 5 \"investigadores\" 5 miembros de la comunidad en que se \"investiga\" 2 evaluadores de la investigación",
+    "translation": "Each team will include: 5 \"researchers\" 5 members of the community being \"investigated\" 2 evaluators of the research",
+    "error": null,
+    "glossary_hits": [
+      "comunidad",
+      "miembros"
+    ]
+  },
+  {
+    "id": "seg-043",
+    "kind": "list",
+    "title": null,
+    "source": "• Se recomienda que haya un coordinador siguiendo a cada grupo.",
+    "translation": "• It is recommended that a coordinator follow each group.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-044",
+    "kind": "list",
+    "title": null,
+    "source": "• Los que hacen de \"comunidad\" podrán participar activamente o no en la investigación, dependiendo de lo que el grupo de investigadores decida. (Esto servirá luego como elemento de reflexión: si fueron \"objetos\" de la investigación o \"sujetos\" de la misma). El coordinador debe dejar actuar libremente a los investigadores y la comunidad.",
+    "translation": "• Those playing the role of \"community\" may or may not participate actively in the research, depending on what the group of researchers decides. (This will later serve as an element for reflection: whether they were \"objects\" of the research or \"subjects\" of it.) The coordinator should let the researchers and the community act freely.",
+    "error": null,
+    "glossary_hits": [
+      "comunidad",
+      "coordinador",
+      "grupo",
+      "reflexion",
+      "sujeto"
+    ]
+  },
+  {
+    "id": "seg-045",
+    "kind": "list",
+    "title": null,
+    "source": "• Los \"evaluadores\" no participan en las discusiones, simplemente anotan todo lo que el grupo hace. (Qué tarjetas escoge, cómo realiza las tareas, cómo se organiza para realizarlas, etc.).",
+    "translation": "• The \"evaluators\" do not participate in the discussions; they simply note down everything the group does. (Which cards they choose, how they carry out the Tasks, how they organize themselves to do them, etc.).",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "tareas"
+    ]
+  },
+  {
+    "id": "seg-046",
+    "kind": "list",
+    "title": null,
+    "source": "• Al final, una vez que los dos grupos terminan, normalmente se reparte el \"tesoro\" entre todos y se inicia la discusión, siguiendo los siguientes pasos:",
+    "translation": "• At the end, once both groups have finished, the \"treasure\" is usually distributed among everyone and the discussion begins, following these steps:",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-047",
+    "kind": "body",
+    "title": null,
+    "source": "1 Informe de los evaluadores: qué aciertos y errores tuvo cada grupo al elegir los pasos. Cómo llevaron a cabo el cumplimiento de cada tarea. Si la hicieron a fondo o no. Cómo fue la relación investigadores-comunidad. Cómo funcionó el trabajo en equipo.",
+    "translation": "1. Report from the evaluators: what successes and mistakes each group had in choosing the steps. How they went about completing each Task. Whether they did it thoroughly or not. How the relationship between researchers and community was. How the teamwork functioned.",
+    "error": null,
+    "glossary_hits": [
+      "comunidad",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-048",
+    "kind": "body",
+    "title": null,
+    "source": "2 Observaciones de los miembros de la comunidad sobre los mismos aspectos.",
+    "translation": "2. Observations from the community members on the same aspects.",
+    "error": null,
+    "glossary_hits": [
+      "comunidad",
+      "miembros",
+      "observacion"
+    ]
+  },
+  {
+    "id": "seg-049",
+    "kind": "body",
+    "title": null,
+    "source": "3 Observaciones de los \"investigadores\" sobre los mismos aspectos.",
+    "translation": "3 Observations by the \"researchers\" on the same aspects.",
+    "error": null,
+    "glossary_hits": [
+      "observacion"
+    ]
+  },
+  {
+    "id": "seg-050",
+    "kind": "body",
+    "title": null,
+    "source": "4 Reconstrucción de los pasos correctos de la investigación y el por qué de su secuencia.",
+    "translation": "4 Reconstruction of the correct steps of the research and the rationale for their sequence.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-051",
+    "kind": "body",
+    "title": null,
+    "source": "5 Evaluación general de la dinámica.",
+    "translation": "5 General evaluation of the dynamics.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "evaluacion"
+    ]
+  }
+]

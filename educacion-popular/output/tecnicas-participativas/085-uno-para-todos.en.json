@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I OBJETIVO",
+    "translation": "I. OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Hacer sentir la necesidad y conveniencia del trabajo colectivo y organizado.",
+    "translation": "To foster an awareness of the need for and value of collective, organized work.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II MATERIAL",
+    "translation": "II. MATERIALS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Dividido en tres paquetes cerrados de la situación. En los paquetes 1 y 3 se incluyen intencionalmente dos piezas que no corresponden a la figura de añadir pero que su diseño gráfico es muy parecido a las verdaderas piezas.",
+    "translation": "Divided into three sealed packets containing the situation. Packets 1 and 3 intentionally include two pieces that do not belong to the figure to be assembled, but whose graphic design closely resembles the actual pieces.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "Organización y Planificación",
+    "translation": "Organization and Planning",
+    "error": null,
+    "glossary_hits": [
+      "organizacion",
+      "planificacion"
+    ]
+  }
+]

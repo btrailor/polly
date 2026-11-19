@@ -1,0 +1,202 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "list",
+    "title": null,
+    "source": "II MATERIA",
+    "translation": "II. MATERIAL",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Es un ejercicio para desarrollar la capacidad de abstracción, para poder diferenciar los elementos subjetivos y personales que están presentes cuando observamos un hecho, una situación o analizamos la realidad.",
+    "translation": "It is an exercise to develop the capacity for abstraction, so that participants can distinguish the subjective and personal elements that are present when we observe a fact, a situation, or analyze reality.",
+    "error": null,
+    "glossary_hits": [
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO",
+    "translation": "III. PROCEDURE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "A cada participante se le entrega la hoja con las figuras.",
+    "translation": "Each participant is given the sheet with the figures.",
+    "error": null,
+    "glossary_hits": [
+      "las figuras"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Se le pide a cada participante que la observe y que dibuje lo que la figura \"le hizo imaginarse\". Se trata de dibujar lo que la figurales pareció a cada uno a primera vista.",
+    "translation": "Each participant is asked to observe it and draw what the figure \"made them imagine.\" The idea is to draw what each person thought the figure looked like at first glance.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Cada compañero muestra su dibujo mientras el coordinador anota la opinión de cada uno.",
+    "translation": "Each participant shows their drawing while the coordinator notes down each person's opinion.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Luego de ver los dibujos de los participantes y la relación con diferentes objetos que lucieron a partir de un mismo dibujo, se pasa a la reflexión del ejercicio.",
+    "translation": "After looking at the participants' drawings and the different objects they saw emerging from the same drawing, the group moves on to reflection on the exercise.",
+    "error": null,
+    "glossary_hits": [
+      "participantes",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "heading",
+    "title": null,
+    "source": "IV DISCUSIÓN",
+    "translation": "IV. DISCUSSION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "La discusión se realiza considerando cómo a partir de un mismo dibujo hay diferentes formas de verlo, o de interpretarlo, apreciación personal que está presente siempre que analizamos la realidad (hechos—situaciones—etc.).",
+    "translation": "The discussion focuses on how a single drawing can be viewed or interpreted in different ways—a personal appreciation that is always present whenever we analyze reality (facts—situations—etc.).",
+    "error": null,
+    "glossary_hits": [
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Esto depende de los distintos valores, enfoques, experiencias personales, gustos, opiniones, etc. de cada individuo. Este ejercicio permite introducir elementos básicos para poder investigar en forma correcta y objetiva cualquier aspecto de la realidad.",
+    "translation": "This depends on each individual's different values, perspectives, personal experiences, tastes, opinions, etc. This exercise introduces basic elements for investigating any aspect of reality in a correct and objective manner.",
+    "error": null,
+    "glossary_hits": [
+      "experiencia",
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "I.- OBJETIVO:",
+    "translation": "I.- OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Igual al anterior.",
+    "translation": "Same as the previous one.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "source": "II. - MATERIAL:",
+    "translation": "II. - MATERIAL:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "Dibujo creado para esta técnica.",
+    "translation": "Drawing created for this technique.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO:",
+    "translation": "PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "El que coordina muestra el dibujo a cada uno del grupo.",
+    "translation": "The facilitator shows the drawing to each member of the group.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Comúnmente unos ven a la joven y otros a la vieja.",
+    "translation": "Usually, some see the young woman and others see the old woman.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "Se le pide a cualquiera que explique donde va la imagen de la joven o de la vieja.",
+    "translation": "Ask anyone to explain where the image of the young woman or the old woman is located.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Luego los que ven la otra imagen.",
+    "translation": "Then those who see the other image.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-020",
+    "kind": "body",
+    "title": null,
+    "source": "Se pasa a la discusión, sacando los mismos elementos de reflexión que en la anterior.",
+    "translation": "Move on to the discussion, drawing out the same elements of reflection as in the previous one.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  }
+]

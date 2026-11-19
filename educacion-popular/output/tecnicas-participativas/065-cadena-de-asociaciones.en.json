@@ -1,0 +1,118 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "CADENA DE ASOCIACIONES",
+    "translation": "CHAIN OF ASSOCIATIONS",
+    "error": null,
+    "glossary_hits": [
+      "cadena de asociaciones"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO.",
+    "translation": "I. OBJECTIVE.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Es un ejercicio de abstracción y asociación de conceptos.",
+    "translation": "It is an exercise in abstraction and association of concepts.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Permite analizar las diferentes interpretaciones que hay sobre un término a partir de las experiencias concretas de la gente.",
+    "translation": "It allows for analyzing the different interpretations of a term based on people's concrete experiences.",
+    "error": null,
+    "glossary_hits": [
+      "experiencia"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "II. - DESARROLLO:",
+    "translation": "II. — DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "1 - Se escogen unas cuantas palabras claves de interés para el grupo. Es aconsejable usar conceptos como Ley, o Democracia por ejemplo.",
+    "translation": "1 — A few keywords of interest to the group are selected. It is advisable to use concepts such as Law or Democracy, for example.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "palabras claves"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "2.— En plenario se le pide a los participantes que la asocien con otras palabras que para ellos tengan algún tipo de relación; en orden, uno por uno, va diciendo con qué la relacionan.",
+    "translation": "2. — In plenary, participants are asked to associate each one with other words that they see as related in some way; in turn, one by one, each person says what they associate it with.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "3.- El que coordina va anotando las diferentes relaciones que los participantes han dado y luego a partir de ella se discute por qué hemos relacionado esa palabra con la otra. Al final se hace una síntesis de lo que el grupo entiende por esa palabra.",
+    "translation": "3. — The facilitator notes down the different associations that participants have offered, and then, based on these, the group discusses why we connected that word with the other. At the end, a synthesis is made of what the group understands by that word.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "III. - UTILIZACIÓN:",
+    "translation": "III. - USE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Es conveniente utilizarla al inicio de una jornada de capacitación para ver qué es lo que el grupo entiende por determinada palabra.",
+    "translation": "It is advisable to use it at the start of a capacity building session to see what the group understands by a given word.",
+    "error": null,
+    "glossary_hits": [
+      "capacitacion",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "También al finalizar la jornada de capacitación para sintetizar o sacar conclusiones sobre un concepto estudiado.",
+    "translation": "It can also be used at the end of the capacity building session to synthesize or draw conclusions about a concept studied.",
+    "error": null,
+    "glossary_hits": [
+      "capacitacion"
+    ]
+  }
+]

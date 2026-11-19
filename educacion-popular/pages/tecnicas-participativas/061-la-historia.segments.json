@@ -1,0 +1,331 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I OBJETIVO"
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Fomentar la reflexión sobre la interpretación que hacemos de los hechos, cuando nos cuentan o leemos algo."
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Es un ejercicio para ver cómo los conceptos tienen un contenido a partir de la vida real."
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II.- MATERIAL:"
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- Una hoja de \"Clave de respuestas\" para el coordinador."
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- Hojas de papel y lápices para los participantes."
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "III.- DESARROLLO:"
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Puede trabajarse en forma individual o por grupos."
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "1.— Se lee la historia detenidamente; los participantes escuchan."
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Un hombre de negocios acababa de apagar las luces de la tienda cuando un hombre apareció y le pidió dinero. El dueño abrió una caja registradora. El contenido de la caja registradora fue extraído y el hombre salió corriendo."
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Un miembro de la policía fue avisado rápidamente."
+  },
+  {
+    "id": "seg-012",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "CONTESTAR V (VERDADERO), F (FALSO) o ? (NO SE SABE) A CADA PREGUNTA"
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Conceptos sobre la historia"
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "1. Un hombre apareció después que el dueño apagó las luces de su tienda. V F ?"
+  },
+  {
+    "id": "seg-015",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "2. El ladrón era un hombre. V F ?"
+  },
+  {
+    "id": "seg-016",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "3. El hombre que apareció no pidió dinero. V F ?"
+  },
+  {
+    "id": "seg-017",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "4. El hombre que abrió la caja registradora era el dueño. V F ?"
+  },
+  {
+    "id": "seg-018",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "5. El dueño de la tienda extrajo el contenido de la caja registradora y salió corriendo. V F ?"
+  },
+  {
+    "id": "seg-019",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "6. Alguien abrió una caja registradora. V F ?"
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "7. Después de que el hombre que demandó dinero extrajo el contenido de la caja, huyó a toda carrera. V F ?"
+  },
+  {
+    "id": "seg-021",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "8. Aunque la caja registradora contenía dinero, la historia no dice cuánto. V F ?"
+  },
+  {
+    "id": "seg-022",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "9. El ladrón pidió dinero al dueño. V F ?"
+  },
+  {
+    "id": "seg-023",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "10. Un hombre de negocios acababa de apagar las luces cuando un hombre apareció dentro de la tienda. V F ?"
+  },
+  {
+    "id": "seg-024",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "11. Era a plena luz de día cuando el hombre apareció. V F ?"
+  },
+  {
+    "id": "seg-025",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "12. El hombre que apareció abrió la caja registradora. V F ?"
+  },
+  {
+    "id": "seg-026",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "13. Nadie pidió dinero. V F ?"
+  },
+  {
+    "id": "seg-027",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "14. La historia se refiere a una serie de eventos en los cuales únicamente se mencionan tres personas; el dueño de la tienda, un hombre que demandó dinero y un miembro de la fuerza pública. V F ?"
+  },
+  {
+    "id": "seg-028",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "15. Los siguientes eventos ocurrieron: alguien pidió dinero, una caja registradora fue abierta, su contenido fue extraído y un hombre huyó de la tienda. V F ?"
+  },
+  {
+    "id": "seg-029",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "4.— Una vez contestado el \"cuestionario\", el coordinador pregunta en base a la hoja \"clave de respuestas\"."
+  },
+  {
+    "id": "seg-030",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Clave de respuestas"
+  },
+  {
+    "id": "seg-031",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "1. ¿Está usted seguro de que el \"hombre de negocios\" y el dueño son la misma persona?"
+  },
+  {
+    "id": "seg-032",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "2. ¿Puede hablarse de un \"robo\" necesariamente? Tal vez el hombre que demandó dinero era el arrendador, o el hijo del dueño. Ellos a veces piden dinero."
+  },
+  {
+    "id": "seg-033",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "3. F Una fácil para que no se les caiga la moral."
+  },
+  {
+    "id": "seg-034",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "4. V El artículo \"el\" que antecede al sustantivo \"dueño\" no deja lugar a duda."
+  },
+  {
+    "id": "seg-035",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "5. Podría parecer poco probable pero la historia no necesariamente lo excluye."
+  },
+  {
+    "id": "seg-036",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "6. V La historia dice que el dueño abrió la caja registradora."
+  },
+  {
+    "id": "seg-037",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "7. No sabemos quién extrajo el contenido de la caja, ni es necesariamente cierto que el hombre haya huido."
+  },
+  {
+    "id": "seg-038",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "8. La afirmación es dudosa: la caja registradora pudo —o pudo no— haber contenido dinero."
+  },
+  {
+    "id": "seg-039",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "9. ¿Un robo, de nuevo?"
+  },
+  {
+    "id": "seg-040",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "10. ¿No es probable que el hombre haya aparecido frente a una ventana, o se haya quedado en la puerta, sin haber realmente entrado a la tienda?"
+  },
+  {
+    "id": "seg-041",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "11. Las luces de las tiendas generalmente permanecen prendidas durante el día."
+  },
+  {
+    "id": "seg-042",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "12. ¿No sería posible que el hombre aparecido haya sido el dueño?"
+  },
+  {
+    "id": "seg-043",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "13. F La historia dice que el hombre que apareció demandó dinero."
+  },
+  {
+    "id": "seg-044",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "14. ¿Son el dueño y el hombre de negocios la misma persona? ¿O son dos personas diferentes? Lo mismo puede preguntarse del dueño de la tienda y el hombre que apareció."
+  },
+  {
+    "id": "seg-045",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "15. ¿Huyó? ¿Qué no pudo haberse alejado a toda carrera en un auto? ¿O en algún otro medio?"
+  },
+  {
+    "id": "seg-046",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "DISCUSIÓN:"
+  },
+  {
+    "id": "seg-047",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Este ejercicio permite discutir cómo hay palabras que encierran conceptos, ideas determinadas sobre las cosas, por ejemplo, el hombre de negocios, lo relacionamos directamente con el dueño ¿por qué?"
+  }
+]

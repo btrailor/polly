@@ -1,0 +1,438 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I OBJETIVO",
+    "translation": "I. OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Fomentar la reflexión sobre la interpretación que hacemos de los hechos, cuando nos cuentan o leemos algo.",
+    "translation": "To foster reflection on the interpretation we make of events when someone tells us something or we read something.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Es un ejercicio para ver cómo los conceptos tienen un contenido a partir de la vida real.",
+    "translation": "It is an exercise to see how concepts draw their content from real life.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIAL:",
+    "translation": "II. MATERIAL:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "- Una hoja de \"Clave de respuestas\" para el coordinador.",
+    "translation": "- An \"Answer Key\" sheet for the coordinator.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "source": "- Hojas de papel y lápices para los participantes.",
+    "translation": "- Sheets of paper and pencils for the participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III.- PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Puede trabajarse en forma individual o por grupos.",
+    "translation": "It can be done individually or in groups.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "1.— Se lee la historia detenidamente; los participantes escuchan.",
+    "translation": "1.— The story is read carefully; the participants listen.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Un hombre de negocios acababa de apagar las luces de la tienda cuando un hombre apareció y le pidió dinero. El dueño abrió una caja registradora. El contenido de la caja registradora fue extraído y el hombre salió corriendo.",
+    "translation": "A businessman had just turned off the store lights when a man appeared and demanded money. The owner opened a cash register. The contents of the cash register were taken out and the man ran off.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Un miembro de la policía fue avisado rápidamente.",
+    "translation": "A police officer was quickly notified.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "heading",
+    "title": null,
+    "source": "CONTESTAR V (VERDADERO), F (FALSO) o ? (NO SE SABE) A CADA PREGUNTA",
+    "translation": "ANSWER T (TRUE), F (FALSE), OR ? (UNKNOWN) FOR EACH QUESTION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "source": "Conceptos sobre la historia",
+    "translation": "Concepts about the story",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "source": "1. Un hombre apareció después que el dueño apagó las luces de su tienda. V F ?",
+    "translation": "1. A man appeared after the owner turned off the lights in his store. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "heading",
+    "title": null,
+    "source": "2. El ladrón era un hombre. V F ?",
+    "translation": "2. The thief was a man. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "heading",
+    "title": null,
+    "source": "3. El hombre que apareció no pidió dinero. V F ?",
+    "translation": "3. The man who appeared did not ask for money. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "heading",
+    "title": null,
+    "source": "4. El hombre que abrió la caja registradora era el dueño. V F ?",
+    "translation": "4. The man who opened the cash register was the owner. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "heading",
+    "title": null,
+    "source": "5. El dueño de la tienda extrajo el contenido de la caja registradora y salió corriendo. V F ?",
+    "translation": "5. The store owner took the contents of the cash register and ran out. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-019",
+    "kind": "heading",
+    "title": null,
+    "source": "6. Alguien abrió una caja registradora. V F ?",
+    "translation": "6. Someone opened a cash register. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "source": "7. Después de que el hombre que demandó dinero extrajo el contenido de la caja, huyó a toda carrera. V F ?",
+    "translation": "7. After the man who demanded the money took the contents of the cash register, he fled at full speed. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-021",
+    "kind": "heading",
+    "title": null,
+    "source": "8. Aunque la caja registradora contenía dinero, la historia no dice cuánto. V F ?",
+    "translation": "8. Although the cash register contained money, the story does not say how much. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-022",
+    "kind": "heading",
+    "title": null,
+    "source": "9. El ladrón pidió dinero al dueño. V F ?",
+    "translation": "9. The thief demanded money from the owner. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-023",
+    "kind": "heading",
+    "title": null,
+    "source": "10. Un hombre de negocios acababa de apagar las luces cuando un hombre apareció dentro de la tienda. V F ?",
+    "translation": "10. A businessman had just turned off the lights when a man appeared inside the store. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-024",
+    "kind": "heading",
+    "title": null,
+    "source": "11. Era a plena luz de día cuando el hombre apareció. V F ?",
+    "translation": "11. It was broad daylight when the man appeared. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-025",
+    "kind": "heading",
+    "title": null,
+    "source": "12. El hombre que apareció abrió la caja registradora. V F ?",
+    "translation": "12. The man who appeared opened the cash register. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-026",
+    "kind": "heading",
+    "title": null,
+    "source": "13. Nadie pidió dinero. V F ?",
+    "translation": "13. Nobody asked for money. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-027",
+    "kind": "heading",
+    "title": null,
+    "source": "14. La historia se refiere a una serie de eventos en los cuales únicamente se mencionan tres personas; el dueño de la tienda, un hombre que demandó dinero y un miembro de la fuerza pública. V F ?",
+    "translation": "14. The story refers to a series of events in which only three people are mentioned: the store owner, a man who demanded money, and a member of the police force. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-028",
+    "kind": "heading",
+    "title": null,
+    "source": "15. Los siguientes eventos ocurrieron: alguien pidió dinero, una caja registradora fue abierta, su contenido fue extraído y un hombre huyó de la tienda. V F ?",
+    "translation": "15. The following events occurred: someone asked for money, a cash register was opened, its contents were removed, and a man fled the store. T F ?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-029",
+    "kind": "body",
+    "title": null,
+    "source": "4.— Una vez contestado el \"cuestionario\", el coordinador pregunta en base a la hoja \"clave de respuestas\".",
+    "translation": "4.— Once the \"questionnaire\" has been answered, the coordinator asks based on the \"answer key\" sheet.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "cuestionario"
+    ]
+  },
+  {
+    "id": "seg-030",
+    "kind": "heading",
+    "title": null,
+    "source": "Clave de respuestas",
+    "translation": "Answer Key",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-031",
+    "kind": "list",
+    "title": null,
+    "source": "1. ¿Está usted seguro de que el \"hombre de negocios\" y el dueño son la misma persona?",
+    "translation": "1. Are you sure that the \"businessman\" and the owner are the same person?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-032",
+    "kind": "list",
+    "title": null,
+    "source": "2. ¿Puede hablarse de un \"robo\" necesariamente? Tal vez el hombre que demandó dinero era el arrendador, o el hijo del dueño. Ellos a veces piden dinero.",
+    "translation": "2. Can we necessarily speak of a \"theft\"? Perhaps the man who demanded money was the landlord, or the owner's son. They sometimes ask for money.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-033",
+    "kind": "heading",
+    "title": null,
+    "source": "3. F Una fácil para que no se les caiga la moral.",
+    "translation": "3. F An easy one so their morale doesn't drop.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-034",
+    "kind": "heading",
+    "title": null,
+    "source": "4. V El artículo \"el\" que antecede al sustantivo \"dueño\" no deja lugar a duda.",
+    "translation": "4. V The article \"el\" preceding the noun \"dueño\" leaves no room for doubt.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-035",
+    "kind": "heading",
+    "title": null,
+    "source": "5. Podría parecer poco probable pero la historia no necesariamente lo excluye.",
+    "translation": "5. It might seem unlikely, but the story doesn't necessarily rule it out.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-036",
+    "kind": "heading",
+    "title": null,
+    "source": "6. V La historia dice que el dueño abrió la caja registradora.",
+    "translation": "6. V The story says that the owner opened the cash register.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-037",
+    "kind": "heading",
+    "title": null,
+    "source": "7. No sabemos quién extrajo el contenido de la caja, ni es necesariamente cierto que el hombre haya huido.",
+    "translation": "7. We don't know who took the contents out of the box, nor is it necessarily true that the man fled.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-038",
+    "kind": "heading",
+    "title": null,
+    "source": "8. La afirmación es dudosa: la caja registradora pudo —o pudo no— haber contenido dinero.",
+    "translation": "8. The claim is doubtful: the cash register may—or may not—have contained money.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-039",
+    "kind": "list",
+    "title": null,
+    "source": "9. ¿Un robo, de nuevo?",
+    "translation": "9. A robbery, again?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-040",
+    "kind": "list",
+    "title": null,
+    "source": "10. ¿No es probable que el hombre haya aparecido frente a una ventana, o se haya quedado en la puerta, sin haber realmente entrado a la tienda?",
+    "translation": "10. Isn't it likely that the man appeared in front of a window, or stayed at the door, without having actually entered the store?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-041",
+    "kind": "heading",
+    "title": null,
+    "source": "11. Las luces de las tiendas generalmente permanecen prendidas durante el día.",
+    "translation": "11. The lights in the shops generally stay on during the day.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-042",
+    "kind": "list",
+    "title": null,
+    "source": "12. ¿No sería posible que el hombre aparecido haya sido el dueño?",
+    "translation": "12. Wouldn't it be possible that the man who appeared was the owner?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-043",
+    "kind": "heading",
+    "title": null,
+    "source": "13. F La historia dice que el hombre que apareció demandó dinero.",
+    "translation": "13. F The story says that the man who appeared demanded money.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-044",
+    "kind": "list",
+    "title": null,
+    "source": "14. ¿Son el dueño y el hombre de negocios la misma persona? ¿O son dos personas diferentes? Lo mismo puede preguntarse del dueño de la tienda y el hombre que apareció.",
+    "translation": "14. Are the owner and the businessman the same person? Or are they two different people? The same question can be asked about the shop owner and the man who appeared.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-045",
+    "kind": "list",
+    "title": null,
+    "source": "15. ¿Huyó? ¿Qué no pudo haberse alejado a toda carrera en un auto? ¿O en algún otro medio?",
+    "translation": "15. Did he flee? Couldn't he have sped away in a car? Or by some other means?",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-046",
+    "kind": "heading",
+    "title": null,
+    "source": "DISCUSIÓN:",
+    "translation": "DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-047",
+    "kind": "body",
+    "title": null,
+    "source": "Este ejercicio permite discutir cómo hay palabras que encierran conceptos, ideas determinadas sobre las cosas, por ejemplo, el hombre de negocios, lo relacionamos directamente con el dueño ¿por qué?",
+    "translation": "This exercise opens up a discussion about how certain words encapsulate concepts—specific ideas about things. For example, with \"businessman,\" we immediately associate him with the owner. Why?",
+    "error": null,
+    "glossary_hits": []
+  }
+]

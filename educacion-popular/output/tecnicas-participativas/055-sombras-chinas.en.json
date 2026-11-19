@@ -1,0 +1,103 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO",
+    "translation": "I. OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Representar situaciones para ser analizadas y discutidas en grupo, utilizando el lenguaje simbólico.",
+    "translation": "To represent situations to be analyzed and discussed in the group, using symbolic language.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "source": "• Una sábana",
+    "translation": "• A bedsheet",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "• Una lámpara con luz fuerte o un proyector de diapositivas.",
+    "translation": "• A lamp with a strong light or a slide projector.",
+    "error": null,
+    "glossary_hits": [
+      "diapositiva",
+      "proyector"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Esta técnica se presta para presentar simbólicamente muchas situaciones, porque las sombras que se proyectan aumentan de tamaño según la cercanía que tengan los actores u objetos de la lámpara y se pierden las distinciones. Así se pueden simular situaciones debido a la sensación de elipsis del diminish.",
+    "translation": "This technique lends itself to symbolically presenting many situations, because the projected shadows increase in size depending on how close the actors or objects are to the lamp, and distinctions are lost. In this way, situations can be simulated due to the sense of ellipsis of the diminish.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "En cualquier caso, el perder la sensación de distancia permite crear situaciones muy cómicas o muy dramáticas, utilizando toda la creatividad necesaria, (una pequeña navaja puede aparecer como un gran cuchillo, o un palo de fósforos un enorme garrote.)",
+    "translation": "In any case, losing the sense of distance makes it possible to create very comic or very dramatic situations, using all the necessary creativity (a small pocketknife can appear as a large knife, or a matchstick as an enormous club.)",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "heading",
+    "title": null,
+    "source": "III. RECOMENDACIONES:",
+    "translation": "III. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "list",
+    "title": null,
+    "source": "- Es conveniente realizar un ensayo previo para probar los efectos de las sombras.",
+    "translation": "It is advisable to do a rehearsal beforehand to test the effects of the shadows.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "En la medida que se presta para situaciones simbólicas, conviene ir haciendo que el grupo vaya descubriendo el significado de éstas, a través de un diálogo entre los \"actores\" y el resto de los participantes.",
+    "translation": "Insofar as it lends itself to symbolic situations, it is helpful to gradually guide the group in discovering the meaning of these through a dialogue between the \"actors\" and the rest of the participants.",
+    "error": null,
+    "glossary_hits": [
+      "dialogo",
+      "grupo",
+      "participantes"
+    ]
+  }
+]

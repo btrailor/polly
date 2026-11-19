@@ -160,9 +160,24 @@
     "title": "Números Chinos"
   },
   {
+    "n": 33,
+    "file": "Chocoljitos.md",
+    "title": "Chocoljitos"
+  },
+  {
+    "n": 34,
+    "file": "El Sociodrama.md",
+    "title": "El Sociodrama"
+  },
+  {
     "n": 35,
     "file": "Juego de Roles.md",
     "title": "Juego de Roles"
+  },
+  {
+    "n": 36,
+    "file": "La Pantomima.md",
+    "title": "La Pantomima"
   },
   {
     "n": 37,
@@ -190,8 +205,253 @@
     "title": "Philips 66"
   },
   {
+    "n": 42,
+    "file": "Discusión de Gabinete.md",
+    "title": "Discusión de Gabinete"
+  },
+  {
+    "n": 43,
+    "file": "Estudio de Casos.md",
+    "title": "Estudio de Casos"
+  },
+  {
+    "n": 44,
+    "file": "Jurado 13.md",
+    "title": "Jurado 13"
+  },
+  {
     "n": 45,
     "file": "Noticiero Popular.md",
     "title": "Noticiero Popular"
+  },
+  {
+    "n": 46,
+    "file": "En Un Revuelto Ganancia de Pescadores.md",
+    "title": "En Un Revuelto Ganancia de Pescadores"
+  },
+  {
+    "n": 47,
+    "file": "La Ley del Mar.md",
+    "title": "La Ley del Mar"
+  },
+  {
+    "n": 48,
+    "file": "La Pecera.md",
+    "title": "La Pecera"
+  },
+  {
+    "n": 49,
+    "file": "La Piñata.md",
+    "title": "La Piñata"
+  },
+  {
+    "n": 50,
+    "file": "Lectura de Cartas.md",
+    "title": "Lectura de Cartas"
+  },
+  {
+    "n": 51,
+    "file": "Pozo de la Realidad.md",
+    "title": "Pozo de la Realidad"
+  },
+  {
+    "n": 52,
+    "file": "El Dominó.md",
+    "title": "El Dominó"
+  },
+  {
+    "n": 53,
+    "file": "Lotería.md",
+    "title": "Lotería"
+  },
+  {
+    "n": 54,
+    "file": "La Liga del Saber.md",
+    "title": "La Liga del Saber"
+  },
+  {
+    "n": 55,
+    "file": "Sombras Chinas.md",
+    "title": "Sombras Chinas"
+  },
+  {
+    "n": 56,
+    "file": "¿Qué Sabemos.md",
+    "title": "¿Qué Sabemos?"
+  },
+  {
+    "n": 57,
+    "file": "La Búsqueda del Tesoro.md",
+    "title": "La Búsqueda del Tesoro"
+  },
+  {
+    "n": 58,
+    "file": "Puro Cuento.md",
+    "title": "Puro Cuento"
+  },
+  {
+    "n": 59,
+    "file": "La Carta.md",
+    "title": "La Carta"
+  },
+  {
+    "n": 60,
+    "file": "Las Figuras.md",
+    "title": "Las Figuras"
+  },
+  {
+    "n": 61,
+    "file": "La Historia.md",
+    "title": "La Historia"
+  },
+  {
+    "n": 62,
+    "file": "Descripción Objetiva y Subjetiva.md",
+    "title": "Descripción Objetiva y Subjetiva"
+  },
+  {
+    "n": 63,
+    "file": "Palabras Claves.md",
+    "title": "Palabras Claves"
+  },
+  {
+    "n": 64,
+    "file": "Laberintos.md",
+    "title": "Laberintos"
+  },
+  {
+    "n": 65,
+    "file": "Cadena de Asociaciones.md",
+    "title": "Cadena de Asociaciones"
+  },
+  {
+    "n": 66,
+    "file": "La Última Letra.md",
+    "title": "La Última Letra"
+  },
+  {
+    "n": 67,
+    "file": "Conexiones.md",
+    "title": "Conexiones"
+  },
+  {
+    "n": 68,
+    "file": "Telegrama Corto.md",
+    "title": "Telegrama Corto"
+  },
+  {
+    "n": 69,
+    "file": "Objeto y Numero.md",
+    "title": "Objeto y Numero"
+  },
+  {
+    "n": 70,
+    "file": "Lectura Eficiente.md",
+    "title": "Lectura Eficiente"
+  },
+  {
+    "n": 71,
+    "file": "Yo Lo Miro Así.md",
+    "title": "Yo Lo Miro Así"
+  },
+  {
+    "n": 72,
+    "file": "Idioma, Lenguaje, Expresión.md",
+    "title": "Idioma, Lenguaje, Expresión"
+  },
+  {
+    "n": 73,
+    "file": "El Rumor.md",
+    "title": "El Rumor"
+  },
+  {
+    "n": 74,
+    "file": "Comunicación Cifrada.md",
+    "title": "Comunicación Cifrada"
+  },
+  {
+    "n": 75,
+    "file": "Doble Personalidad.md",
+    "title": "Doble Personalidad"
+  },
+  {
+    "n": 76,
+    "file": "¿Es Así.md",
+    "title": "¿Es Así?"
+  },
+  {
+    "n": 77,
+    "file": "Comunicación sin Hablar, sin Ver, sin Oír.md",
+    "title": "Comunicación sin Hablar, sin Ver, sin Oír"
+  },
+  {
+    "n": 78,
+    "file": "La Persona Particular.md",
+    "title": "La Persona Particular"
+  },
+  {
+    "n": 79,
+    "file": "Rompecabezas.md",
+    "title": "Rompecabezas"
+  },
+  {
+    "n": 80,
+    "file": "El Muro.md",
+    "title": "El Muro"
+  },
+  {
+    "n": 81,
+    "file": "Reconstrucción.md",
+    "title": "Reconstrucción"
+  },
+  {
+    "n": 82,
+    "file": "La Gente Pide.md",
+    "title": "La Gente Pide"
+  },
+  {
+    "n": 83,
+    "file": "Zapatos Perdidos.md",
+    "title": "Zapatos Perdidos"
+  },
+  {
+    "n": 84,
+    "file": "El Pueblo Necesita.md",
+    "title": "El Pueblo Necesita"
+  },
+  {
+    "n": 85,
+    "file": "Uno para Todos.md",
+    "title": "Uno para Todos"
+  },
+  {
+    "n": 86,
+    "file": "Remover Obstáculos.md",
+    "title": "Remover Obstáculos"
+  },
+  {
+    "n": 87,
+    "file": "Campos de Fuerza.md",
+    "title": "Campos de Fuerza"
+  },
+  {
+    "n": 88,
+    "file": "Miremos Más Allá.md",
+    "title": "Miremos Más Allá"
+  },
+  {
+    "n": 89,
+    "file": "El Tiro Al Blanco.md",
+    "title": "El Tiro Al Blanco"
+  },
+  {
+    "n": 90,
+    "file": "El Juego de la Planificación.md",
+    "title": "El Juego de la Planificación"
+  },
+  {
+    "n": 91,
+    "file": "La Baraja de la Planificación.md",
+    "title": "La Baraja de la Planificación"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 9,
   "description": "Terminology lock for Tecnicas Participativas para la Educacion Popular. Spanish source term -> canonical English rendering. The translator is instructed to use these renderings verbatim for consistency across the whole book.",
   "core_terms": {
     "educacion popular": "popular education",
@@ -34,7 +34,22 @@
         "group",
         "groups",
         "grouping"
-      ]
+      ],
+      "any_of": [
+        "board",
+        "board of directors",
+        "directorate",
+        "panel",
+        "committee",
+        "working group",
+        "team",
+        "group",
+        "groups",
+        "deck",
+        "card game",
+        "hand of cards"
+      ],
+      "note": "Spanish 'grupo' covers a board, committee, panel or team as well as a discussion group; 'grupo directivo' is a board."
     },
     "grupos pequenos": "small groups",
     "reglas del juego": "ground rules",
@@ -65,10 +80,36 @@
       ],
       "note": "'training process' when referring to the educational process"
     },
-    "capacitacion": "capacity building",
+    "capacitacion": {
+      "canonical": "capacity building",
+      "alternates": [],
+      "any_of": [
+        "training",
+        "training process",
+        "staff development",
+        "capacity building",
+        "training session",
+        "capacity-building session"
+      ],
+      "note": "'proceso de capacitacion' is a training process; 'capacity building' applies to organisational development."
+    },
     "organizacion": "organization",
     "organizaciones": "organizations",
-    "comunidad": "community",
+    "comunidad": {
+      "canonical": "community",
+      "alternates": [],
+      "any_of": [
+        "school community",
+        "educational community",
+        "local community",
+        "community",
+        "communities",
+        "neighborhood",
+        "neighbourhood",
+        "neighborhoods"
+      ],
+      "note": "'la comunidad educativa' is the school/educational community."
+    },
     "sociedad": "society",
     "dinamica": {
       "canonical": "dynamics",
@@ -80,7 +121,17 @@
       ],
       "note": "'activity' when the source uses it loosely for a session"
     },
-    "analisis": "analysis",
+    "analisis": {
+      "canonical": "analysis",
+      "alternates": [],
+      "any_of": [
+        "analysis",
+        "examination",
+        "review",
+        "study"
+      ],
+      "note": "'examen de casos' is a case study/examination."
+    },
     "diagnostico": "diagnosis",
     "taller": {
       "canonical": "workshop",
@@ -110,7 +161,12 @@
         "agrees",
         "agree"
       ],
-      "note": "usually appears inside 'de acuerdo con' = 'in keeping with'"
+      "note": "'... de acuerdo con las otras tecnicas' = 'just as in the other techniques'.",
+      "any_of": [
+        "just as in",
+        "as in",
+        "in agreement with"
+      ]
     },
     "acuerdos": "agreements",
     "conflicto": "conflict",
@@ -212,14 +268,32 @@
     "¿que sabemos?": "What do we know?",
     "la busqueda del tesoro": "treasure hunt",
     "puro cuento": "storytelling",
-    "la carta": "the letter",
+    "la carta": {
+      "canonical": "the letter",
+      "alternates": [],
+      "any_of": [
+        "the letter",
+        "letter",
+        "form letter",
+        "model letter",
+        "template letter"
+      ]
+    },
     "las figuras": "figures",
     "ls historia": "history",
     "descripcion objetiva y subjetiva": "Objective and subjective description",
     "palabras claves": "keywords",
     "laberintos": "Labyrinths",
     "cadena de asociaciones": "chain of associations",
-    "la ultima letra": "Word chain",
+    "la ultima letra": {
+      "canonical": "Word chain",
+      "alternates": [],
+      "any_of": [
+        "Word chain",
+        "word chain",
+        "the last letter"
+      ]
+    },
     "conexiones": "Connections",
     "telegrama corto": "short telegram",
     "objeto y numero": "Object and number",
@@ -240,7 +314,16 @@
     "el pueblo necesita": "The people need",
     "tareas": "Tasks",
     "uno para todos": "One for all",
-    "la organizacion": "the organization",
+    "la organizacion": {
+      "canonical": "the organization",
+      "alternates": [],
+      "any_of": [
+        "the organization",
+        "organization",
+        "organising",
+        "organizing"
+      ]
+    },
     "remover obstaculos": "removing obstacles",
     "campos de fuerza": "Force field analysis",
     "miremos mas alla": "Looking beyond",
@@ -271,6 +354,7 @@
     "When a term is superseded, keep the old entry with status=superseded rather than deleting it.",
     "Some entries carry 'alternates': other equally correct English renderings when the source uses the term in a different grammatical form. The QA gate accepts any of them.",
     "Technique titles seeded from the book itself (2026-11-19); entries corrected after review against the body text. Corrections are recorded under _corrections.",
-    "Some entries carry 'alternates': other equally correct English renderings when the source uses the term in a different grammatical form. The QA gate accepts any of them."
+    "Some entries carry 'alternates': other equally correct English renderings when the source uses the term in a different grammatical form. The QA gate accepts any of them.",
+    "Some entries carry 'any_of': renderings that are acceptable in specific contexts where the locked noun does not carry its everyday sense ('grupo' in 'grupo directivo' is a board)."
   ]
 }

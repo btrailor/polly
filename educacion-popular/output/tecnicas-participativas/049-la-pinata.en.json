@@ -1,0 +1,73 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Que el grupo logre ordenar o sintetizar elementos distintos de un tema, relacionándolos entre sí. Puede ser utilizado para el tratamiento de cualquier tema, según el contenido que se le quiera dar.",
+    "translation": "For the group to be able to organize or synthesize different elements of a topic, relating them to one another. It can be used to address any topic, depending on the content one wishes to give it.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Luego se realiza un plenario en el que se socializan las tarjetas que cada uno recogió, ordenándolas de acuerdo al tema específico. El coordinador dirige este proceso. (Tomar en cuenta las formas de clasificación de tarjetas señalada en la técnica \"Lluvia de ideas\").",
+    "translation": "Then a plenary session is held in which the cards collected by each participant are shared, arranging them according to the specific topic. The coordinator leads this process. (Take into account the card classification methods indicated in the \"Brainstorming\" technique.)",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "coordinador",
+      "lluvia de ideas",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. RECOMENDACIONES",
+    "translation": "IV. RECOMMENDATIONS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Esta técnica es muy útil para hacer una síntesis ordenada de los distintos temas que se han trabajado en el taller, en lo que cada participante deberá ubicar el lugar que corresponde a la(s) tarjeta(s) que recogió. El hecho de hacerlo como juego sirve para dar mayor dinamismo y animación a lo que sería un simple reparto de tarjetas.",
+    "translation": "This technique is very useful for producing an organized synthesis of the different topics that have been worked on in the workshop, in which each participant must place the card(s) they collected in the corresponding spot. Doing it as a game helps bring greater dynamism and animation to what would otherwise be a simple distribution of cards.",
+    "error": null,
+    "glossary_hits": [
+      "taller",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "VARIANTE",
+    "translation": "VARIANT",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Los juguetes pueden simbolizar también elementos de la realidad y ser utilizados también en el ordenamiento físico por ejemplo: una casa problema de vivienda; un inmueble asentamientos sin; un árbol recursos naturales, etc. Cuando se quiere utilizar esta técnica para realizar una evaluación (ya sea del dominio de un tema o de una jornada de capacitación), se reparte a los participantes una serie de tarjetas donde escriben su opinión y luego las ponen en la piñata que ya está preparada.",
+    "translation": "The toys can also symbolize elements of reality and also be used in physical arrangement, for example: a house—housing problem; a building—settlements without; a tree—natural resources, etc. When you want to use this technique to conduct an evaluation (whether of mastery of a topic or of a capacity-building session), a series of cards is distributed to the participants where they write their opinions and then place them in the piñata that is already prepared.",
+    "error": null,
+    "glossary_hits": [
+      "capacitacion",
+      "evaluacion",
+      "la pinata",
+      "participantes",
+      "realidad",
+      "tecnica"
+    ]
+  }
+]

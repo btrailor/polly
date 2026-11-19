@@ -1,0 +1,212 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "El primero frente a la pizarra debe tratar de dibujar lo que le están describiendo. NO PUEDE HACER PREGUNTAS.",
+    "translation": "The first person at the blackboard must try to draw what is being described to them. THEY CANNOT ASK QUESTIONS.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Segunda",
+    "translation": "Second",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Colocados de la misma forma, se repite la descripción y el dibujo, sólo que ahora sí se pueden hacer preguntas.",
+    "translation": "Arranged in the same way, the description and the drawing are repeated, except that now questions can be asked.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se repite el ejercicio, pero se cambia al compañero que describe la figura por otro del grupo (Esta tercera etapa se hace si el dibujo no ha sido correcto). Igualmente se pueden hacer preguntas y el que describe puede mirar a la pizarra para ayudar al que dibuja.",
+    "translation": "The exercise is repeated, but the person describing the figure is replaced by another member of the group (This third stage is done if the drawing was not correct). Questions can also be asked, and the person describing may look at the blackboard to help the person drawing.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Se pide dos voluntarios que cuenten cómo se sintieron durante el ejercicio, en sus distintas etapas.",
+    "translation": "Ask for two volunteers to describe how they felt during the exercise, at its different stages.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Se comparan los dos dibujos realizados entre ellos y con el dibujo u objeto original.",
+    "translation": "Compare the two drawings with each other and with the original drawing or object.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Se discute qué elementos influyeron para que la comunicación se distorsionara o dificultara: la falta de visión, de diálogo, etc.",
+    "translation": "Discuss what elements influenced the distortion or difficulty of communication: the lack of vision, of dialogue, etc.",
+    "error": null,
+    "glossary_hits": [
+      "dialogo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Posteriormente se discute qué elementos en nuestra vida cotidiana dificultan o distorsionan una comunicación.",
+    "translation": "Afterward, we discuss which elements in our daily lives hinder or distort communication.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II.- DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "1. Se piden tres voluntarios, éstos salen de la sala.",
+    "translation": "1. Ask for three volunteers; they leave the room.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "2.- Se llama a uno y se le pide que empiece a dibujar cualquier cosa, se le puede indicar una parte del papel (abajo, el medio, arriba).",
+    "translation": "2.- Call one of them back in and ask them to start drawing anything; you can suggest a part of the paper (bottom, middle, top).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Luego se tapa lo que dibujó con el papel periódico o con cualquier otra cosa, dejando desistir algunas líneas.",
+    "translation": "Then the drawing is covered with newspaper or anything else, leaving only a few lines visible.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "source": "4. Entra la segunda persona y se le pide que continúe el dibujo.",
+    "translation": "4. The second person enters and is asked to continue the drawing.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "5.- Luego la tercera, repitiendo el procedimiento anterior.",
+    "translation": "5. Then the third, repeating the previous procedure.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "6- Se descubre el dibujo resultante de los tres.",
+    "translation": "6. The resulting drawing by all three is revealed.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "La discusión se inicia constatando que no hubo comunicación para realizar el dibujo colectivo.",
+    "translation": "The discussion begins by noting that there was no communication for carrying out the collective drawing.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Luego ver la importancia de acordar qué es lo que se quiere para poder llevar a cabo un trabajo conjunto, tener un acuerdo previo para alcanzar objetivos comunes.",
+    "translation": "Then examine the importance of agreeing on what is wanted in order to carry out joint work, having a prior agreement to achieve common objectives.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo"
+    ]
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-021",
+    "kind": "body",
+    "title": null,
+    "source": "1- Se pide a un voluntario que salga del sitio donde todos están reunidos y se le dice:",
+    "translation": "1- Ask a volunteer to step out of the space where everyone is gathered and tell them:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-022",
+    "kind": "body",
+    "title": null,
+    "source": "2 - El resto de participantes elige a un compañero de grupo que es la \"persona perdida\".",
+    "translation": "2 - The rest of the participants choose a group member who is the \"lost person\".",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  }
+]

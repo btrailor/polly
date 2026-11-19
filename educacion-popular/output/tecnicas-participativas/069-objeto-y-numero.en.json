@@ -1,0 +1,129 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIAL:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "list",
+    "title": null,
+    "source": "- Tiza, objetos que estén a la mano.",
+    "translation": "- Chalk, objects at hand.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "source": "- DESARROLLO:",
+    "translation": "- PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se forman equipos pequeños. Si el número de participantes no es muy alto, se puede trabajar en forma individual.",
+    "translation": "Participants form small teams. If the number of participants is not too large, they may work individually.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "2. Los que coordinan dibujan círculos en el suelo y a cada uno se le pone un número y se coloca un objeto (mínimo 10 círculos).",
+    "translation": "2. The facilitators draw circles on the ground, assign a number to each one, and place an object in each (at least 10 circles).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Se les da a los participantes un minuto para observar cada objeto en cada número.",
+    "translation": "3. The participants are given one minute to observe each object at each number.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Se recogen todos los objetos y los participantes deben decir qué objeto estaba en cada número.",
+    "translation": "All the objects are collected and the participants must say which object was at each number.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede realizar por turnos. Un equipo primero; se anotan cuántos objetos colocaron en el número correspondiente. Luego se distribuyen los objetos en forma distinta y le toca el turno al otro equipo.",
+    "translation": "This can be done in turns. One team goes first; the number of objects they placed at the correct number is recorded. Then the objects are arranged differently and the other team takes its turn.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Otra forma, es pedir que anoten en un papel la relación dejando todos los objetos a la vista. El equipo que termine primero y con mayores aciertos, gana.",
+    "translation": "Another approach is to have participants write down the relationships on a sheet of paper, keeping all the objects in view. The team that finishes first with the most correct answers wins.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. - RECOMENDACIÓN:",
+    "translation": "IV. - RECOMMENDATION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Aplicarla varias veces e ir aumentando la cantidad de círculos.",
+    "translation": "Apply it several times and gradually increase the number of circles.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede ir discutiendo elementos básicos de asociación de ideas; la manera como asociamos cosas con hechos y experiencias particulares.",
+    "translation": "You can discuss basic elements of idea association along the way; how we associate things with events and particular experiences.",
+    "error": null,
+    "glossary_hits": [
+      "experiencia"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Se pueden ver técnicas elementales de memorización.",
+    "translation": "Basic memorization techniques can be seen.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  }
+]

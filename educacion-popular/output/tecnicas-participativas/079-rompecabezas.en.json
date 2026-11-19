@@ -1,0 +1,133 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "OBJETIVO: Analizar los elementos básicos del trabajo colectivo: la comunicación, el aporte personal y la actitud de colaboración de los miembros de un grupo.",
+    "translation": "OBJECTIVE: To analyze the basic elements of collective work: communication, personal contribution, and the collaborative attitude of the members of a group.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "miembros"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. MATERIALES: Cartón o cartulina para elaborar 5 rompecabezas iguales que formen un cuadrado.",
+    "translation": "I. MATERIALS: Cardboard or poster board to make 5 identical jigsaw puzzles that form a square.",
+    "error": null,
+    "glossary_hits": [
+      "rompecabezas"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO: 1. Se preparan 5 sobres, donde están mezcladas las piezas que conforman los 5 rompecabezas.",
+    "translation": "II. PROCEDURE: 1. Prepare 5 envelopes containing the mixed pieces that make up the 5 jigsaw puzzles.",
+    "error": null,
+    "glossary_hits": [
+      "rompecabezas"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "2. Se piden 5 voluntarios. Se les indica que se ubiquen en círculo, ya sea en sillas o en el suelo. En el centro se colocan los 5 sobres. A cada uno de ellos se le pide que tome uno de los sobres y trate de completar un cuadrado.",
+    "translation": "2. Ask for 5 volunteers. Have them sit in a circle, either on chairs or on the floor. Place the 5 envelopes in the center. Ask each of them to take one of the envelopes and try to complete a square.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Se dan las siguientes indicaciones a los cinco voluntarios:",
+    "translation": "3. The following instructions are given to the five volunteers:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "ningún miembro del grupo puede hablar; no se pueden pedir piezas, ni hacer gestos solicitando las; lo único permitido es dar y recibir piezas de los demás participantes.",
+    "translation": "no group member may speak; pieces may not be requested, nor may gestures be made to ask for them; the only thing allowed is to give and receive pieces from the other participants.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "4. Quien coordina indica que se abran los sobres, que tienen un tiempo límite para armar el cuadrado, y que las piezas están mezcladas.",
+    "translation": "4. The facilitator instructs them to open the envelopes, announces that there is a time limit to assemble the square, and that the pieces have been mixed up.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "heading",
+    "title": null,
+    "source": "5. La dinámica termina cuando 2 ó 3 participantes hayan completado su cuadrado, o cuando se haya acabado el tiempo que se había establecido.",
+    "translation": "5. The dynamic ends when 2 or 3 participants have completed their squares, or when the established time has run out.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "La discusión se inicia preguntándole a los compañeros que la realizaron: cómo se sintieron, qué dificultades tuvieron, etc. Es a partir de cómo se desarrolló la dinámica, que se hace la reflexión sobre: el papel de la comunicación; el aporte personal y el apoyo mutuo; las actitudes dentro de un campo de trabajo, etc.",
+    "translation": "The discussion begins by asking the members who carried it out how they felt, what difficulties they had, and so on. Based on how the dynamic unfolded, a reflection is then made on: the role of communication; individual contribution and mutual support; attitudes within a work setting, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Esta reflexión se realiza partiendo de las inquietudes y el contexto particular de cada grupo.",
+    "translation": "This reflection is carried out starting from the concerns and the particular context of each group.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Si se quiere hacer participar a un mayor número de compañeros, se pueden formar varios grupos de cinco integrantes. Se puede hacer lo mismo con grupos más numerosos.",
+    "translation": "If you want to involve a larger number of members, you can form several groups of five members each. The same can be done with larger groups.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "integrante",
+      "integrantes"
+    ]
+  }
+]

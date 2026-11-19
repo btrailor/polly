@@ -1,0 +1,150 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "CARTA",
+    "translation": "LETTER",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO:",
+    "translation": "I. OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Obtener información del sector al que pertenecen los participantes, para efectos de presentación, diagnóstico o evaluación.",
+    "translation": "To gather information about the sector to which the participants belong, for the purpose of presentation, diagnosis, or evaluation.",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico",
+      "evaluacion",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Hojas impresas de carta simulada, con espacios para llenar.",
+    "translation": "Printed sheets of a simulated letter, with blanks to fill in.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "En la fase de diagnóstico de un taller o curso, resulta muy útil y ameno recolectar la información en forma de una carta ficticia; en la que se describen en forma de relato, los elementos y datos a utilizarse en una posterior discusión plenaria.",
+    "translation": "During the diagnosis phase of a workshop or course, it is very useful and engaging to gather information in the form of a fictional letter, in which the elements and data to be used in a later plenary discussion are described in narrative form.",
+    "error": null,
+    "glossary_hits": [
+      "diagnostico",
+      "taller"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Puede dejarse que cada cual escriba su carta libremente, pero a menudo la dispersión de ideas resultante, hace que los objetivos planteados no se cumplan a cabalidad. Por esa razón, es más conveniente mimeografiar una carta tipo, redactada en tal forma que los participantes vayan llenando determinados espacios en blanco, ubicados dentro del cuerpo de la carta, de acuerdo a los objetivos de la actividad.",
+    "translation": "Participants may be allowed to write their letters freely, but the resulting scatter of ideas often means that the stated objectives are not fully met. For this reason, it is more practical to mimeograph a model letter, drafted in such a way that participants fill in certain blanks located within the body of the letter, according to the objectives of the activity.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "la carta",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- RECOMENDACIONES:",
+    "translation": "IV. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Esta dinámica también es muy útil para evaluación y presentación. En tales casos, la carta tipo deberá redactarse en la forma que corresponde a cada tema.",
+    "translation": "This dynamic is also very useful for evaluation and introductions. In such cases, the form letter should be drafted in a way that corresponds to each topic.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "evaluacion",
+      "la carta"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Ejercicios de abstracción",
+    "translation": "3. Exercises in Abstraction",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "La capacidad de abstracción, síntesis, concreción y análisis objetivo o subjetivo de una situación, son elementos centrales en la teorización dentro de un proceso de aprendizaje. Pero éstas son habilidades que se desarrollan en la medida que se practican.",
+    "translation": "The capacity for abstraction, synthesis, concretization, and objective or subjective analysis of a situation are central elements in theorizing within a learning process. But these are skills that develop to the extent that they are practiced.",
+    "error": null,
+    "glossary_hits": [
+      "analisis",
+      "aprendizaje"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Por esta razón, consideramos de gran importancia la utilización de este conjunto de ejercicios, que en sí mismos aparecen como algo sencillo, sin embargo nos permiten pasar de la simple memorización a la capacidad real de análisis.",
+    "translation": "For this reason, we consider it very important to use this set of exercises. In themselves they may appear simple, yet they enable us to move from mere memorization to a genuine capacity for analysis.",
+    "error": null,
+    "glossary_hits": [
+      "analisis"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "Su utilización debe tener muy presente el tipo de participantes con los cuales se va a trabajar.",
+    "translation": "When using them, close attention must be paid to the type of participants the work will involve.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  }
+]
