@@ -1,10 +1,9 @@
 # QA Report
 
-Overall: FAIL
+Overall: PASS
 
-- Glossary adherence violations: 1
-  - seg-001: expected 'the double wheel' for 'la doble rueda' in translation: "concentric circles"
+- Glossary adherence violations: 0
 - Untranslated residue flags: 0
 - Empty/missing translations: 0
 - Length sanity flags: 0
-- Structure parity: ok (15 segments, ids and order match)
+- Structure parity: ok (16 segments, ids and order match)

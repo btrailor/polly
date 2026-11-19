@@ -4,7 +4,7 @@
     "kind": "heading",
     "title": null,
     "source": "la doble rueda",
-    "translation": "concentric circles",
+    "translation": "the double wheel",
     "error": null,
     "glossary_hits": [
       "la doble rueda"
@@ -33,7 +33,7 @@
     "kind": "list",
     "title": null,
     "source": "— Un lugar amplio.",
-    "translation": "— A large space.",
+    "translation": "— A spacious area.",
     "error": null,
     "glossary_hits": []
   },
@@ -94,7 +94,7 @@
     "kind": "body",
     "title": null,
     "source": "Se coloca al otro grupo a su alrededor, formando un círculo, tomados de las manos, mirando hacia adentro. Se les pide que cada miembro de la rueda exterior se coloque delante de uno de la rueda interior, que será su pareja y que se fijen bien, en quién es pareja de cada quien.",
-    "translation": "The other group is arranged around them in a circle, holding hands, facing inward. Each member of the outer circle is asked to stand in front of someone in the inner circle, who will be their partner, and to pay close attention to who is paired with whom.",
+    "translation": "The other group is arranged around them, forming a circle, holding hands, facing inward. Each member of the outer circle is asked to stand in front of someone in the inner circle, who will be their partner, and to pay close attention to who is paired with whom.",
     "error": null,
     "glossary_hits": [
       "grupo"
@@ -105,7 +105,7 @@
     "kind": "body",
     "title": null,
     "source": "Una vez identificadas las parejas, se les pide que se vuelvan de espaldas y que den nuevamente tomados de las manos unos y de los brazos otros.",
-    "translation": "Once the pairs have been identified, they are asked to turn their backs to each other and link arms again in one circle and hold hands again in the other.",
+    "translation": "Once the pairs have been identified, they are asked to turn their backs to each other and to link arms or hold hands again, as before.",
     "error": null,
     "glossary_hits": []
   },
@@ -114,7 +114,7 @@
     "kind": "body",
     "title": null,
     "source": "Se indica que se va a hacer sonar una música (o el ruido de algún instrumento) y que mientras suene deberán moverse los círculos hacia su izquierda. (Así cada rueda girará en sentido contrario a la otra), y que cuando pare la música (o el ruido) deberán buscar su pareja, tomarse de las manos y sentarse en el suelo; la última pareja en hacerlo, pierde y sale de la rueda. (El coordinador puede interrumpir la música en cualquier momento).",
-    "translation": "They are told that music will play (or an instrument will sound) and that while it plays, both circles should move to their left. (This way each circle will rotate in the opposite direction from the other.) When the music (or sound) stops, they must find their partner, hold hands, and sit on the ground; the last pair to do so loses and leaves the circle. (The coordinator may stop the music at any moment.)",
+    "translation": "They are told that music will play (or an instrument will sound) and that while it plays, both circles should move to their left. (This way, each circle will rotate in the opposite direction from the other.) When the music (or sound) stops, they must find their partner, hold hands, and sit on the ground; the last pair to do so loses and leaves the circle. (The coordinator may stop the music at any moment.)",
     "error": null,
     "glossary_hits": [
       "coordinador"
@@ -124,15 +124,24 @@
     "id": "seg-013",
     "kind": "body",
     "title": null,
-    "source": "Las parejas que salen van formando luego el jurado que determinará qué pareja pierde cada vez. La dinámica continúa sucesivamente hasta que queda una pareja sola al centro, que es la ganadora.",
-    "translation": "The couples who are eliminated then go on to form the jury that determines which couple loses each round. The dynamic continues in succession until only one couple remains in the center, who are the winners.",
+    "source": "Las parejas que salen van formando luego el jurado que determinará qué pareja pierde cada vez.",
+    "translation": "The couples that are eliminated then go on to form the jury that determines which couple loses each round.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "La dinámica continúa sucesivamente hasta que queda una pareja sola al centro, que es la ganadora.",
+    "translation": "The dynamic continues in succession until only one couple remains in the center, who are the winners.",
     "error": null,
     "glossary_hits": [
       "dinamica"
     ]
   },
   {
-    "id": "seg-014",
+    "id": "seg-015",
     "kind": "heading",
     "title": null,
     "source": "IV. RECOMENDACIONES",
@@ -141,11 +150,11 @@
     "glossary_hits": []
   },
   {
-    "id": "seg-015",
+    "id": "seg-016",
     "kind": "body",
     "title": null,
     "source": "Se puede utilizar también como dinámica de presentación, añadiéndole los elementos de presentación por pareja y subjetiva.",
-    "translation": "It can also be used as an introductory dynamic, adding elements of pair-based and subjective introductions.",
+    "translation": "It can also be used as an introductory dynamic, adding the elements of pair-based and subjective introductions.",
     "error": null,
     "glossary_hits": [
       "dinamica"

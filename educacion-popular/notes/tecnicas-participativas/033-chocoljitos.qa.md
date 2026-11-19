@@ -6,5 +6,5 @@ Overall: FAIL
 - Untranslated residue flags: 0
 - Empty/missing translations: 0
 - Length sanity flags: 1
-  - seg-049: ratio 0.33
-- Structure parity: ok (59 segments, ids and order match)
+  - seg-048: ratio 0.33
+- Structure parity: ok (58 segments, ids and order match)

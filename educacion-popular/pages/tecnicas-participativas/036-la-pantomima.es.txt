@@ -31,7 +31,7 @@ Igual que en las anteriores técnicas, podemos usarlo:
 
 La persona que coordina pide a los otros participantes su opinión, y si hay alguien que quisiera añadir o cambiar algo a la figura.
 
-4.— Sale otro compañero que añade otras estatuas y explica por qué las añadió.
+4.— Sale otro compañero que agrega otras estatuas y explica por qué las añadió.
 
 5.— Sale otro compañero que añade otros elementos y explica por qué lo hace. Otra vez la pregunta si todos están de acuerdo o hay alguien que quiere aportar algo más a la idea de la burocracia ¿qué es lo que ella representa?
 
@@ -40,5 +40,4 @@ La persona que coordina pide a los otros participantes su opinión, y si hay alg
 Se inicia entonces la discusión, igual que en las otras técnicas, analizando cómo fue que se desempeñó, y por qué estuvieron de acuerdo o no con los cambios que se hacían. También se analiza por qué todos estuvieron de acuerdo con la figura final y qué significa esta idea en la vida cotidiana del grupo.
 
 Como vimos en el ejemplo, se pueden hacer distintos tipos de cambios a las figuras que se van formando:
-* Cambios por quitar estatuas
-* Cambios por añadir nuevas estatuas
+* Cambios por nuevas estatuas.
