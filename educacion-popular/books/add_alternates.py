@@ -35,8 +35,12 @@ ALTERNATES = {
         "note": "noun form canonical; the source also uses the participle",
     },
     "acuerdo": {
-        "alternates": ["agreement", "agreeing", "in keeping with", "according to"],
-        "note": "usually appears inside 'de acuerdo con' = 'in keeping with'",
+        "alternates": [
+            "agreement", "agreeing", "agrees", "agree", "in keeping with",
+            "according to",
+        ],
+        "note": "verb form 'se ponen de acuerdo' = 'everyone agrees'; "
+                "'de acuerdo con' = 'in keeping with'",
     },
     "formacion": {
         "alternates": ["training", "training process", "formation", "the process"],

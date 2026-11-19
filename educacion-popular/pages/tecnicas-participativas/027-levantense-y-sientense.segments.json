@@ -1,0 +1,51 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "¡levántese y siéntese!"
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I. ANIMACIÓN, CONCENTRACIÓN"
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II. DESARROLLO:"
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Todos sentados en círculo. El coordinador empieza contando cualquier historia inventada. Cuando dentro del relato dice la palabra \"quien\" todos se deben levantar, y cuando dice la palabra \"no\", todos deben sentarse."
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Cuando alguien no se levanta o no se sienta en el momento en que se dice \"quien\" o \"no\", sale del juego o da una prenda."
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "El coordinador puede iniciar la historia y señalar a cualquier participante para que la continúe y así sucesivamente."
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "El que narra la historia debe hacerlo rápidamente para darle agilidad, si no lo hace, también pierde."
+  }
+]

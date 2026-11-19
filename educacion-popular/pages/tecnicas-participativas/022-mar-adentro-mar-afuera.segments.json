@@ -1,0 +1,44 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "mar adentro—mar afuera"
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I.    OBJETIVO: ANIMACIÓN"
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II.   DESARROLLO:"
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Todos los participantes se ponen de pie."
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Puede ser en círculo o en una fila, según el espacio que se tenga y el número de participantes. Se marca una línea que representa la orilla del mar, los participantes se ponen detrás de la línea."
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Cuando el coordinador dé la voz de mar adentro, todos dan un salto hacia adelante sobre la raya. A la voz de mar afuera todos dan un salto hacia atrás de la raya. Debe hacerse de forma rápida, los que se equivocan salen del juego."
+  }
+]

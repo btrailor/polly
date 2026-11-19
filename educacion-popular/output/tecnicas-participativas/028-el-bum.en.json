@@ -1,0 +1,58 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN, CONCENTRACIÓN",
+    "translation": "I. OBJECTIVE: ENERGIZER, CONCENTRATION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Todos los participantes se sientan en círculo, se dice que vamos a numerarnos en voz alta y que todos a los que les toque un múltiplo de tres (3 - 6 - 9 - 12, etc.) o un número que termina en tres (13 - 23 - 33, etc.) debe decir ¡BUM! en lugar del número; el que sigue debe continuar la numeración. Ejemplo: se empieza, UNO, el siguiente DOS, al que le corresponde decir TRES dice BUM, el siguiente dice CUATRO, etc.",
+    "translation": "All the participants sit in a circle. Explain that we are going to count out loud and that anyone whose turn lands on a multiple of three (3 - 6 - 9 - 12, etc.) or a number ending in three (13 - 23 - 33, etc.) must say \"BANG!\" instead of the number; the next person continues counting. For example: we start with ONE, the next person says TWO, the person whose turn it is to say THREE says BANG, the next person says FOUR, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Pierde el que no dice BUM o el que se equivoca con el número siguiente. Los que pierden van saliendo del juego y se vuelve a iniciar la numeración por el número UNO. La numeración debe hacerse rápidamente, si un compañero se tarda mucho también queda descalificado (3 segundos máximo).",
+    "translation": "A participant is out if they fail to say BANG or say the wrong next number. Those who are out leave the game and the counting starts over from ONE. The counting must be done quickly; if a participant takes too long, they are also eliminated (three seconds maximum).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Los últimos supervivientes son los que ganan.",
+    "translation": "The last survivors are the ones who win.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "El juego puede hacerse más complicado añadiendo múltiplos de números nuevos, o combinando múltiplos de tres con múltiplos de CINCO por ejemplo.",
+    "translation": "The game can be made more challenging by adding multiples of new numbers, or by combining multiples of three with multiples of FIVE, for example.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

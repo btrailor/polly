@@ -1,0 +1,62 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "mar adentro—mar afuera",
+    "translation": "into the sea—out of the sea",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I.    OBJETIVO: ANIMACIÓN",
+    "translation": "I.    OBJECTIVE: ENERGIZER",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II.   DESARROLLO:",
+    "translation": "II.   PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Todos los participantes se ponen de pie.",
+    "translation": "All participants stand up.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Puede ser en círculo o en una fila, según el espacio que se tenga y el número de participantes. Se marca una línea que representa la orilla del mar, los participantes se ponen detrás de la línea.",
+    "translation": "It can be done in a circle or in a line, depending on the available space and the number of participants. A line is drawn to represent the seashore, and the participants stand behind the line.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Cuando el coordinador dé la voz de mar adentro, todos dan un salto hacia adelante sobre la raya. A la voz de mar afuera todos dan un salto hacia atrás de la raya. Debe hacerse de forma rápida, los que se equivocan salen del juego.",
+    "translation": "When the coordinator calls out \"into the sea,\" everyone jumps forward across the line. At the call of \"out of the sea,\" everyone jumps back behind the line. This should be done quickly; anyone who makes a mistake is out of the game.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  }
+]

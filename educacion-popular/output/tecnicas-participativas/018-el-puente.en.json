@@ -1,0 +1,49 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO",
+    "translation": "OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "MATERIALES Sillas firmes, cartones (suficientemente grandes donde quepan los dos pies) o papel grueso.",
+    "translation": "MATERIALS Sturdy chairs, cardboard pieces (large enough for both feet to fit on) or heavy paper.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO",
+    "translation": "PROCEDURE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se forman dos equipos con el mismo número de participantes cada uno. Las sillas o cartones se ubican en dos líneas paralelas. Se sube un jugador en cada silla, (o se paran sobre los cartones), se agrega una silla (o cartón) de más, que va a estar desocupada, al final de cada fila.",
+    "translation": "Two teams are formed with the same number of participants each. The chairs or cardboard pieces are arranged in two parallel lines. One player stands on each chair (or on the cardboard pieces), and one extra chair (or cardboard piece) is added at the end of each row, left unoccupied.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "El último jugador toma la silla desocupada (o el cartón) y se la pasa a su compañero y éste al siguiente y así sucesivamente, hasta llegar a manos del primero; este la pone en el suelo y se sube sobre ella; la fila completa avanza entonces un tramo, con lo que queda de nuevo una silla (o cartón) desocupada.",
+    "translation": "The last player takes the empty chair (or piece of cardboard) and passes it to their teammate, who passes it to the next, and so on, until it reaches the first player; this player places it on the ground and stands on it; the entire row then advances one section, leaving an empty chair (or piece of cardboard) once again.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

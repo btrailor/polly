@@ -1,0 +1,86 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "guiñando el ojo"
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I. OBJETIVO: ANIMACIÓN"
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II. MATERIALES: Sillas en número que corresponda a la mitad de los participantes más una."
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "III. DESARROLLO:"
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Se dividen los participantes en dos grupos. (El segundo grupo con un participante más)."
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "El primer grupo representa a los \"prisioneros\", los cuales están sentados en las sillas."
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Hay una silla que queda vacía."
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "El segundo grupo representa a los \"guardianes\" que deberán estar de pie, atrás de cada silla."
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "La silla vacía tiene un \"guardián\"."
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Este \"guardián\" debe guiñarle el ojo a cualquiera de los prisioneros, el cual tiene que salir rápidamente de su silla a ocupar la silla vacía sin ser tocado por su \"guardián\". Si es tocado debe permanecer en su lugar."
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Si el prisionero logra salir, el guardián que se quede con la silla vacía es al que le toca guiñar el ojo a otro prisionero."
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Debe hacerse con rapidez."
+  }
+]

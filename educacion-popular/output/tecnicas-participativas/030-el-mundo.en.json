@@ -1,0 +1,90 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN. CONCENTRACIÓN",
+    "translation": "I. OBJECTIVE: ENERGIZER. CONCENTRATION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "source": "- Pelota o pañuelo anudado o bola de papel.",
+    "translation": "- Ball or knotted handkerchief or ball of paper.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "El número de participantes es ilimitado; se forma un círculo y el coordinador explica que se va a lanzar la pelota, diciendo uno de los siguientes elementos: AIRE, TIERRA O MAR; la persona que reciba la pelota debe decir el nombre de algún animal que pertenezca al elemento indicado, dentro del tiempo de 5 segundos. En el momento en que cualquiera de los participantes al tirar la pelota dice: \"MUNDO\", todos deben cambiar de sitio.",
+    "translation": "There is no limit to the number of participants; they form a circle and the coordinator explains that the ball will be thrown while calling out one of the following elements: AIR, LAND, or SEA. The person who catches the ball must name an animal that belongs to the indicated element within five seconds. Whenever any participant throwing the ball calls out \"WORLD,\" everyone must change places.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Pierde el que se pasa del tiempo, o no dice el animal que corresponde al elemento indicado.",
+    "translation": "Anyone who takes too long or fails to name an animal corresponding to the indicated element is out.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Ejemplo: se lanza la pelota a cualquiera de los participantes, al mismo tiempo que le dice \"AIRE\", el que recibe la pelota debe responder en cuestión de cinco segundos; \"paloma\".",
+    "translation": "Example: the ball is thrown to any of the participants while saying \"AIR\"; the person who catches it must respond within five seconds, for example, \"dove.\"",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Inmediatamente lanza la pelota a cualquier otro participante diciendo \"MAR\", por ejemplo, y así sucesivamente.",
+    "translation": "Immediately, they throw the ball to any other participant, saying \"SEA,\" for example, and so on.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador controla los cinco segundos y debe estar presionando con el tiempo.",
+    "translation": "The coordinator controls the five seconds and must keep the pressure on as time runs out.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "El alambre pelado",
+    "translation": "The bare wire",
+    "error": null,
+    "glossary_hits": [
+      "el alambre pelado"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: WARM-UP",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se le pide a un compañero que salga de la sala. El resto de compañeros, de pie, forman un círculo y se toman del brazo. Se les explica que el círculo es un circuito eléctrico, dentro del cual hay un alambre que está pelado, que se le pedirá al compañero que está fuera que lo descubra tocando las cabezas de los que están en el círculo. Se ponen todos de acuerdo que cuando toque la cabeza del sexto compañero (que es el que representa el alambre pelado), todos al mismo tiempo y con toda la fuerza posible pegarán un grito.",
+    "translation": "Ask one participant to leave the room. The rest of the participants, standing, form a circle and link arms. Explain to them that the circle is an electrical circuit, inside of which there is a bare wire, and that the participant who is outside will be asked to find it by touching the heads of those in the circle. Everyone agrees that when the person touches the head of the sixth participant (who represents the bare wire), everyone at the same time and as loudly as possible will let out a shout.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "el alambre pelado"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Se llama al compañero que estaba fuera, se le explica sólo lo referente al circuito eléctrico y se le pide que se concentre para que descubra el cable pelado.",
+    "translation": "The person who was outside is called back in; only the part about the electrical circuit is explained to them, and they are asked to concentrate so they can discover the bare wire.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Esta dinámica es muy simple y muy impactante; debe hacerse un clima de concentración de parte de todos.",
+    "translation": "This dynamics is very simple and very impactful; an atmosphere of concentration must be created on everyone's part.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Se marca una meta donde el equipo que llegue primero es el que gana, (porque logró construir el puente). Cuando se están utilizando sillas, si un jugador se cae, queda descalificado; el equipo sigue pero debe movilizar dos sillas cada vez.",
+    "translation": "A goal is set where the first team to arrive wins (because it managed to build The bridge). When chairs are being used, if a player falls, they are disqualified; the team continues but must move two chairs each time.",
+    "error": null,
+    "glossary_hits": [
+      "el puente"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO:",
+    "translation": "I. OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "ANIMACIÓN",
+    "translation": "ICEBREAKER",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Todos los participantes se sientan en círculo. Uno de los participantes deberá ser el gato. Este camina en cuatro patas y se moverá de un lado a otro hasta detenerse frente a cualquiera de los participantes; deberá hacer muecas y maullar 3 veces. Por cada M I A U, el participante deberá acariciarle la cabeza y decirle \"pobrecito gatito\", sin reírse. El que se ría, pierde y da una prenda, sale del juego o tiene que hacer de gato. (se debe establecer una de las 3 normas y decir la condición al principiar el juego).",
+    "translation": "All the participants sit in a circle. One of the participants must be the cat. They walk on all fours, moving from side to side until they stop in front of one of the participants; they must make faces and meow 3 times. For each M E O W, the participant must stroke their head and say \"Poor Little Kitten\" without laughing. Whoever laughs loses and must forfeit a personal item, leave the game, or become the cat. (One of these 3 rules must be established and the condition stated at the start of the game).",
+    "error": null,
+    "glossary_hits": [
+      "participantes",
+      "pobrecito gatito"
+    ]
+  }
+]

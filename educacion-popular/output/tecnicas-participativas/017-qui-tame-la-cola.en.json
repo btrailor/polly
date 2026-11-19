@@ -1,0 +1,88 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "quítame la cola",
+    "translation": "Steal the Tail",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: ANIMATION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "source": "- Cuerdas.",
+    "translation": "- Rope.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "- Pañuelos o papeles con masking tape.",
+    "translation": "- Scarves or pieces of paper with masking tape.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Todos los participantes se colocan un pañuelo en la parte posterior del cinturón, sin anudarlo; luego pasan su brazo izquierdo por detrás de la cintura... y se lo amarran con la cuerda al codo del brazo derecho. (De esta manera se reduce considerablemente la capacidad de movimiento del brazo derecho).",
+    "translation": "All the participants tuck a scarf into the back of their belt without tying it; then they pass their left arm behind their waist... and tie it with the rope to the elbow of their right arm. (In this way the movement capacity of the right arm is considerably reduced.)",
+    "error": null,
+    "glossary_hits": [
+      "movimiento",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez que están todos listos se da la señal de inicio del juego y todos deben tratar de quitar los pañuelos de los demás participantes. Aquel que logre quitar la mayor cantidad de pañuelos sin perder el suyo, es el ganador.",
+    "translation": "Once everyone is ready, the signal to start the game is given, and everyone must try to snatch the scarves from the other participants. Whoever manages to take the greatest number of scarves without losing their own is the winner.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez que a uno le hayan quitado el pañuelo o que se suelte el brazo izquierdo para atrapar un pañuelo, queda fuera del juego.",
+    "translation": "Once someone has had their bandana taken away or they release their left arm to catch a bandana, they are out of the game.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

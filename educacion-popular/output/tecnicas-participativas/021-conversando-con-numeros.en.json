@@ -1,0 +1,80 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Los demás deben tratar de impedir que el gato se coma al ratón, por lo que el coordinador debe estar muy atento para dar la señal en el momento preciso y los que conforman las calles y avenidas para cambiar rápidamente.",
+    "translation": "The others must try to prevent the cat from catching the mouse, so the coordinator must be very attentive to give the signal at the exact moment, and those forming the streets and avenues must change quickly.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "El gato y el ratón no pueden pasar por donde están las manos cogidas. En el momento en que el ratón sea atrapado, acaba el juego y pueden pasar otros a hacer los papeles de coordinador, gato y ratón.",
+    "translation": "The cat and the mouse cannot pass through where hands are joined. As soon as the mouse is caught, the game ends and others can take turns playing the roles of coordinator, cat, and mouse.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "conversando con números",
+    "translation": "Talking with numbers",
+    "error": null,
+    "glossary_hits": [
+      "conversando con numeros"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN",
+    "translation": "I. OBJECTIVE: WARM-UP",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Sentados todos en círculo, un participante le dice al de su derecha cualquier número, pero con una entonación particular (temor, risa, sorpresa, etc.). Este debe responderle con cualquier número pero con la misma entonación y gestos. Luego se vuelve donde el compañero que le sigue y cambiando la entonación le dice otro número y así sucesivamente.",
+    "translation": "With everyone seated in a circle, one participant says any number to the person on their right, but using a particular tone of voice (fear, laughter, surprise, etc.). That person must respond with any number but using the same tone and gestures. Then they turn to the next person beside them and, changing the tone, say another number, and so on around the circle.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Si un participante no hace bien la entonación, reacciona de manera diferente o pasan tres segundos sin que responda, pierde, sale del juego o da una prenda.",
+    "translation": "If a participant does not reproduce the tone correctly, reacts differently, or three seconds pass without a response, they lose, leave the game, or must pay a forfeit.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Debe hacerse en forma rápida y utilizando gestos, expresión de la cara y entonación para darle vida a la conversación con números.",
+    "translation": "This should be done quickly, using gestures, facial expressions, and tone of voice to bring the number conversation to life.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

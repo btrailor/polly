@@ -7,7 +7,35 @@
     "005-canasta-revuelta",
     "006-la-telarana",
     "007-los-refranes",
-    "008-las-lanchas"
+    "008-las-lanchas",
+    "009-el-correo",
+    "010-cola-de-vaca",
+    "012-unhombre-de-principios",
+    "013-cuerpos-expresivos",
+    "014-se-muriochoche",
+    "016-caos",
+    "017-qui-tame-la-cola",
+    "018-el-puente",
+    "019-pobrecito-gatito",
+    "020-calles-v-avenidas",
+    "021-conversando-con-numeros",
+    "022-mar-adentro-mar-afuera",
+    "023-el-alambre-pelado",
+    "024-altoy-siga",
+    "025-guinando-el-ojo",
+    "026-quien-empezo-el-movimiento",
+    "027-levantense-y-sientense",
+    "028-el-bum",
+    "029-esto-me-recuerda"
   ],
-  "fail": []
+  "fail": [
+    {
+      "page_id": "011-la-doble-rueda",
+      "detail": "# QA Report\n\nOverall: FAIL\n\n- Glossary adherence violations: 1\n  - seg-001: expected 'the double wheel' for 'la doble rueda' in translation: \"concentric circles\"\n- Untranslated residue flags: 0\n- Empty/missing translations: 0\n- Length sanity flags: 0\n- Structure parity: ok (15 segments, ids and order match)"
+    },
+    {
+      "page_id": "015-el-asesino",
+      "detail": "murder\"\n  - seg-006: expected 'the murderer' for 'el asesino' in translation: \"Anyone who is winked at by a Wink murderer must count silently to five (to give the Wink murderer ti\"\n  - seg-008: expected 'the murderer' for 'el asesino' in translation: \"Ask for a third volunteer to play the role of judge. All participants have a duty to accuse anyone t\"\n- Untranslated residue flags: 0\n- Empty/missing translations: 0\n- Length sanity flags: 0\n- Structure parity: ok (12 segments, ids and order match)"
+    }
+  ]
 }

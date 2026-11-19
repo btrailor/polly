@@ -1,20 +1,41 @@
 {
-  "version": 2,
+  "version": 6,
   "description": "Terminology lock for Tecnicas Participativas para la Educacion Popular. Spanish source term -> canonical English rendering. The translator is instructed to use these renderings verbatim for consistency across the whole book.",
   "core_terms": {
     "educacion popular": "popular education",
     "educacion popular latinoamericana": "Latin American popular education",
     "dinamica de grupos": "group dynamics",
     "tecnicas participativas": "participatory techniques",
-    "tecnica": "technique",
+    "tecnica": {
+      "canonical": "technique",
+      "alternates": [
+        "technique",
+        "technique/techniques"
+      ]
+    },
     "trabajo cooperativo": "cooperative work",
     "aprendizaje": "learning",
     "aprendizaje colaborativo": "collaborative learning",
-    "participacion": "participation",
+    "participacion": {
+      "canonical": "participation",
+      "alternates": [
+        "participating",
+        "participate",
+        "participates"
+      ],
+      "note": "noun form canonical; the source also uses the participle"
+    },
     "participacion activa": "active participation",
     "facilitador": "facilitator",
     "facilitadora": "facilitator",
-    "grupo": "group",
+    "grupo": {
+      "canonical": "group",
+      "alternates": [
+        "group",
+        "groups",
+        "grouping"
+      ]
+    },
     "grupos pequenos": "small groups",
     "reglas del juego": "ground rules",
     "exposicion frontal": "direct instruction",
@@ -34,16 +55,42 @@
     "experiencia": "experience",
     "practicum": "practice",
     "practica": "practice",
-    "formacion": "training",
+    "formacion": {
+      "canonical": "training",
+      "alternates": [
+        "training",
+        "training process",
+        "formation",
+        "the process"
+      ],
+      "note": "'training process' when referring to the educational process"
+    },
     "capacitacion": "capacity building",
     "organizacion": "organization",
     "organizaciones": "organizations",
     "comunidad": "community",
     "sociedad": "society",
-    "dinamica": "dynamics",
+    "dinamica": {
+      "canonical": "dynamics",
+      "alternates": [
+        "dynamic",
+        "dynamics",
+        "group dynamic",
+        "activity"
+      ],
+      "note": "'activity' when the source uses it loosely for a session"
+    },
     "analisis": "analysis",
     "diagnostico": "diagnosis",
-    "taller": "workshop",
+    "taller": {
+      "canonical": "workshop",
+      "alternates": [
+        "workshop",
+        "workshops",
+        "course"
+      ],
+      "note": "'course' when the source says 'taller o curso'"
+    },
     "talleres": "workshops",
     "encuentro": "encounter",
     "congreso": "conference",
@@ -53,13 +100,29 @@
     "intervencion": "intervention",
     "mediacion": "mediation",
     "consenso": "consensus",
-    "acuerdo": "agreement",
+    "acuerdo": {
+      "canonical": "agreement",
+      "alternates": [
+        "agreement",
+        "agreeing",
+        "in keeping with",
+        "according to"
+      ],
+      "note": "usually appears inside 'de acuerdo con' = 'in keeping with'"
+    },
     "acuerdos": "agreements",
     "conflicto": "conflict",
     "conflicto de intereses": "conflict of interests",
     "tension": "tension",
     "motivacion": "motivation",
-    "participantes": "participants",
+    "participantes": {
+      "canonical": "participants",
+      "alternates": [
+        "participants",
+        "participant",
+        "the group"
+      ]
+    },
     "integrante": "member",
     "integrantes": "members",
     "miembros": "members",
@@ -94,17 +157,17 @@
     "amiyo secreto": "Secret Friend",
     "baile de presentacion": "introduction dance",
     "los nombres escritos": "written names",
-    "canasta revuelta": "Mixed basket",
+    "canasta revuelta": "the jumbled basket",
     "la telarana": "spider web",
     "los refranes": "proverbs",
     "las lanchas": "Lifeboats",
     "el correo": "The mail",
     "cola de vaca": "Dragon's tail",
-    "la doble rueda": "concentric circles",
+    "la doble rueda": "the double wheel",
     "unhombre de principios": "Man of principles",
     "cuerpos expresivos": "Expressive bodies",
     "se muriochoche": "Choche died",
-    "el asesino": "Wink murder",
+    "el asesino": "the murderer",
     "caos": "Chaos",
     "qui'tame la cola": "Steal the tail",
     "el puente": "The bridge",
@@ -139,7 +202,7 @@
     "la pecera": "fishbowl",
     "la pinata": "piñata",
     "lectura de cartas": "reading letters",
-    "pozo de la realidad": "reality well",
+    "pozo de la realidad": "the well of reality",
     "el domino": "dominoes",
     "loteria": "bingo",
     "la liga del saber": "knowledge league",
@@ -181,7 +244,14 @@
     "miremos mas alla": "Looking beyond",
     "el luche de la planificacion": "The planning struggle",
     "el tiro al blanco": "Target practice",
-    "la baraja de la planificacion": "planning deck"
+    "la baraja de la planificacion": "planning deck",
+    "_corrections": {
+      "el asesino": "The seed reached for the game's mechanic (winking). The body uses 'los asesinos', 'denunciar a ... es un asesino' - it means the murderer, plain and simple.",
+      "canasta revuelta": "The technique is a fruit-basket game: participants name a pineapple or an orange, the basket is shuffled, and a name is called out. 'Mixed basket' loses the fruit-basket mechanic.",
+      "pozo de la realidad": "The technique has the group drop cards or objects into a well-like container to synthesise an analysis and judge what relates to the topic. 'Reality well' reads as a typo.",
+      "la doble rueda": "A literal 'la doble rueda' - two concentric wheels of people. 'Concentric circles' drops the wheel and loses the mechanism.",
+      "el alambre pelado": "Kept as a literal phrase; the technique has participants pass a bare wire or thread to connect a group."
+    }
   },
   "proper_nouns": {
     "kurt lewin": "Kurt Lewin",
@@ -197,6 +267,7 @@
   "notes": [
     "Added terms are reviewed before entering the lock. Ambiguous terms carry a note field.",
     "When a term is superseded, keep the old entry with status=superseded rather than deleting it.",
-    "Technique titles seeded from the book itself (2026-11-19)."
+    "Some entries carry 'alternates': other equally correct English renderings when the source uses the term in a different grammatical form. The QA gate accepts any of them.",
+    "Technique titles seeded from the book itself (2026-11-19); entries corrected after review against the body text. Corrections are recorded under _corrections."
   ]
 }

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "If ome recuerda",
+    "translation": "If someone remembers",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I. OBJETIVO: ANIMACIÓN, CONCENTRACIÓN",
+    "translation": "I. OBJECTIVE: ENERGIZING, CONCENTRATION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO:",
+    "translation": "II. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Esta dinámica consiste en que un participante recuerda alguna cosa en voz alta. El resto de los participantes manifiestan lo que a cada uno de ellos, eso les hace recordar espontáneamente.",
+    "translation": "This dynamic consists of one participant recalling something out loud. The rest of the participants share what that spontaneously brings to mind for each of them.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "— Debe hacerse con rapidez. Si se tarda más de 4 segundos, da una prenda o sale del juego.",
+    "translation": "— It must be done quickly. If it takes more than 4 seconds, forfeit a token or leave the game.",
+    "error": null,
+    "glossary_hits": []
+  }
+]
