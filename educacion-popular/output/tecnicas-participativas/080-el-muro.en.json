@@ -1,0 +1,81 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES: Algún objeto agradable (p. ej. caramelos)",
+    "translation": "MATERIALS: Some pleasant object (e.g., candy)",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "III - DESARROLLO:",
+    "translation": "III - PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se divide a los participantes en dos grupos iguales; uno va a formar el muro; por esto, se selecciona a los compañeros más grandes y fuertes para que integren este grupo; se les pide que se tomen de los brazos, formando el muro. Estos compañeros sí pueden hablar entre ellos, y se les dice que si nadie logra romper el muro, entre ellos se repartirá el regalo que está a sus espaldas. No pueden soltarse los brazos, sólo pueden avanzar tres pasos para adelante o hacia atrás (se marca con tiza su campo de movimiento).",
+    "translation": "1. The participants are divided into two equal groups; one will form the wall; for this reason, the largest and strongest comrades are selected to make up this group; they are asked to link arms, forming the wall. These comrades may talk among themselves, and they are told that if no one manages to break through the wall, the gift behind them will be shared among them. They cannot unlink arms; they may only move three steps forward or backward (their field of movement is marked with chalk).",
+    "error": null,
+    "glossary_hits": [
+      "el muro",
+      "grupo",
+      "movimiento",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "2.- Al otro grupo se les dice que quien logre pasar el muro se gana el premio, que no pueden saltar, ni pasar por los extremos del muro.",
+    "translation": "2. The other group is told that whoever manages to get past the wall wins the prize, and that they cannot jump over it or go around either end of the wall.",
+    "error": null,
+    "glossary_hits": [
+      "el muro",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "3.— El coordinador cuenta tres y dice que tienen quince segundos para pasar el muro y conseguir el premio.",
+    "translation": "3.— The coordinator counts to three and says they have fifteen seconds to get past the wall and reach the prize.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "el muro"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez pasados los quince segundos, si el muro no ha sido traspasado, se realiza una segunda vuelta de quince segundos en que todos pueden hablar.",
+    "translation": "Once the fifteen seconds have passed, if the wall has not been crossed, a second fifteen-second round is held in which everyone is allowed to speak.",
+    "error": null,
+    "glossary_hits": [
+      "el muro"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Ya concluido este tiempo se suspende la dinámica y se reflexiona sobre lo sucedido. El coordinador debe estar atento a cómo se ha ido desarrollando para evaluar si otra vuelta aportaría más elementos a la dinámica.",
+    "translation": "Once this time has elapsed, the dynamics are suspended and the group reflects on what happened. The coordinator should pay close attention to how the activity unfolded in order to assess whether another round would contribute additional elements to the dynamics.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "dinamica"
+    ]
+  }
+]

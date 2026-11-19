@@ -1,9 +1,8 @@
 # QA Report
 
-Overall: FAIL
+Overall: PASS
 
-- Glossary adherence violations: 1
-  - seg-026: expected 'agreement' for 'acuerdo' in translation: "The discussion then begins, just as in the other techniques, analyzing how the technique was carried"
+- Glossary adherence violations: 0
 - Untranslated residue flags: 0
 - Empty/missing translations: 0
 - Length sanity flags: 0

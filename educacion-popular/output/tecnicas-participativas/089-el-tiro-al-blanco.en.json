@@ -1,0 +1,385 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Cada participante escribirá el orden en el cual hará todas las tareas.",
+    "translation": "Each participant will write down the order in which they will carry out all the Tasks.",
+    "error": null,
+    "glossary_hits": [
+      "tareas"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "list",
+    "title": null,
+    "source": "4. - La solución correcta es la siguiente:",
+    "translation": "4. - The correct solution is as follows:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "source": "1. - Oficina",
+    "translation": "1. - Office",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "source": "2. - Correo",
+    "translation": "2. - Post office",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "3. - Zapatería",
+    "translation": "3. - Shoe store",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "source": "4. - Taller de costura",
+    "translation": "4. - Sewing workshop",
+    "error": null,
+    "glossary_hits": [
+      "taller"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "list",
+    "title": null,
+    "source": "5. - Librería",
+    "translation": "5. - Bookstore",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "list",
+    "title": null,
+    "source": "6. - Panadería",
+    "translation": "6. - Bakery",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "list",
+    "title": null,
+    "source": "7. - Lechería",
+    "translation": "7. - Dairy",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "list",
+    "title": null,
+    "source": "8. - Verdulería",
+    "translation": "8. - Produce",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "list",
+    "title": null,
+    "source": "9. - Taller",
+    "translation": "9. - Workshop",
+    "error": null,
+    "glossary_hits": [
+      "taller"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "list",
+    "title": null,
+    "source": "10. - Estación",
+    "translation": "10. - Station",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "5.- Se da tiempo suficiente según el grupo (20 minutos es tiempo adecuado). Según el número de participantes se pueden comparar las respuestas formando grupos, o se hace en plenario. Hasta sacar entre todos las respuesta correcta.",
+    "translation": "5.- Allow sufficient time depending on the group (20 minutes is adequate). Depending on the number of participants, responses can be compared by forming groups, or this can be done in plenary. Continue until the group collectively arrives at the correct answer.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "source": "IV-DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Se analiza la lógica de las respuestas, cómo debemos tomar en cuenta los hechos concretos para planificar las acciones. La importancia de planificar; analizar cómo ordenamos en el tiempo y en concreto nuestras acciones.",
+    "translation": "Analyze the logic behind the responses and how we must take concrete facts into account when planning actions. Discuss the importance of planning; analyze how we organize our actions in time and in concrete terms.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "heading",
+    "title": null,
+    "source": "V. UTILIZACIÓN:",
+    "translation": "V. APPLICATION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Este ejercicio es útil aplicarlo para motivar el estudio de la planificación. También como un ejercicio de abstracción y lógica.",
+    "translation": "This exercise is useful for motivating the study of planning. It also works as an exercise in abstraction and logic.",
+    "error": null,
+    "glossary_hits": [
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-018",
+    "kind": "heading",
+    "title": null,
+    "source": "Organización y Planificación 5. 44",
+    "translation": "Organization and Planning 5. 44",
+    "error": null,
+    "glossary_hits": [
+      "organizacion",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Permite evaluar la correspondencia que hay entre, objetivos, acciones o tareas que un grupo organizado se ha propuesto, y las necesidades concretas a que se enfrentan.",
+    "translation": "It allows evaluating the correspondence between the objectives, actions, or Tasks that an organized group has set for itself, and the concrete needs it faces.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "tareas"
+    ]
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "source": "II.-MATERIALES:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-021",
+    "kind": "heading",
+    "title": null,
+    "source": "Cartulina o papel grande (50 cm x 50 cm) Tarjetas o papeles pequeños",
+    "translation": "Poster board or large paper (50 cm x 50 cm) Index cards or small pieces of paper",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-022",
+    "kind": "heading",
+    "title": null,
+    "source": "III.-DESARROLLO:",
+    "translation": "III. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-023",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Previamente, quien coordina prepara unos \"blancos\" en las cartulinas, debajo de los cuales se escriben los objetivos (o acciones, o tareas) que el grupo se propuso cumplir.",
+    "translation": "1. In advance, the facilitator prepares some \"blanks\" on the poster board, beneath which the objectives (or actions, or Tasks) that the group set out to accomplish are written.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "tareas"
+    ]
+  },
+  {
+    "id": "seg-024",
+    "kind": "body",
+    "title": null,
+    "source": "Los participantes elaboran (en grupos o individualmente) unas tarjetas en las que colocan una necesidad importante que vive la organización actualmente (una en cada tarjeta). El número de tarjetas dependerá de la solución correcta.",
+    "translation": "The participants create (in groups or individually) cards on which they write an important need the organization is currently experiencing (one per card). The number of cards will depend on the correct solution.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "la organizacion",
+      "organizacion",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-025",
+    "kind": "heading",
+    "title": null,
+    "source": "Organización y Planificación 5. 45",
+    "translation": "Organization and Planning 5. 45",
+    "error": null,
+    "glossary_hits": [
+      "organizacion",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-026",
+    "kind": "body",
+    "title": null,
+    "source": "Luego, se socializan las tarjetas para anotar las necesidades que sean comunes (ver procedimiento de la Lluvia de Ideas por Tarjetas, página 2.18).",
+    "translation": "Next, the cards are shared with the group to record the needs that are common (see the Card Brainstorming procedure, page 2.18).",
+    "error": null,
+    "glossary_hits": [
+      "lluvia de ideas"
+    ]
+  },
+  {
+    "id": "seg-027",
+    "kind": "body",
+    "title": null,
+    "source": "Se colocan luego los \"blancos\" para que sean visibles para todos. Por turno (individual o por equipos), se colocan las tarjetas de necesidades en el blanco de objetivos que le corresponde.",
+    "translation": "The boards are then placed so that they are visible to everyone. In turn (individually or in teams), the needs cards are placed on the corresponding objectives board.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-028",
+    "kind": "heading",
+    "title": null,
+    "source": "Organización y Planificación 5. 46",
+    "translation": "Organization and Planning 5. 46",
+    "error": null,
+    "glossary_hits": [
+      "organizacion",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-029",
+    "kind": "list",
+    "title": null,
+    "source": "c) Si la necesidad no es contemplada en ningún objetivo, se le coloca fuera, (\"tiro al aire\").",
+    "translation": "c) If the need is not addressed by any objective, it is placed outside (\"shooting in the air\").",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-030",
+    "kind": "heading",
+    "title": null,
+    "source": "5. Una vez que se colocaron todas las tarjetas se evalúa.",
+    "translation": "5. Once all the cards have been placed, the results are evaluated.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-031",
+    "kind": "list",
+    "title": null,
+    "source": "- Qué objetivos estaban correctamente planteados (muchas tarjetas al centro).",
+    "translation": "- Which objectives were correctly formulated (many cards in the center).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-032",
+    "kind": "list",
+    "title": null,
+    "source": "- Qué objetivos necesitan reformularse (muchas tarjetas alrededor del centro).",
+    "translation": "- Which objectives need to be reformulated (many cards around the center).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-033",
+    "kind": "list",
+    "title": null,
+    "source": "- Qué nuevos objetivos debemos plantearnos (No responden a las tarjetas que quedaron fuera).",
+    "translation": "- What new objectives should we set for ourselves (They do not respond to the cards that were left out).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-034",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.-UTILIZACIÓN:",
+    "translation": "IV.-USE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-035",
+    "kind": "body",
+    "title": null,
+    "source": "Esta técnica es muy útil para hacer evaluaciones parciales de un plan de trabajo elaborado.",
+    "translation": "This technique is very useful for conducting partial evaluations of a developed work plan.",
+    "error": null,
+    "glossary_hits": [
+      "evaluacion",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-036",
+    "kind": "heading",
+    "title": null,
+    "source": "SUGERENCIA:",
+    "translation": "SUGGESTION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-037",
+    "kind": "body",
+    "title": null,
+    "source": "Modificar el contenido de la técnica de manera creativa, puede ser útil para evaluar la correspondencia entre muchos otros aspectos (Área de trabajo, logros, Actividades, recursos, etc.)",
+    "translation": "Modifying the content of the technique creatively can be useful for evaluating the correspondence among many other aspects (work area, achievements, activities, resources, etc.)",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-038",
+    "kind": "heading",
+    "title": null,
+    "source": "Organización y Planificación 5. 47",
+    "translation": "Organization and Planning 5. 47",
+    "error": null,
+    "glossary_hits": [
+      "organizacion",
+      "planificacion"
+    ]
+  }
+]

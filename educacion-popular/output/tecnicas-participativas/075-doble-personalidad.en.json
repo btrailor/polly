@@ -1,0 +1,98 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "list",
+    "title": null,
+    "source": "I . - DESARROLLO:",
+    "translation": "I. — Development:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "1 . - Se pide dos voluntarios, y se les hace salir de la sala o sitio donde se esté reunido.",
+    "translation": "1. — Ask for two volunteers and have them leave the room or space where the group is gathered.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "2.— El resto de participantes escoge dos nombres de compañeros conocidos para que los que han salido averigüen quiénes son.",
+    "translation": "2. — The rest of the participants choose two names of well-known companions for those who left to guess who they are.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Se le pide a uno que pase y se le dice que el que está afuera va a representar a Anabel. Otros compañeros le dicen al que se quedó fuera que el que está adentro va a representar a Freddy.",
+    "translation": "3. Ask one of them to come back in and tell them that the person outside is going to portray Anabel. Other participants tell the one who stayed outside that the person inside is going to portray Freddy.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Los voluntarios deben descubrir a quién están representando guiándose por las preguntas que el otro le hace (ya que cada uno conoce a quién representa el otro compañero).",
+    "translation": "The volunteers must figure out who they are portraying by relying on the questions the other person asks them (since each one knows who the other person is portraying).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Las preguntas no deben ser demasiado reveladoras, pero deben evocar algo propio de esa persona a quien el otro representa (trabajo, familia, características, etc.) Se le da un premio al que averigua primero a quién está él representando.",
+    "translation": "The questions should not be too revealing, but they should evoke something characteristic of the person the other is portraying (work, family, traits, etc.). A prize is given to whoever first figures out who they are portraying.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "I.-DISCUSIÓN:",
+    "translation": "I. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Se hace luego una reflexión de cómo llegaron o no a descubrir su otra \"personalidad\" y sobre la importancia de ordenar datos parciales de manera correcta para llegar a una deducción acertada.",
+    "translation": "Then a reflection is held on whether or not they managed to discover their other \"personality,\" and on the importance of organizing partial data correctly in order to reach an accurate deduction.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Enfatizar la importancia de la deducción para tener un buen análisis de las situaciones que nos ocurren en la vida diaria.",
+    "translation": "Emphasize the importance of deduction for a good analysis of the situations we experience in everyday life.",
+    "error": null,
+    "glossary_hits": [
+      "analisis"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Ver cómo se pasa de la descripción de cosas o situaciones particulares a la interpretación del conjunto.",
+    "translation": "See how we move from the description of specific things or situations to the interpretation of the whole.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

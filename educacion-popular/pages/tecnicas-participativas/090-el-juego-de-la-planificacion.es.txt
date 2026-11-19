@@ -1,0 +1,12 @@
+MATERIALES:
+
+Tiza o marcadores
+Una piedra, una bola de papel mojado
+
+DESARROLLO:
+
+Se dibuja en el piso un luche y se escribe en cada cuadro un paso de un proceso de planificación, distribuidos al azar.
+
+El jugador de turno debe arrojar un objeto pequeño (piedrita, tornillo, bola de papel mojado, etc.) al cuadro que considere que corresponda al primer paso del proceso de planificación y entonces juega al luche; saltando en un pie y recogiendo su objeto, regresa de nuevo al punto de partida tratando de no pisar las líneas del luche.
+
+Organización y Planificación

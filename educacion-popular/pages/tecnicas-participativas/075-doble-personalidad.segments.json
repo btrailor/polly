@@ -1,0 +1,72 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "I . - DESARROLLO:"
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "1 . - Se pide dos voluntarios, y se les hace salir de la sala o sitio donde se esté reunido."
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "2.— El resto de participantes escoge dos nombres de compañeros conocidos para que los que han salido averigüen quiénes son."
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "3. Se le pide a uno que pase y se le dice que el que está afuera va a representar a Anabel. Otros compañeros le dicen al que se quedó fuera que el que está adentro va a representar a Freddy."
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Los voluntarios deben descubrir a quién están representando guiándose por las preguntas que el otro le hace (ya que cada uno conoce a quién representa el otro compañero)."
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Las preguntas no deben ser demasiado reveladoras, pero deben evocar algo propio de esa persona a quien el otro representa (trabajo, familia, características, etc.) Se le da un premio al que averigua primero a quién está él representando."
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I.-DISCUSIÓN:"
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Se hace luego una reflexión de cómo llegaron o no a descubrir su otra \"personalidad\" y sobre la importancia de ordenar datos parciales de manera correcta para llegar a una deducción acertada."
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Enfatizar la importancia de la deducción para tener un buen análisis de las situaciones que nos ocurren en la vida diaria."
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Ver cómo se pasa de la descripción de cosas o situaciones particulares a la interpretación del conjunto."
+  }
+]

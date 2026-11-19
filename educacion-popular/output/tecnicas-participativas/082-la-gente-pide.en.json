@@ -1,0 +1,119 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Objetivo: Analizar la importancia de la colaboración dentro de un grupo u organización.",
+    "translation": "Objective: To analyze the importance of collaboration within a group or organization.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "El papel del dirigente o líder de una organización.",
+    "translation": "The role of the leader or coordinator of an organization.",
+    "error": null,
+    "glossary_hits": [
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se forman dos o más grupos. Cada grupo nombra a su dirigente.",
+    "translation": "1. Two or more groups are formed. Each group appoints its leader.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "2.- El que coordina va a pedir una serie de objetos que tengan los participantes o se encuentren en el local donde estén reunidos.",
+    "translation": "2. The coordinator will ask for a series of objects that the participants have on hand or that can be found in the room where they are gathered.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Quien coordina debe señalar un lugar fijo donde se coloquen los objetos de cada grupo.",
+    "translation": "The coordinator should designate a fixed spot where each group's objects are to be placed.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "3.- El dirigente y el grupo deben conseguir lo que se pide; el dirigente es el que debe entregar el objeto solicitado al coordinador.",
+    "translation": "3. The leader and the group must obtain what is requested; the leader is the one who must hand the requested object to the coordinator.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "6.- Se decide qué grupo fue el ganador y en plenario se analiza cómo trabajó cada grupo y cómo se comportó su dirigente.",
+    "translation": "6. The winning group is decided, and in plenary the group analyzes how each group worked and how its leader performed.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DISCUSIÓN:",
+    "translation": "III. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Se hace una reflexión sobre la colaboración y coordinación en el trabajo colectivo.",
+    "translation": "A reflection is held on collaboration and coordination in collective work.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Permite analizar el papel del dirigente, su función e importancia.",
+    "translation": "It allows an analysis of the role of the leader, their function and importance.",
+    "error": null,
+    "glossary_hits": []
+  }
+]

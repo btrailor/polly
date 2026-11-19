@@ -84,7 +84,10 @@ def acceptable_english(en, entry, translation):
     """
     if isinstance(entry, dict):
         canonical = entry.get("canonical", "")
-        alternates = entry.get("alternates", []) or []
+        alternates = list(entry.get("alternates", []) or [])
+        # "any_of" renderings are acceptable in specific contexts, where the
+        # locked noun does not carry its everyday sense.
+        alternates += list(entry.get("any_of", []) or [])
     else:
         canonical = entry
         alternates = []
@@ -99,6 +102,11 @@ def acceptable_english(en, entry, translation):
         if candidate.lower().split()[-1] in ("with", "of", "in", "for", "to", "and"):
             if norm_match(candidate, translation, allow_plural=False):
                 return True
+        # A locked definite phrase need not keep its article: "the
+        # organization" is satisfied by "organization".
+        stripped = re.sub(r"^(the|a|an)\s+", "", candidate, flags=re.IGNORECASE)
+        if stripped != candidate and norm_match(stripped, translation):
+            return True
     return False
 
 
@@ -678,6 +686,7 @@ def cmd_qa(args):
 
         for seg in segments:
             sid = seg["id"]
+            kind = seg.get("kind", "body")
             source = seg.get("source", "")
             translation = seg.get("translation", "")
             if not translation or not translation.strip():
@@ -701,10 +710,12 @@ def cmd_qa(args):
             if len(hits) >= 3:
                 residue_flags.append((sid, sorted(hits)))
 
-            # length sanity
+            # Length sanity, for prose only. A heading is legitimately
+            # shorter than its Spanish original - "UTILIZACION:" (12) becomes
+            # "USE:" (4) - so the ratio test would flag correct output.
             src_len = len(source)
             tr_len = len(translation)
-            if src_len > 0:
+            if src_len > 0 and kind in ("body", "list") and src_len >= 40:
                 ratio = tr_len / src_len
                 if ratio < 0.4 or ratio > 2.0:
                     length_flags.append((sid, f"{ratio:.2f}"))

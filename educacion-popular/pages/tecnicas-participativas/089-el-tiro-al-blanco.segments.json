@@ -1,0 +1,268 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Cada participante escribirá el orden en el cual hará todas las tareas."
+  },
+  {
+    "id": "seg-002",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "4. - La solución correcta es la siguiente:"
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "1. - Oficina"
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "2. - Correo"
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "3. - Zapatería"
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "4. - Taller de costura"
+  },
+  {
+    "id": "seg-007",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "5. - Librería"
+  },
+  {
+    "id": "seg-008",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "6. - Panadería"
+  },
+  {
+    "id": "seg-009",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "7. - Lechería"
+  },
+  {
+    "id": "seg-010",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "8. - Verdulería"
+  },
+  {
+    "id": "seg-011",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "9. - Taller"
+  },
+  {
+    "id": "seg-012",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "10. - Estación"
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "5.- Se da tiempo suficiente según el grupo (20 minutos es tiempo adecuado). Según el número de participantes se pueden comparar las respuestas formando grupos, o se hace en plenario. Hasta sacar entre todos las respuesta correcta."
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "IV-DISCUSIÓN:"
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Se analiza la lógica de las respuestas, cómo debemos tomar en cuenta los hechos concretos para planificar las acciones. La importancia de planificar; analizar cómo ordenamos en el tiempo y en concreto nuestras acciones."
+  },
+  {
+    "id": "seg-016",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "V. UTILIZACIÓN:"
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Este ejercicio es útil aplicarlo para motivar el estudio de la planificación. También como un ejercicio de abstracción y lógica."
+  },
+  {
+    "id": "seg-018",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Organización y Planificación 5. 44"
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Permite evaluar la correspondencia que hay entre, objetivos, acciones o tareas que un grupo organizado se ha propuesto, y las necesidades concretas a que se enfrentan."
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II.-MATERIALES:"
+  },
+  {
+    "id": "seg-021",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Cartulina o papel grande (50 cm x 50 cm) Tarjetas o papeles pequeños"
+  },
+  {
+    "id": "seg-022",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "III.-DESARROLLO:"
+  },
+  {
+    "id": "seg-023",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "1.- Previamente, quien coordina prepara unos \"blancos\" en las cartulinas, debajo de los cuales se escriben los objetivos (o acciones, o tareas) que el grupo se propuso cumplir."
+  },
+  {
+    "id": "seg-024",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Los participantes elaboran (en grupos o individualmente) unas tarjetas en las que colocan una necesidad importante que vive la organización actualmente (una en cada tarjeta). El número de tarjetas dependerá de la solución correcta."
+  },
+  {
+    "id": "seg-025",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Organización y Planificación 5. 45"
+  },
+  {
+    "id": "seg-026",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Luego, se socializan las tarjetas para anotar las necesidades que sean comunes (ver procedimiento de la Lluvia de Ideas por Tarjetas, página 2.18)."
+  },
+  {
+    "id": "seg-027",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Se colocan luego los \"blancos\" para que sean visibles para todos. Por turno (individual o por equipos), se colocan las tarjetas de necesidades en el blanco de objetivos que le corresponde."
+  },
+  {
+    "id": "seg-028",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Organización y Planificación 5. 46"
+  },
+  {
+    "id": "seg-029",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "c) Si la necesidad no es contemplada en ningún objetivo, se le coloca fuera, (\"tiro al aire\")."
+  },
+  {
+    "id": "seg-030",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "5. Una vez que se colocaron todas las tarjetas se evalúa."
+  },
+  {
+    "id": "seg-031",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- Qué objetivos estaban correctamente planteados (muchas tarjetas al centro)."
+  },
+  {
+    "id": "seg-032",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- Qué objetivos necesitan reformularse (muchas tarjetas alrededor del centro)."
+  },
+  {
+    "id": "seg-033",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- Qué nuevos objetivos debemos plantearnos (No responden a las tarjetas que quedaron fuera)."
+  },
+  {
+    "id": "seg-034",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "IV.-UTILIZACIÓN:"
+  },
+  {
+    "id": "seg-035",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Esta técnica es muy útil para hacer evaluaciones parciales de un plan de trabajo elaborado."
+  },
+  {
+    "id": "seg-036",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "SUGERENCIA:"
+  },
+  {
+    "id": "seg-037",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Modificar el contenido de la técnica de manera creativa, puede ser útil para evaluar la correspondencia entre muchos otros aspectos (Área de trabajo, logros, Actividades, recursos, etc.)"
+  },
+  {
+    "id": "seg-038",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Organización y Planificación 5. 47"
+  }
+]

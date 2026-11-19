@@ -1,11 +1,9 @@
 # QA Report
 
-Overall: FAIL
+Overall: PASS
 
-- Glossary adherence violations: 1
-  - seg-044: expected 'community' for 'comunidad' in translation: "The facilitators can have ready pamphlets, books, audiovisual materials, testimonies, or visits to n"
+- Glossary adherence violations: 0
 - Untranslated residue flags: 0
 - Empty/missing translations: 0
-- Length sanity flags: 1
-  - seg-037: ratio 0.33
+- Length sanity flags: 0
 - Structure parity: ok (45 segments, ids and order match)

@@ -1,0 +1,271 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "¿Qué sabemos?",
+    "translation": "What do we know?",
+    "error": null,
+    "glossary_hits": [
+      "¿que sabemos?"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "I OBJETIVO",
+    "translation": "I OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Socializar el conocimiento que los participantes tienen sobre un determinado tema, problema o situación.",
+    "translation": "To share the knowledge that participants have about a given topic, problem, or situation.",
+    "error": null,
+    "glossary_hits": [
+      "conocimiento",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "II - MATERIALES:",
+    "translation": "II - MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "1 hoja de papel grande (30 x 50 cm), tarjetas o papeles pequeños 1 dado",
+    "translation": "1 large sheet of paper (30 x 50 cm), small cards or slips of paper, 1 die",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "source": "III - PREPARACIÓN:",
+    "translation": "III - PREPARATION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Se trata de utilizar un juego de mesa como motivación para ir intercambiando ideas y opiniones.",
+    "translation": "The idea is to use a board game as motivation for exchanging ideas and opinions.",
+    "error": null,
+    "glossary_hits": [
+      "motivacion"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "1- En la hoja de papel se dibuja el siguiente tablero:",
+    "translation": "1- Draw the following board on the sheet of paper:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Quien coordina debe escoger un tema, problema o situación importante para el grupo, sobre el que girará el juego.",
+    "translation": "The facilitator should choose a theme, problem, or situation that is important to the group, around which the game will revolve.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Luego elaborará unas 20 a 40 preguntas sobre el tema. (La mayoría para ser contestadas por una persona y las otras que deberían contestar todos). Se escribe una pregunta en cada tarjeta.",
+    "translation": "Then prepare about 20 to 40 questions on the topic. (Most should be answered by one person, while the rest should be answered by everyone.) Write one question on each card.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "EJEMPLO: Si el tema es \"la situación de nuestra comunidad\":",
+    "translation": "EXAMPLE: If the topic is \"the situation of our community\":",
+    "error": null,
+    "glossary_hits": [
+      "comunidad"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Atrás de las tarjetas con preguntas individuales se dibuja un signo de interrogación, y atrás de las colectivas se escribe \"dígalo con pocas palabras\".",
+    "translation": "On the back of the cards with individual questions, draw a question mark; on the back of the collective ones, write \"say it in a few words.\"",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "source": "IV - DESARROLLO:",
+    "translation": "IV - DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "1- Se forman 6 equipos de dos o tres personas cada uno.",
+    "translation": "1- Six teams of two or three people each are formed.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "2- Los participantes se colocan alrededor del tablero, al lado del cual se colocan los dos grupos de tarjetas de preguntas.",
+    "translation": "2- The participants gather around the board, next to which the two sets of question cards are placed.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "3— Se rifa quién inicia el juego: cada equipo tirará el dado y quien tenga más puntos comienza. Luego se sigue hacia la izquierda.",
+    "translation": "3— Who starts the game is chosen by lot: each team rolls the die and the one with the highest score goes first. Play then continues to the left.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-017",
+    "kind": "body",
+    "title": null,
+    "source": "Cada equipo coloca en el punto de salida un objeto que lo identifique, como podría ser un botón, una moneda, una caja u otro objeto.",
+    "translation": "Each team places an object to identify itself at the starting point, such as a button, a coin, a box, or any other object.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "4- Al equipo que le toca el primer turno inicia el juego tirando el dado, y si, por ejemplo, le sale la cantidad de cinco, avanza cinco casillas y si esa casilla es de signo de interrogación, sacará la primera tarjeta de ese grupo y leerá en voz alta la tarjeta y la responderá en voz alta ante el resto de jugadores y público.",
+    "translation": "4. The team whose turn comes up first starts the game by rolling the die. If, for example, they roll a five, they advance five spaces. If that space has a question mark, they draw the first card from that group, read it aloud, and answer it aloud before the other players and the audience.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Si un jugador cae en la casilla de \"pocas palabras\" deberá coger una tarjeta de este grupo, la lee en voz alta y le pide al resto de los jugadores que en pocas palabras cada uno le dé respuesta en voz alta.",
+    "translation": "If a player lands on the \"in a few words\" space, they must take a card from this group, read it aloud, and ask the rest of the players to each give their answer aloud in a few words.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-020",
+    "kind": "body",
+    "title": null,
+    "source": "Las respuestas deben contestarse de inmediato para que la técnica no resulte pesada.",
+    "translation": "Answers must be given immediately so that the technique does not become tedious.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-021",
+    "kind": "body",
+    "title": null,
+    "source": "Un jugador puede caer en una casilla que diga pierde una jugada o en una casilla en que dice que retroceda tres casillas o que saque una tarjeta de pocas palabras. Cada jugador debe acatar esa orden y si al retroceder le toca una casilla de signo de interrogación, debe leer y contestar la pregunta correspondiente.",
+    "translation": "A player may land on a square that says \"lose a turn\" or on one that says \"move back three squares\" or \"draw a short-word card.\" Each player must follow that instruction, and if moving back lands them on a question-mark square, they must read and answer the corresponding question.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-022",
+    "kind": "body",
+    "title": null,
+    "source": "5- El juego se termina cuando todos los jugadores llegan a la casilla de llegada.",
+    "translation": "5- The game ends when all players reach the finish square.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-023",
+    "kind": "body",
+    "title": null,
+    "source": "Para terminar el juego, se debe obtener la cantidad exacta y necesaria para avanzar hasta la casilla de \"llegada\".",
+    "translation": "To end the game, players must roll the exact number needed to advance to the \"finish\" square.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-024",
+    "kind": "body",
+    "title": null,
+    "source": "Por ejemplo, si a un jugador le faltan tres casillas para terminar el juego, y al tirar el dado saca la cantidad de cinco, deberá avanzar tres casillas y devolverse dos.",
+    "translation": "For example, if a player is three squares away from finishing the game and rolls a five, they must advance three squares and move back two.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-025",
+    "kind": "body",
+    "title": null,
+    "source": "Las preguntas de las tarjetas que dicen \"dígalo con pocas palabras\" deben plantear situaciones más amplias, definiciones o interpretaciones, que permitan participar al conjunto.",
+    "translation": "The questions on the cards that say \"say it in a few words\" should pose broader situations, definitions, or interpretations, so that the whole group can participate.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-026",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede utilizar una grabadora para ir recogiendo las respuestas. Luego se escuchan en el plenario y se discuten. También y con el mismo objetivo se pueden recoger las opiniones en papelógrafos.",
+    "translation": "A tape recorder can be used to collect the responses. They are then played back in the plenary and discussed. Opinions can also be recorded on flip charts for the same purpose.",
+    "error": null,
+    "glossary_hits": [
+      "papelografo"
+    ]
+  },
+  {
+    "id": "seg-027",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede jugar en un campo de cemento grande, dibujando con tizas el tablero. Los mismos participantes harán de \"fichas\" avanzando por los cuadros. Cada jugador será representante de un equipo que lo apoya en las respuestas.",
+    "translation": "It can be played on a large concrete court by drawing the board with chalk. The participants themselves act as the \"cards,\" advancing through the squares. Each player represents a team that supports them with the answers.",
+    "error": null,
+    "glossary_hits": [
+      "ficha",
+      "fichas",
+      "participantes"
+    ]
+  }
+]

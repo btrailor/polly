@@ -1,0 +1,136 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "II MATERIALES",
+    "translation": "II. MATERIALS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Aclarar dudas, reafirmar el manejo de un tema o evaluar la comprensión del mismo.",
+    "translation": "To clarify questions, reinforce mastery of a topic, or assess understanding of it.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "III DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Utilizando las mismas reglas del juego de la lotería (o bingo) se preparan láminas o cartones grandes (de 50 x 60 cms) en las que se dibujan nueve cuadros, en estos se combinan los diferentes nombres, palabras o conceptos del tema que se va a tratar, que deben ser seleccionados de antemano por la persona que coordina.",
+    "translation": "Using the same ground rules as bingo, prepare large cards or boards (50 x 60 cm) divided into nine squares, in which the different names, words, or concepts related to the topic to be addressed are combined. These should be selected in advance by the facilitator.",
+    "error": null,
+    "glossary_hits": [
+      "loteria",
+      "reglas del juego"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Las palabras deben combinarse diferentemente en cada uno de los cartones.",
+    "translation": "The words should be combined differently on each bingo card.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Luego se elabora una serie de tarjetas con definiciones, reflexiones o preguntas que corresponden a una de las palabras que están en los cartones de la lotería.",
+    "translation": "Next, a series of cards is prepared with definitions, reflections, or questions corresponding to one of the words on the bingo cards.",
+    "error": null,
+    "glossary_hits": [
+      "loteria",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Debe haber, asimismo, una tarjeta por cada palabra que aparezca en el cartón.",
+    "translation": "There should also be one card for each word that appears on the bingo card.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Si se trabaja en grupos, se le da un cartón, el grupo que lo llene primero (cualquier objeto puede hacer de ficha).",
+    "translation": "If working in groups, each group is given a bingo card; the first group to fill it wins (any object can serve as a card).",
+    "error": null,
+    "glossary_hits": [
+      "ficha",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "La persona que coordina o cualquier otro compañero es el que \"canta\" (o lee) las tarjetas.",
+    "translation": "The facilitator or any other participant is the one who \"calls out\" (or reads) the cards.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "En el grupo todos deben estar de acuerdo si creen que tienen la respuesta, para eso el que \"canta\" debe dar un poco de tiempo para que el grupo decida si tiene la respuesta o no.",
+    "translation": "Everyone in the group must agree if they believe they have the answer. To allow for this, the person who \"calls out\" the cards should give the group a moment to decide whether or not they have the answer.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez que algún grupo llene su cartón se para el juego, se revisa si las respuestas han sido correctas, releyendo las tarjetas. Se hace una breve discusión que permita aclarar las dudas y reafirmar conceptos.",
+    "translation": "Once a group fills its card, the game stops and the answers are checked by rereading the cards. A brief discussion follows to clear up any doubts and reinforce the concepts.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. RECOMENDACIONES:",
+    "translation": "IV. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "El contenido debe ser cuidadosamente elaborado de antemano. En la medida en que esta técnica es más conveniente aplicarla cuando ya se ha iniciado el estudio de un tema es importante que el que coordina revise cómo se ha ido desarrollando el tema para poner énfasis en elementos que han quedado confusos o necesitan mayor análisis.",
+    "translation": "The content should be carefully prepared in advance. Since this technique is best applied once the study of a topic has already begun, it is important that the facilitator review how the topic has been developing in order to emphasize elements that remain unclear or require further analysis.",
+    "error": null,
+    "glossary_hits": [
+      "analisis",
+      "tecnica"
+    ]
+  }
+]

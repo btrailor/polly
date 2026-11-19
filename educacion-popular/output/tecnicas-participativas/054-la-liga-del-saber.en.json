@@ -1,0 +1,165 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "La liga del saber",
+    "translation": "The knowledge league",
+    "error": null,
+    "glossary_hits": [
+      "la liga del saber"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Evaluar el conocimiento y dominio de lo cual haya sido trabajado",
+    "translation": "Evaluate the knowledge and mastery of what has been worked on",
+    "error": null,
+    "glossary_hits": [
+      "conocimiento"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "SE TRATA DE SIMULAR UN CONCURSO TRADICIONAL",
+    "translation": "IT INVOLVES SIMULATING A TRADITIONAL CONTEST",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se forman varios equipos (6 a 8 compañeros), según el número de participantes.",
+    "translation": "1.- Several teams are formed (6 to 8 members each), depending on the number of participants.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "2.— El coordinador ha preparado de antemano una serie de preguntas sobre el tema que se está tratando.",
+    "translation": "2. The coordinator has prepared in advance a series of questions on the topic under discussion.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Se establece el orden de participación de los grupos.",
+    "translation": "3. The order of participation for the groups is established.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participacion"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Bajo reglas establecidas correctamente se dará comienzo a las preguntas.",
+    "translation": "4. Once properly established rules are in place, the questions will begin.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Cada equipo tiene un representante para cada pregunta. En caso que el representante no pueda responder, los miembros del equipo tienen posibilidad de discutir entre sí para dar la respuesta dentro del límite de tiempo acordado de antemano.",
+    "translation": "Each team has a representative for each question. If the representative is unable to answer, the team members may discuss among themselves to provide the answer within the time limit agreed upon in advance.",
+    "error": null,
+    "glossary_hits": [
+      "miembros"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Cada respuesta correcta significa dos puntos, cuando es contestada por el compañero que le correspondía en el equipo, y de un punto cuando es respondida en la segunda oportunidad por el equipo.",
+    "translation": "Each correct answer is worth two points when given by the teammate it was assigned to, and one point when answered on the second attempt by the team.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "En caso que al equipo que le corresponde no conteste correctamente, cualquiera de los otros equipos que lo solicite primero, lo puede ganar.",
+    "translation": "If the team assigned the question fails to answer correctly, any of the other teams that requests it first may win the point.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Las preguntas no deberán ser formuladas sobre la memorización de conceptos, sino presentar problemas o situaciones concretas cuya respuesta requiera de la aplicación correcta de los conceptos, conocimientos, leyes, reglamentos, etc.",
+    "translation": "Questions should not be based on memorizing concepts; rather, they should present concrete problems or situations whose answers require the correct application of concepts, knowledge, laws, regulations, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "conocimiento"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez que un equipo haya dado su respuesta, le pregunta al resto si es correcto o no. Independientemente de lo que diga el conjunto muestra el cartón que corresponde. Si fuera incorrecta, cualquiera de los otros equipos puede responderla.",
+    "translation": "Once a team has given its answer, it asks the rest whether it is correct or not. Regardless of what the group says, the corresponding card is shown. If the answer is incorrect, any of the other teams may answer it.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "source": "III - UTILIZACIÓN:",
+    "translation": "III - USE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "Es más conveniente utilizarla cuando ya se ha estudiado un contenido, para reafirmar el conocimiento y para evaluar la comprensión misma del tema.",
+    "translation": "It is best used after a topic has already been studied, in order to reinforce knowledge and to assess understanding of the subject matter itself.",
+    "error": null,
+    "glossary_hits": [
+      "conocimiento"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "heading",
+    "title": null,
+    "source": "IV- RECOMENDACIONES",
+    "translation": "IV - RECOMMENDATIONS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador debe estar muy atento para afirmar las respuestas correctas, o para calificar una respuesta de incorrecta.",
+    "translation": "The coordinator must be very attentive in order to confirm correct answers or to mark an answer as incorrect.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  }
+]

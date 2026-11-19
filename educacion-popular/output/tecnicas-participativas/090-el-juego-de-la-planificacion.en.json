@@ -1,0 +1,65 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Tiza o marcadores Una piedra, una bola de papel mojado",
+    "translation": "Chalk or markers, a stone, a ball of wet paper",
+    "error": null,
+    "glossary_hits": [
+      "marcador"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "DESARROLLO:",
+    "translation": "PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Se dibuja en el piso un luche y se escribe en cada cuadro un paso de un proceso de planificación, distribuidos al azar.",
+    "translation": "Draw a hopscotch grid on the floor and write one step of a planning process in each square, distributed at random.",
+    "error": null,
+    "glossary_hits": [
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "El jugador de turno debe arrojar un objeto pequeño (piedrita, tornillo, bola de papel mojado, etc.) al cuadro que considere que corresponda al primer paso del proceso de planificación y entonces juega al luche; saltando en un pie y recogiendo su objeto, regresa de nuevo al punto de partida tratando de no pisar las líneas del luche.",
+    "translation": "The player whose turn it is must toss a small object (a pebble, a screw, a wad of wet paper, etc.) into the square they believe corresponds to the first step of the planning process and then plays hopscotch; hopping on one foot and picking up their object, they return to the starting point, trying not to step on the lines of the hopscotch court.",
+    "error": null,
+    "glossary_hits": [
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "source": "Organización y Planificación",
+    "translation": "Organization and Planning",
+    "error": null,
+    "glossary_hits": [
+      "organizacion",
+      "planificacion"
+    ]
+  }
+]

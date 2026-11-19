@@ -1,0 +1,110 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Identificar los problemas en un momento concreto en un grupo u organización.",
+    "translation": "To identify problems at a specific moment in a group or organization.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Permite analizar las fuerzas positivas o negativas en una organización o grupo en un momento específico.",
+    "translation": "It allows analysis of the positive or negative forces in an organization or group at a specific moment.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "III. - DESARROLLO:",
+    "translation": "III. - DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "1.— El que coordina explica el objetivo que persigue el ejercicio.",
+    "translation": "1.— The facilitator explains the objective of the exercise.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Cada participante hace una lista de las fuerzas positivas y negativas que se dan en el grupo u organización (o en el aspecto particular que se quiere tratar), escogiendo los más importantes.",
+    "translation": "Each participant makes a list of the positive and negative forces present in the group or organization (or in the particular aspect to be addressed), selecting the most important ones.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "Se forman grupos en que cada uno pone en común la lista que ha elaborado y se hace una gráfica que sea representativa del grupo, colocando en orden de importancia los elementos positivos y negativos.",
+    "translation": "Groups are formed in which each person shares the list they have drawn up, and a chart representative of the group is created, arranging the positive and negative elements in order of importance.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Cada grupo presenta en plenario sus conclusiones, se comparan entre sí y se saca a partir de la discusión y comparación una gráfica representativa del conjunto.",
+    "translation": "Each group presents its conclusions in plenary, they are compared with one another, and from the discussion and comparison a chart representative of the whole is produced.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez elaborada la gráfica final se pasa a discutir, a estudiar más a fondo las fuerzas negativas para dar soluciones y a impulsar y mantener las positivas.",
+    "translation": "Once the final chart is drawn up, the discussion moves to studying the negative forces in greater depth in order to find solutions, and to promote and sustain the positive ones.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. UTILIZACIÓN:",
+    "translation": "IV. USE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Esta técnica es útil para analizar de forma global una situación particular de una organización o grupo, poniendo al conjunto al tanto de la situación y tareas inmediatas a asumir.",
+    "translation": "This technique is useful for comprehensively analyzing a particular situation within an organization or group, making the whole group aware of the situation and the immediate Tasks to be undertaken.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion",
+      "tareas",
+      "tecnica"
+    ]
+  }
+]

@@ -195,12 +195,14 @@
     {
       "n": 33,
       "title": "Chocoljitos",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "033-chocoljitos"
     },
     {
       "n": 34,
       "title": "El sociodrama",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "034-el-sociodrama"
     },
     {
       "n": 35,
@@ -211,7 +213,8 @@
     {
       "n": 36,
       "title": "La pantomima",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "036-la-pantomima"
     },
     {
       "n": 37,
@@ -246,17 +249,20 @@
     {
       "n": 42,
       "title": "Discusión de gabinete",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "042-discusion-de-gabinete"
     },
     {
       "n": 43,
       "title": "Estudio de casos",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "043-estudio-de-casos"
     },
     {
       "n": 44,
       "title": "Jurado 13",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "044-jurado-13"
     },
     {
       "n": 45,
@@ -267,234 +273,280 @@
     {
       "n": 46,
       "title": "En un revuelto ganancia de pescadores",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "046-en-un-revuelto-ganancia-de-pescadores"
     },
     {
       "n": 47,
       "title": "La ley del mar",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "047-la-ley-del-mar"
     },
     {
       "n": 48,
       "title": "La Pecera",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "048-la-pecera"
     },
     {
       "n": 49,
       "title": "La piñata",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "049-la-pinata"
     },
     {
       "n": 50,
       "title": "Lectura de cartas",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "050-lectura-de-cartas"
     },
     {
       "n": 51,
       "title": "Pozo de la realidad",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "051-pozo-de-la-realidad"
     },
     {
       "n": 52,
       "title": "El dominó",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "052-el-domino"
     },
     {
       "n": 53,
       "title": "Lotería",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "053-loteria"
     },
     {
       "n": 54,
       "title": "La liga del saber",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "054-la-liga-del-saber"
     },
     {
       "n": 55,
       "title": "Sombras chinas",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "055-sombras-chinas"
     },
     {
       "n": 56,
       "title": "¿Qué sabemos?",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "056-que-sabemos"
     },
     {
       "n": 57,
       "title": "La búsqueda del tesoro",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "057-la-busqueda-del-tesoro"
     },
     {
       "n": 58,
       "title": "Puro cuento",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "058-puro-cuento"
     },
     {
       "n": 59,
       "title": "La carta",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "059-la-carta"
     },
     {
       "n": 60,
       "title": "Las figuras",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "060-las-figuras"
     },
     {
       "n": 61,
       "title": "La historia",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "061-la-historia"
     },
     {
       "n": 62,
       "title": "Descripción objetiva y subjetiva",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "062-descripcion-objetiva-y-subjetiva"
     },
     {
       "n": 63,
       "title": "Palabras claves",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "063-palabras-claves"
     },
     {
       "n": 64,
       "title": "Laberintos",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "064-laberintos"
     },
     {
       "n": 65,
       "title": "Cadena de asociaciones",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "065-cadena-de-asociaciones"
     },
     {
       "n": 66,
       "title": "La última letra",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "066-la-ultima-letra"
     },
     {
       "n": 67,
       "title": "Conexiones",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "067-conexiones"
     },
     {
       "n": 68,
       "title": "Telegrama corto",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "068-telegrama-corto"
     },
     {
       "n": 69,
       "title": "Objeto y numero",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "069-objeto-y-numero"
     },
     {
       "n": 70,
       "title": "Lectura eficiente",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "070-lectura-eficiente"
     },
     {
       "n": 71,
       "title": "Yo lo miro así",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "071-yo-lo-miro-asi"
     },
     {
       "n": 72,
       "title": "Idioma, lenguaje, expresión",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "072-idioma-lenguaje-expresion"
     },
     {
       "n": 73,
       "title": "El rumor",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "073-el-rumor"
     },
     {
       "n": 74,
       "title": "Comunicación cifrada",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "074-comunicacion-cifrada"
     },
     {
       "n": 75,
       "title": "Doble personalidad",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "075-doble-personalidad"
     },
     {
       "n": 76,
       "title": "¿Es así?",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "076-es-asi"
     },
     {
       "n": 77,
       "title": "Comunicación sin hablar, sin ver, sin oír",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "077-comunicacion-sin-hablar-sin-ver-sin-oir"
     },
     {
       "n": 78,
       "title": "La persona particular",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "078-la-persona-particular"
     },
     {
       "n": 79,
       "title": "Rompecabezas",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "079-rompecabezas"
     },
     {
       "n": 80,
       "title": "El muro",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "080-el-muro"
     },
     {
       "n": 81,
       "title": "Reconstrucción",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "081-reconstruccion"
     },
     {
       "n": 82,
       "title": "La gente pide",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "082-la-gente-pide"
     },
     {
       "n": 83,
       "title": "Zapatos perdidos",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "083-zapatos-perdidos"
     },
     {
       "n": 84,
       "title": "El pueblo necesita",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "084-el-pueblo-necesita"
     },
     {
       "n": 85,
       "title": "Uno para todos",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "085-uno-para-todos"
     },
     {
       "n": 86,
       "title": "Remover obstáculos",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "086-remover-obstaculos"
     },
     {
       "n": 87,
       "title": "Campos de fuerza",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "087-campos-de-fuerza"
     },
     {
       "n": 88,
       "title": "Miremos más allá",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "088-miremos-mas-alla"
     },
     {
       "n": 89,
       "title": "El tiro al blanco",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "089-el-tiro-al-blanco"
     },
     {
       "n": 90,
       "title": "El juego de la planificación",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "090-el-juego-de-la-planificacion"
     },
     {
       "n": 91,
       "title": "La baraja de la planificación",
-      "status": "missing"
+      "status": "pass",
+      "page_id": "091-la-baraja-de-la-planificacion"
     }
   ],
-  "passed": 39,
+  "passed": 91,
   "total": 91
 }

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "EL DOMINÓ",
+    "translation": "DOMINOES",
+    "error": null,
+    "glossary_hits": [
+      "el domino"
+    ]
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "source": "• Tarjetas de unos 20 X 10 cm.",
+    "translation": "• Cards about 20 x 10 cm.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "source": "• Masking tape o cinta adhesiva.",
+    "translation": "• Masking tape or adhesive tape.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "Que el grupo en forma amena discuta y analice la relación entre dos tipos distintos de elementos (efectos causas, positivos negativos, principales secundarios, etc.) Puede ser utilizada para el análisis de cualquier tema, según el contenido que se le quiera tratar.",
+    "translation": "The group engages in a lively discussion and analyzes the relationship between two different types of elements (effects and causes, positives and negatives, primary and secondary, etc.). It can be used for the analysis of any topic, depending on the content to be addressed.",
+    "error": null,
+    "glossary_hits": [
+      "analisis",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "source": "- DESARROLLO:",
+    "translation": "- DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "Se basa en los mismos principios y mecánica del juego de dominó, con la variante que las fichas se reparten en grupos y no individualmente.",
+    "translation": "It is based on the same principles and mechanics as the game of dominoes, with the variation that the cards are dealt to groups rather than individually.",
+    "error": null,
+    "glossary_hits": [
+      "ficha",
+      "fichas",
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Se preparan las tarjetas como fichas de dominó (divididas en dos, un elemento en cada lado). Los elementos pueden ser escritos o dibujados. El número de \"fichas\" que se preparen va a depender del tema.",
+    "translation": "The cards are prepared like domino tiles (divided in two, with one element on each side). The elements can be written or drawn. The number of cards prepared will depend on the topic.",
+    "error": null,
+    "glossary_hits": [
+      "ficha",
+      "fichas"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "body",
+    "title": null,
+    "source": "Inicia el juego aquel que el coordinador designe con una ficha fundamental que tenga en ella los pares del mismo concepto o similar. Se recoge la ficha doble y se pega en la pared o pizarrón.",
+    "translation": "The person designated by the coordinator starts the game with a key card that contains the pair of the same or a similar concept. The double card is collected and stuck on the wall or blackboard.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "ficha"
+    ]
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Se sigue en orden, como en el juego de dominó, hacia la izquierda. El equipo que sigue debe colocar un efecto que corresponda a esa causa, o la causa de ese efecto, dependiendo de la primera ficha, y se coloca junto a esta. El equipo deberá explicar por qué se da esta relación.",
+    "translation": "Play continues in order, as in dominoes, to the left. The next team must place an effect that corresponds to that cause, or the cause of that effect, depending on the first card, and it is placed next to it. The team must explain why this relationship occurs.",
+    "error": null,
+    "glossary_hits": [
+      "ficha"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "body",
+    "title": null,
+    "source": "Si el plenario está de acuerdo, se deja. Si no corresponde, se discute entre todos y en caso de no aceptarse, ese equipo pierde su turno.",
+    "translation": "If the plenary agrees, it stays. If it does not fit, everyone discusses it, and if it is not accepted, that team loses its turn.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "Si un equipo no tiene ninguna ficha que corresponda, pasa el turno a otro. Gana el equipo que se queda primero sin fichas. Luego el coordinador dirige una discusión general sobre los distintos elementos colocados.",
+    "translation": "If a team has no card that fits, it passes the turn to another. The first team to run out of cards wins. Then the coordinator leads a general discussion about the different elements that were placed.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "ficha",
+      "fichas"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "source": "IV RECOMENDACIONES:",
+    "translation": "IV. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "El tema debe ser del dominio del coordinador.",
+    "translation": "The coordinator should be thoroughly familiar with the topic.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "El coordinador de esta técnica deberá animarla permanentemente, dándole el dinamismo y amenidad característicos de un juego. A la vez debe hacer síntesis parciales, para ir afirmando en el grupo los conocimientos, exigiendo que todas las opiniones se expliquen y analicen.",
+    "translation": "The coordinator of this technique should keep it lively at all times, bringing the dynamism and enjoyment characteristic of a game. At the same time, the coordinator should make partial summaries to reinforce the group's knowledge, requiring that all opinions be explained and analyzed.",
+    "error": null,
+    "glossary_hits": [
+      "conocimiento",
+      "coordinador",
+      "grupo",
+      "tecnica"
+    ]
+  }
+]

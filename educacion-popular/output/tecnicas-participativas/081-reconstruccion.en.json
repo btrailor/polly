@@ -1,0 +1,195 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "I OBJETIVO",
+    "translation": "I OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar la capacidad de organización de un grupo.",
+    "translation": "Analyze a group's capacity for organization.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar el papel del liderazgo en el trabajo.",
+    "translation": "Analyze the role of leadership in the work.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "source": "II MATERIALES",
+    "translation": "II MATERIALS",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-005",
+    "kind": "list",
+    "title": null,
+    "source": "• papel y lápiz para cada participante",
+    "translation": "• paper and pencil for each participant",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-006",
+    "kind": "list",
+    "title": null,
+    "source": "• papel grande y plumones o marcadores",
+    "translation": "• large paper and felt-tip pens or markers",
+    "error": null,
+    "glossary_hits": [
+      "marcador"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "heading",
+    "title": null,
+    "source": "III DESARROLLO:",
+    "translation": "III PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "heading",
+    "title": null,
+    "source": "1. Se forman grupos (cuatro grupos como máximo).",
+    "translation": "1. Form groups (a maximum of four groups).",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "2. El que coordina da la siguiente explicación:",
+    "translation": "2. The facilitator gives the following explanation:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Los que coordinan eligen el tipo de organización más conveniente para el ejercicio según el grupo con el que se esté trabajando (Sindicato, centro de Salud, Club de Madres, Grupo de Catequesis, etc.)",
+    "translation": "The facilitators choose the type of organization best suited to the exercise, depending on the group they are working with (a union, a health center, a mothers' club, a catechesis group, etc.).",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "3. Los participantes tienen 30 minutos para llegar a tomar las decisiones.",
+    "translation": "3. The participants have 30 minutes to reach their decisions.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-012",
+    "kind": "heading",
+    "title": null,
+    "source": "4. Una vez agotado el tiempo se pasa al plenario donde cada grupo expone las conclusiones a las que llegó, escritas en un papelógrafo.",
+    "translation": "4. Once the time is up, the group moves to the plenary, where each group presents the conclusions it reached, written on a flip chart.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "papelografo"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "heading",
+    "title": null,
+    "source": "5. No es necesario entrar a discutir el contenido de las conclusiones, lo central de esta técnica es reflexionar sobre:",
+    "translation": "5. There is no need to discuss the content of the conclusions; the central purpose of this technique is to reflect on:",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "body",
+    "title": null,
+    "source": "Se va trabajando cada elemento con el conjunto de los grupos.",
+    "translation": "Each element is worked through together with all the groups.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "Es conveniente que el coordinador vaya anotando en la pizarra o papelógrafo, lo que los grupos van diciendo. Esto facilitará llegar a conclusiones y a orientar la discusión colectiva.",
+    "translation": "It is advisable for the coordinator to write on the blackboard or flip chart what the groups are saying. This will make it easier to reach conclusions and to guide the collective discussion.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "grupo",
+      "papelografo",
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "Es importante analizar cómo se da en la realidad de los participantes la toma de decisiones, la participación del conjunto, el nivel de información y reflexión que tienen, etc.",
+    "translation": "It is important to analyze how decision-making, the participation of the group as a whole, the level of information and reflection they have, etc., play out in the participants' reality.",
+    "error": null,
+    "glossary_hits": [
+      "participacion",
+      "participantes",
+      "realidad",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-017",
+    "kind": "heading",
+    "title": null,
+    "source": "IV RECOMENDACIONES:",
+    "translation": "IV. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "Puede introducirse un compañero que haga de \"ojo\" observador en los grupos, al cual se le dice de antenna no que observe la forma de trabajo del grupo en los aspectos que interesa discutir; el resto del grupo no debe enterarse de su papel para que trabajen espontáneamente.",
+    "translation": "A fellow participant can be introduced to act as a silent \"eye\" observer in the groups, who is told beforehand to observe the group's way of working on the aspects of interest for discussion; the rest of the group should not find out about their role so that they work spontaneously.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  }
+]

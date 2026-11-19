@@ -1,0 +1,54 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "Entra el volón taño; el resto no mira a la persona escogida. Empieza a preguntar",
+    "translation": "The chosen person enters; the rest do not look at the selected person. They begin asking questions",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "4 - Para darle dinamismo se pueden establecer penitencias y premios si el compañero logra ubicar a la persona perdida",
+    "translation": "4 - To make it more dynamic, penalties and rewards can be established depending on whether the participant manages to identify the missing person",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Ver 1.1 importancia de la formulación de preguntas claves y precisas. Para ello, los que coordinan analizan el tipo de preguntas que se hicieron junto con el grupo",
+    "translation": "See 1.1 on the importance of formulating key and precise questions. To do this, the facilitators analyze together with the group the types of questions that were asked",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "La técnica puede usarse variando y haciendo más compleja en la medida que el grupo vaya adquiriendo experiencia en el manejo de las preguntas. Aplicarla a un hecho real que algunos conocieran, algunos ignoraran o que haya sucedido en algún núcleo de comunidad",
+    "translation": "The technique can be varied and made more complex as the group gains experience in handling questions. It can be applied to a real event that some people know about, others do not, or one that has occurred in a community nucleus",
+    "error": null,
+    "glossary_hits": [
+      "comunidad",
+      "experiencia",
+      "grupo",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "heading",
+    "title": null,
+    "source": "Comunicación 4 19",
+    "translation": "Communication 4 19",
+    "error": null,
+    "glossary_hits": []
+  }
+]

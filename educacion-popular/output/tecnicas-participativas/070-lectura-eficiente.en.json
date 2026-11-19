@@ -1,0 +1,1524 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "II. MATERIAL:",
+    "translation": "II. MATERIAL:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "Periódicos, papel y lápiz",
+    "translation": "Newspapers, paper, and pencils",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "source": "III. DESARROLLO",
+    "translation": "III. PROCEDURE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se divide a los participantes en grupos de 2 ó 3 lectores.",
+    "translation": "1. Participants are divided into groups of 2 or 3 readers.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "source": "2.— A cada grupo se le entrega un periódico (el mismo periódico y de la misma fecha).",
+    "translation": "2.— Each group is given a newspaper (the same newspaper and the same date).",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-006",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Los participantes deben leer en silencio.",
+    "translation": "4.— The participants must read silently.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-007",
+    "kind": "body",
+    "title": null,
+    "source": "5.- Una vez pasado el tiempo, quien coordina empieza a hacer una serie de preguntas que tiene preparadas en base a las noticias que se leyeron:",
+    "translation": "5.— Once the time is up, the facilitator begins asking a series of questions prepared in advance based on the news articles that were read:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-008",
+    "kind": "body",
+    "title": null,
+    "source": "Cada grupo escribe una frase de respuesta. No se pueden repetir los titulares. Por cada respuesta correcta, el grupo recibe un punto. Gana el grupo que obtiene mayor puntaje.",
+    "translation": "Each group writes a one-sentence answer. Headlines may not be repeated. For each correct answer, the group receives a point. The group with the highest score wins.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-009",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- UTILIZACIÓN:",
+    "translation": "IV. USE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-010",
+    "kind": "body",
+    "title": null,
+    "source": "Es un ejercicio muy útil para desarrollar la capacidad de comprensión a partir de los documentos escritos.",
+    "translation": "This is a very useful exercise for developing reading comprehension skills based on written documents.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-011",
+    "kind": "heading",
+    "title": null,
+    "source": "V.- RECOMENDACIONES.",
+    "translation": "V. RECOMMENDATIONS.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-012",
+    "kind": "body",
+    "title": null,
+    "source": "En lugar que los grupos escriban las respuestas, se puede hacer en forma oral, responde el grupo que primero levanta la mano; si es correcta gana un punto, si no, pierde un punto y otro grupo puede responder.",
+    "translation": "Instead of having the groups write out their answers, this can be done orally: the first group to raise a hand answers; if the answer is correct, they earn a point, and if not, they lose a point and another group may answer.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-013",
+    "kind": "body",
+    "title": null,
+    "source": "Es importante que las preguntas que se han elaborado sean sencillas y claras, tomando en cuenta el nivel del grupo.",
+    "translation": "It is important that the questions developed be simple and clear, taking into account the group's level.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-014",
+    "kind": "heading",
+    "title": null,
+    "source": "VI.- VARIACIONES:",
+    "translation": "VI. VARIATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-015",
+    "kind": "body",
+    "title": null,
+    "source": "1.- El mismo ejercicio, sólo que en lugar de utilizar los periódicos, el grupo lee un texto.",
+    "translation": "1. The same exercise, except that instead of using newspapers, the group reads a text.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-016",
+    "kind": "body",
+    "title": null,
+    "source": "2.- El mismo procedimiento, sólo que en lugar que el grupo lea, el que coordina es quien lee el texto.",
+    "translation": "2. The same procedure, except that instead of the group reading, the facilitator reads the text.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-017",
+    "kind": "list",
+    "title": null,
+    "source": "4. ejercicios comunicación",
+    "translation": "4. Communication exercises",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-018",
+    "kind": "body",
+    "title": null,
+    "source": "La mayoría de los ejercicios que presentamos enseguida pretenden ayudar a comprender cuál es el papel que juega la comunicación tanto en las relaciones directas entre personas, como indirectas, en la sociedad.",
+    "translation": "Most of the exercises presented below are intended to help us understand the role that communication plays both in direct interpersonal relationships and in indirect ones within society.",
+    "error": null,
+    "glossary_hits": [
+      "sociedad"
+    ]
+  },
+  {
+    "id": "seg-019",
+    "kind": "body",
+    "title": null,
+    "source": "Estos ejercicios nos entregan elementos básicos para entrar a discutir y reflexionar sobre la importancia y utilización que se hace de la comunicación.",
+    "translation": "These exercises provide us with basic tools to begin discussing and reflecting on the importance of communication and how it is used.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-020",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO:",
+    "translation": "OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-021",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar el elemento subjetivo en la comunicación.",
+    "translation": "Analyze the subjective element in communication.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-022",
+    "kind": "body",
+    "title": null,
+    "source": "Ejercitar la descripción.",
+    "translation": "Practice description.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-023",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar las consecuencias de la comunicación parcelada.",
+    "translation": "Analyze the consequences of fragmented communication.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-024",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIAL:",
+    "translation": "II. MATERIAL:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-025",
+    "kind": "body",
+    "title": null,
+    "source": "Cualquier objeto que reúna características adecuadas para el desarrollo del ejercicio (libros, revistas, etc.).",
+    "translation": "Any objects with suitable characteristics for carrying out the exercise (books, magazines, etc.).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-026",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-027",
+    "kind": "body",
+    "title": null,
+    "source": "1.— Se piden tres voluntarios que salen del sitio donde están reunidos.",
+    "translation": "1. Ask for three volunteers who step outside the meeting space.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-028",
+    "kind": "body",
+    "title": null,
+    "source": "2.— Se les pide que hagan una descripción objetiva de un objeto. Cada uno va a describir ante el plenario sólo una parte, sin ponerse de acuerdo entre ellos de cómo lo van a describir.",
+    "translation": "2. Ask them to give an objective description of an object. Each one will describe only one part before the plenary, without agreeing among themselves on how they will describe it.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo"
+    ]
+  },
+  {
+    "id": "seg-029",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Luego uno por uno pasa al plenario a describir la parte que le tocó del objeto.",
+    "translation": "3. Then, one by one, each person comes to the plenary to describe the part of the object they were assigned.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-030",
+    "kind": "body",
+    "title": null,
+    "source": "Al plenario se le ha dicho que debe \"adivinar\" a qué objeto se están refiriendo los compañeros.",
+    "translation": "The plenary has been told they must \"guess\" which object their fellow participants are referring to.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-031",
+    "kind": "body",
+    "title": null,
+    "source": "Deben explicar qué cosas los hizo pensar en el objeto que dijeron.",
+    "translation": "They must explain what led them to think of the object they named.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-032",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN",
+    "translation": "IV. DISCUSSION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-033",
+    "kind": "body",
+    "title": null,
+    "source": "Con este ejercicio se puede analizar las diferentes interpretaciones que se pueden dar a una misma cosa, dependiendo de cómo se lo mire.",
+    "translation": "This exercise can be used to analyze the different interpretations that can be given to the same thing, depending on how one looks at it.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-034",
+    "kind": "body",
+    "title": null,
+    "source": "Cómo el conocimiento o comunicación parcial lleva a tener ideas equivocadas.",
+    "translation": "How partial knowledge or communication leads to mistaken ideas.",
+    "error": null,
+    "glossary_hits": [
+      "conocimiento"
+    ]
+  },
+  {
+    "id": "seg-035",
+    "kind": "body",
+    "title": null,
+    "source": "Se puede analizar la capacidad de descripción y observación.",
+    "translation": "One can analyze the capacity for description and observation.",
+    "error": null,
+    "glossary_hits": [
+      "observacion"
+    ]
+  },
+  {
+    "id": "seg-036",
+    "kind": "body",
+    "title": null,
+    "source": "Ver como estos elementos se dan en la vida cotidiana; en las noticias, comentarios, \"chismes\", opiniones, etc.",
+    "translation": "To see how these elements occur in everyday life: in the news, comments, gossip, opinions, etc.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-037",
+    "kind": "body",
+    "title": null,
+    "source": "Afirmar la importancia de tener una información completa y objetiva antes de emitir una opinión sobre algo.",
+    "translation": "To affirm the importance of having complete and objective information before forming an opinion about something.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-038",
+    "kind": "heading",
+    "title": null,
+    "source": "idioma - lenguaje - expresión",
+    "translation": "language - speech - expression",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-039",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO",
+    "translation": "OBJECTIVE",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-040",
+    "kind": "body",
+    "title": null,
+    "source": "Ver cómo nos comunicamos a través de las expresiones y cómo muchas de éstas tienen sentido de acuerdo a la situación y experiencia particular de las personas.",
+    "translation": "To see how we communicate through expressions and how many of these make sense according to the particular situation and experience of each person.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo",
+      "experiencia"
+    ]
+  },
+  {
+    "id": "seg-041",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-042",
+    "kind": "body",
+    "title": null,
+    "source": "Lápiz, papel, papeles grandes, o pizarra y tiza.",
+    "translation": "Pencils, paper, large sheets of paper, or blackboard and chalk.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-043",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III.— PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-044",
+    "kind": "body",
+    "title": null,
+    "source": "1.— En la pizarra o en un papel grande se dibujan las siguientes series de expresiones: (En donde se escribe cuál es la expresión de la figura en la muestra).",
+    "translation": "1.— On the blackboard or on a large sheet of paper, draw the following series of expressions: (Where you write what the expression in the sample figure is).",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-045",
+    "kind": "body",
+    "title": null,
+    "source": "2.- Se pone una serie por vez y se le pide a los participantes que vayan escribiendo o diciendo las características de las expresiones.",
+    "translation": "2. Present one series at a time and ask the participants to write down or say the characteristics of the expressions.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-046",
+    "kind": "body",
+    "title": null,
+    "source": "3.— Si son muchos los participantes se pueden formar 4 grupos, donde en cada uno se analiza una serie de expresiones.",
+    "translation": "3. If there are many participants, you can form 4 groups, with each group analyzing one series of expressions.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-047",
+    "kind": "body",
+    "title": null,
+    "source": "Sobre cada expresión se discute la interpretación que cada uno le da.",
+    "translation": "For each expression, discuss the interpretation that each person gives it.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-048",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-049",
+    "kind": "body",
+    "title": null,
+    "source": "Con esta técnica podemos reflexionar sobre: Cómo la comunicación la realizamos a través de nuestro cuerpo, en este caso, la expresión.",
+    "translation": "With this technique we can reflect on: how we communicate through our bodies—in this case, through expression.",
+    "error": null,
+    "glossary_hits": [
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-050",
+    "kind": "body",
+    "title": null,
+    "source": "Las expresiones pueden ser interpretadas de diferentes maneras, y esa interpretación que cada uno tiene se relaciona con su vida personal, con el medio donde vive.",
+    "translation": "Expressions can be interpreted in different ways, and each person's interpretation is connected to their personal life and the environment they live in.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-051",
+    "kind": "heading",
+    "title": null,
+    "source": "V.- VARIACIÓN:",
+    "translation": "V. VARIATION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-052",
+    "kind": "body",
+    "title": null,
+    "source": "Se le pide a varios participantes que imiten diferentes expresiones (cansancio, resignación, enojo, etc.).",
+    "translation": "Several participants are asked to imitate different expressions (fatigue, resignation, anger, etc.).",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-053",
+    "kind": "body",
+    "title": null,
+    "source": "El resto de los participantes opina siguiendo el mismo procedimiento anterior.",
+    "translation": "The rest of the participants share their opinions following the same procedure as before.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-054",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-055",
+    "kind": "body",
+    "title": null,
+    "source": "1.— Quien coordina prepara un mensaje escrito.",
+    "translation": "1. The facilitator prepares a written message.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-056",
+    "kind": "body",
+    "title": null,
+    "source": "2.— Se pide un mínimo de 6 voluntarios, que se numeran. Todos menos el primero salen del sitio donde estén.",
+    "translation": "2. A minimum of 6 volunteers is requested and they are assigned numbers. Everyone except the first one leaves the room.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-057",
+    "kind": "body",
+    "title": null,
+    "source": "El resto de los participantes son los testigos del proceso de distorsión que se da al mensaje; van anotando lo que va variando de la versión inicial.",
+    "translation": "The rest of the participants are witnesses to the distortion process that the message undergoes; they take note of how it changes from the initial version.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-058",
+    "kind": "body",
+    "title": null,
+    "source": "3.— Quien coordina lee el mensaje al primer participante, luego se llama al siguiente. El primero le comunica al segundo participante lo que le fue leído, sin ayuda de nadie. Así, sucesivamente, hasta que pasen todos los participantes.",
+    "translation": "3.— The facilitator reads the message to the first participant, then calls in the next one. The first participant communicates to the second participant what was read to them, without anyone's help. This continues in turn until all participants have taken part.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-059",
+    "kind": "body",
+    "title": null,
+    "source": "4.- El último participante, en lugar de repetir el mensaje oralmente, es más conveniente que lo escriba en la pizarra, si es posible. A su vez, el que coordina anotará el mensaje original para comparar.",
+    "translation": "4.— Instead of repeating the message orally, it is best for the last participant to write it on the blackboard, if possible. The facilitator, in turn, will write down the original message for comparison.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-060",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN.",
+    "translation": "IV.— DISCUSSION.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-061",
+    "kind": "body",
+    "title": null,
+    "source": "El ejercicio permite reflexionar entorno a la distorsión de un mensaje, que se produce por no tenerlo claro, pues, por lo general, se nos queda en la memoria aquello que nos llama más la atención, o lo que creemos más importante.",
+    "translation": "The exercise invites reflection on how a message becomes distorted when it is not clearly understood, since we generally retain in memory what catches our attention most or what we consider most important.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-062",
+    "kind": "body",
+    "title": null,
+    "source": "Nos permite discutir cómo nos llegan en la realidad las noticias y acontecimientos, y cómo se dan, así como cómo esto depende del interés y de la interpretación que se les da.",
+    "translation": "It allows us to discuss how news and events reach us in reality and how they unfold, as well as how this depends on the interests at play and the interpretations given to them.",
+    "error": null,
+    "glossary_hits": [
+      "realidad"
+    ]
+  },
+  {
+    "id": "seg-063",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO:",
+    "translation": "OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-064",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar la importancia de una comunicación amplia de ambas partes.",
+    "translation": "To analyze the importance of open two-way communication between both parties.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-065",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar la limitación de la comunicación en una sola dirección.",
+    "translation": "Analyze the limitations of one-way communication.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-066",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIAL:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-067",
+    "kind": "body",
+    "title": null,
+    "source": "Lápiz, papel.",
+    "translation": "Pencil, paper.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-068",
+    "kind": "body",
+    "title": null,
+    "source": "Muestras de dibujo (1 copia).",
+    "translation": "Drawing samples (1 copy).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-069",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO:",
+    "translation": "III. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-070",
+    "kind": "body",
+    "title": null,
+    "source": "Se trata de que los participantes dibujen dos series de cuadros, siguiendo las indicaciones que se van dando.",
+    "translation": "The participants are to draw two sets of squares, following the instructions as they are given.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-071",
+    "kind": "body",
+    "title": null,
+    "source": "1.- El que esté coordinando, o alguien del grupo, vuelto de espaldas a los participantes empieza a explicar cómo dibujar los cuadros de la figura No 1, sin que el grupo vea el dibujo.",
+    "translation": "1. The person coordinating, or someone from the group, turns their back to the participants and begins explaining how to draw the squares in Figure No. 1, without letting the group see the drawing.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-072",
+    "kind": "body",
+    "title": null,
+    "source": "2.- Los participantes no pueden hablar ni hacer preguntas a quien está dando la explicación. El que coordina debe medir el tiempo que dura esta fase.",
+    "translation": "2. The participants may not speak or ask questions of the person giving the explanation. The coordinator should time how long this phase lasts.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-073",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Concluida la explicación de la figura No. 1, se repite lo mismo con la figura No. 2 (el dibujo que han hecho de la No. 1 lo guardan) pero el que explica la figura dos lo debe hacer de frente a los participantes, sin hacer gestos. Se permite que hablen y que pregunten (pero no ver el dibujo).",
+    "translation": "3.- Once the explanation of Figure No. 1 is finished, the same is repeated with Figure No. 2 (the drawing they made of No. 1 is put away), but the person explaining Figure No. 2 must do so facing the participants, without making any gestures. They are allowed to speak and ask questions (but not to see the drawing).",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-074",
+    "kind": "body",
+    "title": null,
+    "source": "No deben copiarse entre ellos.",
+    "translation": "They must not copy from each other.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-075",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Cada uno confronta los dos dibujos que ha hecho.",
+    "translation": "4.- Each person compares the two drawings they have made.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-076",
+    "kind": "body",
+    "title": null,
+    "source": "Quien coordina pone las muestras en la pizarra.",
+    "translation": "The facilitator places the samples on the blackboard.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-077",
+    "kind": "body",
+    "title": null,
+    "source": "Lo que importa es ver la ubicación de los cuadros, no el tamaño, para ver si se ha seguido el orden de los dibujos.",
+    "translation": "What matters is the placement of the squares, not their size, in order to see whether the order of the drawings was followed.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-078",
+    "kind": "body",
+    "title": null,
+    "source": "Luego se compara el tiempo que tomó el explicar cada figura, y cuál de los dos dibujos es más preciso, según la ubicación de los cuadros en la muestra.",
+    "translation": "Then compare the time it took to explain each figure, and which of the two drawings is more accurate, based on the placement of the squares in the sample.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-079",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-080",
+    "kind": "list",
+    "title": null,
+    "source": "- Por lo general el resultado es el siguiente:",
+    "translation": "- Generally, the result is as follows:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-081",
+    "kind": "body",
+    "title": null,
+    "source": "Se lleva más tiempo hacer el segundo dibujo, pero el resultado es más correcto.",
+    "translation": "It takes longer to make the second drawing, but the result is more accurate.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-082",
+    "kind": "body",
+    "title": null,
+    "source": "Esto nos permite ver la riqueza de una comunicación amplia entre todos, en comparación con el tipo de comunicación de la primera figura (vertical y en una sola dirección).",
+    "translation": "This allows us to see the richness of broad communication among everyone, compared with the type of communication in the first figure (vertical and one-directional).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-083",
+    "kind": "list",
+    "title": null,
+    "source": "- Ver cómo la expresión del rostro y los gestos son una parte importante de la comunicación, lo que hubiera hecho la comunicación directa mucho más completa. En este ejercicio sólo se utiliza la comunicación oral.",
+    "translation": "- See how facial expression and gestures are an important part of communication, which would have made direct communication much more complete. In this exercise only oral communication is used.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-084",
+    "kind": "body",
+    "title": null,
+    "source": "También se analiza cómo se realizó la descripción de las figuras, si se dio bien la explicación; si planteó el objetivo que se quería, si daba la información necesaria, etc.",
+    "translation": "We also analyze how the description of the figures was carried out, whether the explanation was given well, whether it conveyed the intended objective, whether it provided the necessary information, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "las figuras"
+    ]
+  },
+  {
+    "id": "seg-085",
+    "kind": "body",
+    "title": null,
+    "source": "Aplicar las conclusiones del ejercicio para discutir cómo se dan las diferentes formas de comunicación en nuestra vida cotidiana (medios de comunicación, escuela, organización, familia, etc.).",
+    "translation": "Apply the conclusions from the exercise to discuss how different forms of communication play out in our everyday lives (media, school, organization, family, etc.).",
+    "error": null,
+    "glossary_hits": [
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-086",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II. DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-087",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se pide dos voluntarios, y se les hace salir de la sala o sitio donde se esté reunido.",
+    "translation": "1. Ask for two volunteers and have them step out of the room or space where the group is gathered.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-088",
+    "kind": "body",
+    "title": null,
+    "source": "2.— El resto de participantes escoge dos nombres de compañeros conocidos para que los que han salido averigüen quiénes son.",
+    "translation": "2. The remaining participants choose two names of well-known companions for those who stepped out to guess who they are.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-089",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Se le pide a uno que pase y se le dice que el que está afuera va a representar a Anabel. Otros compañeros le dicen al que se quedó fuera que el que está adentro va a representar a Freddy.",
+    "translation": "3. One person is asked to come forward and is told that the person outside will be playing Anabel. Other participants tell the one who stayed outside that the person inside will be playing Freddy.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-090",
+    "kind": "body",
+    "title": null,
+    "source": "Los voluntarios deben descubrir a quién están representando guiándose por las preguntas que el otro le hace (ya que cada uno conoce a quién representa el otro compañero).",
+    "translation": "The volunteers must figure out who they are playing by relying on the questions the other asks them (since each one knows who the other participant is playing).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-091",
+    "kind": "body",
+    "title": null,
+    "source": "Las preguntas no deben ser demasiado reveladoras, pero deben evocar algo propio de esa persona a quien el otro representa (trabajo, familia, características, etc.).",
+    "translation": "The questions should not be too revealing, but they should evoke something characteristic of the person the other is playing (work, family, personal traits, etc.).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-092",
+    "kind": "body",
+    "title": null,
+    "source": "Se le da un premio al que averigua primero a quién está él representando.",
+    "translation": "A prize is given to the one who first guesses who they are playing.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-093",
+    "kind": "heading",
+    "title": null,
+    "source": "I.- DISCUSIÓN:",
+    "translation": "I. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-094",
+    "kind": "body",
+    "title": null,
+    "source": "Se hace luego una reflexión de cómo llegaron o no a descubrir su otra \"personalidad\" y sobre la importancia de ordenar datos parciales de manera correcta para llegar a una deducción acertada.",
+    "translation": "Next, a reflection is held on whether participants managed to discover their other \"personality,\" and on the importance of organizing partial data correctly in order to arrive at an accurate deduction.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-095",
+    "kind": "body",
+    "title": null,
+    "source": "Enfatizar la importancia de la deducción para tener un buen análisis de las situaciones que nos ocurren en la vida diaria.",
+    "translation": "Emphasize the importance of deduction for conducting a good analysis of the situations we encounter in daily life.",
+    "error": null,
+    "glossary_hits": [
+      "analisis"
+    ]
+  },
+  {
+    "id": "seg-096",
+    "kind": "body",
+    "title": null,
+    "source": "Ver cómo se pasa de la descripción de cosas o situaciones particulares a la interpretación del conjunto. Ver cómo se puede hacer este proceso sin disminuir la comunicación.",
+    "translation": "Look at how one moves from the description of particular things or situations to the interpretation of the whole. See how this process can be carried out without diminishing communication.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-097",
+    "kind": "heading",
+    "title": null,
+    "source": "MATERIALES:",
+    "translation": "MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-098",
+    "kind": "body",
+    "title": null,
+    "source": "pizarra y tiza, un objeto o una hoja con una figura.",
+    "translation": "Blackboard and chalk, an object or a sheet with a figure on it.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-099",
+    "kind": "heading",
+    "title": null,
+    "source": "II. DESARROLLO",
+    "translation": "II. DEVELOPMENT",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-100",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se pide 2 voluntarios, uno estará frente al pizarrón y el otro dándole la espalda al primero y al grupo, éste describirá la figura que está en la hoja (o el objeto), sin volverse hacia la pizarra.",
+    "translation": "1. Ask for 2 volunteers: one will stand facing the blackboard and the other will stand with their back to the first volunteer and the group. This person will describe the figure on the sheet (or the object) without turning toward the blackboard.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-101",
+    "kind": "body",
+    "title": null,
+    "source": "El que está frente a la pizarra debe tratar de dibujar lo que le están describiendo. NO PUEDE HACER PREGUNTAS.",
+    "translation": "The person facing the blackboard must try to draw what is being described to them. THEY MAY NOT ASK QUESTIONS.",
+    "error": null,
+    "glossary_hits": [
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-102",
+    "kind": "body",
+    "title": null,
+    "source": "2.- Colocados de la misma forma, se repite la descripción y el dibujo, sólo que ahora sí se pueden hacer preguntas.",
+    "translation": "2. Arranged in the same way, repeat the description and the drawing, except that this time questions may be asked.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-103",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Se repite el ejercicio, pero se cambia al compañero que describe la figura por otro del grupo (esta tercera etapa se hace si el dibujo no ha sido correcto). Igualmente se pueden hacer preguntas y el que describe puede mirar a la pizarra para ayudar al que dibuja.",
+    "translation": "3. Repeat the exercise, but replace the person describing the figure with another member of the group (this third stage is done if the drawing was not correct). Again, questions may be asked, and the person describing may look at the blackboard to help the person drawing.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "pizarra"
+    ]
+  },
+  {
+    "id": "seg-104",
+    "kind": "heading",
+    "title": null,
+    "source": "IV. DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-105",
+    "kind": "body",
+    "title": null,
+    "source": "Se pide a los voluntarios que cuenten cómo se sintieron durante el ejercicio, en sus distintas etapas.",
+    "translation": "Volunteers are asked to share how they felt during the exercise, at its different stages.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-106",
+    "kind": "body",
+    "title": null,
+    "source": "Se comparan los dos dibujos realizados entre ellos y con el dibujo u objeto original.",
+    "translation": "The two drawings produced are compared with each other and with the original drawing or object.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-107",
+    "kind": "body",
+    "title": null,
+    "source": "Se discute qué elementos influyeron para que la comunicación se distorsionara o dificultara: la falta de visión, de diálogo, etc.",
+    "translation": "The group discusses what elements caused the communication to become distorted or difficult: the lack of vision, of dialogue, and so on.",
+    "error": null,
+    "glossary_hits": [
+      "dialogo"
+    ]
+  },
+  {
+    "id": "seg-108",
+    "kind": "body",
+    "title": null,
+    "source": "Posteriormente se discute qué elementos en nuestra vida cotidiana dificultan o distorsionan una comunicación.",
+    "translation": "Afterwards, the group discusses what elements in our everyday lives hinder or distort communication.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-109",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II. Development:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-110",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se piden tres voluntarios, éstos salen de la sala.",
+    "translation": "1. Ask for three volunteers; these participants leave the room.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-111",
+    "kind": "body",
+    "title": null,
+    "source": "2.- Se llama a uno y se pide que empiece a dibujar cualquier cosa, se le puede indicar una parte del papel (abajo, el medio, arriba).",
+    "translation": "2. Call one of them back in and ask them to begin drawing anything; you may suggest a part of the paper (bottom, middle, top).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-112",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Luego se tapa lo que dibujó con el papel periódico o cualquier otra cosa, pidiendo describir las líneas.",
+    "translation": "3. Then cover what they drew with newspaper or any other material, asking them to describe the lines.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-113",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Entra la segunda persona y se le pide que continúe el dibujo.",
+    "translation": "4. The second person enters and is asked to continue the drawing.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-114",
+    "kind": "body",
+    "title": null,
+    "source": "5.- Luego la tercera, repitiendo el procedimiento anterior.",
+    "translation": "5. Then the third, repeating the previous procedure.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-115",
+    "kind": "body",
+    "title": null,
+    "source": "6.- Se descubre el dibujo resultante de los tres.",
+    "translation": "6. The resulting drawing by all three is revealed.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-116",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN:",
+    "translation": "IV. DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-117",
+    "kind": "body",
+    "title": null,
+    "source": "La discusión se inicia constatando que no hubo comunicación para realizar el dibujo colectivo.",
+    "translation": "The discussion begins by noting that there was no communication for creating the collective drawing.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-118",
+    "kind": "body",
+    "title": null,
+    "source": "Luego ver la importancia de acordar qué es lo que se quiere para poder llevar a cabo un trabajo conjunto, tener un acuerdo previo para alcanzar objetivos comunes.",
+    "translation": "Then examine the importance of agreeing on what is wanted in order to carry out a joint task, having a prior agreement to achieve common objectives.",
+    "error": null,
+    "glossary_hits": [
+      "acuerdo"
+    ]
+  },
+  {
+    "id": "seg-119",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- DESARROLLO:",
+    "translation": "II.- DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-120",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se pide a un voluntario que salga del sitio donde todos están reunidos y se le dice:",
+    "translation": "1.- Ask a volunteer to step out of the place where everyone is gathered and tell them:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-121",
+    "kind": "body",
+    "title": null,
+    "source": "2.- El resto de participantes elige a un compañero de grupo que es la \"persona perdida\".",
+    "translation": "2. The rest of the participants choose a group member who is the \"lost person.\"",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-122",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Entra el voluntario; el resto no mira a la persona escogida. Empieza a preguntar.",
+    "translation": "3. The volunteer comes in; the rest do not look at the chosen person. They begin asking questions.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-123",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Para darle dinamismo se pueden establecer penitencias y premios si el compañero logra ubicar a la persona perdida.",
+    "translation": "4. To make it more dynamic, penalties and rewards can be established if the group member manages to identify the lost person.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-124",
+    "kind": "heading",
+    "title": null,
+    "source": "DISCUSIÓN",
+    "translation": "DISCUSSION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-125",
+    "kind": "body",
+    "title": null,
+    "source": "Ver la importancia de la formulación de preguntas claves y precisas. Para ello, los que coordinan analizan el tipo de preguntas que se hicieron junto con el grupo.",
+    "translation": "Recognize the importance of formulating key and precise questions. To do this, the facilitators analyze the types of questions that were asked together with the group.",
+    "error": null,
+    "glossary_hits": [
+      "grupo"
+    ]
+  },
+  {
+    "id": "seg-126",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- SUGERENCIA",
+    "translation": "IV. SUGGESTION",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-127",
+    "kind": "body",
+    "title": null,
+    "source": "La técnica puede usarse variando y haciéndola más compleja en la medida que el grupo vaya adquiriendo experiencia en el manejo de las preguntas. Aplicarla a un hecho real que algunos hayan vivido o algún interés que haya aparecido en algún medio de comunicación.",
+    "translation": "The technique can be used with variations and made more complex as the group gains experience in handling questions. Apply it to a real event that some participants have lived through or to an issue that has appeared in the media.",
+    "error": null,
+    "glossary_hits": [
+      "experiencia",
+      "grupo",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-128",
+    "kind": "list",
+    "title": null,
+    "source": "5. dinámicas de organización y planificación",
+    "translation": "5. Dynamics of organization and planning",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "organizacion",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-129",
+    "kind": "body",
+    "title": null,
+    "source": "Las técnicas de organización y planificación que presentamos aquí están dirigidas especialmente a grupos de personas que trabajan colectivamente, de forma organizada.",
+    "translation": "The techniques for organization and planning presented here are aimed especially at groups of people who work collectively and in an organized manner.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "organizacion",
+      "planificacion",
+      "tecnica"
+    ]
+  },
+  {
+    "id": "seg-130",
+    "kind": "body",
+    "title": null,
+    "source": "Pretenden ser herramientas muy concretas que permitan: a) analizar y mejorar la organización a la cual pertenecen, ubicando la división de trabajo, el papel de cada uno de los miembros, los elementos centrales para realizar un trabajo colectivo; b) realizar una planificación seria del trabajo en forma participativa y democrática.",
+    "translation": "They are intended to serve as very concrete tools that make it possible to: a) analyze and improve the organization to which they belong, identifying the division of labor, the role of each of the members, and the key elements for carrying out collective work; b) carry out serious planning of the work in a participatory and democratic manner.",
+    "error": null,
+    "glossary_hits": [
+      "la organizacion",
+      "miembros",
+      "organizacion",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-131",
+    "kind": "heading",
+    "title": null,
+    "source": "OBJETIVO:",
+    "translation": "OBJECTIVE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-132",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar la importancia de la organización.",
+    "translation": "To analyze the importance of the organization.",
+    "error": null,
+    "glossary_hits": [
+      "la organizacion",
+      "organizacion"
+    ]
+  },
+  {
+    "id": "seg-133",
+    "kind": "body",
+    "title": null,
+    "source": "Analizar lo que es una acción espontánea y una acción planificada.",
+    "translation": "To analyze what a spontaneous action and a planned action are.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-134",
+    "kind": "heading",
+    "title": null,
+    "source": "II.- MATERIAL:",
+    "translation": "II. MATERIALS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-135",
+    "kind": "body",
+    "title": null,
+    "source": "6 botellas vacías.",
+    "translation": "6 empty bottles.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-136",
+    "kind": "body",
+    "title": null,
+    "source": "1 cubeta o balde con arena (que alcance justo para llenar las 6 botellas) u otro material conveniente y disponible (agua, polvo, semillas, etc.).",
+    "translation": "1 bucket with sand (just enough to fill the 6 bottles) or another convenient and available material (water, powder, seeds, etc.).",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-137",
+    "kind": "heading",
+    "title": null,
+    "source": "III.- DESARROLLO",
+    "translation": "III.- DEVELOPMENT",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-138",
+    "kind": "body",
+    "title": null,
+    "source": "1.- Se piden 6 voluntarios que se colocan en fila, y a los pies de cada uno las botellas vacías.",
+    "translation": "1.- Ask for 6 volunteers to line up, with the empty bottles at each person's feet.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-139",
+    "kind": "body",
+    "title": null,
+    "source": "Enfrente de los participantes, a unos 6 metros se coloca el balde o cubeta con la arena. Cada persona debe llenar las botellas con la arena.",
+    "translation": "About 6 meters in front of the participants, place the bucket with the sand. Each person must fill the bottles with the sand.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-140",
+    "kind": "body",
+    "title": null,
+    "source": "2.- El coordinador cuenta tres y los participantes deben salir corriendo a llenar las botellas.",
+    "translation": "2.- The coordinator counts to three and the participants must run to fill the bottles.",
+    "error": null,
+    "glossary_hits": [
+      "coordinador",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-141",
+    "kind": "body",
+    "title": null,
+    "source": "3.- Uno a uno van relatando cómo llenó su botella y si se derramó arena.",
+    "translation": "3.- One by one, each person describes how they filled their bottle and whether any sand spilled.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-142",
+    "kind": "body",
+    "title": null,
+    "source": "4.- Se piden 6 nuevos voluntarios y se repite la acción. El que coordina, antes de dar la orden de salida pregunta.",
+    "translation": "4.- Six new volunteers are requested and the action is repeated. The facilitator asks a question before giving the start command.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-143",
+    "kind": "body",
+    "title": null,
+    "source": "5.- Se da una tercera vuelta con otros 6 participantes, antes de dar la voz de salida, se hace otra breve evaluación de cómo lo han hecho los otros equipos.",
+    "translation": "5.- A third round is held with six other participants; before giving the start signal, another brief evaluation is conducted on how the other teams performed.",
+    "error": null,
+    "glossary_hits": [
+      "evaluacion",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-144",
+    "kind": "body",
+    "title": null,
+    "source": "6.- Finalmente se evalúan las diferentes etapas del juego.",
+    "translation": "6.- Finally, the different stages of the game are evaluated.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-145",
+    "kind": "heading",
+    "title": null,
+    "source": "IV.- DISCUSIÓN:",
+    "translation": "IV.- DISCUSSION:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-146",
+    "kind": "body",
+    "title": null,
+    "source": "La reflexión se inicia retomando las evaluaciones que en cada una de las tres etapas se hicieron. Se puede anotar en la pizarra lo que se dijo en cada una de las vueltas. Ejemplo: en la primera vuelta:",
+    "translation": "The reflection begins by revisiting the evaluations carried out in each of the three stages. What was said in each round can be noted on the blackboard. For example, in the first round:",
+    "error": null,
+    "glossary_hits": [
+      "evaluacion",
+      "pizarra",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-147",
+    "kind": "list",
+    "title": null,
+    "source": "- Se volcó mucha arena.",
+    "translation": "- A lot of sand was spilled.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-148",
+    "kind": "body",
+    "title": null,
+    "source": "Quien coordina pregunta por qué creen que sucedió así. Se identifican elementos de lo que es una acción espontánea.",
+    "translation": "The facilitator asks why they think it happened that way. Elements of what constitutes a spontaneous action are identified.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-149",
+    "kind": "body",
+    "title": null,
+    "source": "Se analiza la segunda vuelta: ¿qué elementos se sugirieron en relación a la primera?, ¿qué fue lo que les permitió superarlo? Se retoma en este momento lo que significa la experiencia que se va acumulando en cuanto a la planificación de una acción y el haber reflexionado brevemente sobre ella.",
+    "translation": "The second round is analyzed: what elements were suggested in relation to the first? What enabled them to improve on it? At this point, we revisit the meaning of the experience that accumulates regarding the planning of an action and having briefly reflected on it.",
+    "error": null,
+    "glossary_hits": [
+      "experiencia",
+      "planificacion"
+    ]
+  },
+  {
+    "id": "seg-150",
+    "kind": "body",
+    "title": null,
+    "source": "Al finalizar la última vuelta, se retoma a fondo la necesidad de realizar acciones de forma planificada, evaluando errores y aciertos. Posteriormente se analiza la importancia de conseguir los objetivos en forma colectiva y completa (y no en forma parcial), observando que no se trataba de una competencia, sino que el objetivo era que todos llenaran sus botellas.",
+    "translation": "Upon completing the last round, the need to carry out actions in a planned manner, evaluating mistakes and successes, is revisited in depth. Next, the importance of achieving the objectives collectively and completely (rather than partially) is analyzed, noting that this was not a competition, but rather that the goal was for everyone to fill their bottles.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-151",
+    "kind": "body",
+    "title": null,
+    "source": "Se dijo: \"Gana el que regrese al punto de partida y pone la botella llena a sus pies\".",
+    "translation": "It was stated: \"The winner is whoever returns to the starting point and places the full bottle at their feet.\"",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-152",
+    "kind": "body",
+    "title": null,
+    "source": "Luego de esta etapa, quien coordina debe dirigir la reflexión ya no a lo que ha sucedido en la dinámica, sino a lo que sucede en la vida real de los participantes.",
+    "translation": "After this stage, the facilitator should direct the reflection no longer toward what happened in the dynamics, but toward what happens in the real lives of the participants.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "participantes",
+      "reflexion"
+    ]
+  },
+  {
+    "id": "seg-153",
+    "kind": "heading",
+    "title": null,
+    "source": "V.- RECOMENDACIONES:",
+    "translation": "V. RECOMMENDATIONS:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-154",
+    "kind": "body",
+    "title": null,
+    "source": "Durante el desarrollo de la dinámica quien coordina debe hacer que las evaluaciones se centren en los elementos de la dinámica, no entrar en ese momento a la reflexión. Y en la discusión final, dejar de lado lo que ocurrió en la dinámica para analizar la realidad.",
+    "translation": "During the dynamics, the facilitator should ensure that the evaluations focus on the elements of the dynamics and not move into reflection at that point. Then, in the final discussion, set aside what happened during the dynamics in order to analyze reality.",
+    "error": null,
+    "glossary_hits": [
+      "dinamica",
+      "evaluacion",
+      "realidad",
+      "reflexion"
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "¿Es así?"
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "MATERIALES:"
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "pizarra y tiza, un objeto o una hoja con una figura."
+  },
+  {
+    "id": "seg-004",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II. DESARROLLO"
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Se pide 2 voluntarios, uno estará frente al pizarrón y el otro dándole la espalda al primero y al grupo, éste describirá la figura que está en la hoja (o el objeto), sin volverse hacia la pizarra."
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "Comunicación 4.14"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "source": "II. - DESARROLLO:",
+    "translation": "II. - DEVELOPMENT:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "body",
+    "title": null,
+    "source": "1.— Con todos los participantes o por grupo (según el número), se le pide a cada uno que escriba o diga, con una sola palabra, que sintetice o resuma, lo que piensa sobre el tema que se trata.",
+    "translation": "1.— With all the participants or by group (depending on the number), each person is asked to write or say a single word that synthesizes or summarizes what they think about the topic being addressed.",
+    "error": null,
+    "glossary_hits": [
+      "grupo",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Luego se realiza una breve reflexión en torno a lo que cada palabra significa para los compañeros.",
+    "translation": "Then a brief reflection is held around what each word means to the fellow participants.",
+    "error": null,
+    "glossary_hits": [
+      "reflexion"
+    ]
+  }
+]
