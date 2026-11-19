@@ -26,6 +26,18 @@ def main():
         s4 = json.loads(S4_INDEX.read_text(encoding="utf-8"))
         techniques.extend(s4["techniques"])
 
+    # Deduplicate: the section-4 pass and the manual-recovery pass can both
+    # claim the same technique. Keep the first entry for each (section, page).
+    seen_pages = set()
+    deduped = []
+    for t in techniques:
+        key = (t["section"], t.get("pdf_page"))
+        if key in seen_pages:
+            continue
+        seen_pages.add(key)
+        deduped.append(t)
+    techniques = deduped
+
     techniques.sort(key=lambda t: (t["section"], t.get("pdf_page", 0)))
     for i, t in enumerate(techniques):
         t["n"] = i + 1
