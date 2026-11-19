@@ -1,0 +1,51 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "¡cola de vaca!"
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I. OBJETIVO: ANIMACIÓN"
+  },
+  {
+    "id": "seg-003",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II. DESARROLLO:"
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Sentados en círculo, el coordinador se queda en el centro y empieza haciendo una pregunta a cualquiera de los participantes. La respuesta debe ser siempre \"la cola de vaca\". Todo el grupo puede reírse, menos el que está respondiendo. Si se ríe, pasa al centro y da una prenda."
+  },
+  {
+    "id": "seg-005",
+    "kind": "body",
+    "title": null,
+    "group": null,
+    "source": "Si el compañero que está al centro se tarda mucho en preguntar da una prenda."
+  },
+  {
+    "id": "seg-006",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "RECOMENDACIONES:"
+  },
+  {
+    "id": "seg-007",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- El grupo puede variar la respuesta \"cola de vaca\" por cualquier cosa que sea más identificada con el grupo o el lugar."
+  }
+]

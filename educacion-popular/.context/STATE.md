@@ -153,6 +153,13 @@ fixes were applied and each was re-verified:
     "información"). Now whole-word matching with optional Spanish plural on
     either side. Verified in BOTH directions: the false positive passes, and a
     deliberately corrupted translation still fails with exit 1.
+11. **The glossary lock could not express grammatical variation.** A locked
+    noun form ("participation") failed against a source that used the
+    participle ("interest in participating"), and against "de acuerdo con" =
+    "in keeping with". Two more correct translations were flagged.
+    Glossary entries may now list "alternates": other equally correct
+    renderings. The QA gate accepts any of them; terms without alternates
+    keep the strict check, so genuine drift is still caught.
 
 ### A note on verification discipline
 Two probes in this project looked like failures but were not:
@@ -165,7 +172,9 @@ Two probes in this project looked like failures but were not:
   The probe was wrong, not the gate.
 
 Reading the gate's output and asking "is the gate wrong, or is my probe
-wrong?" was the step that separated them.
+wrong?" was the step that separated them. The same question settled an
+"in keeping with" test case that seemed to fail: the matcher was right, the
+test string was wrong.
 
 ### Verification
 Both QA gates were proven able to fail: a deliberately dropped segment produced
