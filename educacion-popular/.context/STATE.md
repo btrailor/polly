@@ -5,14 +5,17 @@ Translate **"Técnicas Participativas para la Educación Popular"** (Spanish) in
 English, technique by technique, from page images/pastes supplied by Brett.
 
 ## Current status
-- **Stage:** batch translation of all 91 techniques running.
+- **Stage:** COMPLETE. All 91 techniques translated, QA PASS, published to the
+  vault.
 - **Book (source of record):** **2nd edition** — CIDE Santiago de Chile, May 1989
   (3rd printing March 1990), ISBN 9977-926-00-X, 279 pp. Complete text layer:
   `books/tomo1-COMPLETE.pdf`.
-- **Brett's physical copy:** **7th edition** (ALFORJA 1992). Not yet consulted.
+- **Brett's physical copy:** **7th edition** (ALFORJA 1992) — body text
+  verified identical to ours (see the edition comparison below).
 - **Techniques extracted:** 91 files, 350,190 chars (97% of the book).
-- **Translated:** in progress; first six published to the vault as a proof of
-  the full path (repair → segment → translate → QA → emit → publish → link).
+- **Translated:** 91/91, every one QA PASS.
+- **Published:** 91 notes in `03-Scrolls`, linked from
+  `Popular Education Theory Corpus.md`.
 - **Last updated:** 2026-11-19
 
 ## Edition decision (confirmed by Brett, 2026-11-19)
@@ -241,15 +244,17 @@ projects/educacion-popular/
 ```
 
 ## Open items
-- [ ] Finish translating all 91 techniques; QA must report PASS for each.
-- [ ] Publish all of them to `03-Scrolls` and regenerate the corpus-note
-      link block (`scripts/publish_to_vault.py`, `scripts/link_corpus_note.py`).
+- [x] Translate all 91 techniques; QA PASS for each.
+- [x] Publish all of them to `03-Scrolls` and regenerate the corpus-note
+      link block.
 - [ ] Consider translating the 7th/8th edition's added preface (the editors'
       "balance" of participatory practice) — Brett's physical copy is the
       source. The body text we have is the same as the 7th's.
-- [ ] Grow the glossary from the batch's glossary-diff reports; several seeded
+- [ ] Review the glossary-diff reports for terms worth locking; several seeded
       technique titles were wrong in isolation and had to be corrected against
       their bodies (see "Seeded glossary corrections" below).
+- [ ] The book's front matter (Introducción, Tipos de técnicas, the Chilean
+      foreword) is not yet translated — only the 91 techniques are.
 
 ## Seeded glossary corrections
 Seeding translated each technique title in isolation, without its procedure,
