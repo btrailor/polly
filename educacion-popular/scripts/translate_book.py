@@ -82,6 +82,18 @@ def main():
             continue
 
         page_id = f"{n:03d}-{slugify(title)}"
+
+        # Skip a technique that already has an output and a passing QA report.
+        # Lets a re-run continue where it stopped without redoing work.
+        existing_md = PROJECT / "output" / BOOK / f"{page_id}.en.md"
+        existing_qa = PROJECT / "notes" / BOOK / f"{page_id}.qa.md"
+        if existing_md.exists() and existing_qa.exists():
+            if "Overall: PASS" in existing_qa.read_text(encoding="utf-8"):
+                print(f"[{n}] SKIP {title!r} (already translated, QA PASS)")
+                results.append({"n": n, "title": title, "status": "pass",
+                                "page_id": page_id, "skipped": True})
+                continue
+
         raw = inbox / f"{page_id}.raw.txt"
         raw.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 

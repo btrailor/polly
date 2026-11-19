@@ -5,14 +5,41 @@ Translate **"Técnicas Participativas para la Educación Popular"** (Spanish) in
 English, technique by technique, from page images/pastes supplied by Brett.
 
 ## Current status
-- **Stage:** pipeline proven on real scanned book text; book fully located and sliced.
-- **Book:** COMPLETE text-layer copy found — `books/tomo1-COMPLETE.pdf`, CIDE 2nd ed.
-  (Santiago de Chile, 1989), 279 pp., 227k chars of extractable Spanish. **No OCR
-  needed for this edition.**
-- **Techniques identified:** 95 extracted into individual files covering 365,402
-  chars — 99% of the book's 368,715.
-- **Techniques translated end to end:** 1 ("El correo", code 1.10).
+- **Stage:** batch translation of all 91 techniques running.
+- **Book (source of record):** **2nd edition** — CIDE Santiago de Chile, May 1989
+  (3rd printing March 1990), ISBN 9977-926-00-X, 279 pp. Complete text layer:
+  `books/tomo1-COMPLETE.pdf`.
+- **Brett's physical copy:** **7th edition** (ALFORJA 1992). Not yet consulted.
+- **Techniques extracted:** 91 files, 350,190 chars (97% of the book).
+- **Translated so far:** in progress; 4 emitted, QA PASS.
 - **Last updated:** 2026-11-19
+
+## Edition decision (confirmed by Brett, 2026-11-19)
+**Translate faithfully** — no smoothing, no modernization, no adaptation.
+Specifically: keep the period pedagogy voice, and where an edition carries
+political framing, translate that framing too rather than stripping it.
+
+**This matters because our source is the 2nd edition (1989), not the 7th.**
+The 8th edition's preface (OCR'd from the excerpt PDF) opens with
+"Esta nueva edición del libro ... la hacemos luego de un importante momento
+de reflexión y balance de nuestro trabajo" and describes a critical
+"balance" of participatory practice — including the warning that
+"participación se ha puesto de moda" and that participation inside neoliberal
+framing is "favorecida pero a su vez truncada". The 2nd edition's front
+matter has no such passage; it is purely descriptive ("Esta edición contiene
+a) Dinámicas de animación y presentación ... e) Técnicas de organización y
+planificación").
+
+**Implication:** the translation is faithful to the 1989 text, which is
+*less* politically framed than the 7th/8th. That is the correct reading of
+"faithful" for the source we have. If Brett later supplies the 7th edition's
+text, the framing differences become a real editorial question rather than a
+translation one.
+
+**Edition comparison in progress** (delegated): hunting a downloadable 7th
+or 8th edition to diff the technique list against ours — the 8th is
+"corregida y aumentada" (corrected and enlarged), so it likely has techniques
+the 2nd lacks.
 
 ## Book identity (confirmed)
 - **Título:** *Técnicas participativas para la educación popular*, Tomo I
@@ -87,7 +114,7 @@ Models (benchmarked, 5 runs each on a real scanned page):
 the whole token budget on reasoning and return an empty string (0/3).
 
 ### Defects found and fixed during verification
-The first implementation passed a naive read but failed under test. Nine
+The first implementation passed a naive read but failed under test. Ten
 fixes were applied and each was re-verified:
 
 1. **Segmentation split paragraphs mid-sentence.** The segmenter emitted one
@@ -120,6 +147,25 @@ fixes were applied and each was re-verified:
 9. **The repair model could not finish a real page.** Reasoning-heavy models
    exhausted the token budget on a full technique page and returned nothing.
    Benchmarked four models and switched repair to `gemma4:31b`.
+10. **Glossary matching used substring tests on both sides.** "formacion"
+    matched inside "informacion" and "grupo" inside "agrupacion", producing
+    false QA violations on correct translations (technique 001 failed QA on
+    "información"). Now whole-word matching with optional Spanish plural on
+    either side. Verified in BOTH directions: the false positive passes, and a
+    deliberately corrupted translation still fails with exit 1.
+
+### A note on verification discipline
+Two probes in this project looked like failures but were not:
+
+- The child's "acceptance test" passed while seven defects remained, because
+  it tested repaired input (masking the segmentation bug) and read a
+  hardcoded `ok` as a passing check.
+- A later probe that replaced "groups" with "gatherings" still PASSED QA —
+  correctly, because the sentence still contained "their group" later on.
+  The probe was wrong, not the gate.
+
+Reading the gate's output and asking "is the gate wrong, or is my probe
+wrong?" was the step that separated them.
 
 ### Verification
 Both QA gates were proven able to fail: a deliberately dropped segment produced

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "body",
+    "title": null,
+    "source": "II.-MATERIALES: Una bola de cordel, ovillo de lana, etc.",
+    "translation": "II. MATERIALS: A ball of string, a ball of yarn, etc.",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "source": "III.-DESARROLLO:",
+    "translation": "III. PROCEDURE:",
+    "error": null,
+    "glossary_hits": []
+  },
+  {
+    "id": "seg-003",
+    "kind": "body",
+    "title": null,
+    "source": "Los participantes se colocan de pie formando un círculo y se le entrega a uno de ellos la bola de cordel; el cual tiene que decir su nombre, procedencia, tipo de trabajo que desempeña, interés de su participación, etc. Luego, éste toma la punta del cordel y lanza la bola a otro compañero, quien a su vez debe presentarse de la misma manera. La acción se repite hasta que todos los participantes quedan enlazados en una especie de telaraña.",
+    "translation": "The participants stand in a circle, and the ball of string is handed to one of them. That person must state their name, where they are from, the type of work they do, their interest in participating, and so on. Then, holding onto the end of the string, they toss the ball to another participant, who in turn introduces themselves in the same way. The action is repeated until all the participants are linked together in a kind of web.",
+    "error": null,
+    "glossary_hits": [
+      "participacion",
+      "participantes"
+    ]
+  },
+  {
+    "id": "seg-004",
+    "kind": "body",
+    "title": null,
+    "source": "Una vez que todos se han presentado, quien se quedó con la bola debe regresarla al que se la envió, repitiendo los datos dados por su compañero. Este a su vez, hace lo mismo de tal forma que la bola va recorriendo la misma trayectoria pero en sentido inverso, hasta que regresa al compañero que inicialmente la lanzó. Hay que advertir a los participantes la importancia de estar atentos a la presentación de cada uno, pues no se sabe a quien va a lanzarse la bola y posteriormente deberá repetir los datos del lanzador.",
+    "translation": "Once everyone has introduced themselves, the person holding the ball must return it to the one who threw it to them, repeating the information given by that participant. That person does the same, so that the ball retraces the same path in reverse, until it returns to the participant who originally threw it. Participants should be reminded of the importance of paying close attention to each person's introduction, since there is no way to know who the ball will be thrown to, and later they will need to repeat the information of the person who threw it to them.",
+    "error": null,
+    "glossary_hits": [
+      "participantes"
+    ]
+  }
+]

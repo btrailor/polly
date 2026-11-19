@@ -49,8 +49,25 @@ def strip_accents(text):
 
 
 def norm_match(needle, haystack):
-    """Case- and accent-insensitive substring test."""
-    return strip_accents(needle).lower() in strip_accents(haystack).lower()
+    """Case- and accent-insensitive WHOLE-WORD match.
+
+    A plain substring test makes "formacion" match inside "informacion",
+    "participacion" inside "desparticipacion", and "grupo" inside
+    "agrupacion". Those false hits produced QA violations on translations
+    that were correct. Matching on word boundaries avoids them.
+
+    Spanish plurals are allowed on the final word in EITHER side: the source
+    says "grupos" while the glossary key is "grupo", and the English
+    translation says "groups" while the locked rendering is "group".
+    """
+    n = strip_accents(needle).lower()
+    h = strip_accents(haystack).lower()
+    if not n:
+        return False
+    pattern = (
+        r"(?<![\w])" + re.escape(n).replace(r"\ ", r"\s+") + r"(?:s|es)?(?![\w])"
+    )
+    return re.search(pattern, h) is not None
 
 
 def glossary_terms_in(text, terms):
@@ -581,7 +598,9 @@ def cmd_qa(args):
             # repaired source text is fully accented)
             for es, en in core.items():
                 if norm_match(es, source):
-                    if en.lower() not in translation.lower():
+                    # Whole-word match on the English side too: a plain
+                    # substring test would accept "group" inside "gatherings".
+                    if not norm_match(en, translation):
                         violations.append((sid, es, en, translation))
 
             # spanish residue

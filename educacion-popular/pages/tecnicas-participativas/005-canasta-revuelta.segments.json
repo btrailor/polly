@@ -1,0 +1,30 @@
+[
+  {
+    "id": "seg-001",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "I. OBJETIVO: ANIMACIÓN, PRESENTACIÓN"
+  },
+  {
+    "id": "seg-002",
+    "kind": "heading",
+    "title": null,
+    "group": null,
+    "source": "II. DESARROLLO:"
+  },
+  {
+    "id": "seg-003",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- Todos los participantes se forman en círculo con sus respectivas sillas. El coordinador queda al centro, de pie."
+  },
+  {
+    "id": "seg-004",
+    "kind": "list",
+    "title": null,
+    "group": null,
+    "source": "- En el momento que el coordinador señale a cualquiera diciéndole ¡Piñal!, éste debe responder el nombre del compañero que esté a su derecha. Si le dice: ¡Naranjal!, debe decir el nombre del que tiene a su izquierda. Si se equivoca o tarda más de 3 segundos en responder, pasa al centro y el coordinador ocupa su puesto."
+  }
+]
