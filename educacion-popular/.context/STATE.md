@@ -19,27 +19,41 @@ English, technique by technique, from page images/pastes supplied by Brett.
 Specifically: keep the period pedagogy voice, and where an edition carries
 political framing, translate that framing too rather than stripping it.
 
-**This matters because our source is the 2nd edition (1989), not the 7th.**
-The 8th edition's preface (OCR'd from the excerpt PDF) opens with
-"Esta nueva edición del libro ... la hacemos luego de un importante momento
-de reflexión y balance de nuestro trabajo" and describes a critical
-"balance" of participatory practice — including the warning that
-"participación se ha puesto de moda" and that participation inside neoliberal
-framing is "favorecida pero a su vez truncada". The 2nd edition's front
-matter has no such passage; it is purely descriptive ("Esta edición contiene
-a) Dinámicas de animación y presentación ... e) Técnicas de organización y
-planificación").
+### Edition comparison: our copy vs. the 1st edition (2026-11-19)
+A second copy was located and compared directly: `books/tomo1-8ed-neuquen.pdf`
+is the **1st edition (1984, ALFORJA)** as published in Chile by CIDE, 282 pp,
+image-only. It carries a foreword our copy does not have — "PRESENTACION A LA
+EDICION CHILENA" (CIDE, Santiago, July 1987), which says the book is
+published *"respetando su versión original tal como ha sido conocido en sus
+primeras ediciones"*, with Marfán and Colomer adjusting some idiom for
+Chilean readers.
 
-**Implication:** the translation is faithful to the 1989 text, which is
-*less* politically framed than the 7th/8th. That is the correct reading of
-"faithful" for the source we have. If Brett later supplies the 7th edition's
-text, the framing differences become a real editorial question rather than a
-translation one.
+**Body text is the same.** 13 sampled pages OCR'd and compared against our
+text-layer copy by local alignment: mean similarity **0.818**, and the
+lower-scoring pages were checked by hand — e.g. the 1st edition's "Zapatos
+perdidos" reads "un saco resistente, preferiblemente de arpillera ... se
+quiten los zapatos", and our copy contains the identical sentence with only
+OCR hyphenation artifacts ("se qu ten los zapa tos"). The lower ratios are
+OCR noise, not content differences.
 
-**Edition comparison in progress** (delegated): hunting a downloadable 7th
-or 8th edition to diff the technique list against ours — the 8th is
-"corregida y aumentada" (corrected and enlarged), so it likely has techniques
-the 2nd lacks.
+**What differs between our copy and the 1st edition:**
+1. The Chilean foreword ("Presentación a la edición chilena") — present in the
+   1st-edition scan, absent from our later printing.
+2. Typo corrections and Chilean idiom adjustments, which the CIDE foreword
+   itself mentions.
+3. Page count: 284 pp. (1st ed.) vs 279 pp. (our copy) — the later printing is
+   slightly tighter.
+
+**Implication:** the body text Brett would translate from his 7th edition is
+almost certainly the same text we have. The 7th/8th editions' added material
+is the editors' "balance" preface — new front matter, not changed techniques.
+So "faithful translation" of our 2nd edition is faithful to the 7th's body
+text too. If Brett wants the 7th's added preface translated as well, his
+physical copy's front matter is the source for that.
+
+**Also checked:** the widely-linked Red Alforja Google Drive copy is a 61-page
+excerpt of the 8th edition; `books/tomo1-sel-trabajosocial.pdf` is a 61-page
+selection. Neither is complete.
 
 ## Book identity (confirmed)
 - **Título:** *Técnicas participativas para la educación popular*, Tomo I

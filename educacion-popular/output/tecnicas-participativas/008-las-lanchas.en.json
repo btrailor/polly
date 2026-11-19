@@ -46,7 +46,7 @@
     "kind": "body",
     "title": null,
     "source": "\"Estamos navegando en un enorme buque, pero vino una tormenta que está hundiendo el barco. Para salvarse, hay que subirse en unas lanchas salvavidas. Pero en cada lancha solo pueden entrar (se dice un número)... personas\"",
-    "translation": "\"We are sailing on an enormous ship, but a storm has come that is sinking the boat. To save yourselves, you have to get into the lifeboats. But only (a number is announced)... people can fit in each lifeboat.\"",
+    "translation": "\"We are sailing on a huge ship, but a storm has come that is sinking the boat. To save yourselves, you have to get into the lifeboats. But only (a number is announced)... people can fit in each lifeboat.\"",
     "error": null,
     "glossary_hits": []
   },
@@ -67,7 +67,7 @@
     "kind": "body",
     "title": null,
     "source": "Inmediatamente, se cambia el número de personas que pueden entrar en cada lancha, se van eliminando a los \"ahogados\" y así se prosigue hasta que quede un pequeño grupo que serán los sobrevivientes del naufragio.",
-    "translation": "Immediately, the number of people who can fit in each lifeboat is changed, the \"drowned\" are eliminated, and so it continues until a small group remains who will be the survivors of the shipwreck.",
+    "translation": "Immediately, the number of people who can fit in each lifeboat is changed, the \"drowned\" are gradually eliminated, and so it continues until a small group remains who will be the survivors of the shipwreck.",
     "error": null,
     "glossary_hits": [
       "grupo"
@@ -87,7 +87,7 @@
     "kind": "body",
     "title": null,
     "source": "Debe darse unos cinco segundos para que se formen las lanchas, antes de declarar los hundidos.",
-    "translation": "Allow about five seconds for the Lifeboats to form before declaring who has sunk.",
+    "translation": "Allow about five seconds for the lifeboats to form before declaring who is sunk.",
     "error": null,
     "glossary_hits": [
       "las lanchas"
@@ -98,7 +98,7 @@
     "kind": "body",
     "title": null,
     "source": "Como en toda dinámica de animación, deben darse las órdenes rápidamente para hacerla ágil y sorpresiva.",
-    "translation": "As in any energizer dynamics, the commands should be given quickly to make it agile and surprising.",
+    "translation": "As in any energizer dynamic, the instructions should be given quickly to keep it fast-paced and surprising.",
     "error": null,
     "glossary_hits": [
       "dinamica"

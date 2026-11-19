@@ -1,7 +1,7 @@
 [
   {
     "id": "seg-001",
-    "kind": "list",
+    "kind": "heading",
     "title": null,
     "group": null,
     "source": "I - OBJETIVO."
@@ -57,7 +57,7 @@
   },
   {
     "id": "seg-009",
-    "kind": "list",
+    "kind": "heading",
     "title": null,
     "group": null,
     "source": "I - OBJETIVO."

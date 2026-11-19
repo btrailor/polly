@@ -10,7 +10,7 @@
   },
   {
     "id": "seg-002",
-    "kind": "body",
+    "kind": "heading",
     "title": null,
     "source": "II. MATERIAL: Sillas.",
     "translation": "II. MATERIALS: Chairs.",
@@ -40,7 +40,7 @@
     "kind": "body",
     "title": null,
     "source": "Este dice, por ejemplo: \"traigo una carta para todos los compañeros que tienen bigotes\"; todos los compañeros que tengan bigote deben cambiar de sitio. El que se queda sin sitio pasa al centro y hace lo mismo, inventando una característica nueva, por ejemplo: \"traigo una carta para todos los que usan zapatos negros\", etc.",
-    "translation": "This person says, for example: \"I bring a letter for all the compañeros who have mustaches\"; all the compañeros who have mustaches must change places. The one left without a seat goes to the center and does the same, inventing a new characteristic, for example: \"I bring a letter for everyone wearing black shoes,\" and so on.",
+    "translation": "This person says, for example: \"I bring a letter for all the compañeros who have mustaches\"; all the compañeros who have mustaches must change seats. The one left without a seat goes to the center and does the same, inventing a new characteristic, for example: \"I bring a letter for everyone wearing black shoes,\" etc.",
     "error": null,
     "glossary_hits": []
   },
@@ -49,7 +49,7 @@
     "kind": "body",
     "title": null,
     "source": "Esta dinámica también puede ser utilizada para ubicar diferentes características como: tipo de trabajo, procedencia, etc.",
-    "translation": "This dynamic can also be used to identify different characteristics such as: type of work, place of origin, and so on.",
+    "translation": "This dynamic can also be used to identify different characteristics such as: type of work, place of origin, etc.",
     "error": null,
     "glossary_hits": [
       "dinamica"
@@ -60,7 +60,7 @@
     "kind": "body",
     "title": null,
     "source": "Ejemplo: \"traigo una carta para los pobladores que no tienen agua\" \"traigo una carta para los que son ambulantes\" \"traigo una carta para los que son obreros\", etc.",
-    "translation": "Example: \"I bring a letter for the community members who don't have water\" \"I bring a letter for those who are street vendors\" \"I bring a letter for those who are workers,\" and so on.",
+    "translation": "Example: \"I bring a letter for the community members who don't have water\" \"I bring a letter for those who are street vendors\" \"I bring a letter for those who are workers,\" etc.",
     "error": null,
     "glossary_hits": []
   }

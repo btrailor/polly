@@ -30,16 +30,16 @@
   },
   {
     "id": "seg-004",
-    "kind": "body",
+    "kind": "list",
     "title": null,
     "source": "— Un lugar amplio.",
-    "translation": "— A spacious place.",
+    "translation": "— A large space.",
     "error": null,
     "glossary_hits": []
   },
   {
     "id": "seg-005",
-    "kind": "body",
+    "kind": "list",
     "title": null,
     "source": "— Número ilimitado de participantes.",
     "translation": "— Unlimited number of participants.",
@@ -50,7 +50,7 @@
   },
   {
     "id": "seg-006",
-    "kind": "body",
+    "kind": "list",
     "title": null,
     "source": "— Un radio potente o algún material que haga ruido.",
     "translation": "— A loud radio or something that makes noise.",
@@ -105,7 +105,7 @@
     "kind": "body",
     "title": null,
     "source": "Una vez identificadas las parejas, se les pide que se vuelvan de espaldas y que den nuevamente tomados de las manos unos y de los brazos otros.",
-    "translation": "Once the pairs have been identified, they are asked to turn their backs to each other and link arms again, with one circle holding hands and the other linking arms.",
+    "translation": "Once the pairs have been identified, they are asked to turn their backs to each other and link arms again in one circle and hold hands again in the other.",
     "error": null,
     "glossary_hits": []
   },
@@ -114,7 +114,7 @@
     "kind": "body",
     "title": null,
     "source": "Se indica que se va a hacer sonar una música (o el ruido de algún instrumento) y que mientras suene deberán moverse los círculos hacia su izquierda. (Así cada rueda girará en sentido contrario a la otra), y que cuando pare la música (o el ruido) deberán buscar su pareja, tomarse de las manos y sentarse en el suelo; la última pareja en hacerlo, pierde y sale de la rueda. (El coordinador puede interrumpir la música en cualquier momento).",
-    "translation": "They are told that music will play (or an instrument will sound) and that while it plays, both circles should move to their left. (This way, each circle will rotate in the opposite direction from the other.) When the music (or sound) stops, they must find their partner, hold hands, and sit on the ground; the last pair to do so loses and leaves the circle. (The coordinator may stop the music at any moment.)",
+    "translation": "They are told that music will play (or an instrument will sound) and that while it plays, both circles should move to their left. (This way each circle will rotate in the opposite direction from the other.) When the music (or sound) stops, they must find their partner, hold hands, and sit on the ground; the last pair to do so loses and leaves the circle. (The coordinator may stop the music at any moment.)",
     "error": null,
     "glossary_hits": [
       "coordinador"
