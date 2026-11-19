@@ -61,6 +61,21 @@ physical copy's front matter is the source for that.
 excerpt of the 8th edition; `books/tomo1-sel-trabajosocial.pdf` is a 61-page
 selection. Neither is complete.
 
+### License status (checked 2026-11-19) — ALL RIGHTS RESERVED
+Both the text-layer copy and the 1st-edition scan carry **"Derechos
+Reservados"** (all rights reserved) with no Creative Commons or other free-use
+statement. ALFORJA's own site and Editorial Popular's product page carry no
+licence statement either. The earlier research report's suggestion that a
+CC BY-NC-SA 2.5 footer applied came from the **ALBOAN catalogue site's**
+footer, which covers ALBOAN's own catalogue records — not the book.
+
+So the translation is a derivative work of an all-rights-reserved book. That
+is fine for private study and for Brett's own use, and the vault notes carry
+full source attribution to the authors and publisher, which is good practice.
+But the translations should not be published or distributed without checking
+with ALFORJA / Editorial Popular. Worth flagging to Brett explicitly before
+any of this becomes public.
+
 ## Book identity (confirmed)
 - **Título:** *Técnicas participativas para la educación popular*, Tomo I
 - **Autoras:** Laura Vargas Vargas y Graciela Bustillos de Núñez
