@@ -1,6 +1,7 @@
 import json
 import sys
 import re
+import ssl
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -14,7 +15,7 @@ from datetime import datetime
 # --- CONFIGURATION ---
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 TIMEOUT = 30
-GUTENDEX_TIMEOUT = 60
+GUTENDEX_TIMEOUT = 25
 MAX_WORKERS = 6
 
 # Verdicts
@@ -27,13 +28,57 @@ VERDICT_NOT_FOUND = "not_found"
 
 # --- UTILS ---
 
+def _build_opener():
+    """Build an opener that works in both plain and proxied environments.
+
+    When the OpenClaw secrets egress proxy is enabled it terminates TLS with
+    its own ephemeral CA, so the system trust store will not validate
+    archive.org / openlibrary.org. The Gateway points us at that bundle via
+    SSL_CERT_FILE (or CURL_CA_BUNDLE). Use it when present.
+
+    Without the proxy, SSL_CERT_FILE is unset and the default context is used,
+    so this works in both cases.
+    """
+    ctx = None
+    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("CURL_CA_BUNDLE")
+    if ca and os.path.exists(ca):
+        try:
+            ctx = ssl.create_default_context(cafile=ca)
+        except Exception:
+            ctx = None
+    handlers = [urllib.request.ProxyHandler()]
+    if ctx is not None:
+        handlers.append(urllib.request.HTTPSHandler(context=ctx))
+    return urllib.request.build_opener(*handlers, _CloseConnectionHandler())
+
+
+class _CloseConnectionHandler(urllib.request.HTTPRedirectHandler):
+    """Force Connection: close.
+
+    The OpenClaw secrets egress proxy does not complete a chunked keep-alive
+    response for Python's http.client: the request hangs until timeout.
+    Sending "Connection: close" makes the proxy return a complete,
+    self-terminated response. Measured: chunked -> 45s timeout; close -> 200
+    in 0.2s.
+    """
+
+    def http_request(self, req):
+        req.headers["Connection"] = "close"
+        req.unredirected_hdrs["Connection"] = "close"
+        return super().http_request(req)
+
+
+_OPENER = _build_opener()
+
+
 def url_encode(text):
     return urllib.parse.quote(text)
 
 def fetch_json(url, timeout=TIMEOUT):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                               "Connection": "close"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
+        with _OPENER.open(req, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
     except Exception as e:
         if hasattr(e, 'code') and e.code in [401, 403]:
@@ -41,9 +86,11 @@ def fetch_json(url, timeout=TIMEOUT):
         return {"error": str(e)}
 
 def fetch_status(url, timeout=TIMEOUT):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="HEAD")
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                               "Connection": "close"},
+                                 method="HEAD")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
+        with _OPENER.open(req, timeout=timeout) as response:
             return response.getcode()
     except urllib.error.HTTPError as e:
         return e.code
@@ -348,7 +395,7 @@ class BookLookup:
         code = fetch_status(url)
         if code == 200:
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT})) as r:
+                with _OPENER.open(urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Connection": "close"})) as r:
                     size = int(r.getheaders().get("Content-Length", 0))
                     # Rough estimate: 1KB per page for OCR text
                     pages = size // 1024
@@ -534,7 +581,21 @@ class BookLookup:
         for hit in data.get("hits", {}).get("hits", []):
             # meta_title might be '["Title"]'
             raw_title = hit.get("fields", {}).get("meta_title", "")
-            title = raw_title.strip('[]"\'')
+            # meta_title is sometimes a string like '["Title"]' and sometimes a
+            # LIST of such strings. Normalize both to a plain string.
+            if isinstance(raw_title, list):
+                raw_title = raw_title[0] if raw_title else ""
+            if not isinstance(raw_title, str):
+                raw_title = str(raw_title)
+            title = raw_title.strip().strip('[]"\'').strip()
+            if title.startswith("[") and title.endswith("]"):
+                try:
+                    parsed = json.loads(title)
+                    if isinstance(parsed, list) and parsed:
+                        title = str(parsed[0])
+                except Exception:
+                    title = title.strip('[]"\'')
+            title = title.strip()
             
             match, score, notes = is_match(book, title)
             if match:
@@ -610,7 +671,7 @@ class BookLookup:
         q = book["title"]
         url = f"https://standardebooks.org/ebooks?query={url_encode(q)}"
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT})) as r:
+            with _OPENER.open(urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Connection": "close"})) as r:
                 html = r.read().decode("utf-8")
                 slugs = re.findall(r'href="(/ebooks/[^"]+)"', html)
                 for slug in slugs:
@@ -618,7 +679,7 @@ class BookLookup:
                         # Probe the slug
                         probe_url = f"https://standardebooks.org{slug}"
                         try:
-                            with urllib.request.urlopen(urllib.request.Request(probe_url, headers={"User-Agent": USER_AGENT})) as pr:
+                            with _OPENER.open(urllib.request.Request(probe_url, headers={"User-Agent": USER_AGENT, "Connection": "close"})) as pr:
                                 page = pr.read().decode("utf-8")
                                 title_match = re.search(r'<title>(.*?)</title>', page)
                                 if title_match:

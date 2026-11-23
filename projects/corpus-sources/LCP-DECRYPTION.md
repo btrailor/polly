@@ -113,6 +113,22 @@ source.
 | `media_url&format=lcp_pdf&opds=1` | Works — returns the LCP license (this is the path used) |
 | `media_url&format=webpub` | Works — returns the manifest **including `lcp_hashed_passphrase`** |
 
+## Working path forward
+
+1. **Use a certified LCP reader.** Thorium Reader (https://thorium.edrlab.org)
+   is free, LCP-compliant, and bundles the profile key material legitimately.
+   Log in to archive.org inside it, open the borrowed book, and save the
+   decrypted PDF. This is the supported, legal route — IA's own details page
+   tells users exactly this ("In order to access your downloaded book you will
+   need LCP-compliant software such as Thorium Reader").
+2. **Extract text from the decrypted PDF locally.** Once Thorium saves the
+   decrypted PDF, `lcp-open-pdf.py` confirms the text layer is usable and
+   writes the `.txt`. The text is IA's own OCR, which is better than a fresh
+   scan would give.
+3. **Fall back to OCR.** The local pipeline (`ocr-pipeline.sh`) handles an
+   image-only scan of the physical copy. Measured on Brett's 282-page Spanish
+   book: ~14 min of machine time at 300 dpi for the full book.
+
 ## Files produced
 
 - `lcp-decrypt.py` — two modes:
