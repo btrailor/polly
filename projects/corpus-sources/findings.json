@@ -1,0 +1,65 @@
+{
+  "generated": "2026-11-22",
+  "books": [
+    {
+      "title": "Making Meaning, Making Change. Participatory Curriculum Development for Adult ESL Literacy",
+      "author": "Elsa Auerbach",
+      "year": null,
+      "verdict": "open_fulltext",
+      "source": "archive.org",
+      "identifier": "micro_IA41153642_0850",
+      "text_url": "https://archive.org/download/micro_IA41153642_0850/micro_IA41153642_0850_djvu.txt",
+      "local": "texts/auerbach-making-meaning-making-change.txt",
+      "chars": 482351,
+      "words": 75627,
+      "edition": "Language in Education: Theory & Practice 78; ISBN 0-93-735479-1",
+      "confirmed_by_brett": true
+    },
+    {
+      "title": "Talking Shop: A Curriculum Sourcebook for Participatory Adult ESL",
+      "author": "Andrea Nash, Ann Carson et al.",
+      "year": null,
+      "verdict": "open_fulltext",
+      "source": "archive.org",
+      "identifier": "micro_IA41153642_0849",
+      "text_url": "https://archive.org/download/micro_IA41153642_0849/micro_IA41153642_0849_djvu.txt",
+      "local": "texts/talking-shop-curriculum-sourcebook.txt",
+      "chars": 200764,
+      "words": 32973,
+      "edition": "Language in Education: Theory & Practice 79",
+      "confirmed_by_brett": true
+    },
+    {
+      "title": "ESL for Action: Problem Posing at Work",
+      "author": "Elsa Auerbach, Nina Wallerstein",
+      "year": 1987,
+      "verdict": "borrowable",
+      "source": "archive.org",
+      "identifier": "eslforactionprob00auer",
+      "text_url": "https://archive.org/details/eslforactionprob00auer",
+      "publisher": "Addison-Wesley",
+      "isbn": [
+        "0201001012",
+        "9780201001013"
+      ],
+      "ocr_size_bytes": 399526,
+      "loan_status": "AVAILABLE - 0 loans, 0 waitlist, 14 loans in history",
+      "note": "No open copy anywhere on IA. The OCR text exists on the IA servers but is private; a free IA account + 1-hour loan unlocks it."
+    },
+    {
+      "title": "Problem-Posing at Work: A Popular Educator's Guide",
+      "author": "Nina Wallerstein",
+      "year": 2004,
+      "verdict": "borrowable",
+      "source": "archive.org",
+      "identifier": "problemposingatw0000wall",
+      "text_url": "https://archive.org/details/problemposingatw0000wall",
+      "publisher": "Grass Roots Press, Edmonton AB",
+      "isbn": [
+        "1894593332"
+      ],
+      "ocr_size_bytes": 311905,
+      "note": "SEPARATE BOOK from 'ESL for Action' (2004 reissue/expansion, Wallerstein solo). Not on ERIC. Lending only."
+    }
+  ]
+}

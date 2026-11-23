@@ -1,0 +1,11 @@
+books.template.json
+books.json
+results.json
+report.md
+out/
+*.txt
+!README.md
+!SOURCE-NOTES.md
+!OCR-DECISION-NOTE.md
+__pycache__/
+texts/
