@@ -61,5 +61,41 @@
       "ocr_size_bytes": 311905,
       "note": "SEPARATE BOOK from 'ESL for Action' (2004 reissue/expansion, Wallerstein solo). Not on ERIC. Lending only."
     }
-  ]
+  ],
+  "ocr_benchmarks": {
+    "measured": "2026-11-23",
+    "file": "projects/educacion-popular/books/tomo1-8ed-neuquen.pdf (282pp, Spanish, image-only)",
+    "dpi_300": {
+      "seconds_per_page": 0.6,
+      "book_282pp_min": 2.8,
+      "chars_10pp": 16260
+    },
+    "dpi_200": {
+      "seconds_per_page": 0.5,
+      "book_282pp_min": 2.4,
+      "chars_10pp": 16037
+    },
+    "full_book_measured_200dpi_seconds": 34,
+    "full_book_output_chars": 232028,
+    "full_book_output_words": 39168,
+    "per_page_files": 282,
+    "accuracy_aligned_pages": {
+      "note": "the two editions differ by one page offset; page n of the 8th ed == page n-1 of the 2nd ed",
+      "dpi_300": {
+        "mean_jaccard": 0.766,
+        "mean_containment": 0.855,
+        "min_jaccard": 0.532
+      },
+      "dpi_200": {
+        "mean_jaccard": 0.779,
+        "mean_containment": 0.857,
+        "min_jaccard": 0.525
+      }
+    },
+    "conclusion": "200 dpi equals or beats 300 dpi and is faster. Use 200 dpi for body text.",
+    "corrections": [
+      "the earlier '~14 min for 282 pages' figure did not follow from the stated timings",
+      "the earlier 0.54 accuracy figure compared misaligned pages of two different editions; the aligned figure is 0.78 Jaccard / 0.86 containment"
+    ]
+  }
 }

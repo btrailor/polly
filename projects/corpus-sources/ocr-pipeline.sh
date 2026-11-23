@@ -43,13 +43,17 @@ estimate() {
     local pages=$($PDFINFO "$input" | grep "Pages:" | awk '{print $2}')
     local text_chars=$(pdftotext "$input" - | wc -c)
     
-    # Crude heuristic for OCR time on this Mac Studio: ~2-4 seconds per page at 300dpi
-    local est_min=$(echo "scale=2; ($pages * 3) / 60" | bc)
+    # MEASURED 2026-11-23 on this Mac Studio (ocrmypdf 17.6.0, tesseract 5.5.2,
+    # Spanish, 282-page scan): 0.60 s/page at 300 dpi, 0.50 s/page at 200 dpi.
+    # The old constant of 3 s/page over-estimated by ~5x. Use 0.6 and say so.
+    local per_page="${OCR_SECONDS_PER_PAGE:-0.6}"
+    local est_min=$(echo "scale=2; ($pages * $per_page) / 60" | bc)
     local est_size=$(du -m "$input" | awk '{print $1}') # Approximation
 
     echo "Page Count: $pages"
     echo "Existing Text Layer: $text_chars characters"
-    echo "Estimated OCR Time (300dpi): $est_min minutes"
+    echo "Estimated OCR Time: $est_min minutes (at ${OCR_SECONDS_PER_PAGE:-0.6} s/page, measured)"
+    echo "  -> a 600-page book is about $(echo "scale=1; (600 * ${OCR_SECONDS_PER_PAGE:-0.6}) / 60" | bc) minutes"
     echo "Input Size: ${est_size}MB"
 }
 
@@ -58,7 +62,10 @@ pdf_ocr() {
     local outdir="$2"
     shift 2
     
-    local pages="1-10" # Default subset for testing
+    # Default to the WHOLE book. An earlier version defaulted to "1-10",
+    # which silently OCR'd only 10 pages of a 282-page book while appearing
+    # to succeed. Always process everything unless --pages says otherwise.
+    local pages=""
     local dpi=$DEFAULT_DPI
     local lang=$DEFAULT_LANG
     local skip_text=false
@@ -82,17 +89,30 @@ pdf_ocr() {
     [[ "$skip_text" == "true" ]] && args+=("--skip-text")
     
     # OCRmyPDF uses --oversample for DPI during OCR
-    $OCRMYPDF "${args[@]}" --oversample "$dpi" --pages "$pages" "$input" "$out_pdf"
+    if [[ -n "$pages" ]]; then
+        $OCRMYPDF "${args[@]}" --oversample "$dpi" --pages "$pages" "$input" "$out_pdf"
+    else
+        $OCRMYPDF "${args[@]}" --oversample "$dpi" "$input" "$out_pdf"
+    fi
 
     # Extract text for sidecars
     pdftotext "$out_pdf" "$out_txt"
     
-    # Per-page txt files
-    for p in $(seq 1 $(pdfinfo "$out_pdf" | grep "Pages:" | awk '{print $2}')); do
-        # Use pdftotext on a specific page is tricky, but we can use a loop if needed.
-        # For validation, we'll stick to the full text and the PDF.
-        :
-    done
+    # Per-page txt files, so a technique or chapter can be handled alone.
+    local pages_dir="$outdir/${base}_pages"
+    mkdir -p "$pages_dir"
+    local npages
+    npages=$(pdfinfo "$out_pdf" 2>/dev/null | grep "Pages:" | awk '{print $2}')
+    if [[ -n "$npages" && "$npages" -gt 0 ]]; then
+        for ((p=1; p<=npages; p++)); do
+            pdftotext -f "$p" -l "$p" "$out_pdf" "$pages_dir/page-$(printf '%03d' "$p").txt" 2>/dev/null || true
+        done
+        echo "Wrote $npages per-page text files to $pages_dir"
+    fi
+
+    echo "OCR complete: $out_pdf"
+    echo "  full text : $out_txt ($(wc -c < "$out_txt" | tr -d ' ') chars)"
+    echo "  pages     : $npages"
 }
 
 images_ocr() {
