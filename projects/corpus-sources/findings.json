@@ -169,6 +169,14 @@
         "note": "Irish edition rooted in 20 years of practice. Not on IA."
       }
     ],
-    "open_lead": "The open Book II copy sits in the 'ServantsOfKnowledge' collection while Book IV sits in 'ServantsOfKnowledge-Print'. Books I and III are in plain 'internetarchivebooks'. Any further copies of I/III/IV may exist under other IA accounts' collections -- worth a re-check if the project grows."
+    "open_lead": "The open Book II copy sits in the 'ServantsOfKnowledge' collection while Book IV sits in 'ServantsOfKnowledge-Print'. Books I and III are in plain 'internetarchivebooks'. Any further copies of I/III/IV may exist under other IA accounts' collections -- worth a re-check if the project grows.",
+    "borrowability_analysis": {
+      "method": "Authenticated borrow attempts against the IA lending service for every candidate identifier, plus a CONTROL test re-borrowing an item known to be borrowable.",
+      "control": "trainingfortrans0000unse (in Practice, 2014) -> 'not available to borrow'. eslforactionprob00auer (ESL for Action) -> success:true. The control proves the ACCOUNT is healthy and the lending service works, so the TFT failures are item-level, not account-level.",
+      "why_lending_fails": "The TFT items carry NO loans__status__ record at all, while a borrowable item shows loans__status__status=AVAILABLE. No record = not in the lending pool. These are library-hold scans (inlibrary + printdisabled collections) whose OCR exists on IA's servers but which are not offered for 1-hour loans.",
+      "ia_lending_model": "Per IA's own help page (help.archive.org/help/borrowing-from-the-lending-library/): 1-hour loans are READ-ONLINE-ONLY through the BookReader web interface -- no downloadable file, no LCP. Only 14-day loans allow an LCP download (Thorium/Cantook). This reframes the ESL for Action case: its loan is 14-day (rights end 2026-12-07), which is why an LCP file was obtainable.",
+      "print_disability_route": "IA's Special Print Disability Access program grants certified users immediate access to the print-disabled collection (14-day loans, DAISY/PDF/EPUB) via a Qualifying Authority such as a public library, Bookshare, BARD or ACE. This is a LEGITIMATE route to the TFT volumes that have no normal loan slot, but it requires certification by a library/authority and is gated on a qualifying program.",
+      "conclusion": "Books I, III and IV cannot be obtained through the normal IA lending flow with a standard account. Either (a) special print-disability access certified through a library, (b) a copy found elsewhere, or (c) digitize the physical copy. Book II is already obtained in full."
+    }
   }
 }
