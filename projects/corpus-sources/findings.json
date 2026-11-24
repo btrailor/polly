@@ -97,5 +97,63 @@
       "the earlier '~14 min for 282 pages' figure did not follow from the stated timings",
       "the earlier 0.54 accuracy figure compared misaligned pages of two different editions; the aligned figure is 0.78 Jaccard / 0.86 containment"
     ]
+  },
+  "training_for_transformation": {
+    "series": "Training for Transformation: A Handbook for Community Workers",
+    "authors": "Anne Hope and Sally Timmel",
+    "first_published": "1984, Mambo Press, Gweru, Zimbabwe (with Centre for International Education / CIEP)",
+    "structure_note": "Bibliographic records describe the handbook as 3 volumes (Book 1 Freire theory, Book 2 participatory-education skills, Book 3 social analysis). The series' own site (trainingfortransformation.ie, PARTNERS) says Hope and Timmel made their work available over three decades in FOUR volumes. A 5-volume set is not documented in any catalogue located. Brett reports holding 5 physical volumes -- his set may be the 4-volume edition plus the PARTNERS Companion (2001), or a locally assembled set. NEEDS CONFIRMATION from Brett.",
+    "volumes": [
+      {
+        "volume": "Book 1",
+        "topic": "Freire's theory of critical awareness in practice; problem-posing materials; adult learning principles; literacy training",
+        "identifier": "trainingfortrans0001hope",
+        "access": "library_only",
+        "ocr_bytes": 249283,
+        "note": "also trainingfortrans0001hope_m5b6 (annotated copy, 334048 bytes). No open copy anywhere. IA returns 'not available to borrow' (no lending pool)."
+      },
+      {
+        "volume": "Book 2",
+        "topic": "skills for participatory education: trust and dialogue in groups, leadership, participation, simple decision-making, action planning and evaluation",
+        "identifier": "sochara.14039.trainingfortrans0000anne",
+        "access": "OPEN",
+        "ocr_bytes": 230885,
+        "local": "texts/training-for-transformation-book-2.txt",
+        "note": "Sole open copy found. Collection: ServantsOfKnowledge/JaiGyan/Sochara. Full title page and copyright present; all 12 chapters present."
+      },
+      {
+        "volume": "Book 3",
+        "topic": "social analysis for critical awareness and long-term planning: global-local analysis, building a movement, management and supervision, planning effective workshops",
+        "identifier": "trainingfortrans0003hope_u3m4",
+        "access": "library_only",
+        "ocr_bytes": 335014,
+        "note": "also trainingfortrans0003hope (432058 bytes). No open copy. Not borrowable."
+      },
+      {
+        "volume": "in practice (2014)",
+        "identifier": "trainingfortrans0000unse",
+        "access": "borrowable",
+        "publisher": "Practical Action Publishing, Rugby",
+        "ocr_bytes": 563272,
+        "note": "Abridged/updated edition of the series (176 pp). IA: print-disabled."
+      },
+      {
+        "volume": "PARTNERS Companion (2001)",
+        "identifier": null,
+        "access": "not_found",
+        "note": "Irish edition rooted in 20 years of practice. Not on IA."
+      }
+    ],
+    "searches_performed": [
+      "IA advancedsearch: title, creator, collection scoped to microfiche/opensource/eric-microfiche",
+      "IA collection sweep of the ServantsOfKnowledge/Sochara batch (161 items) for sibling volumes",
+      "OpenLibrary title search (17 records) + edition-level ia + ebook_access",
+      "OpenLibrary search/inside.json full-text sweep with title-page phrases for each volume",
+      "ERIC title and creator queries",
+      "Google Books API (429 rate-limited, no data)",
+      "Direct probe of every candidate identifier's _djvu.txt",
+      "Authenticated borrow attempts against the IA lending service"
+    ],
+    "conclusion": "1 of the volumes is fully open and downloaded. The other two core volumes exist only as library-lending scans with complete OCR on IA's servers but no anonymous access and no lending slot -- so they must come from Brett's physical copies. With OCR now measured at ~0.5s per page, digitizing them is a few minutes of machine time each."
   }
 }
