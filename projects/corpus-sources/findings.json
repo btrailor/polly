@@ -177,6 +177,32 @@
       "ia_lending_model": "Per IA's own help page (help.archive.org/help/borrowing-from-the-lending-library/): 1-hour loans are READ-ONLINE-ONLY through the BookReader web interface -- no downloadable file, no LCP. Only 14-day loans allow an LCP download (Thorium/Cantook). This reframes the ESL for Action case: its loan is 14-day (rights end 2026-12-07), which is why an LCP file was obtainable.",
       "print_disability_route": "IA's Special Print Disability Access program grants certified users immediate access to the print-disabled collection (14-day loans, DAISY/PDF/EPUB) via a Qualifying Authority such as a public library, Bookshare, BARD or ACE. This is a LEGITIMATE route to the TFT volumes that have no normal loan slot, but it requires certification by a library/authority and is gated on a qualifying program.",
       "conclusion": "Books I, III and IV cannot be obtained through the normal IA lending flow with a standard account. Either (a) special print-disability access certified through a library, (b) a copy found elsewhere, or (c) digitize the physical copy. Book II is already obtained in full."
-    }
+    },
+    "source_position": "CORRECTION (Brett, 2026-11-23): Brett holds legitimate PHYSICAL copies of all four volumes. We are creating a digital corpus from books he owns, which is squarely within his rights. The online-copy hunt for Books I, III and IV is therefore optional rather than necessary: if a physical copy is in hand, scanning it is a legitimate and reliable route. The earlier framing that these volumes could only come from an online source was wrong.",
+    "status": "PAUSED by Brett 2026-11-23. Findings retained so the work is not repeated."
+  },
+  "project_status": {
+    "updated": "2026-11-23",
+    "note": "Book digitization triage for Brett's participatory-education corpus. Paused at Brett's request.",
+    "corpus_texts_on_disk": [
+      "texts/auerbach-making-meaning-making-change.txt (Making Meaning, Making Change - 482K chars)",
+      "texts/talking-shop-curriculum-sourcebook.txt (Talking Shop - 201K chars)",
+      "texts/training-for-transformation-book-2.txt (Training for Transformation Book II - 229K chars)",
+      "texts/tomo1-8ed-neuquen_ocr.txt (Técnicas participativas 8th ed - full OCR, 232K chars)"
+    ],
+    "open_items": [
+      "ESL for Action (Auerbach & Wallerstein) - borrowed 14-day, LCP file downloaded to lcp-artefacts/; needs Thorium to decrypt, then lcp-open-pdf.py extracts the text",
+      "Problem-Posing at Work (Wallerstein 2004) - not lendable anywhere; physical copy needed",
+      "Training for Transformation Books I, III, IV - not in IA lending pool; physical copies needed",
+      "Book IV catalogued as sochara.10107.trainingfortrans0000hope_o2k2 (ITDG 1999)"
+    ],
+    "tooling_ready": [
+      "book-lookup.py - multi-source lookup with access-tier verdicts (4/4 acceptance tests pass)",
+      "list-to-json.py - parses pasted book lists",
+      "ocr-pipeline.sh - validated OCR: 200 dpi, ~0.5 s/page, 0.78 Jaccard / 0.86 containment; per-page output",
+      "lcp-open-pdf.py - TEXT_LAYER_OK / NEEDS_OCR gate for any book PDF",
+      "lcp-decrypt.py - passphrase verifier + production-profile diagnostic"
+    ],
+    "lesson": "Enabling secrets.egressProxy.enabled broke every Python urllib script in the workspace (SSL_CERT_FILE REPLACES the system trust store rather than extending it). Fixed with a sitecustomize.py combining system roots + the proxy CA, plus Connection: close on every request. See main-tool-preflight rules 11-12."
   }
 }
