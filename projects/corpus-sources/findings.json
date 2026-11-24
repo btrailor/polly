@@ -102,46 +102,43 @@
     "series": "Training for Transformation: A Handbook for Community Workers",
     "authors": "Anne Hope and Sally Timmel",
     "first_published": "1984, Mambo Press, Gweru, Zimbabwe (with Centre for International Education / CIEP)",
-    "structure_note": "Bibliographic records describe the handbook as 3 volumes (Book 1 Freire theory, Book 2 participatory-education skills, Book 3 social analysis). The series' own site (trainingfortransformation.ie, PARTNERS) says Hope and Timmel made their work available over three decades in FOUR volumes. A 5-volume set is not documented in any catalogue located. Brett reports holding 5 physical volumes -- his set may be the 4-volume edition plus the PARTNERS Companion (2001), or a locally assembled set. NEEDS CONFIRMATION from Brett.",
+    "structure_note": "CONFIRMED by Brett: the set is 4 volumes. Book 4 covers five issues: the environment; gender and development; ethnic and racial conflict; intercultural understanding; building participatory governance. This matches the series' own account (trainingfortransformation.ie) that Hope and Timmel made their work available over three decades in four volumes. Catalogue records describe the 3-volume Mambo core (Books 1-3, 1984/1995); Book IV is a separate ITDG publication (1999).",
     "volumes": [
       {
-        "volume": "Book 1",
-        "topic": "Freire's theory of critical awareness in practice; problem-posing materials; adult learning principles; literacy training",
+        "volume": "Book I",
+        "topic": "Freire's theory of critical awareness in practice; survey for generative themes; problem-posing materials; adult learning and literacy training",
         "identifier": "trainingfortrans0001hope",
         "access": "library_only",
         "ocr_bytes": 249283,
-        "note": "also trainingfortrans0001hope_m5b6 (annotated copy, 334048 bytes). No open copy anywhere. IA returns 'not available to borrow' (no lending pool)."
+        "alt_identifier": "trainingfortrans0001hope_m5b6 (annotated copy, 334048 bytes)",
+        "note": "No open copy anywhere on IA. No lending-pool record (loans__status__ absent), so borrow_book returns 'not available to borrow'. Must come from the physical copy."
       },
       {
-        "volume": "Book 2",
-        "topic": "skills for participatory education: trust and dialogue in groups, leadership, participation, simple decision-making, action planning and evaluation",
+        "volume": "Book II",
+        "topic": "skills for participatory education: trust and dialogue in groups, leadership and participation, simple decision-making, evaluation, action planning",
         "identifier": "sochara.14039.trainingfortrans0000anne",
         "access": "OPEN",
         "ocr_bytes": 230885,
         "local": "texts/training-for-transformation-book-2.txt",
-        "note": "Sole open copy found. Collection: ServantsOfKnowledge/JaiGyan/Sochara. Full title page and copyright present; all 12 chapters present."
+        "note": "Sole open copy. Collections: ServantsOfKnowledge, JaiGyan, Sochara (NOT the -Print variant). Full title page + copyright + all 12 chapters. 229,133 chars / 38,869 words."
       },
       {
-        "volume": "Book 3",
-        "topic": "social analysis for critical awareness and long-term planning: global-local analysis, building a movement, management and supervision, planning effective workshops",
+        "volume": "Book III",
+        "topic": "social analysis for critical awareness and long-term planning: tools of analysis, global-local analysis, building a movement, new forms of management and supervision, planning workshops",
         "identifier": "trainingfortrans0003hope_u3m4",
         "access": "library_only",
         "ocr_bytes": 335014,
-        "note": "also trainingfortrans0003hope (432058 bytes). No open copy. Not borrowable."
+        "alt_identifier": "trainingfortrans0003hope (432058 bytes)",
+        "note": "No open copy; no lending-pool record. Must come from the physical copy."
       },
       {
-        "volume": "in practice (2014)",
-        "identifier": "trainingfortrans0000unse",
-        "access": "borrowable",
-        "publisher": "Practical Action Publishing, Rugby",
-        "ocr_bytes": 563272,
-        "note": "Abridged/updated edition of the series (176 pp). IA: print-disabled."
-      },
-      {
-        "volume": "PARTNERS Companion (2001)",
-        "identifier": null,
-        "access": "not_found",
-        "note": "Irish edition rooted in 20 years of practice. Not on IA."
+        "volume": "Book IV",
+        "topic": "five issues: the environment; gender and development; ethnic and racial conflict; intercultural understanding; building participatory governance",
+        "identifier": "sochara.10107.trainingfortrans0000hope_o2k2",
+        "access": "library_only",
+        "ocr_bytes": 584711,
+        "publisher": "ITDG Publishing, 1999",
+        "note": "Catalogued explicitly as 'Book IV'. Collection: printdisabled, ServantsOfKnowledge-Print, JaiGyan -- i.e. the print-disabled sibling of the open collection that holds Book II. No open copy; no lending-pool record."
       }
     ],
     "searches_performed": [
@@ -154,6 +151,24 @@
       "Direct probe of every candidate identifier's _djvu.txt",
       "Authenticated borrow attempts against the IA lending service"
     ],
-    "conclusion": "1 of the volumes is fully open and downloaded. The other two core volumes exist only as library-lending scans with complete OCR on IA's servers but no anonymous access and no lending slot -- so they must come from Brett's physical copies. With OCR now measured at ~0.5s per page, digitizing them is a few minutes of machine time each."
+    "conclusion": "1 of 4 volumes (Book II) is open and downloaded. Books I, III and IV are library-hold-only: complete OCR sits on IA's servers (249KB / 335KB / 585KB) but the items have NO lending-pool record, so they cannot be borrowed either. They must be digitized from Brett's physical copies. At the measured rate (~0.5 s/page), all three together are a few minutes of machine time once scanned.",
+    "related_titles": [
+      {
+        "title": "Training for Transformation in Practice",
+        "identifier": "trainingfortrans0000unse",
+        "year": 2014,
+        "publisher": "Practical Action Publishing, Rugby",
+        "access": "borrowable",
+        "ocr_bytes": 563272,
+        "note": "Abridged/updated edition of the whole series, 176 pp. Its subjects include 'Intercultural communication' - i.e. it touches Book 4's territory. IA lending: print-disabled, needs a loan."
+      },
+      {
+        "title": "PARTNERS Companion to Training for Transformation",
+        "year": 2001,
+        "access": "not_found",
+        "note": "Irish edition rooted in 20 years of practice. Not on IA."
+      }
+    ],
+    "open_lead": "The open Book II copy sits in the 'ServantsOfKnowledge' collection while Book IV sits in 'ServantsOfKnowledge-Print'. Books I and III are in plain 'internetarchivebooks'. Any further copies of I/III/IV may exist under other IA accounts' collections -- worth a re-check if the project grows."
   }
 }
