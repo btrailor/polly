@@ -1,0 +1,68 @@
+{
+  "flowId": "lexicographer-scan",
+  "description": "Scan gateway sessions for extractable patterns and write candidates to cross-agent inbox",
+  "tier": "light",
+  "localOnly": true,
+  "steps": [
+    {
+      "id": "find_sessions",
+      "kind": "script",
+      "command": "python3 ${SYNTAXIS_ROOT}/conductor/domains/syntaxis-pack/helpers/find_sessions.py",
+      "params": {
+        "agents": "main,media-engineer,code-architect,design-engineer,infra-eng,ops-coordinator,the-writer,career-coach",
+        "since_file": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-state.json"
+      },
+      "emits": [
+        "candidate_sessions"
+      ]
+    },
+    {
+      "id": "search_signals",
+      "kind": "script",
+      "command": "python3 ${SYNTAXIS_ROOT}/conductor/domains/syntaxis-pack/helpers/search_signals.py",
+      "params": {
+        "sessions_file": "${steps.find_sessions.candidate_sessions}",
+        "max_sessions": "8"
+      },
+      "emits": [
+        "scored_sessions"
+      ]
+    },
+    {
+      "id": "read_excerpts",
+      "kind": "script",
+      "command": "python3 ${SYNTAXIS_ROOT}/conductor/domains/syntaxis-pack/helpers/read_excerpts.py",
+      "params": {
+        "sessions_file": "${steps.search_signals.scored_sessions}",
+        "max_chars_per_session": "4000",
+        "max_total_chars": "24000"
+      },
+      "emits": [
+        "excerpts"
+      ]
+    },
+    {
+      "id": "extract_candidates",
+      "kind": "infer",
+      "tier": "light",
+      "prompt": "You are the Lexicographer. You are given excerpts from recent agent sessions on an OpenClaw gateway. Your job is to identify extractable patterns \u2014 recurring coding failures, tool-protocol mistakes, shell missteps, prose issues \u2014 and output structured candidates for the cross-agent inbox.\n\nFor each finding, output a JSON object with these fields:\n- skill_area: what domain this belongs to\n- what_was_wrong: the failure pattern (one sentence)\n- what_is_right: the correct approach (one sentence)\n- confidence: low | medium | high\n- evidence: session key and brief context\n- pack_fit: which existing pack this maps to, or \"new pack needed\"\n\nOnly report patterns you can cite from the excerpts. Do not invent failures. If a session has no failures, do not manufacture candidates.\n\nOutput a JSON array of candidate objects. If no candidates are found, output an empty array.\n\n## Excerpts\n\n${steps.read_excerpts.excerpts}",
+      "emits": [
+        "candidates"
+      ]
+    },
+    {
+      "id": "write_inbox",
+      "kind": "script",
+      "command": "python3 ${SYNTAXIS_ROOT}/conductor/domains/syntaxis-pack/helpers/write_inbox.py",
+      "params": {
+        "candidates": "${steps.extract_candidates.candidates}",
+        "inbox_path": "/Users/brettgershon/.openclaw/workspace-the-lexicographer/cross-agent-inbox.md",
+        "scan_state_path": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-state.json"
+      },
+      "emits": [
+        "inbox_summary"
+      ]
+    }
+  ],
+  "on_fail": "warn"
+}
