@@ -1,0 +1,71 @@
+# Reconstructed aleph-builder Dockerfile
+# Source: docker history of locally-built image aleph-builder:latest
+# Image ID: sha256:059b369b464d8009364af217e61aee4b24a2b6201092f44ca17715808559f46c
+# Created: 2026-01-12T21:54:45-05:00
+# Base: Ubuntu 24.04.3 LTS (Noble Numbat), linux/amd64
+#
+# NOTE: This Dockerfile was reverse-engineered from `docker history`.
+# The original build used deprecated/pinned download URLs. Verify each URL
+# before rebuilding; some may be offline or changed.
+
+FROM --platform=linux/amd64 ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Base dependencies
+RUN apt-get update -y && \
+    apt-get install -y \
+      gcc \
+      build-essential \
+      gcc-multilib \
+      lib32z1 \
+      unzip \
+      udisks2 \
+      git \
+      wget \
+      ripgrep \
+      fd-find && \
+    ln -s /usr/bin/fdfind /usr/bin/fd && \
+    rm -rf /var/lib/apt/lists/*
+
+# AVR32 toolchain (Atmel AVR32 AP7/UC3A)
+# Downloaded from samdoshi/avr32-toolchain-linux on GitHub.
+WORKDIR /
+RUN wget --header="Accept: text/html" \
+         --user-agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:21.0) Gecko/20100101 Firefox/21.0" \
+         https://github.com/samdoshi/avr32-toolchain-linux/raw/refs/heads/master/avr32-gnu-toolchain-3.4.3.820-linux.any.x86_64.tar.gz && \
+    tar -xzf avr32-gnu-toolchain-3.4.3.820-linux.any.x86_64.tar.gz && \
+    mv avr32-gnu-toolchain-linux_x86_64/ /root/avr32-toolchain-linux && \
+    rm avr32-gnu-toolchain-3.4.3.820-linux.any.x86_64.tar.gz
+
+# AVR32 headers
+RUN wget --header="Accept: text/html" \
+         --user-agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:21.0) Gecko/20100101 Firefox/21.0" \
+         https://github.com/samdoshi/avr32-toolchain-linux/raw/refs/heads/master/avr32-headers-6.2.0.742.zip && \
+    unzip avr32-headers-6.2.0.742.zip && \
+    cp avr32/ /root/avr32-toolchain-linux/avr32/include -R && \
+    rm -rf avr32-headers-6.2.0.742.zip avr32
+
+# Blackfin toolchain (ADI 2014R1-RC2, i386)
+# The tarball contains paths prefixed with 'opt/', so extract at /.
+WORKDIR /
+RUN wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/i386/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2 && \
+    tar -xjvf blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2 && \
+    rm blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2
+
+# Lua rocks used by Aleph tooling
+RUN apt-get update -y && \
+    apt-get install -y luarocks && \
+    luarocks install luafilesystem && \
+    luarocks install lpack && \
+    luarocks install md5 && \
+    rm -rf /var/lib/apt/lists/*
+
+# PATH / environment for interactive shells
+# NOTE: BUILD.md still requires callers to export PATH explicitly when running
+#       `docker run` commands, because this PATH is only set in .bashrc.
+RUN echo 'export LC_ALL=C' >> ~/.bashrc && \
+    echo 'export PATH=$PATH:/opt/uClinux/bfin-elf/bin' >> ~/.bashrc && \
+    echo 'export PATH=$PATH:~/avr32-toolchain-linux/bin' >> ~/.bashrc
+
+WORKDIR /root
+CMD ["/bin/bash"]
