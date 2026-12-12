@@ -1,0 +1,10 @@
+{
+  "flowId": "lexicographer-scan",
+  "specPath": "conductor/flows/live/lexicographer-scan.flow.json",
+  "specSha256": "69485a4ca5d4376cb07d3491defd5fb6359287b46de4f88dedb229174816dd60",
+  "approvedBy": "Brett Gershon",
+  "approvedAt": "2026-12-12T13:24:58.965Z",
+  "note": "Bug fixes: separate scan timestamp file, CLI fallback paths, search_signals timeout 300s, find_sessions cap 40, best-effort delivery",
+  "stepCount": 5,
+  "modelCalls": 1
+}

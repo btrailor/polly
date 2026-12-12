@@ -11,6 +11,7 @@ Usage:
 
 Environment:
   SYNTAXIS_PARAM_SESSIONS_FILE        — path to JSON array of scored sessions
+                                         (or inline JSON)
   SYNTAXIS_PARAM_MAX_CHARS_PER_SESSION — max chars per session (default 4000)
   SYNTAXIS_PARAM_MAX_TOTAL_CHARS       — max total chars (default 24000)
 
@@ -18,17 +19,33 @@ Output (stdout): text block of excerpts separated by --- markers.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
-import shutil
+
+OPENCLAW_FALLBACK_PATHS = [
+    "/Users/brettgershon/.openclaw/tmp/agent-cli/openclaw",
+    os.path.expanduser("~/.openclaw/tmp/agent-cli/openclaw"),
+]
 
 
-def export_trajectory(session_key: str, workspace: str) -> str:
+def find_openclaw():
+    """Find the openclaw CLI binary."""
+    path = shutil.which("openclaw")
+    if path:
+        return path
+    for p in OPENCLAW_FALLBACK_PATHS:
+        if os.path.isfile(p) and os.access(p, os.X_OK):
+            return p
+    return None
+
+
+def export_trajectory(session_key: str, workspace: str, openclaw_bin: str) -> str:
     """Export a session's trajectory and return the output directory path."""
     try:
         result = subprocess.run(
-            ["openclaw", "sessions", "export-trajectory",
+            [openclaw_bin, "sessions", "export-trajectory",
              "--session-key", session_key, "--json",
              "--workspace", workspace],
             capture_output=True, text=True, timeout=60,
@@ -62,22 +79,19 @@ def extract_text_from_events(events_path: str, max_chars: int) -> str:
             data = evt.get("data", {})
             if not isinstance(data, dict):
                 continue
-            # Trajectory export nests content under data.message.content
             msg = data.get("message", {})
             if not isinstance(msg, dict):
                 continue
             content = msg.get("content", "")
             if isinstance(content, str):
-                pass  # already a string
+                pass
             elif isinstance(content, list):
-                # Extract text blocks (include text and thinking for excerpts)
                 text_parts = []
                 for block in content:
                     if isinstance(block, dict):
                         if block.get("type") == "text":
                             text_parts.append(block.get("text", ""))
                         elif block.get("type") == "thinking":
-                            # Include thinking for context extraction
                             text_parts.append(block.get("thinking", ""))
                     elif isinstance(block, str):
                         text_parts.append(block)
@@ -86,7 +100,6 @@ def extract_text_from_events(events_path: str, max_chars: int) -> str:
                 continue
             if not isinstance(content, str) or not content.strip():
                 continue
-            # Truncate
             if total + len(content) > max_chars:
                 remaining = max_chars - total
                 if remaining > 100:
@@ -102,14 +115,29 @@ def main() -> int:
     max_per = int(os.environ.get("SYNTAXIS_PARAM_MAX_CHARS_PER_SESSION", "4000"))
     max_total = int(os.environ.get("SYNTAXIS_PARAM_MAX_TOTAL_CHARS", "24000"))
 
-    if not sessions_file or not os.path.exists(sessions_file):
+    if not sessions_file:
         print("(no sessions to read)")
         return 1
 
-    sessions = json.loads(open(sessions_file).read())
+    if os.path.exists(sessions_file):
+        sessions = json.loads(open(sessions_file).read())
+    else:
+        try:
+            sessions = json.loads(sessions_file)
+        except json.JSONDecodeError:
+            print("(no sessions to read)")
+            print(f"WARNING: could not parse sessions: {sessions_file[:100]}", file=sys.stderr)
+            return 1
+
     if not sessions:
         print("(no sessions to read)")
         return 0
+
+    openclaw_bin = find_openclaw()
+    if not openclaw_bin:
+        print("(no sessions to read)")
+        print("ERROR: openclaw CLI not found", file=sys.stderr)
+        return 1
 
     tmpdir = tempfile.mkdtemp(prefix="lex-read-")
     try:
@@ -119,7 +147,7 @@ def main() -> int:
             key = s.get("key", "")
             if not key:
                 continue
-            output_dir = export_trajectory(key, tmpdir)
+            output_dir = export_trajectory(key, tmpdir, openclaw_bin)
             if not output_dir:
                 continue
             events_path = os.path.join(output_dir, "events.jsonl")
