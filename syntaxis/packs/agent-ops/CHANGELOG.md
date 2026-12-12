@@ -1,5 +1,22 @@
 # Agent Operations Pack — CHANGELOG
 
+## 0.2.0 — 2026-12-12
+
+Folded 2 candidates from Scan 2 (Dec 9) into existing skills.
+
+**Folded:**
+
+| Candidate | Folded into | Change |
+|-----------|-------------|--------|
+| #7 (unbounded shell scans on large logs/dirs, medium, recurrence 1) | agent-ops-shell-discipline | New section: "Bounding output on unknown-size inputs" + new DO NOT about unbounded grep/ls/find/cat |
+| #9 (serial verification loop before delegation, low, recurrence 2) | agent-ops-tool-protocol | New section: "Verification budget before delegation" + new DO NOT about >5 sequential verification rounds |
+
+**Inject budget:** 9,763 chars total body (was 7,946), 3,301 chars largest entry (was 2,395). Still well under 60K total / 20K per-file caps.
+
+**Still open:** Candidates #6 (missing REGISTRY.md) and #8 (Docker volume path) — both single low-confidence observations, awaiting recurrence.
+
+**Status:** TESTED (fold_back check passes, all 4 [same]). Not yet VERIFIED (no A/B run).
+
 ## 0.1.0 — 2026-12-07
 
 Initial pack created from Scan 1 of the cross-agent self-improvement loop.
