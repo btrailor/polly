@@ -11,7 +11,9 @@ Usage:
 
 Environment:
   SYNTAXIS_PARAM_AGENTS     — comma-separated agent ids to include
-  SYNTAXIS_PARAM_SINCE_FILE — path to state file with last-scan timestamp
+  SYNTAXIS_PARAM_SINCE_FILE — path to file with last-scan timestamp (separate
+                              from the flow runner's state file)
+  SYNTAXIS_PARAM_LIMIT      — max sessions to return (default 50)
 
 Output (stdout): JSON array of {key, agentId, displayName, updatedAt, model}
 """
@@ -19,7 +21,6 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime, timezone
 
 DEFAULT_AGENTS = [
     "main", "media-engineer", "code-architect", "design-engineer",
@@ -29,12 +30,34 @@ DEFAULT_AGENTS = [
 # Session kinds to exclude (system automation, not user work)
 EXCLUDE_KINDS = {"cron"}
 
+# Fallback paths for the openclaw CLI — the cron's isolated session may
+# not have it on PATH, so we try these locations in order.
+OPENCLAW_FALLBACK_PATHS = [
+    "/Users/brettgershon/.openclaw/tmp/agent-cli/openclaw",
+    os.path.expanduser("~/.openclaw/tmp/agent-cli/openclaw"),
+]
+
+
+def find_openclaw():
+    """Find the openclaw CLI binary."""
+    # Try PATH first
+    import shutil
+    path = shutil.which("openclaw")
+    if path:
+        return path
+    # Fall back to known locations
+    for p in OPENCLAW_FALLBACK_PATHS:
+        if os.path.isfile(p) and os.access(p, os.X_OK):
+            return p
+    return None
+
 
 def main() -> int:
     agents_str = os.environ.get("SYNTAXIS_PARAM_AGENTS", "")
     agents = [a.strip() for a in agents_str.split(",") if a.strip()] or DEFAULT_AGENTS
     agents_set = set(agents)
     since_file = os.environ.get("SYNTAXIS_PARAM_SINCE_FILE", "")
+    limit = int(os.environ.get("SYNTAXIS_PARAM_LIMIT", "50"))
 
     # Determine the "since" timestamp (epoch ms)
     since_ts = 0
@@ -45,15 +68,22 @@ def main() -> int:
         except Exception:
             pass
 
+    # Find the openclaw CLI
+    openclaw = find_openclaw()
+    if not openclaw:
+        print("[]", end="")
+        print("ERROR: openclaw CLI not found on PATH or in fallback locations", file=sys.stderr)
+        return 1
+
     # Query sessions via openclaw CLI
     try:
         result = subprocess.run(
-            ["openclaw", "sessions", "list", "--all-agents", "--json", "--limit", "all"],
-            capture_output=True, text=True, timeout=60,
+            [openclaw, "sessions", "list", "--all-agents", "--json", "--limit", "all"],
+            capture_output=True, text=True, timeout=90,
         )
         if result.returncode != 0:
             print("[]", end="")
-            print(f"WARNING: openclaw sessions list failed: {result.stderr[:200]}", file=sys.stderr)
+            print(f"WARNING: openclaw sessions list failed (exit {result.returncode}): {result.stderr[:200]}", file=sys.stderr)
             return 0
         data = json.loads(result.stdout)
     except Exception as e:
@@ -76,7 +106,6 @@ def main() -> int:
             continue
         if s.get("kind", "") in EXCLUDE_KINDS:
             continue
-        # Skip archived sessions
         if s.get("archived", False):
             continue
         updated = s.get("updatedAt", 0)
@@ -91,8 +120,10 @@ def main() -> int:
             "totalTokens": s.get("totalTokens", 0),
         })
 
-    # Sort by recency (most recent first)
+    # Sort by recency (most recent first) and apply limit
     candidates.sort(key=lambda c: c["updatedAt"], reverse=True)
+    if limit > 0:
+        candidates = candidates[:limit]
 
     print(json.dumps(candidates, separators=(",", ":")))
     return 0

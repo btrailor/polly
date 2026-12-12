@@ -10,7 +10,8 @@
       "command": "python3 ${SYNTAXIS_ROOT}/conductor/domains/syntaxis-pack/helpers/find_sessions.py",
       "params": {
         "agents": "main,media-engineer,code-architect,design-engineer,infra-eng,ops-coordinator,the-writer,career-coach",
-        "since_file": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-state.json"
+        "since_file": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-timestamp.json",
+        "limit": "40"
       },
       "emits": [
         "candidate_sessions"
@@ -26,7 +27,8 @@
       },
       "emits": [
         "scored_sessions"
-      ]
+      ],
+      "timeout": 300
     },
     {
       "id": "read_excerpts",
@@ -57,7 +59,7 @@
       "params": {
         "candidates": "${steps.extract_candidates.candidates}",
         "inbox_path": "/Users/brettgershon/.openclaw/workspace-the-lexicographer/cross-agent-inbox.md",
-        "scan_state_path": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-state.json"
+        "scan_state_path": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-timestamp.json"
       },
       "emits": [
         "inbox_summary"
