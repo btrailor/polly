@@ -3,7 +3,7 @@
   "packId": "agent-ops",
   "name": "Agent Operations",
   "description": "Pattern pack of operational skills for OpenClaw agents — tool-protocol usage, shell discipline, API introspection, and macOS operations. Extracted from cross-agent session scanning.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "pattern",
   "license": "MIT",
   "author": "The Lexicographer",
@@ -28,7 +28,9 @@
       "id": "agent-ops-tool-protocol",
       "name": "OpenClaw Tool Protocol",
       "type": "pattern",
-      "techniqueIds": ["tool-protocol"],
+      "techniqueIds": [
+        "tool-protocol"
+      ],
       "requires": [],
       "file": "./patterns/tool-protocol.json",
       "deprecated": false
@@ -37,7 +39,9 @@
       "id": "agent-ops-shell-discipline",
       "name": "Shell Discipline",
       "type": "pattern",
-      "techniqueIds": ["shell-discipline"],
+      "techniqueIds": [
+        "shell-discipline"
+      ],
       "requires": [],
       "file": "./patterns/shell-discipline.json",
       "deprecated": false
@@ -46,7 +50,9 @@
       "id": "agent-ops-api-introspection",
       "name": "API Introspection",
       "type": "pattern",
-      "techniqueIds": ["api-introspection"],
+      "techniqueIds": [
+        "api-introspection"
+      ],
       "requires": [],
       "file": "./patterns/api-introspection.json",
       "deprecated": false
@@ -55,7 +61,9 @@
       "id": "agent-ops-macos-ops",
       "name": "macOS Operations",
       "type": "pattern",
-      "techniqueIds": ["macos-ops"],
+      "techniqueIds": [
+        "macos-ops"
+      ],
       "requires": [],
       "file": "./patterns/macos-ops.json",
       "deprecated": false
