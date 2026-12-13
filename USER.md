@@ -33,9 +33,13 @@ Use one directive per entry:
 
 - Use pure OpenClaw for agent work. The parallel Hermes framework is abandoned as of 2026-11-03 and its runtime is archived under `~/.openclaw/archive/retired-agents-20261103/`. Do not reintroduce Hermes, its launchd gateways, or its plugin pattern.
 
-<!-- observed: YYYY-MM-DD | status: active -->
+<!-- observed: 2026-11-22 | status: active -->
 
-- Prefer ...
+- Use SSH for git pushes to `btrailor/btrailor.github.io`. The `gh` OAuth token for `btrailor` lacks the `workflow` scope, so any commit touching `.github/workflows/*.yml` is rejected over HTTPS. SSH keys are unaffected. Set the remote to `git@github.com:btrailor/btrailor.github.io.git`.
+
+<!-- observed: 2026-11-22 | status: active -->
+
+- Publish long-form writing from Ghost; `digitalartifacts.studio/scrolls` is the canonical public location. The Mac Studio syncs Ghost hourly via launchd; never re-add a GitHub-hosted Ghost sync workflow (Ghost is on a private LAN that CI runners cannot reach).
 
 ## Related
 

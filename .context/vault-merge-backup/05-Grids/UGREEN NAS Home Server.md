@@ -28,8 +28,8 @@ aliases:
 **Status**: 🍎 Bearing — fully operational, actively maintained
 **Hardware**: UGREEN NASync DXP2800 (Intel N100, 16GB RAM)
 **Storage**: 15TB pool1 (2×8TB RAID), 4TB pool2 (2×4TB RAID)
-**Network**: 192.168.1.199 (eth1), Tailscale mesh VPN
-**Last updated**: 2026-05-21
+**Network**: 192.168.1.233 (eth1, via network switch), Tailscale mesh VPN
+**Last updated**: 2026-12-06
 
 ---
 
@@ -65,8 +65,8 @@ aliases:
 
 | Interface | IP | Purpose |
 |---|---|---|
-| eth0 | 169.254.13.117 | Link-local fallback |
-| eth1 | 192.168.1.199 | Primary LAN |
+| eth0 | 169.254.13.117 | Link-local fallback (retired — moved to switch) |
+| eth1 | 192.168.1.233 | Primary LAN (via network switch) |
 | Tailscale | 100.65.22.77 | Mesh VPN (all devices) |
 
 ### Tailscale Mesh
@@ -182,11 +182,13 @@ aliases:
 | **Immich Mobile** | iOS app syncs photos via Tailscale to NAS |
 | **Ghost Publishing** | digitalartifacts.studio blog, self-hosted |
 | **Mac Studio Access** | SMB mount for vault, SSH for deep scans |
+| **Static IP** | Set via router DHCP reservation or NAS control panel (see Maintenance Notes) |
 
 ---
 
 ## Maintenance Notes
 
+- **Static IP**: Recommend reserving `192.168.1.233` in your router's DHCP settings, or setting a manual IP in the NAS control panel under **Settings → Network → Ethernet → Manual / Static IP**.
 - **RAID Health**: Monitor via UGREEN web UI
 - **Docker Updates**: Weekly image pulls via Portainer or cron
 - **Backup Strategy**: 

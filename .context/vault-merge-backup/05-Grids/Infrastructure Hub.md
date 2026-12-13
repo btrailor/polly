@@ -12,7 +12,7 @@ stage: human
 
 The canonical source of truth for all personal infrastructure. Every system, service, and network component lives here with [[wiki links]] to detail notes.
 
-> **Last updated**: 2026-06-09  
+> **Last updated**: 2026-12-06  
 > **Owner**: Brett Gershon  
 > **Scope**: All Grid systems operating on home network and cloud
 
@@ -21,8 +21,8 @@ The canonical source of truth for all personal infrastructure. Every system, ser
 ## Network Infrastructure
 
 ### NAS (UGREEN)
-- **IP**: `192.168.1.199`
-- **SSH**: `Brett.Gershon@192.168.1.199`
+- **IP**: `192.168.1.233`
+- **SSH**: `Brett.Gershon@192.168.1.233`
 - **Volumes**:
   - `/volume1/documents/` — main documents
     - `icloud-restore/` — iCloud Drive archive

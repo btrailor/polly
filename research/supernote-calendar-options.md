@@ -271,3 +271,25 @@ deployment could serve both.
 - Whether Brett's iCloud reminders are the new non-CalDAV format (affects the
   Task Hub Apple Reminders connector only, not calendars).
 - Real-world reliability of Task Hub's Google OAuth path over long periods.
+
+---
+
+## 10. RESOLVED 2026-11-06 — the aggregation is live
+
+The end-to-end run that could not be verified earlier has now been done and measured.
+
+- **Target:** the Google **primary** calendar of `brett.gershon@gmail.com`. The old
+  "Gershon Shared Calendar" was only its *label*; renaming it to "calendar" and removing
+  sharing made the primary itself private (ACL: only the owner). So the requirement
+  "my main calendar shows events from all my calendars" is satisfied natively — the
+  Supernote app renders the primary, and Task Hub fills the primary.
+- **Sources:** iCloud (Family 270, Personal 13, Project Time 4, Focus Blocks 0), read-only.
+- **Result:** primary 1751 → 2030 events; 279 added, 0 removed, 0 changed; no new duplicates;
+  no deletions; repeat sync writes nothing.
+- **Two design constraints that are not obvious** (both verified in Task Hub's source):
+  1. The target must be **write-only**. Task Hub merges a remote event into an existing
+     group item when exactly one item shares its title, so a readable primary would let
+     iCloud events merge into real personal events and then rewrite their dates.
+  2. The **Apple connector loses recurring rules** — Apple returns a recurring event as
+     master + occurrences sharing one UID, and an occurrence (no RRULE) clears the master's
+     rule, pinning the series to one date. Fixed by a bind-mounted override on the NAS.
