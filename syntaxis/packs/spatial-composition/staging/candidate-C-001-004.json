@@ -1,0 +1,27 @@
+{
+  "id": "C-001-004",
+  "name": "Diagonal Tension",
+  "description": "Blended: Divergent Fan + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "tension-line"
+    ],
+    "seed": 3428719951,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "tension-line"
+  ],
+  "score": 0.8411043273866924,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

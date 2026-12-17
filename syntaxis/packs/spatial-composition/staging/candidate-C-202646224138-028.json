@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-028",
+  "name": "Breakout Division",
+  "description": "Blended: Margin Breakout + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "radial-expansion"
+    ],
+    "seed": 2400442668,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "radial-expansion"
+  ],
+  "score": 0.6753388485414658,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.928Z"
+}

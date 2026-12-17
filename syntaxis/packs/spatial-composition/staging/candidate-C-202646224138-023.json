@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-023",
+  "name": "Study Grid",
+  "description": "Blended: Layered Overlay + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "C-202644-021"
+    ],
+    "seed": 77884693,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "016",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "layered-overlay",
+    "C-202644-021"
+  ],
+  "score": 0.7925,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

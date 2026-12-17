@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-015",
+  "name": "Asymmetric Asymmetry",
+  "description": "Blended: Asymmetric Balance + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "layered-overlay"
+    ],
+    "seed": 262781,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "layered-overlay"
+  ],
+  "score": 0.7671390564634781,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

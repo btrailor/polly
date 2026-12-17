@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-011",
+  "name": "Diagonal Fan",
+  "description": "Blended: Convergent Stream + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "divergent-fan"
+    ],
+    "seed": 478525457,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "convergent-stream",
+    "divergent-fan"
+  ],
+  "score": 0.8205980306774349,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

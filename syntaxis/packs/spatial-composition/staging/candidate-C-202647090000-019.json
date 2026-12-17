@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-019",
+  "name": "Modular Dominant",
+  "description": "Blended: Rhythmic Stripes + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "dominant-void"
+    ],
+    "seed": 317971830,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "dominant-void"
+  ],
+  "score": 0.7886770833335505,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

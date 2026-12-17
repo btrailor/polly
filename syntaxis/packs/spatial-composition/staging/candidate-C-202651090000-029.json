@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-029",
+  "name": "Convergent Breakout",
+  "description": "Blended: Triangulation + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202644-021"
+    ],
+    "seed": 4252043661,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "011",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202644-021"
+  ],
+  "score": 0.6875,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

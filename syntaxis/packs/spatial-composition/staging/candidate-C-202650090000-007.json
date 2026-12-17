@@ -1,0 +1,29 @@
+{
+  "id": "C-202650090000-007",
+  "name": "Shifted Diagonal",
+  "description": "Blended: Radial Expansion + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "C-202645-008"
+    ],
+    "seed": 4203587131,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "007",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "radial-expansion",
+    "C-202645-008"
+  ],
+  "score": 0.7440207428469121,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

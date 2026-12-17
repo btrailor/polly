@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-019",
+  "name": "Shifted Field",
+  "description": "Blended: Dominant Void + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "convergent-stream"
+    ],
+    "seed": 4089955214,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "convergent-stream"
+  ],
+  "score": 0.826327248609485,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

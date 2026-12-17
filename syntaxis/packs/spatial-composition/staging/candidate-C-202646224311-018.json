@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-018",
+  "name": "Nested Lattice",
+  "description": "Blended: Triangulation + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "margin-breakout"
+    ],
+    "seed": 2841022017,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "margin-breakout"
+  ],
+  "score": 0.6634414778206366,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

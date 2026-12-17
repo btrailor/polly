@@ -1,0 +1,26 @@
+{
+  "id": "C-202649090000-005",
+  "name": "Modular Overlay",
+  "description": "Blended: Asymmetric Balance + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "convergent-stream"
+    ],
+    "seed": 2939769669,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "convergent-stream"
+  ],
+  "score": 0.8846400780137875,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.559Z"
+}

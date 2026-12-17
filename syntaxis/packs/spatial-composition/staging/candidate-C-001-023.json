@@ -1,0 +1,26 @@
+{
+  "id": "C-001-023",
+  "name": "Modular Asymmetry",
+  "description": "Blended: Convergent Stream + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "radial-expansion"
+    ],
+    "seed": 1358675244,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "radial-expansion"
+  ],
+  "score": 0.8105761544935598,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

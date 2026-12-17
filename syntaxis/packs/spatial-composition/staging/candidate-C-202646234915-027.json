@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-027",
+  "name": "Orbital Rhythmic",
+  "description": "Blended: Rhythmic Stripes + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "layered-overlay"
+    ],
+    "seed": 2143375551,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "layered-overlay"
+  ],
+  "score": 0.7085712112725326,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.642Z"
+}

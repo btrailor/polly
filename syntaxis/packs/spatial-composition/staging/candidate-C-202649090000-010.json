@@ -1,0 +1,26 @@
+{
+  "id": "C-202649090000-010",
+  "name": "Stacked Study",
+  "description": "Blended: Margin Breakout + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "dominant-void"
+    ],
+    "seed": 1728208164,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "margin-breakout",
+    "dominant-void"
+  ],
+  "score": 0.8897946519693943,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

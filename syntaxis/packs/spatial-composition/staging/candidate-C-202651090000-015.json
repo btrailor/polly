@@ -1,0 +1,28 @@
+{
+  "id": "C-202651090000-015",
+  "name": "Diagonal Void",
+  "description": "Blended: Asymmetric Stripes + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "dominant-void"
+    ],
+    "seed": 4235521214,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "027",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "C-033-002",
+    "dominant-void"
+  ],
+  "score": 0.8324298950612736,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

@@ -3,24 +3,24 @@
 // Scaffold tests for Syntaxis runtime
 // Uses Node.js built-in test runner (node:test)
 
-const { describe, it, before, after } = require('node:test');
+const { describe, it } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { SyntaxisScaffolds, SyntaxisRuntime, SyntaxisError } = require('./syntaxis-runtime');
+const { SyntaxisScaffolds, SyntaxisRuntime } = require('./syntaxis-runtime');
 
 const SCAFFOLDS_DIR = path.join(__dirname, '..', '..', 'scaffolds');
 
 describe('SyntaxisScaffolds — loading', () => {
-  it('should load all 3 reference scaffolds', () => {
+  it('should load all 5 reference scaffolds', () => {
     const s = new SyntaxisScaffolds(SCAFFOLDS_DIR);
     s.load();
     const list = s.list();
-    assert.strictEqual(list.length, 4, `Expected 4 scaffolds, got ${list.length}`);
+    assert.strictEqual(list.length, 5, `Expected 5 scaffolds, got ${list.length}`);
 
     const ids = list.map(x => x.id).sort();
-    assert.deepStrictEqual(ids, ['design-engine', 'nodejs-generic', 'norns-script', 'story-piece']);
+    assert.deepStrictEqual(ids, ['aleph-module', 'design-engine', 'nodejs-generic', 'norns-script', 'story-piece']);
   });
 
   it('each scaffold should have correct metadata', () => {
@@ -304,9 +304,9 @@ describe('SyntaxisRuntime scaffold integration', () => {
     const r = new SyntaxisRuntime(packDir);
     r.loadScaffolds();
     const list = r.listScaffolds();
-    assert.ok(list.length === 4, `Expected 4 scaffolds, got ${list.length}`);
+    assert.ok(list.length === 5, `Expected 5 scaffolds, got ${list.length}`);
     const ids = list.map(x => x.id).sort();
-    assert.deepStrictEqual(ids, ['design-engine', 'nodejs-generic', 'norns-script', 'story-piece']);
+    assert.deepStrictEqual(ids, ['aleph-module', 'design-engine', 'nodejs-generic', 'norns-script', 'story-piece']);
   });
 
   it('should instantiate scaffold via SyntaxisRuntime', () => {
@@ -598,6 +598,168 @@ describe('SyntaxisScaffolds — hook enforcement', () => {
       }
     } finally {
       fs.rmSync(tmpScaffoldDir, { recursive: true, force: true });
+    }
+  });
+});
+describe('SyntaxisScaffolds — variable and path safety', () => {
+  function makeTempScaffold(manifest, files) {
+    const tmpScaffoldDir = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-safe-'));
+    const sub = path.join(tmpScaffoldDir, manifest.scaffoldId);
+    fs.mkdirSync(path.join(sub, 'files'), { recursive: true });
+    for (const [name, content] of Object.entries(files)) {
+      fs.writeFileSync(path.join(sub, 'files', name), content);
+    }
+    fs.writeFileSync(path.join(sub, 'scaffold.json'), JSON.stringify(manifest));
+    return tmpScaffoldDir;
+  }
+
+  it('should neutralize a variable value that breaks out of a shell quote', () => {
+    const tmpScaffoldDir = makeTempScaffold({
+      syntaxisVersion: '1.0.0',
+      scaffoldId: 'test-inject',
+      name: 'Test',
+      version: '1.0.0',
+      variables: [{ name: 'NAME', description: 'n', default: 'x', required: true }],
+      files: [{ source: 'files/a.txt', target: 'a.txt' }],
+      postInstantiate: ["echo 'hi {{NAME}}'"],
+    }, { 'a.txt': 'hello' });
+    const tmpTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-inject-'));
+    const marker = path.join(tmpTarget, 'PWNED');
+    try {
+      const s = new SyntaxisScaffolds(tmpScaffoldDir);
+      s.load();
+      // The payload tries to close the quote and run a second command.
+      // It must be neutralised: no second command runs, no marker file.
+      const result = s.instantiate('test-inject', tmpTarget, { NAME: `x'; touch ${marker}; echo '` });
+      assert.strictEqual(result.commands.length, 1);
+      assert.ok(!fs.existsSync(marker), 'injection must not execute');
+      assert.ok(result.commands[0].includes("'\\''"), 'quote should be escaped');
+    } finally {
+      fs.rmSync(tmpTarget, { recursive: true, force: true });
+      fs.rmSync(tmpScaffoldDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should escape a single quote inside a shell value rather than execute it', () => {
+    const tmpScaffoldDir = makeTempScaffold({
+      syntaxisVersion: '1.0.0',
+      scaffoldId: 'test-quote',
+      name: 'Test',
+      version: '1.0.0',
+      variables: [{ name: 'NAME', description: 'n', default: 'x', required: true }],
+      files: [{ source: 'files/a.txt', target: 'a.txt' }],
+      postInstantiate: ["echo 'hi {{NAME}}'"],
+    }, { 'a.txt': 'hello' });
+    const tmpTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-quote-'));
+    try {
+      const s = new SyntaxisScaffolds(tmpScaffoldDir);
+      s.load();
+      const result = s.instantiate('test-quote', tmpTarget, { NAME: "it's fine" });
+      assert.strictEqual(result.commands.length, 1);
+      assert.ok(result.commands[0].includes("it'\\''s fine"), 'quote should be escaped, not stripped');
+    } finally {
+      fs.rmSync(tmpTarget, { recursive: true, force: true });
+      fs.rmSync(tmpScaffoldDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should reject a target path that escapes the instantiation directory', () => {
+    const tmpScaffoldDir = makeTempScaffold({
+      syntaxisVersion: '1.0.0',
+      scaffoldId: 'test-escape',
+      name: 'Test',
+      version: '1.0.0',
+      variables: [{ name: 'NAME', description: 'n', default: 'x', required: true }],
+      files: [{ source: 'files/a.txt', target: '{{NAME}}.txt' }],
+    }, { 'a.txt': 'hello' });
+    const tmpTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-escape-'));
+    try {
+      const s = new SyntaxisScaffolds(tmpScaffoldDir);
+      s.load();
+      assert.throws(() => s.instantiate('test-escape', tmpTarget, { NAME: '../escaped' }), (err) => {
+        assert.strictEqual(err.code, 'SCAFFOLD_PATH_ESCAPE');
+        return true;
+      });
+    } finally {
+      fs.rmSync(tmpTarget, { recursive: true, force: true });
+      fs.rmSync(tmpScaffoldDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should reject a variable value that does not match its pattern', () => {
+    const tmpScaffoldDir = makeTempScaffold({
+      syntaxisVersion: '1.0.0',
+      scaffoldId: 'test-pattern',
+      name: 'Test',
+      version: '1.0.0',
+      variables: [{ name: 'NAME', description: 'n', default: 'ok', required: true, pattern: '^[A-Za-z_][A-Za-z0-9_]*$' }],
+      files: [{ source: 'files/a.txt', target: '{{NAME}}.txt' }],
+    }, { 'a.txt': 'hello' });
+    const tmpTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-pattern-'));
+    try {
+      const s = new SyntaxisScaffolds(tmpScaffoldDir);
+      s.load();
+      assert.throws(() => s.instantiate('test-pattern', tmpTarget, { NAME: '9bad-name' }), (err) => {
+        assert.strictEqual(err.code, 'SCAFFOLD_VARIABLE_INVALID');
+        return true;
+      });
+      // A valid value still instantiates.
+      const ok = s.instantiate('test-pattern', tmpTarget, { NAME: 'good_name' });
+      assert.ok(ok.files.includes('good_name.txt'));
+    } finally {
+      fs.rmSync(tmpTarget, { recursive: true, force: true });
+      fs.rmSync(tmpScaffoldDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('SyntaxisScaffolds — aleph-module', () => {
+  it('should instantiate a coherent Aleph module directory', () => {
+    const tmpTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'aleph-module-'));
+    try {
+      const s = new SyntaxisScaffolds(SCAFFOLDS_DIR);
+      s.load();
+      const result = s.instantiate('aleph-module', tmpTarget, { MODULE_NAME: 'gain' });
+
+      // The file set is fixed: the Makefile is named Makefile, params are params.*
+      assert.deepStrictEqual(result.files.slice().sort(), [
+        'Makefile', 'gain.c', 'gain.lds',
+        'module_custom.h', 'params.c', 'params.h', 'version.mk'
+      ]);
+
+      // No placeholder may survive into an instantiated file.
+      for (const f of result.files) {
+        const content = fs.readFileSync(path.join(tmpTarget, f), 'utf8');
+        assert.ok(!content.includes('{{'), `${f} still contains a placeholder`);
+      }
+
+      // The Blackfin object format must survive parameterisation.
+      const lds = fs.readFileSync(path.join(tmpTarget, 'gain.lds'), 'utf8');
+      assert.ok(lds.includes('OUTPUT_FORMAT("elf32-bfin"'), 'lds lost the Blackfin output format');
+
+      // module_name must not drift from the generated filenames.
+      const mk = fs.readFileSync(path.join(tmpTarget, 'Makefile'), 'utf8');
+      assert.ok(mk.includes('module_name = gain'), 'Makefile module_name did not follow MODULE_NAME');
+      assert.ok(mk.includes('gain.o'), 'Makefile does not compile gain.c');
+      assert.ok(mk.includes('gain.c'), 'Makefile sim sources do not include gain.c');
+
+      // The two include guards must be distinct, and params.h keeps its name.
+      const custom = fs.readFileSync(path.join(tmpTarget, 'module_custom.h'), 'utf8');
+      const params = fs.readFileSync(path.join(tmpTarget, 'params.h'), 'utf8');
+      const customGuard = custom.match(/#ifndef\s+(\S+)/)[1];
+      const paramsGuard = params.match(/#ifndef\s+(\S+)/)[1];
+      assert.notStrictEqual(customGuard, paramsGuard, 'include guards collide');
+      assert.ok(customGuard.includes('CUSTOM'), 'module_custom.h guard is not namespaced');
+      assert.ok(paramsGuard.includes('PARAMS'), 'params.h guard is not namespaced');
+      assert.ok(custom.includes('#include "params.h"'), 'params.h must be included by its real name');
+
+      // The module source must declare the lifecycle the firmware calls.
+      const src = fs.readFileSync(path.join(tmpTarget, 'gain.c'), 'utf8');
+      assert.ok(src.includes('void module_init(void)'), 'missing module_init');
+      assert.ok(src.includes('void module_process_frame(void)'), 'missing module_process_frame');
+      assert.ok(src.includes('"gain"'), 'gModuleData->name does not match MODULE_NAME');
+    } finally {
+      fs.rmSync(tmpTarget, { recursive: true, force: true });
     }
   });
 });

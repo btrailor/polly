@@ -1,0 +1,27 @@
+{
+  "id": "C-001-009",
+  "name": "Modular Inset",
+  "description": "Blended: Margin Breakout + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "triangulation"
+    ],
+    "seed": 3938142474,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "triangulation"
+  ],
+  "score": 0.6634414778206366,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

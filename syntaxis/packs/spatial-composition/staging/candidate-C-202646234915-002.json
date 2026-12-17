@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-002",
+  "name": "Fragmented Grid",
+  "description": "Blended: Convergent Stream + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-202645-002"
+    ],
+    "seed": 164516954,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-202645-002"
+  ],
+  "score": 0.856022657540635,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.640Z"
+}

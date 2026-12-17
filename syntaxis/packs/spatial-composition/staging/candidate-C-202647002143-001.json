@@ -1,0 +1,29 @@
+{
+  "id": "C-202647002143-001",
+  "name": "Tension Inset",
+  "description": "Blended: Asymmetric Study + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "C-202645-008"
+    ],
+    "seed": 448990373,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "C-202645-008"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.746Z"
+}

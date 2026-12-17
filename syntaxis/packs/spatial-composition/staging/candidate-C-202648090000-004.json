@@ -1,0 +1,29 @@
+{
+  "id": "C-202648090000-004",
+  "name": "Shifted Columnar",
+  "description": "Blended: Columnar Division + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "C-202645-008"
+    ],
+    "seed": 159015338,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "007",
+    "023",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "C-202645-008"
+  ],
+  "score": 0.762115449212472,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.500Z"
+}

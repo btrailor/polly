@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-008",
+  "name": "Modular Mass",
+  "description": "Blended: Radial Expansion + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "triangulation"
+    ],
+    "seed": 2354314642,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "011",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "triangulation"
+  ],
+  "score": 0.8319987612719267,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.746Z"
+}

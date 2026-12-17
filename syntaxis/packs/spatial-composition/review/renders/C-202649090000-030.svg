@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Modular Grid</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Score: 0.709 · Parents: margin-breakout + rhythmic-stripes · Seed: 994683388</text>
+  <rect x="179" y="152" width="413" height="300" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.60"/>
+  <text x="183" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">cell</text>
+  <rect x="125" y="73" width="50" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.50"/>
+  <text x="129" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">stripe</text>
+  <rect x="203" y="73" width="51" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.59"/>
+  <text x="207" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">stripe</text>
+  <rect x="282" y="73" width="30" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.49"/>
+  <rect x="361" y="73" width="34" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.59"/>
+  <rect x="211" y="508" width="378" height="90" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6,2" opacity="0.63"/>
+  <text x="215" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">breakout</text>
+  <rect x="439" y="73" width="36" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.47"/>
+  <rect x="518" y="73" width="52" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.58"/>
+  <text x="522" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">stripe</text>
+  <rect x="597" y="73" width="56" height="450" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.48"/>
+  <text x="601" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">stripe</text>
+  <rect x="56" y="48" width="688" height="500" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="2,4" opacity="0.40"/>
+  <text x="60" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">bleed-rule</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">10 zones</text>
+</svg>

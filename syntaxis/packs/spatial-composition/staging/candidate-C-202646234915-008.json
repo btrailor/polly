@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-008",
+  "name": "Asymmetric Field",
+  "description": "Blended: Tension Line + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-033-002"
+    ],
+    "seed": 2351051314,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "tension-line",
+    "C-033-002"
+  ],
+  "score": 0.741547843768655,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.640Z"
+}

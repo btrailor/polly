@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-004",
+  "name": "Balance Fan",
+  "description": "Blended: Asymmetric Balance + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "margin-breakout"
+    ],
+    "seed": 2588036530,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "margin-breakout"
+  ],
+  "score": 0.7867939560454977,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

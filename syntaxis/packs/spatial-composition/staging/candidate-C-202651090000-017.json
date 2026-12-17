@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-017",
+  "name": "Modular Overlay",
+  "description": "Blended: Radial Expansion + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "tension-line"
+    ],
+    "seed": 1724817402,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "radial-expansion",
+    "tension-line"
+  ],
+  "score": 0.8390810298350898,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-008",
+  "name": "Asymmetric Division",
+  "description": "Blended: Divergent Fan + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "triangulation"
+    ],
+    "seed": 2572303417,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "triangulation"
+  ],
+  "score": 0.7965220588235296,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

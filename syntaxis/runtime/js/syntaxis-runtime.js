@@ -5,7 +5,6 @@ const path = require('path');
 const {
   ContextBudget
 } = require('./contextBudget');
-const crypto = require('crypto');
 const os = require('os');
 
 const DEFAULT_SAFE_MARGIN = { x: 56, y: 48, right: 56, bottom: 52 };
@@ -823,7 +822,7 @@ class SyntaxisRuntime {
       let existing = null;
       try {
         existing = JSON.parse(fs.readFileSync(file, 'utf8'));
-      } catch (e) {
+      } catch {
         existing = null;
       }
       if (existing && existing.approved) {
@@ -990,7 +989,7 @@ class SyntaxisRuntime {
       }
       try {
         scaffold = this.getScaffold(config.scaffoldId);
-      } catch (e) {
+      } catch {
         // SCAFFOLD_NOT_FOUND — pass null, calculator uses defaults
       }
     }
@@ -1068,6 +1067,15 @@ class SyntaxisScaffolds {
           `Scaffold ${dirName}: file entry must have source and target`);
       }
     }
+    for (const v of manifest.variables || []) {
+      if (v.pattern === undefined) continue;
+      try {
+        new RegExp(v.pattern);
+      } catch {
+        throw new SyntaxisError('SCAFFOLD_MANIFEST_INVALID',
+          `Scaffold ${dirName}: variable ${v.name} has an invalid pattern: ${v.pattern}`);
+      }
+    }
     return true;
   }
 
@@ -1113,14 +1121,15 @@ class SyntaxisScaffolds {
     const runCommands = [];
 
     for (const fileEntry of manifest.files) {
-      const sourcePath = path.join(scaffoldDir, this._substitute(fileEntry.source, resolvedVars));
+      const sourcePath = this._assertWithin(scaffoldDir,
+        path.join(scaffoldDir, this._substitute(fileEntry.source, resolvedVars)), 'source');
       if (!fs.existsSync(sourcePath)) {
         throw new SyntaxisError('SCAFFOLD_FILE_MISSING',
           `Source file not found: ${fileEntry.source} (resolved: ${sourcePath})`);
       }
 
       const targetRel = this._substitute(fileEntry.target, resolvedVars);
-      const targetPath = path.join(dir, targetRel);
+      const targetPath = this._assertWithin(dir, path.join(dir, targetRel), 'target');
       fs.mkdirSync(path.dirname(targetPath), { recursive: true });
 
       let content = fs.readFileSync(sourcePath, 'utf8');
@@ -1135,7 +1144,7 @@ class SyntaxisScaffolds {
     if (manifest.postInstantiate && manifest.postInstantiate.length > 0) {
       const { execSync } = require('child_process');
       for (const cmd of manifest.postInstantiate) {
-        const resolvedCmd = this._substitute(cmd, resolvedVars);
+        const resolvedCmd = this._prepareShellCommand(cmd, resolvedVars);
         try {
           execSync(resolvedCmd, { cwd: dir, stdio: 'pipe' });
           runCommands.push(resolvedCmd);
@@ -1271,20 +1280,114 @@ class SyntaxisScaffolds {
     return regex.test(path.basename(filePath)) || regex.test(filePath);
   }
 
+  /**
+   * Build a shell-safe version of a `postInstantiate` command.
+   *
+   * Post-instantiate commands are run through a shell, so a variable value
+   * that reaches one can otherwise close the quoted argument and start a
+   * second command. Every placeholder in a command must therefore appear
+   * inside a single-quoted span, and its value is escaped for that
+   * context: an embedded single quote is rewritten as '\''.
+   *
+   * @param {string} template - the raw command, with {{VAR}} placeholders
+   * @param {Object} variables - resolved variable values
+   * @returns {string} the command with values substituted and escaped
+   */
+  _prepareShellCommand(template, variables) {
+    let out = '';
+    let quote = null; // null | "'" | '"'
+    let i = 0;
+    while (i < template.length) {
+      const ch = template[i];
+      if (quote === "'" && ch === "'") {
+        quote = null;
+        out += ch;
+        i += 1;
+        continue;
+      }
+      if (quote === '"' && ch === '"') {
+        quote = null;
+        out += ch;
+        i += 1;
+        continue;
+      }
+      if (quote === null && (ch === "'" || ch === '"')) {
+        quote = ch;
+        out += ch;
+        i += 1;
+        continue;
+      }
+      if (template.startsWith('{{', i)) {
+        const end = template.indexOf('}}', i);
+        if (end === -1) {
+          throw new SyntaxisError('SCAFFOLD_MANIFEST_INVALID',
+            `Unterminated placeholder in postInstantiate command: ${template}`);
+        }
+        const name = template.slice(i + 2, end);
+        const value = variables[name] !== undefined ? String(variables[name]) : '';
+        if (quote === "'") {
+          out += value.split("'").join("'\\''");
+        } else if (quote === '"') {
+          out += value.replace(/([\\"$`])/g, '\\$1');
+        } else {
+          out += "'" + value.split("'").join("'\\''") + "'";
+        }
+        i = end + 2;
+        continue;
+      }
+      out += ch;
+      i += 1;
+    }
+    return out;
+  }
+
+  /**
+   * Reject a resolved path that escapes its root directory.
+   *
+   * Scaffold variables are caller-supplied. A variable that reaches a
+   * `target` path can otherwise write outside the instantiation
+   * directory, and one that reaches a `source` path can read outside the
+   * scaffold directory.
+   */
+  _assertWithin(rootDir, candidatePath, what) {
+    const root = path.resolve(rootDir);
+    const candidate = path.resolve(candidatePath);
+    if (candidate !== root && !candidate.startsWith(root + path.sep)) {
+      throw new SyntaxisError('SCAFFOLD_PATH_ESCAPE',
+        `Scaffold ${what} path escapes its directory: ${candidatePath}`);
+    }
+    return candidate;
+  }
+
   _resolveVariables(manifest, provided) {
     const resolved = {};
     const vars = manifest.variables || [];
     for (const v of vars) {
+      let value;
       if (provided[v.name] !== undefined) {
-        resolved[v.name] = String(provided[v.name]);
+        value = String(provided[v.name]);
       } else if (v.default !== undefined) {
-        resolved[v.name] = String(v.default);
+        value = String(v.default);
       } else if (v.required) {
         throw new SyntaxisError('SCAFFOLD_VARIABLE_MISSING',
           `Required variable not provided: ${v.name}`);
       } else {
-        resolved[v.name] = '';
+        value = '';
       }
+      if (v.pattern !== undefined && value !== '') {
+        let re;
+        try {
+          re = new RegExp(v.pattern);
+        } catch {
+          throw new SyntaxisError('SCAFFOLD_MANIFEST_INVALID',
+            `Scaffold variable ${v.name} has an invalid pattern: ${v.pattern}`);
+        }
+        if (!re.test(value)) {
+          throw new SyntaxisError('SCAFFOLD_VARIABLE_INVALID',
+            `Scaffold variable ${v.name} does not match its required pattern: ${value}`);
+        }
+      }
+      resolved[v.name] = value;
     }
     return resolved;
   }

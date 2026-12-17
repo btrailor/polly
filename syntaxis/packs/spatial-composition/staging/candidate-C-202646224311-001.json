@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-001",
+  "name": "Composition Fan",
+  "description": "Blended: Fragmented Void + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "C-202645-008"
+    ],
+    "seed": 225445241,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "C-202645-008"
+  ],
+  "score": 0.7318033946724181,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.754Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-026",
+  "name": "Fragmented Inset",
+  "description": "Blended: Asymmetric Study + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "nested-inset"
+    ],
+    "seed": 4266795574,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "C-202644-021",
+    "nested-inset"
+  ],
+  "score": 0.7645183905720919,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

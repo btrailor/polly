@@ -1,0 +1,28 @@
+{
+  "id": "C-202647121234-016",
+  "name": "Nested Expansion",
+  "description": "Blended: Diagonal Composition + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "nested-inset"
+    ],
+    "seed": 233153844,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "nested-inset"
+  ],
+  "score": 0.7354537325790973,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

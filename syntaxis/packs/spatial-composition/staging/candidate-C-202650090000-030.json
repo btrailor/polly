@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-030",
+  "name": "Tension Triangulation",
+  "description": "Blended: Divergent Fan + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "convergent-stream"
+    ],
+    "seed": 3672019897,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "convergent-stream"
+  ],
+  "score": 0.8207102302242618,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.633Z"
+}

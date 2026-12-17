@@ -1,0 +1,29 @@
+{
+  "id": "C-001-003",
+  "name": "Convergent Breakout",
+  "description": "Blended: Diagonal Composition + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "modular-grid"
+    ],
+    "seed": 2390107360,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "modular-grid"
+  ],
+  "score": 0.6716427107194151,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

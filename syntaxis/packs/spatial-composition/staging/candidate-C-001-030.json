@@ -1,0 +1,28 @@
+{
+  "id": "C-001-030",
+  "name": "Radial Sequence",
+  "description": "Blended: Asymmetric Study + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "C-202645-002"
+    ],
+    "seed": 3629644406,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "C-202645-002"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.666Z"
+}

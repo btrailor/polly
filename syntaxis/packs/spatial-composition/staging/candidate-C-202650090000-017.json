@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-017",
+  "name": "Rhythmic Stream",
+  "description": "Blended: Asymmetric Stripes + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "C-202645-002"
+    ],
+    "seed": 2262780995,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "C-202645-002"
+  ],
+  "score": 0.7584735103980116,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

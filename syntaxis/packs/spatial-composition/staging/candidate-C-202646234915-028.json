@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-028",
+  "name": "Orbital Field",
+  "description": "Blended: Radial Expansion + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "convergent-stream"
+    ],
+    "seed": 2528724203,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "convergent-stream"
+  ],
+  "score": 0.7941726680887519,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.642Z"
+}

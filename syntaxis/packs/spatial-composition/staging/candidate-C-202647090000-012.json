@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-012",
+  "name": "Voided Asymmetry",
+  "description": "Blended: Dominant Void + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "divergent-fan"
+    ],
+    "seed": 839819728,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "031",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "divergent-fan"
+  ],
+  "score": 0.7788292007120471,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

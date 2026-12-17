@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-022",
+  "name": "Voided Division",
+  "description": "Blended: Diagonal Composition + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "margin-breakout"
+    ],
+    "seed": 2233119054,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031"
+  ],
+  "parents": [
+    "C-202645-008",
+    "margin-breakout"
+  ],
+  "score": 0.7131399469623916,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

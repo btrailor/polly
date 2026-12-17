@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-011",
+  "name": "Broken Drift",
+  "description": "Blended: Asymmetric Balance + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "nested-inset"
+    ],
+    "seed": 3945347490,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "nested-inset"
+  ],
+  "score": 0.767234980166243,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

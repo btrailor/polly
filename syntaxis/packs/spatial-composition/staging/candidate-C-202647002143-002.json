@@ -1,0 +1,27 @@
+{
+  "id": "C-202647002143-002",
+  "name": "Margin Stream",
+  "description": "Blended: Margin Breakout + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "convergent-stream"
+    ],
+    "seed": 4097518034,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "convergent-stream"
+  ],
+  "score": 0.7724604630881874,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.746Z"
+}

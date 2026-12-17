@@ -1,0 +1,29 @@
+{
+  "id": "C-202646225327-024",
+  "name": "Tension Asymmetry",
+  "description": "Blended: Diagonal Composition + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "C-202644-021"
+    ],
+    "seed": 1370694100,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "C-202644-021"
+  ],
+  "score": 0.7025000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

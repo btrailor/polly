@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-030",
+  "name": "Breakout Grid",
+  "description": "Blended: Margin Breakout + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "layered-overlay"
+    ],
+    "seed": 431599485,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "layered-overlay"
+  ],
+  "score": 0.7839640801878434,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.642Z"
+}

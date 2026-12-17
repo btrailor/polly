@@ -1,0 +1,29 @@
+{
+  "id": "C-202646234915-029",
+  "name": "Orbital Expansion",
+  "description": "Blended: Divergent Fan + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-033-002"
+    ],
+    "seed": 3183015670,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-033-002"
+  ],
+  "score": 0.6880643042813875,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.642Z"
+}

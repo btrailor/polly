@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-030",
+  "name": "Convergent Drift",
+  "description": "Blended: Columnar Division + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "radial-expansion"
+    ],
+    "seed": 1832919225,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "columnar-division",
+    "radial-expansion"
+  ],
+  "score": 0.8166182976074083,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.928Z"
+}

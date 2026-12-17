@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-019",
+  "name": "Cellular Line",
+  "description": "Blended: Margin Breakout + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "radial-expansion"
+    ],
+    "seed": 4285190385,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "radial-expansion"
+  ],
+  "score": 0.6753388485414658,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

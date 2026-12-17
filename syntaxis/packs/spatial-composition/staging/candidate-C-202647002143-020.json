@@ -1,0 +1,27 @@
+{
+  "id": "C-202647002143-020",
+  "name": "Asymmetric Void",
+  "description": "Blended: Asymmetric Stripes + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "modular-grid"
+    ],
+    "seed": 2304969588,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "modular-grid"
+  ],
+  "score": 0.7420122208207054,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-001-015",
+  "name": "Tension Grid",
+  "description": "Blended: Rhythmic Stripes + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "margin-breakout"
+    ],
+    "seed": 3342192726,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "margin-breakout"
+  ],
+  "score": 0.7227449222516875,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

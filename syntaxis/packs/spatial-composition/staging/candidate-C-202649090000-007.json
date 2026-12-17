@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-007",
+  "name": "Woven Expansion",
+  "description": "Blended: Asymmetric Balance + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "triangulation"
+    ],
+    "seed": 2088935934,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "triangulation"
+  ],
+  "score": 0.6617256991321119,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.559Z"
+}

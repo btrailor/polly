@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-013",
+  "name": "Mirrored Triangulation",
+  "description": "Blended: Divergent Fan + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-202644-021"
+    ],
+    "seed": 1410573144,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-202644-021"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "C-202646225327-013",
+  "name": "Marginal Field",
+  "description": "Blended: Fragmented Void + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "radial-expansion"
+    ],
+    "seed": 338967414,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "radial-expansion"
+  ],
+  "score": 0.7006109613927539,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

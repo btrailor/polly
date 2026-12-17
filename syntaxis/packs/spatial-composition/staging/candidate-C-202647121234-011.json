@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-011",
+  "name": "Layered Drift",
+  "description": "Blended: Modular Grid + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "tension-line"
+    ],
+    "seed": 871821326,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "tension-line"
+  ],
+  "score": 0.7647225229026038,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

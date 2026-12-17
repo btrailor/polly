@@ -46,6 +46,7 @@ import subprocess
 import sys
 import textwrap
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -186,12 +187,23 @@ class ActionValidationError(ConductorError):
 DEFAULTS = {
     "ollama_url": os.environ.get("OLLAMA_URL", "http://localhost:11434"),
     "ollama_model": os.environ.get("CONDUCTOR_MODEL", "qwen2.5-coder:32b"),
+    "router_url": os.environ.get("CONDUCTOR_ROUTER_URL", "http://localhost:11434/v1"),
     "max_steps": 20,
     "max_tokens": 4096,
     "temperature": 0.4,  # low temp for structured action selection
     "step_timeout": 600,  # per-action execution timeout (seconds)
     "model_timeout": 600,  # per-inference timeout (seconds) — Muse Glimmer needs 60+s for prompt processing alone
 }
+
+
+def use_router_model(model_name: str) -> bool:
+    """Return True when the selected model is a Conductor Router model.
+
+    Router models are identified by the 'conductor-router' name prefix.
+    They receive the same prompt as raw models but are served through the
+    dedicated router endpoint and produce trace logs for retraining.
+    """
+    return isinstance(model_name, str) and model_name.lower().startswith("conductor-router")
 
 # ---------------------------------------------------------------------------
 # Domain loader
@@ -1245,7 +1257,14 @@ class ModelInterface:
             "stream": False,
         }
 
-        url = f"{self.url}/v1/chat/completions"
+        url = self.url
+        # Accept either a bare API base (http://host:port) or the OpenAI
+        # v1 base (http://host:port/v1). ModelInterface always targets the
+        # /v1/chat/completions endpoint, so strip a trailing /v1 to avoid
+        # doubling it.
+        if url.rstrip("/").endswith("/v1"):
+            url = url.rstrip("/")[:-3]
+        url = f"{url}/v1/chat/completions"
         data = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(
             url,
@@ -1521,6 +1540,9 @@ class Conductor:
         max_steps: int = 20,
         step_timeout: int = 600,
         completion: Optional[str] = None,
+        is_router: bool = False,
+        enable_traces: bool = False,
+        trace_dir: Optional[Path] = None,
     ):
         self.domain = domain
         self.workspace = workspace
@@ -1537,6 +1559,59 @@ class Conductor:
         # Repeat-guard state.
         self._last_action_id: str | None = None
         self._consecutive_repeats = 0
+        self.is_router = is_router
+        self.enable_traces = enable_traces
+        self.trace_dir = trace_dir or Path(
+            "~/.openclaw/workspace/projects/syntaxis/finetuning/datasets/real-traces"
+        ).expanduser()
+        self._trace_path: Optional[Path] = None
+        if self.enable_traces:
+            self.trace_dir.mkdir(parents=True, exist_ok=True)
+            today = datetime.now(timezone.utc).strftime("%Y%m%d")
+            self._trace_path = self.trace_dir / f"conductor-traces-{today}.jsonl"
+
+    def _write_trace(
+        self,
+        *,
+        system_prompt: str,
+        user_message: str,
+        model_response: str,
+        parsed_action: Optional[str] = None,
+        parsed_params: Optional[dict] = None,
+        reasoning: Optional[str] = None,
+        outcome: str,
+        gate_results: Optional[list[dict]] = None,
+        ground_truth: Optional[str] = None,
+    ) -> None:
+        """Append a single-step trace record for router-model runs.
+
+        Traces live in
+        ~/.openclaw/workspace/projects/syntaxis/finetuning/datasets/real-traces/
+        and are the raw material for the next retraining round.
+        """
+        if not self.enable_traces or not self._trace_path:
+            return
+        record = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "domain": self.domain.id,
+            "goal": self.goal,
+            "step": self.step,
+            "max_steps": self.max_steps,
+            "system_prompt": system_prompt,
+            "user_message": user_message,
+            "model_response": model_response,
+            "parsed_action": parsed_action,
+            "parsed_params": parsed_params or {},
+            "reasoning": reasoning,
+            "ground_truth": ground_truth,
+            "outcome": outcome,
+            "gate_results": gate_results or [],
+        }
+        try:
+            with self._trace_path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except Exception as e:
+            print(f"[conductor] trace write warning: {e}")
 
     def run(self, dry_run: bool = False) -> dict:
         """Run the orchestration loop. Returns a summary dict."""
@@ -1569,8 +1644,63 @@ class Conductor:
                 history=self.history,
             )
 
-            # 3. Ask model for next action
+            # 3. Build the user message.
+            if self.history:
+                user_msg = (
+                    f"Step {self.step}. Goal: {self.goal}\n\n"
+                    f"You have already run {len(self.history)} step(s) -- see the "
+                    f"orchestration history above for what each one produced. "
+                    f"If the GOAL is already achieved, respond with "
+                    f'{{"action": "done"}} and stop. Otherwise select the next '
+                    f"action that advances the goal."
+                )
+            else:
+                user_msg = (
+                    f"Step {self.step}. Select the next action to achieve: {self.goal}"
+                )
+
+            # 3a. Dry-run mode.
             if dry_run:
+                if self.is_router:
+                    # For router models, dry-run still calls the endpoint so
+                    # integration can be verified, but no action is executed.
+                    print("[conductor] DRY RUN — calling router model, will not execute")
+                    try:
+                        raw_response = self.model.chat(system_prompt, user_msg)
+                    except ConductorError as e:
+                        print(f"[conductor] model error: {e}")
+                        return self._summary(error=e)
+                    print(f"[conductor] model response: {raw_response[:200]}...")
+                    try:
+                        action_json = PromptBuilder.extract_action_json(raw_response)
+                        validated = ActionExecutor(
+                            self.domain, self.workspace, self.step_timeout
+                        ).validate(action_json)
+                    except ActionValidationError as e:
+                        print(f"[conductor] validation error: {e.code}: {e}")
+                        self._write_trace(
+                            system_prompt=system_prompt,
+                            user_message=user_msg,
+                            model_response=raw_response,
+                            outcome="validation_error",
+                        )
+                        return self._summary(error=e)
+                    action_id = validated["action"]
+                    print(
+                        f"[conductor] DRY RUN — selected action: {action_id} "
+                        f"params={validated.get('params', {})}"
+                    )
+                    self._write_trace(
+                        system_prompt=system_prompt,
+                        user_message=user_msg,
+                        model_response=raw_response,
+                        parsed_action=action_id,
+                        parsed_params=validated.get("params"),
+                        reasoning=validated.get("reasoning"),
+                        outcome="done" if action_id == "done" else "help" if action_id == "help" else "success",
+                    )
+                    return self._summary()
+                # Non-router dry-run keeps the original behavior.
                 print(f"[conductor] DRY RUN — would send prompt to model")
                 print(f"[conductor] system prompt length: {len(system_prompt)} chars")
                 print(f"[conductor] state map preview:")
@@ -1578,39 +1708,8 @@ class Conductor:
                 print("...")
                 return self._summary()
 
+            # 3b. Ask model for next action.
             try:
-                # Tell the model explicitly that stopping is an option.
-                #
-                # The original phrasing -- "Select the next action to achieve:
-                # <goal>" -- presupposes that an action IS needed on every
-                # step. Measured 2026-11-02: with that phrasing a delegation
-                # whose goal was satisfied by one action looped until the
-                # repeat guard stopped it, even when the goal text said in
-                # so many words that it was complete. The model was never
-                # offered the choice.
-                if self.history:
-                    # PLAIN SENTENCES, NOT BULLETS.
-                    #
-                    # Measured 2026-11-02: with this instruction rendered as a
-                    # bulleted list, qwen2.5-coder:32b picked `list_ideas`
-                    # again instead of `done`, even though the identical
-                    # content as a plain sentence produced `done`. The model
-                    # reads a bullet list as a set of OPTIONS for the next
-                    # action, and `done` is one of the bullets -- so it reads
-                    # as another candidate rather than as a termination
-                    # instruction.
-                    user_msg = (
-                        f"Step {self.step}. Goal: {self.goal}\n\n"
-                        f"You have already run {len(self.history)} step(s) -- see the "
-                        f"orchestration history above for what each one produced. "
-                        f"If the GOAL is already achieved, respond with "
-                        f'{{"action": "done"}} and stop. Otherwise select the next '
-                        f"action that advances the goal."
-                    )
-                else:
-                    user_msg = (
-                        f"Step {self.step}. Select the next action to achieve: {self.goal}"
-                    )
                 raw_response = self.model.chat(system_prompt, user_msg)
             except ConductorError as e:
                 print(f"[conductor] model error: {e}")
@@ -1626,6 +1725,12 @@ class Conductor:
                 ).validate(action_json)
             except ActionValidationError as e:
                 print(f"[conductor] validation error: {e.code}: {e}")
+                self._write_trace(
+                    system_prompt=system_prompt,
+                    user_message=user_msg,
+                    model_response=raw_response,
+                    outcome="validation_error",
+                )
                 # Feed the error back to the model on the next step
                 self.history.append({
                     "step": self.step,
@@ -1680,6 +1785,15 @@ class Conductor:
             # 5. Check for terminal actions
             if action_id == "done":
                 print(f"[conductor] model says DONE")
+                self._write_trace(
+                    system_prompt=system_prompt,
+                    user_message=user_msg,
+                    model_response=raw_response,
+                    parsed_action=action_id,
+                    parsed_params=validated.get("params"),
+                    reasoning=validated.get("reasoning"),
+                    outcome="done",
+                )
                 self.history.append({
                     "step": self.step,
                     "action": "done",
@@ -1693,6 +1807,15 @@ class Conductor:
 
             if action_id == "help":
                 print(f"[conductor] model requests HELP")
+                self._write_trace(
+                    system_prompt=system_prompt,
+                    user_message=user_msg,
+                    model_response=raw_response,
+                    parsed_action=action_id,
+                    parsed_params=validated.get("params"),
+                    reasoning=validated.get("reasoning"),
+                    outcome="help",
+                )
                 # Re-run the loop — the model will see "help" in history
                 self.history.append({
                     "step": self.step,
@@ -1752,6 +1875,19 @@ class Conductor:
             for gr in gate_results:
                 status = "PASS" if gr["passed"] else "FAIL"
                 print(f"[conductor] gate {gr['name']}: {status} — {gr.get('detail', '')}")
+
+            # Trace the step outcome for router models.
+            step_outcome = "success" if all_gates_passed else "gate_failed"
+            self._write_trace(
+                system_prompt=system_prompt,
+                user_message=user_msg,
+                model_response=raw_response,
+                parsed_action=action_id,
+                parsed_params=validated.get("params"),
+                reasoning=validated.get("reasoning"),
+                outcome=step_outcome,
+                gate_results=gate_results,
+            )
 
             # 8. Record history
             self.history.append({
@@ -1817,6 +1953,12 @@ class Conductor:
                     # next loop iteration — it sees gate results in history.
 
         print(f"[conductor] max steps ({self.max_steps}) reached")
+        self._write_trace(
+            system_prompt="",
+            user_message="",
+            model_response="",
+            outcome="max_steps",
+        )
         return self._summary()
 
     def _summary(self, error: Optional[Exception] = None) -> dict:
@@ -1871,6 +2013,7 @@ def main():
               conductor.py --list-domains
               conductor.py --domain loom --goal "generate scene 4" --model qwen2.5-coder:32b
               conductor.py --domain loom --goal "review story state" --dry-run
+              conductor.py --domain loom --goal "review story state" --model conductor-router-v1:latest --dry-run
               conductor.py --domain norns --goal "create a new script called SoftCut" --model glm-5.2
         """),
     )
@@ -1892,6 +2035,9 @@ def main():
                              "(e.g. http://localhost:4211 for Muse Glimmer, "
                              "http://localhost:11434 for Ollama). "
                              "Takes precedence over --ollama-url.")
+    parser.add_argument("--router-url", default=DEFAULTS["router_url"],
+                        help=f"OpenAI-compatible endpoint used when --model selects a "
+                             f"conductor-router-* model (default: {DEFAULTS['router_url']}).")
     parser.add_argument("--ollama-url", default=DEFAULTS["ollama_url"],
                         help=f"Ollama API URL (legacy, default: {DEFAULTS['ollama_url']}). "
                              "Use --api-url instead for non-Ollama endpoints.")
@@ -1908,7 +2054,9 @@ def main():
     parser.add_argument("--step-timeout", type=int, default=DEFAULTS["step_timeout"],
                         help=f"Per-action execution timeout in seconds (default: {DEFAULTS['step_timeout']})")
     parser.add_argument("--dry-run", action="store_true",
-                        help="Generate state and prompt but don't call the model or execute actions")
+                        help="Generate state and prompt but don't execute actions. "
+                             "For conductor-router-* models the model is still called "
+                             "and the selected action is printed, but no action is run.")
     parser.add_argument("--list-domains", action="store_true",
                         help="List available domain packs and exit")
     parser.add_argument("--json", action="store_true",
@@ -1959,8 +2107,15 @@ def main():
         print(f"Error: workspace does not exist: {workspace}")
         return
 
-    # Resolve API URL: --api-url takes precedence over --ollama-url
-    api_url = args.api_url if args.api_url else args.ollama_url
+    # Resolve API URL.
+    # When a conductor-router-* model is selected, use --router-url by default
+    # so the dedicated router endpoint is targeted automatically. --api-url
+    # still takes precedence if the operator wants to force a specific URL.
+    is_router = use_router_model(args.model)
+    if is_router and args.api_url is None:
+        api_url = args.router_url
+    else:
+        api_url = args.api_url if args.api_url else args.ollama_url
 
     # Create model interface
     model = ModelInterface(
@@ -1980,6 +2135,8 @@ def main():
         max_steps=args.max_steps,
         step_timeout=args.step_timeout,
         completion=args.completion,
+        is_router=is_router,
+        enable_traces=is_router,
     )
 
     summary = conductor.run(dry_run=args.dry_run)

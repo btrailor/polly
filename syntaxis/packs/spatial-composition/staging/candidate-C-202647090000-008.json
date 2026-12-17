@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-008",
+  "name": "Asymmetric Grid",
+  "description": "Blended: Convergent Stream + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "triangulation"
+    ],
+    "seed": 127242938,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "triangulation"
+  ],
+  "score": 0.6514463385058786,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

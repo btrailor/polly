@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-001",
+  "name": "Nested Expansion",
+  "description": "Blended: Nested Inset + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "asymmetric-balance"
+    ],
+    "seed": 3171659438,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "asymmetric-balance"
+  ],
+  "score": 0.7999493052552908,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

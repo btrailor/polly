@@ -1,0 +1,28 @@
+{
+  "id": "C-202646234915-026",
+  "name": "Marginal Breakout",
+  "description": "Blended: Dominant Void + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "C-202645-008"
+    ],
+    "seed": 3252183569,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "C-202645-008"
+  ],
+  "score": 0.7468043496153826,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.642Z"
+}

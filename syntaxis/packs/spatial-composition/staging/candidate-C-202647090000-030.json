@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-030",
+  "name": "Voided Sequence",
+  "description": "Blended: Radial Expansion + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "dominant-void"
+    ],
+    "seed": 1874523601,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "radial-expansion",
+    "dominant-void"
+  ],
+  "score": 0.7783240884878541,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.372Z"
+}

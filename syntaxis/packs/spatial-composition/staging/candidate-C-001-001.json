@@ -1,0 +1,26 @@
+{
+  "id": "C-001-001",
+  "name": "Woven Expansion",
+  "description": "Blended: Divergent Fan + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "asymmetric-balance"
+    ],
+    "seed": 3535328306,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "asymmetric-balance"
+  ],
+  "score": 0.6514796158820695,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

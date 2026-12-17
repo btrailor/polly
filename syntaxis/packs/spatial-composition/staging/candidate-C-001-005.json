@@ -1,0 +1,29 @@
+{
+  "id": "C-001-005",
+  "name": "Cellular Asymmetry",
+  "description": "Blended: Nested Inset + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "C-202645-008"
+    ],
+    "seed": 315473136,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "C-202645-008"
+  ],
+  "score": 0.6873479977800546,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

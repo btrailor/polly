@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-011",
+  "name": "Layered Drift",
+  "description": "Blended: Columnar Division + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "dominant-void"
+    ],
+    "seed": 2169084130,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "035"
+  ],
+  "parents": [
+    "columnar-division",
+    "dominant-void"
+  ],
+  "score": 0.8042416601905048,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

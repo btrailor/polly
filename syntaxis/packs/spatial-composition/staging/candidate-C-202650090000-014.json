@@ -1,0 +1,28 @@
+{
+  "id": "C-202650090000-014",
+  "name": "Nested Drift",
+  "description": "Blended: Modular Grid + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "C-202645-002"
+    ],
+    "seed": 1049141288,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "012",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "C-202645-002"
+  ],
+  "score": 0.7951483508383868,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

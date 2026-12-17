@@ -605,6 +605,20 @@ class FlowRunner:
                     if isinstance(val, (list, dict)):
                         return json.dumps(val, separators=(",", ":"))
                     return val
+                # Fall back to the ARTIFACTS dict. A step's `emits` maps
+                # an artifact key to an output field (e.g. {"value":
+                # "stdout"}), so the artifact key is what downstream params
+                # naturally reference. The lexicographer-scan flow uses
+                # ${steps.find_sessions.candidate_sessions} where
+                # candidate_sessions is the artifact key, not a field of
+                # the output dict. Without this fallback, the resolved
+                # value is always "" and downstream steps get an empty
+                # sessions file.
+                if field in self.artifacts:
+                    val = self.artifacts[field]
+                    if isinstance(val, (list, dict)):
+                        return json.dumps(val, separators=(",", ":"))
+                    return val
                 return ""
             m = re.fullmatch(r"\$\{params\.([^}]+)\.default\}", value)
             if m:
@@ -765,6 +779,20 @@ class FlowRunner:
         env.update(env_overrides)
         env["SYNTAXIS_FLOW_ID"] = self.flow_id
         env["SYNTAXIS_FLOW_STEP"] = step["id"]
+        # SYNTAXIS_ROOT lets commands reference scripts relative to the
+        # workspace (e.g. ${SYNTAXIS_ROOT}/conductor/...). Without this,
+        # the shell expands ${SYNTAXIS_ROOT} to empty and the script path
+        # becomes /conductor/... — which does not exist.
+        env["SYNTAXIS_ROOT"] = str(self.workspace)
+        # Auto-export all params as SYNTAXIS_PARAM_* env vars so helper
+        # scripts that read os.environ.get("SYNTAXIS_PARAM_<KEY>") work
+        # even when the command template doesn't use {{key}} placeholders.
+        # This is essential for the lexicographer-scan flow, whose helper
+        # scripts receive all their inputs through env vars, not CLI args.
+        for pk, pv in params.items():
+            env_name = "SYNTAXIS_PARAM_" + re.sub(r"[^A-Za-z0-9_]", "_", str(pk)).upper()
+            if env_name not in env:
+                env[env_name] = str(pv) if not isinstance(pv, bool) else ("true" if pv else "false")
 
         start = time.time()
         try:
@@ -819,7 +847,7 @@ class FlowRunner:
         return {
             "step": step["id"], "kind": "script", "passed": all_passed,
             "gates": gates, "exit_code": exit_code, "duration": duration,
-            "emits": step["emits"], "output": {"stdout": stdout[-2000:]},
+            "emits": step["emits"], "output": {"stdout": stdout},
             "failure_detail": stderr.strip()[:300],
             "actualModel": actual_model,
             "modelControlled": bool(step.get("model")),

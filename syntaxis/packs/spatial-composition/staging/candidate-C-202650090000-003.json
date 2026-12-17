@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-003",
+  "name": "Divergent Asymmetry",
+  "description": "Blended: Margin Breakout + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "layered-overlay"
+    ],
+    "seed": 1780132839,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "layered-overlay"
+  ],
+  "score": 0.7839640801878434,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

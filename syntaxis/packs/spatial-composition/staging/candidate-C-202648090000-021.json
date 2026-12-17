@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-021",
+  "name": "Layered Overlay",
+  "description": "Blended: Radial Expansion + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "columnar-division"
+    ],
+    "seed": 3714666942,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "columnar-division"
+  ],
+  "score": 0.7912519785649683,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

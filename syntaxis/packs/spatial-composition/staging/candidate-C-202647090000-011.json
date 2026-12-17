@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-011",
+  "name": "Marginal Grid",
+  "description": "Blended: Triangulation + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "divergent-fan"
+    ],
+    "seed": 1946540805,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "triangulation",
+    "divergent-fan"
+  ],
+  "score": 0.7965220588235296,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

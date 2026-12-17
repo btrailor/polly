@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-017",
+  "name": "Rhythmic Void",
+  "description": "Blended: Convergent Stream + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "rhythmic-stripes"
+    ],
+    "seed": 973027517,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7899399933145245,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

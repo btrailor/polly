@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-004",
+  "name": "Stacked Grid",
+  "description": "Blended: Radial Expansion + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "modular-grid"
+    ],
+    "seed": 3749809209,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "modular-grid"
+  ],
+  "score": 0.8011366644277774,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.926Z"
+}

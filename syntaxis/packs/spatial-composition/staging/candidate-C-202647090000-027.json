@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-027",
+  "name": "Radial Sequence",
+  "description": "Blended: Nested Inset + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "C-202645-002"
+    ],
+    "seed": 2400496747,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "C-202645-002"
+  ],
+  "score": 0.776504983874433,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.372Z"
+}

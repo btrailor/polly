@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-017",
+  "name": "Broken Study",
+  "description": "Blended: Margin Breakout + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "columnar-division"
+    ],
+    "seed": 2711433221,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "columnar-division"
+  ],
+  "score": 0.7549062031831175,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

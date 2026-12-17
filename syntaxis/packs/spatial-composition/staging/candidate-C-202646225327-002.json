@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-002",
+  "name": "Divergent Overlay",
+  "description": "Blended: Layered Overlay + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "asymmetric-balance"
+    ],
+    "seed": 4147293860,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "asymmetric-balance"
+  ],
+  "score": 0.896645974931981,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

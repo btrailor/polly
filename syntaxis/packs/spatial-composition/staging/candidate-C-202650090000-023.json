@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-023",
+  "name": "Convergent Stripes",
+  "description": "Blended: Fragmented Void + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "asymmetric-balance"
+    ],
+    "seed": 243488773,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "asymmetric-balance"
+  ],
+  "score": 0.8444228540793615,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

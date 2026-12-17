@@ -1,0 +1,28 @@
+{
+  "id": "C-202651090000-001",
+  "name": "Mirrored Breakout",
+  "description": "Blended: Radial Expansion + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "C-202644-021"
+    ],
+    "seed": 4196526127,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "023",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "C-202644-021"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.529Z"
+}

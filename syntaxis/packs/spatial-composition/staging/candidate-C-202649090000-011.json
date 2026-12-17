@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-011",
+  "name": "Nested Field",
+  "description": "Blended: Dominant Void + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "radial-expansion"
+    ],
+    "seed": 2981851542,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "radial-expansion"
+  ],
+  "score": 0.7773967463163545,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "C-001-010",
+  "name": "Nested Stream",
+  "description": "Blended: Layered Overlay + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "C-033-002"
+    ],
+    "seed": 2978997412,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "C-033-002"
+  ],
+  "score": 0.8202484624954891,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

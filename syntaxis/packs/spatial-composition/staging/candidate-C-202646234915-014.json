@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-014",
+  "name": "Voided Asymmetry",
+  "description": "Blended: Rhythmic Stripes + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "C-033-002"
+    ],
+    "seed": 443801762,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "C-033-002"
+  ],
+  "score": 0.7674174145529112,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

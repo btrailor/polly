@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-016",
+  "name": "Radial Stripes",
+  "description": "Blended: Columnar Division + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "C-202645-002"
+    ],
+    "seed": 2720337424,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "C-202645-002"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

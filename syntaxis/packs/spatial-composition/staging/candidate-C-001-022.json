@@ -1,0 +1,27 @@
+{
+  "id": "C-001-022",
+  "name": "Asymmetric Grid",
+  "description": "Blended: Radial Expansion + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "tension-line"
+    ],
+    "seed": 1324467272,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "radial-expansion",
+    "tension-line"
+  ],
+  "score": 0.8390810298350898,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

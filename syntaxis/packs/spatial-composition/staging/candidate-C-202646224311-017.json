@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-017",
+  "name": "Stream Drift",
+  "description": "Blended: Convergent Stream + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "radial-expansion"
+    ],
+    "seed": 3394691212,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "radial-expansion"
+  ],
+  "score": 0.8105761544935598,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

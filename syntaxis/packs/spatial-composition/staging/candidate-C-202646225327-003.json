@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-003",
+  "name": "Mirrored Inset",
+  "description": "Blended: Convergent Stream + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "margin-breakout"
+    ],
+    "seed": 2456209691,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "margin-breakout"
+  ],
+  "score": 0.7806715423267433,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

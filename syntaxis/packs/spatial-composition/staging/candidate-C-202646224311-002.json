@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-002",
+  "name": "Shifted Mass",
+  "description": "Blended: Rhythmic Stripes + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "columnar-division"
+    ],
+    "seed": 2395599810,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "columnar-division"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.754Z"
+}

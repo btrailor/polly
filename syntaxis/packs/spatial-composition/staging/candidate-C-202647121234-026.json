@@ -1,0 +1,30 @@
+{
+  "id": "C-202647121234-026",
+  "name": "Stacked Breakout",
+  "description": "Blended: Asymmetric Study + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "C-202645-008"
+    ],
+    "seed": 2385494249,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "007",
+    "023",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "C-202645-008"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

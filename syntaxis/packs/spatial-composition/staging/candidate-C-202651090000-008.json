@@ -1,0 +1,29 @@
+{
+  "id": "C-202651090000-008",
+  "name": "Triangulation Stripes",
+  "description": "Blended: Triangulation + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202645-008"
+    ],
+    "seed": 2188024618,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "011",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202645-008"
+  ],
+  "score": 0.6700101856316297,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

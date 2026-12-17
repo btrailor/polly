@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-011",
+  "name": "Mirrored Line",
+  "description": "Blended: Tension Line + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "columnar-division"
+    ],
+    "seed": 3528245122,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "columnar-division"
+  ],
+  "score": 0.7230400441836571,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

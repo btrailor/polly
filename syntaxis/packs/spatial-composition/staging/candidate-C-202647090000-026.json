@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-026",
+  "name": "Asymmetric Field",
+  "description": "Blended: Asymmetric Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "convergent-stream"
+    ],
+    "seed": 4097725272,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "convergent-stream"
+  ],
+  "score": 0.6641940463275474,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.372Z"
+}

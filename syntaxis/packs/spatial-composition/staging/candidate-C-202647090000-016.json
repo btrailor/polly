@@ -1,0 +1,28 @@
+{
+  "id": "C-202647090000-016",
+  "name": "Mirrored Lattice",
+  "description": "Blended: Convergent Stream + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-202645-008"
+    ],
+    "seed": 2195870507,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-202645-008"
+  ],
+  "score": 0.8040861574855351,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

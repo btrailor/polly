@@ -1,0 +1,28 @@
+{
+  "id": "C-202650090000-010",
+  "name": "Void Stream",
+  "description": "Blended: Fragmented Void + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "layered-overlay"
+    ],
+    "seed": 3492629242,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "layered-overlay"
+  ],
+  "score": 0.7770913765420946,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

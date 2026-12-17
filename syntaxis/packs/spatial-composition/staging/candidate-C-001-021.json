@@ -1,0 +1,26 @@
+{
+  "id": "C-001-021",
+  "name": "Rhythmic Inset",
+  "description": "Blended: Nested Inset + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "columnar-division"
+    ],
+    "seed": 2887293669,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "columnar-division"
+  ],
+  "score": 0.7832918738438357,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

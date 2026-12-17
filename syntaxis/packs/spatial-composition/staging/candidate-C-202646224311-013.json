@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-013",
+  "name": "Mirrored Study",
+  "description": "Blended: Convergent Stream + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-202644-021"
+    ],
+    "seed": 2375554973,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-202644-021"
+  ],
+  "score": 0.77,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

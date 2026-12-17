@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-008",
+  "name": "Diagonal Breakout",
+  "description": "Blended: Margin Breakout + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "triangulation"
+    ],
+    "seed": 2070333792,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "triangulation"
+  ],
+  "score": 0.6634414778206366,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-010",
+  "name": "Divergent Mass",
+  "description": "Blended: Margin Breakout + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "tension-line"
+    ],
+    "seed": 170963917,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "tension-line"
+  ],
+  "score": 0.7080237463837995,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

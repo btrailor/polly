@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-010",
+  "name": "Layered Composition",
+  "description": "Blended: Triangulation + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "nested-inset"
+    ],
+    "seed": 4088241338,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "nested-inset"
+  ],
+  "score": 0.7962595591685583,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.746Z"
+}

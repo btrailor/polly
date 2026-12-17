@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-026",
+  "name": "Stripes Field",
+  "description": "Blended: Asymmetric Stripes + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "margin-breakout"
+    ],
+    "seed": 711897598,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-033-002",
+    "margin-breakout"
+  ],
+  "score": 0.7652230707139414,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.561Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-008",
+  "name": "Layered Void",
+  "description": "Blended: Margin Breakout + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "modular-grid"
+    ],
+    "seed": 1617615768,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "modular-grid"
+  ],
+  "score": 0.757339573324208,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

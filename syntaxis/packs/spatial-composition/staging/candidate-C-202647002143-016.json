@@ -1,0 +1,27 @@
+{
+  "id": "C-202647002143-016",
+  "name": "Shifted Stripes",
+  "description": "Blended: Fragmented Void + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "C-033-002"
+    ],
+    "seed": 3900224665,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-202645-002",
+    "C-033-002"
+  ],
+  "score": 0.7526634551720277,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

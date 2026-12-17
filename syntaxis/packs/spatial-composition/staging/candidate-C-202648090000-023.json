@@ -1,0 +1,28 @@
+{
+  "id": "C-202648090000-023",
+  "name": "Study Inset",
+  "description": "Blended: Asymmetric Study + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "margin-breakout"
+    ],
+    "seed": 1800691606,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "margin-breakout"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

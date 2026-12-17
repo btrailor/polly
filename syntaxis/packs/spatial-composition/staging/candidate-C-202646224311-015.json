@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-015",
+  "name": "Tension Stream",
+  "description": "Blended: Radial Expansion + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "rhythmic-stripes"
+    ],
+    "seed": 613950729,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7367440526333257,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

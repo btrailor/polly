@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-013",
+  "name": "Balance Composition",
+  "description": "Blended: Nested Inset + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "asymmetric-balance"
+    ],
+    "seed": 666150298,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "asymmetric-balance"
+  ],
+  "score": 0.7999493052552908,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

@@ -11,6 +11,7 @@ Proves the three claims the flow mechanism rests on:
 Run:  python3 flow_runner_test.py
 Exits 0 on success, 1 on failure.
 """
+import os
 import json
 import re
 import sys
@@ -24,7 +25,20 @@ sys.path.insert(0, str(CONDUCTOR_DIR))
 from flow_runner import FlowRunner, build_epitome, substitute_params_safely  # noqa: E402
 
 FAILURES = []
-ROUTER = "http://127.0.0.1:4200"
+
+# The router under test. Override with POLLY_ROUTER_TEST_URL to point this
+# suite at an isolated instance instead of the live router.
+#
+# Why this matters: test_local_only_no_cloud_leak() deliberately requests an
+# unresolvable model to assert that `localOnly` errors instead of silently
+# escalating to cloud. That is a CORRECT test, but when it ran against the
+# live router it injected a synthetic failure into polly-metrics.jsonl and
+# the persona reliability window -- 124 bogus "errors" over 30 days, which is
+# 89% of every error the router recorded.
+#
+# Point this at a throwaway router on a separate port with its own metrics
+# file, or the test traffic will keep polluting the production signal.
+ROUTER = os.environ.get("POLLY_ROUTER_TEST_URL", "http://127.0.0.1:4200")
 
 
 def check(name: str, condition: bool, detail: str = "") -> None:
@@ -140,7 +154,15 @@ def test_local_only_no_cloud_leak() -> None:
         return
     payload = {
         "model": "auto",
-        "metadata": {"model": "definitely-not-a-real-model:1b", "localOnly": True},
+        "metadata": {
+            "model": "definitely-not-a-real-model:1b",
+            "localOnly": True,
+            # Excluded from the router's metrics log and reliability window.
+            # This test deliberately triggers a routing failure; counting it
+            # as a real failure made 89% of the router's recorded errors
+            # synthetic (124 of 137 over 30 days, measured 2026-11-14).
+            "testTraffic": True,
+        },
         "messages": [{"role": "user", "content": "hi"}],
         "max_tokens": 5,
     }

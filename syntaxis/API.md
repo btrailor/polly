@@ -198,7 +198,13 @@ scaffolds.instantiate('norns-script', '/target/project/dir', {
   ENGINE_NAME: 'SoftCut'
 });
 // Copies all files, substitutes variables, runs postInstantiate commands.
-// Returns { files: [...], commands: [...] }
+// Returns { files: [...], commands: [...], hooks: {...} }
+//
+// Variable values are treated as untrusted:
+//   - a resolved source or target path that escapes its directory throws
+//     SCAFFOLD_PATH_ESCAPE
+//   - a value that fails its declared `pattern` throws SCAFFOLD_VARIABLE_INVALID
+//   - values interpolated into postInstantiate commands are shell-escaped
 ```
 
 ### Get integration declarations
@@ -388,6 +394,8 @@ A full Lua runtime port is not required to start; the manifest is the contract.
 | `SCAFFOLD_MANIFEST_INVALID` | `scaffold.json` fails schema validation. |
 | `SCAFFOLD_FILE_MISSING` | A declared source file does not exist. |
 | `SCAFFOLD_VARIABLE_MISSING` | A required variable was not provided. |
+| `SCAFFOLD_VARIABLE_INVALID` | A resolved variable value failed its declared pattern. |
+| `SCAFFOLD_PATH_ESCAPE` | A resolved source or target path escapes its own directory. |
 | `SCAFFOLD_INSTANTIATE_FAILED` | File copy or post-instantiate command failed. |
 
 ## 11. Context object passed to `apply`

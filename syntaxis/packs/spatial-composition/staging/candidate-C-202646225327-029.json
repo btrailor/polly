@@ -1,0 +1,29 @@
+{
+  "id": "C-202646225327-029",
+  "name": "Asymmetric Triangulation",
+  "description": "Blended: Asymmetric Stripes + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "layered-overlay"
+    ],
+    "seed": 2656431885,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "layered-overlay"
+  ],
+  "score": 0.7951139779877205,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

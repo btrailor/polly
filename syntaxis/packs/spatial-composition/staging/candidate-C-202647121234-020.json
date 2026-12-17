@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-020",
+  "name": "Diagonal Stream",
+  "description": "Blended: Convergent Stream + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "dominant-void"
+    ],
+    "seed": 2449542778,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "convergent-stream",
+    "dominant-void"
+  ],
+  "score": 0.8280307534540456,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-029",
+  "name": "Layered Asymmetry",
+  "description": "Blended: Margin Breakout + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "modular-grid"
+    ],
+    "seed": 1529160835,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "027"
+  ],
+  "parents": [
+    "margin-breakout",
+    "modular-grid"
+  ],
+  "score": 0.757339573324208,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

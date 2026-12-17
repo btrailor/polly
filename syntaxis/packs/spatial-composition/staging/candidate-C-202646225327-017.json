@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-017",
+  "name": "Mirrored Composition",
+  "description": "Blended: Asymmetric Balance + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "dominant-void"
+    ],
+    "seed": 3394435625,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "dominant-void"
+  ],
+  "score": 0.7860007994871645,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

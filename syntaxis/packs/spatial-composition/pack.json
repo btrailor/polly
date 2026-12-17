@@ -201,7 +201,7 @@
         "layered-overlay",
         "modular-grid"
       ],
-      "deprecated": true
+      "deprecated": false
     },
     {
       "id": "C-007-002",

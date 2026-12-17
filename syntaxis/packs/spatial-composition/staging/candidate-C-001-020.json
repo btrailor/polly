@@ -1,0 +1,27 @@
+{
+  "id": "C-001-020",
+  "name": "Asymmetric Fan",
+  "description": "Blended: Radial Expansion + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "layered-overlay"
+    ],
+    "seed": 2381951734,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "layered-overlay"
+  ],
+  "score": 0.7025228041158488,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

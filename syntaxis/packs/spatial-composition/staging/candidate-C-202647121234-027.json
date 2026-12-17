@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-027",
+  "name": "Voided Expansion",
+  "description": "Blended: Nested Inset + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "dominant-void"
+    ],
+    "seed": 1773992542,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "nested-inset",
+    "dominant-void"
+  ],
+  "score": 0.783008311987705,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

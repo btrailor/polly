@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-028",
+  "name": "Stacked Expansion",
+  "description": "Blended: Columnar Division + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "tension-line"
+    ],
+    "seed": 1406044173,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "tension-line"
+  ],
+  "score": 0.7344992486338797,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

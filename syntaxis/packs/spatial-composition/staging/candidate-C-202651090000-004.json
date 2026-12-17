@@ -1,0 +1,28 @@
+{
+  "id": "C-202651090000-004",
+  "name": "Tension Drift",
+  "description": "Blended: Columnar Division + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "C-202645-008"
+    ],
+    "seed": 162015338,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "023",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "C-202645-008"
+  ],
+  "score": 0.762115449212472,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

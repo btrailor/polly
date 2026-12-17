@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-006",
+  "name": "Diagonal Study",
+  "description": "Blended: Asymmetric Stripes + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "triangulation"
+    ],
+    "seed": 1285625323,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "triangulation"
+  ],
+  "score": 0.7070933093831796,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

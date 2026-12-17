@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-018",
+  "name": "Tension Stream",
+  "description": "Blended: Convergent Stream + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "asymmetric-balance"
+    ],
+    "seed": 3089696298,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "asymmetric-balance"
+  ],
+  "score": 0.8447747359349643,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-020",
+  "name": "Asymmetric Rhythmic",
+  "description": "Blended: Rhythmic Stripes + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "columnar-division"
+    ],
+    "seed": 2930814000,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "columnar-division"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-005",
+  "name": "Broken Nested",
+  "description": "Blended: Margin Breakout + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "nested-inset"
+    ],
+    "seed": 3450640649,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "nested-inset"
+  ],
+  "score": 0.7122653588433325,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

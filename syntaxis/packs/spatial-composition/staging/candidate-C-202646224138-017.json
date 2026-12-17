@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-017",
+  "name": "Fragmented Void",
+  "description": "Blended: Fragmented Void + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "margin-breakout"
+    ],
+    "seed": 2315918334,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "margin-breakout"
+  ],
+  "score": 0.8257912322560568,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

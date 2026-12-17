@@ -1,0 +1,100 @@
+{
+  "syntaxisVersion": "1.0.0",
+  "scaffoldId": "aleph-module",
+  "name": "Aleph DSP Module",
+  "description": "Parameterised Blackfin DSP module directory for the Aleph firmware. MODULE_NAME must be a valid C identifier prefix (letters, digits, underscores; not starting with a digit) because it is substituted into C type names, instance pointer names, and the runtime module name string.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "The Ward",
+  "steward": "Brett Gershon / The Ward",
+  "variables": [
+    {
+      "name": "MODULE_NAME",
+      "description": "Module name (used for the directory and file names). Must be a valid C identifier prefix (letters, digits, underscores; not starting with a digit) because it is substituted into C type names, instance pointer names, and the runtime module name string.",
+      "default": "mymodule",
+      "required": true,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    {
+      "name": "MODULE_DESCRIPTION",
+      "description": "Description of the module",
+      "default": "A Blackfin DSP module for the Aleph.",
+      "required": false
+    }
+  ],
+  "files": [
+    {
+      "source": "files/Makefile",
+      "target": "Makefile",
+      "rename": true
+    },
+    {
+      "source": "files/module_custom.h",
+      "target": "module_custom.h",
+      "rename": false
+    },
+    {
+      "source": "files/params.h",
+      "target": "params.h",
+      "rename": false
+    },
+    {
+      "source": "files/params.c",
+      "target": "params.c",
+      "rename": false
+    },
+    {
+      "source": "files/version.mk",
+      "target": "version.mk",
+      "rename": false
+    },
+    {
+      "source": "files/MODULE_NAME.c",
+      "target": "{{MODULE_NAME}}.c",
+      "rename": true
+    },
+    {
+      "source": "files/MODULE_NAME.lds",
+      "target": "{{MODULE_NAME}}.lds",
+      "rename": true
+    }
+  ],
+  "integrations": {
+    "packs": [],
+    "hooks": [],
+    "codemap": {
+      "enabled": false,
+      "reason": "Single-file Blackfin DSP modules do not benefit from codemap generation."
+    },
+    "confidence": {
+      "knownSymbols": [
+        "#include",
+        "#define",
+        "MODULE_NAME",
+        "module_custom.h",
+        "module_init",
+        "module_process_frame",
+        "gModuleData",
+        "IN_PORTS",
+        "OUT_PORTS"
+      ],
+      "knownImports": []
+    },
+    "contextBudget": {
+      "total": 200000,
+      "modelWindow": 262144,
+      "allocation": {
+        "packs": 12000,
+        "codemap": 0,
+        "system": 2000,
+        "conversation": 100000,
+        "task": 8000,
+        "output": 78000
+      }
+    }
+  },
+  "postInstantiate": [
+    "echo 'Aleph module scaffold instantiated. Edit {{MODULE_NAME}}.c to implement DSP logic.'",
+    "echo '{{MODULE_NAME}} must be placed under modules/ in the Aleph tree for correct relative paths in Makefile and {{MODULE_NAME}}.lds.'"
+  ]
+}

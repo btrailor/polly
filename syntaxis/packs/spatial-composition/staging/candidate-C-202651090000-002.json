@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-002",
+  "name": "Tension Triangulation",
+  "description": "Blended: Modular Grid + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "tension-line"
+    ],
+    "seed": 2755671947,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027"
+  ],
+  "parents": [
+    "modular-grid",
+    "tension-line"
+  ],
+  "score": 0.7647225229026038,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.529Z"
+}

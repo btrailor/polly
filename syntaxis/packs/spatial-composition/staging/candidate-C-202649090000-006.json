@@ -1,0 +1,28 @@
+{
+  "id": "C-202649090000-006",
+  "name": "Nested Lattice",
+  "description": "Blended: Divergent Fan + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-033-002"
+    ],
+    "seed": 2263390212,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-033-002"
+  ],
+  "score": 0.6880643042813875,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.559Z"
+}

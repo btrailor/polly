@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-009",
+  "name": "Asymmetric Field",
+  "description": "Blended: Asymmetric Balance + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "C-202644-021"
+    ],
+    "seed": 2631626475,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "C-202644-021"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

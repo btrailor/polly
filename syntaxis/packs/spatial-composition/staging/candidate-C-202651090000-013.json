@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-013",
+  "name": "Layered Void",
+  "description": "Blended: Rhythmic Stripes + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "tension-line"
+    ],
+    "seed": 2192346494,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "tension-line"
+  ],
+  "score": 0.6911889523796505,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

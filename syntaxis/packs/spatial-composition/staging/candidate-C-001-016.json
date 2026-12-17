@@ -1,0 +1,27 @@
+{
+  "id": "C-001-016",
+  "name": "Shifted Division",
+  "description": "Blended: Tension Line + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "columnar-division"
+    ],
+    "seed": 3128894992,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "columnar-division"
+  ],
+  "score": 0.7230400441836571,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

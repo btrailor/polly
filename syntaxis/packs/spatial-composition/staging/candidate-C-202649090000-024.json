@@ -1,0 +1,26 @@
+{
+  "id": "C-202649090000-024",
+  "name": "Breakout Grid",
+  "description": "Blended: Columnar Division + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "margin-breakout"
+    ],
+    "seed": 4113614420,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "margin-breakout"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.561Z"
+}

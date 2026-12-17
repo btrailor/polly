@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-020",
+  "name": "Orbital Expansion",
+  "description": "Blended: Margin Breakout + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "columnar-division"
+    ],
+    "seed": 2082940247,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "columnar-division"
+  ],
+  "score": 0.7549062031831175,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

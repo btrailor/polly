@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-015",
+  "name": "Radial Drift",
+  "description": "Blended: Asymmetric Study + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "modular-grid"
+    ],
+    "seed": 3923375591,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "C-202644-021",
+    "modular-grid"
+  ],
+  "score": 0.6649999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

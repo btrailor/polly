@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-014",
+  "name": "Asymmetric Stream",
+  "description": "Blended: Convergent Stream + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-202645-002"
+    ],
+    "seed": 1957830195,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-202645-002"
+  ],
+  "score": 0.856022657540635,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

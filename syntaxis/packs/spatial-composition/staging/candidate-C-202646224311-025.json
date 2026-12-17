@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-025",
+  "name": "Orbital Triangulation",
+  "description": "Blended: Dominant Void + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "columnar-division"
+    ],
+    "seed": 674613543,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023"
+  ],
+  "parents": [
+    "dominant-void",
+    "columnar-division"
+  ],
+  "score": 0.766232710876713,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

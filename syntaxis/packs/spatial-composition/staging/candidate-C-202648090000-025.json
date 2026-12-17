@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-025",
+  "name": "Modular Study",
+  "description": "Blended: Nested Inset + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "modular-grid"
+    ],
+    "seed": 3046274210,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "modular-grid"
+  ],
+  "score": 0.7397997237171108,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

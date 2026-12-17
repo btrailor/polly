@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-002",
+  "name": "Shifted Stripes",
+  "description": "Blended: Asymmetric Study + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "columnar-division"
+    ],
+    "seed": 2993001262,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "C-202644-021",
+    "columnar-division"
+  ],
+  "score": 0.7174999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

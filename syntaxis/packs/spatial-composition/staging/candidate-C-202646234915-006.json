@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-006",
+  "name": "Shifted Study",
+  "description": "Blended: Divergent Fan + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "layered-overlay"
+    ],
+    "seed": 1295611103,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "layered-overlay"
+  ],
+  "score": 0.6978326632241011,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.640Z"
+}

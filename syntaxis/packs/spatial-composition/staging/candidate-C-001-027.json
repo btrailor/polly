@@ -1,0 +1,27 @@
+{
+  "id": "C-001-027",
+  "name": "Asymmetric Void",
+  "description": "Blended: Dominant Void + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "rhythmic-stripes"
+    ],
+    "seed": 3589961711,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7927155817017592,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.666Z"
+}

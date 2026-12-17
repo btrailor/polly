@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-008",
+  "name": "Rhythmic Fan",
+  "description": "Blended: Layered Overlay + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "nested-inset"
+    ],
+    "seed": 1062498959,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "nested-inset"
+  ],
+  "score": 0.763800720064124,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.500Z"
+}

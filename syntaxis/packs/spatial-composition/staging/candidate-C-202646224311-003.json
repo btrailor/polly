@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-003",
+  "name": "Tension Stripes",
+  "description": "Blended: Convergent Stream + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-033-002"
+    ],
+    "seed": 3174379040,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-033-002"
+  ],
+  "score": 0.6563539411543752,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.754Z"
+}

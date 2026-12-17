@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-008",
+  "name": "Stacked Void",
+  "description": "Blended: Tension Line + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-033-002"
+    ],
+    "seed": 2351040710,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "C-033-002"
+  ],
+  "score": 0.741547843768655,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.754Z"
+}

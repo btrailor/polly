@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-001",
+  "name": "Fragmented Field",
+  "description": "Blended: Rhythmic Stripes + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "nested-inset"
+    ],
+    "seed": 3228806344,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "nested-inset"
+  ],
+  "score": 0.6795625498028998,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.926Z"
+}

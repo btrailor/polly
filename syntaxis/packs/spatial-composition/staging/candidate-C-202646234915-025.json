@@ -1,0 +1,28 @@
+{
+  "id": "C-202646234915-025",
+  "name": "Woven Void",
+  "description": "Blended: Triangulation + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202644-021"
+    ],
+    "seed": 2219380092,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "011",
+    "023",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202644-021"
+  ],
+  "score": 0.6875,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-011",
+  "name": "Modular Stripes",
+  "description": "Blended: Rhythmic Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "convergent-stream"
+    ],
+    "seed": 2225417414,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "convergent-stream"
+  ],
+  "score": 0.787466474189528,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

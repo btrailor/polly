@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-001",
+  "name": "Marginal Line",
+  "description": "Blended: Asymmetric Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "convergent-stream"
+    ],
+    "seed": 2161371721,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-033-002",
+    "convergent-stream"
+  ],
+  "score": 0.6641940463275474,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

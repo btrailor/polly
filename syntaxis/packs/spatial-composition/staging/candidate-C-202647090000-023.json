@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-023",
+  "name": "Diagonal Void",
+  "description": "Blended: Dominant Void + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "layered-overlay"
+    ],
+    "seed": 153193742,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016"
+  ],
+  "parents": [
+    "dominant-void",
+    "layered-overlay"
+  ],
+  "score": 0.8257554259152431,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}
