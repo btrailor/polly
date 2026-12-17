@@ -19,6 +19,14 @@ REPO_ID = "unsloth/Qwen4-35B-A3B-MLX-4bit"
 MAX_RETRIES = 10
 INITIAL_DELAY = 30  # seconds
 
+# Pause between download attempts.
+#
+# The OpenClaw egress proxy rate-limits by refusing CONNECT (407). Firing
+# retries back to back keeps it in that state, so every attempt fails the
+# same way and the transfer never advances. 20s, doubling to 160s, gives
+# it room to recover.
+RETRY_DELAY = 20
+
 # How many times to re-attempt a shard that has not reached its expected
 # size. Each round resumes from the bytes already on disk, so a round is
 # cheap when it makes progress.
@@ -287,20 +295,35 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
 
             landed = part.stat().st_size if part.exists() else 0
             print(f"WARN: attempt {attempt} failed for {filename}: {e}", file=sys.stderr)
+
+            if attempt == MAX_RETRIES:
+                raise
+
+            # ALWAYS pause before the next attempt.
+            #
+            # The previous version retried IMMEDIATELY when an attempt had
+            # made progress, and with no pause at all when it had not. That
+            # hammered the egress proxy: the same request that succeeded
+            # by hand returned "curl (56) CONNECT tunnel failed, response
+            # 407" when fired back to back, and the retry loop sat at the
+            # same byte offset making no progress.
+            #
+            # The proxy recovers on its own -- a manual retry of the exact
+            # same offset returned 206 with 4.5 GB at 107 MB/s while the
+            # script was failing. So the fix is to space the attempts out
+            # and let it recover, not to retry harder.
             if landed > have:
                 print(
                     f"[curl] {filename}: {landed / 1e9:.2f} GB fetched so far, kept for resume.",
                     file=sys.stderr,
                 )
-                # Made progress -- retry promptly.
-                continue
-            print(
-                f"[curl] {filename}: no progress, retrying with a fresh URL.",
-                file=sys.stderr,
-            )
-            if attempt == MAX_RETRIES:
-                raise
-            delay = INITIAL_DELAY * (2 ** min(attempt - 1, 4))
+            else:
+                print(
+                    f"[curl] {filename}: no progress, retrying with a fresh URL.",
+                    file=sys.stderr,
+                )
+
+            delay = RETRY_DELAY * (2 ** min(attempt - 1, 3))
             print(f"Retrying in {delay} seconds...", file=sys.stderr)
             time.sleep(delay)
 
