@@ -1,8 +1,17 @@
-# muse-glimmer-30b: every answer is a truncated reasoning trace
+# muse-glimmer-30b: what the "84% no-content" actually was
 
 **Date:** 2026-12-17
-**Status:** Root cause confirmed. Not fixed — the fix is a model/runtime change, not a scorer change.
+**Status:** Root cause confirmed — GPU OOM, not a model defect. Corrected after deeper reconstruction.
 **Measured on:** `llamacpp/muse-glimmer-30b` at `http://127.0.0.1:4211` (llama.cpp), serving 68% of router decisions.
+
+> **Correction (later the same day).** The first version of this report concluded that
+> muse-glimmer "never terminates" because it spends its budget on reasoning. That
+> conclusion was drawn from direct calls to the endpoint with a *small* `max_tokens`,
+> and it does **not** explain the historical failures. The historical failures were
+> **GPU out-of-memory** rejections. The reasoning-truncation behaviour is real but
+> separate, and the historical "84% no-content" was a mix of both. The reconstruction
+> is below; the original reasoning is retained under "What muse-glimmer actually does"
+> because it is accurate for the condition it describes.
 
 ## The finding
 
@@ -49,6 +58,80 @@ the final message.** `content` stays empty; `reasoning_content` holds the whole
 trace.
 
 `finish_reason: length` is the tell. It is present on every failing response.
+
+## THE ACTUAL HISTORICAL FAILURE: GPU out-of-memory
+
+Reconstructed from the router log for `2026-12-10T19:33:15Z`:
+
+```
+local-dispatch-body  systemPromptLength=51267
+confidence-score     score=1 tier=high checks=[no-content]
+complete             ms=7058
+```
+
+The score landed **1ms** after dispatch. A model cannot generate output for a
+51,267-character prompt in 1ms — so this was never a generation that returned
+nothing. **The server rejected the request.**
+
+Reproduced exactly against the live server with a 51,267-char system prompt:
+
+```json
+{"error":{"code":500,"message":"Compute error.","type":"server_error"}}
+```
+
+And the server log shows the cause:
+
+```
+E error: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+E srv  decode: Compute error. off = 0, n_batch = 512, ret = -3
+E srv  send_error: task id = 125409, error: Compute error.
+```
+
+The server log contains **14,282 OOM events** and **3,024 "Compute error" events**.
+
+The chain of failures:
+
+1. A ~12,800-token prompt exhausts the GPU memory allocated to the context.
+2. The server returns HTTP 500 with an empty body.
+3. The router's confidence scorer reads the empty body, finds no content, and
+   scores it a **perfect 1.0** with a `no-content` check — because a body with no
+   content has always scored 1.0.
+4. The router records it as a **success** (`complete`, `outcome: success`).
+
+So the historical "84% no-content, all 1.0" was **an infrastructure failure being
+reported as a perfect answer.** The `fix/reliability-unusable-local-responses`
+branch addresses exactly this: it stops crediting a body with nothing usable as a
+success.
+
+### The mixed bucket
+
+The 497 historical `no-content` rows mixed two different things:
+
+| Condition | Frequency | Correct score |
+|---|---|---|
+| GPU OOM -> HTTP 500, empty body | majority | failure, not 1.0 |
+| Genuine tool call, `content: ""` by design | some | score the tool call |
+
+Muse returns `content: ""` with a populated `tool_calls` array on every tool
+request — measured 12/12 replicates, `finish_reason: tool_calls`. That is correct
+behaviour, and the pre-fix scorer could not distinguish it from an empty response.
+
+## The max_tokens sweep
+
+A separate, real constraint, measured on the live `:4211` endpoint, 3 trials per value:
+
+| max_tokens | clean answers |
+|---|---|
+| 200 | 0/3 |
+| 500 | 3/3 |
+| 1000 | 3/3 |
+| 2000 | 3/3 |
+| 4000 | 3/3 |
+
+A small `max_tokens` truncates the model mid-thought. This is what the first version
+of this report was measuring — but the router dispatches **8192**, so the router's
+own traffic was not hitting this. `maxTokens` is now logged in `local-dispatch-body`
+(router commit `82c469c`) so the budget is visible instead of inferred.
 
 ## Why the score is 0.36
 
