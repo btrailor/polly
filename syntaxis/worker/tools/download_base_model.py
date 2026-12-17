@@ -18,7 +18,27 @@ from pathlib import Path
 REPO_ID = "unsloth/Qwen4-35B-A3B-MLX-4bit"
 MAX_RETRIES = 10
 INITIAL_DELAY = 30  # seconds
-CURL_RATE_LIMIT = "2M"  # per unauthenticated shard
+
+# How many times to re-attempt a shard that has not reached its expected
+# size. Each round resumes from the bytes already on disk, so a round is
+# cheap when it makes progress.
+MAX_SHARD_ROUNDS = 20
+# Rate limit for unauthenticated downloads.
+#
+# This was 2M (2 MB/s). At that rate a 5 GB shard takes ~42 minutes, and
+# the OpenClaw secret-egress-proxy in front of huggingface.co drops the
+# long-lived connection before the transfer finishes -- which is what
+# produced the "curl (18) transfer closed" and "curl (56) CONNECT tunnel
+# failed" failures on 2026-12-16 and 2026-12-17.
+#
+# HuggingFace's guidance for unauthenticated large-file fetches is to
+# keep the transfer moving without saturating the link. 8M finishes a
+# shard in ~10 minutes, which stays well inside the proxy's connection
+# lifetime.
+#
+# With HF_TOKEN set this limit is not applied at all -- the authenticated
+# path gets the provider's full bandwidth.
+CURL_RATE_LIMIT = "8M"
 
 
 def _env_with_token() -> dict:
@@ -41,10 +61,62 @@ def _remote_url(repo_id: str, filename: str) -> str:
     return f"https://huggingface.co/{repo_id}/resolve/main/{filename}"
 
 
+def _resolve_cdn_url(url: str) -> str:
+    """Resolve a HuggingFace resolve/ URL to its CDN URL.
+
+    WHY THIS EXISTS
+
+    huggingface.co/.../resolve/main/<file> answers with a 302 to a
+    signed CDN URL (us.aws.cdn.hf.co). Fetching that with `curl -L` sends
+    the Range header through the redirect hop, and the OpenClaw
+    secret-egress-proxy in front of it refuses that combination:
+
+      curl: (56) CONNECT tunnel failed, response 407
+
+    with zero bytes transferred. Small API calls are unaffected, which is
+    why this looked like a flaky network rather than a header problem.
+
+    Resolving the redirect FIRST and then fetching the CDN URL directly
+    works: the same request returns 206 Partial Content and streams
+    normally. Measured 2026-12-17: a 1 MB range came back at 2.4 MB/s
+    direct from the CDN, and 0 bytes with -L through the redirect.
+
+    Falls back to the original URL if the redirect cannot be resolved, so
+    a transient failure here does not abort the download.
+    """
+    try:
+        cmd = ["curl", "-s", "-o", "/dev/null", "-w", "%{redirect_url}", url]
+        result = subprocess.run(
+            cmd,
+            check=True,
+            env=_env_with_token(),
+            capture_output=True,
+            timeout=60,
+        )
+        redirect = result.stdout.decode("utf-8", errors="ignore").strip()
+        if redirect.startswith("http"):
+            return redirect
+    except Exception as e:  # noqa: BLE001 - fall back to the plain URL
+        print(f"[cdn] could not resolve redirect for {url}: {e}", file=sys.stderr)
+    return url
+
+
 def _expected_size(repo_id: str, filename: str) -> int | None:
-    """Use curl HEAD to learn the Content-Length for a file."""
-    url = _remote_url(repo_id, filename)
-    cmd = ["curl", "-I", "-L", "-s", url]
+    """Learn the real Content-Length for a file.
+
+    Resolve the redirect to the CDN URL first and HEAD that.
+
+    `curl -I -L <resolve-url>` reports the Content-Length of the 302
+    redirect BODY (1112 bytes on the HF redirect), not of the file. That
+    made every file look wrong: config.json was "expected" to be 264
+    bytes but is 227325, and every shard was "expected" to be 1112
+    bytes. The size check then rejected complete downloads and looped
+    forever.
+
+    The CDN URL answers with the file's own Content-Length.
+    """
+    url = _resolve_cdn_url(_remote_url(repo_id, filename))
+    cmd = ["curl", "-I", "-s", url]
     env = _env_with_token()
     token = env.get("HF_TOKEN")
     if token:
@@ -97,21 +169,10 @@ def _hf_download(repo_id: str, filename: str, dest_dir: Path) -> bool:
 
 
 def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_size: int | None) -> None:
-    url = _remote_url(repo_id, filename)
     dest = dest_dir / filename
     dest.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        "curl", "-L", "--retry", "5", "--continue-at", "-",
-        "--max-time", "0",
-        "--progress-bar",
-    ]
     env = _env_with_token()
     token = env.get("HF_TOKEN")
-    if token:
-        cmd += ["-H", f"Authorization: Bearer {token}"]
-    else:
-        cmd += ["--limit-rate", CURL_RATE_LIMIT]
-    cmd += ["-o", str(dest), url]
 
     for attempt in range(1, MAX_RETRIES + 1):
         if expected_size is not None and dest.exists():
@@ -122,6 +183,26 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
             print(f"[curl] {filename} attempt {attempt}/{MAX_RETRIES} ({dest.stat().st_size / 1e9:.2f} GB done, ~{remaining / 1e9:.2f} GB left)")
         else:
             print(f"[curl] {filename} attempt {attempt}/{MAX_RETRIES}...")
+        # Resolve the CDN URL fresh for EVERY attempt.
+        #
+        # The signed CDN URL carries an Expires timestamp. Measured
+        # 2026-12-17: a fresh signature was valid for ~60 minutes, and a
+        # transfer that used a stale one failed on every retry with
+        # "curl (18) transfer closed". Re-resolving per attempt is what
+        # makes the resume work: with a fresh URL the same range request
+        # came back 206 at 11.4 MB/s.
+        url = _resolve_cdn_url(_remote_url(repo_id, filename))
+        cmd = [
+            "curl", "--retry", "5", "--continue-at", "-",
+            "--max-time", "0",
+            "--progress-bar",
+        ]
+        if token:
+            cmd += ["-H", f"Authorization: Bearer {token}"]
+        else:
+            cmd += ["--limit-rate", CURL_RATE_LIMIT]
+        cmd += ["-o", str(dest), url]
+
         try:
             subprocess.run(cmd, check=True)
             print(f"Done: {dest} ({dest.stat().st_size / 1e9:.2f} GB)")
@@ -130,6 +211,15 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
             print(f"WARN: attempt {attempt} failed for {filename}: {e}", file=sys.stderr)
             if attempt == MAX_RETRIES:
                 raise
+            # A failed attempt may still have written bytes before the
+            # connection dropped. Report what landed so the resume is
+            # visible -- and so it is obvious when a shard is NOT
+            # progressing (a restart-from-zero masquerading as a resume).
+            landed = dest.stat().st_size if dest.exists() else 0
+            print(
+                f"[curl] {filename}: {landed / 1e9:.2f} GB on disk after attempt {attempt}",
+                file=sys.stderr,
+            )
             delay = INITIAL_DELAY * (2 ** (attempt - 1))
             print(f"Retrying in {delay} seconds...", file=sys.stderr)
             time.sleep(delay)
@@ -199,10 +289,50 @@ def main() -> int:
         )
     files = _files_to_download(REPO_ID, dest_dir)
     for filename in files:
-        try:
-            download_file(REPO_ID, filename, dest_dir)
-        except subprocess.CalledProcessError as e:
-            print(f"ERROR downloading {filename}: {e}", file=sys.stderr)
+        # Keep retrying the SAME shard until it is genuinely complete.
+        #
+        # The connection through the OpenClaw egress proxy drops partway
+        # through a large shard, and curl reports that as exit 18/56. The
+        # partial bytes are on disk and curl --continue-at - picks them up,
+        # so the right response is to try again -- not to move on to the
+        # next shard and leave this one short.
+        #
+        # Before this, a shard that failed its retries was abandoned and
+        # the script carried on. The run "finished" with several shards
+        # incomplete and no indication of which ones.
+        expected_size = _expected_size(REPO_ID, filename)
+        rounds = 0
+        while rounds < MAX_SHARD_ROUNDS:
+            rounds += 1
+            try:
+                download_file(REPO_ID, filename, dest_dir)
+            except subprocess.CalledProcessError as e:
+                landed = dest_dir / filename
+                have = landed.stat().st_size if landed.exists() else 0
+                want = expected_size or 0
+                print(
+                    f"ERROR downloading {filename} (round {rounds}/{MAX_SHARD_ROUNDS}): {e}",
+                    file=sys.stderr,
+                )
+                print(
+                    f"       {have / 1e9:.2f} GB of {want / 1e9:.2f} GB on disk; retrying.",
+                    file=sys.stderr,
+                )
+                time.sleep(INITIAL_DELAY * rounds)
+                continue
+            # Verify the file really is the size the provider advertises.
+            dest = dest_dir / filename
+            have = dest.stat().st_size if dest.exists() else 0
+            if expected_size is None or have == expected_size:
+                break
+            print(
+                f"WARNING: {filename} finished but is "
+                f"{have / 1e9:.2f} GB, expected {expected_size / 1e9:.2f} GB; retrying.",
+                file=sys.stderr,
+            )
+            time.sleep(INITIAL_DELAY)
+        else:
+            print(f"ERROR: gave up on {filename} after {MAX_SHARD_ROUNDS} rounds.", file=sys.stderr)
             return 1
     print("All base model files downloaded.")
     return 0
