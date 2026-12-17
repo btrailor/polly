@@ -289,7 +289,15 @@ log "Step 1/10: Split dataset into train/valid/test"
 log "Step 2/10: Prepare base model"
 if [[ -d "$V1_BASE" ]]; then
     log "Reusing cached v1 base model from $V1_BASE"
-    rm -rf "${BASE_MODEL:?}"/*
+    # zsh aborts the whole command line when a glob matches nothing, so
+    # `rm -rf "$DIR"/*` on an EMPTY directory kills the script with
+    # "no matches found" and exits before the training ever starts.
+    # Measured 2026-12-17: the v2 base dir was an empty shell and the
+    # run died here, silently, right after the split step.
+    #
+    # `find -mindepth 1 -delete` empties the directory without a glob,
+    # so it is safe whether or not there is anything to remove.
+    find "${BASE_MODEL:?}" -mindepth 1 -delete
     cp -R "$V1_BASE"/ "${BASE_MODEL}/"
 else
     log "ERROR: cached base model not found at $V1_BASE" >&2
