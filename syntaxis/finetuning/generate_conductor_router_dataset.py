@@ -22,6 +22,7 @@ the live Conductor uses.
 
 import json
 import random
+import re
 import sys
 import textwrap
 from collections import Counter
@@ -59,14 +60,35 @@ def discover_domains(domains_dir: Path = DOMAINS_DIR) -> list[str]:
     return domain_ids
 
 
-def _dummy_param_value(pspec: dict) -> Any:
-    """Return a type-appropriate placeholder value for a param schema."""
+def _dummy_param_value(pspec: dict, hint: str = "", pname: str = "") -> Any:
+    """Return a type-appropriate placeholder value for a param schema.
+
+    WHY THE HINT EXISTS
+    ------------------
+    This originally returned the literal string "example" for any string
+    param with no default. That value became part of the TRAINING TARGET,
+    so the model was taught to emit "example" as a real answer.
+
+    Measured 2026-12-17 on conductor-router-v1: 4 of the 5 held-out
+    "failures" were not model errors at all. The model produced a
+    SPECIFIC, correct value ("the-world-domain", "the-ancient-land",
+    "blackfin") while the ground truth said "example" -- and the scorer
+    marked it wrong for not matching the placeholder.
+
+    The dataset is the specification here. A placeholder teaches the
+    model to produce placeholders.
+
+    The hint lets the value be derived from the goal the example is
+    being generated for, so the target is a plausible concrete value
+    instead of a meaningless token. When there is no hint, a domain-
+    flavoured generic is used rather than the bare word "example".
+    """
     default = pspec.get("default")
     if default is not None:
         return default
     ptype = pspec.get("type", "string")
     if ptype == "string":
-        return "example"
+        return _string_placeholder(pspec, hint, pname)
     if ptype == "integer":
         return 1
     if ptype == "boolean":
@@ -76,6 +98,90 @@ def _dummy_param_value(pspec: dict) -> Any:
     if ptype == "object":
         return {}
     return ""
+
+
+def _string_placeholder(pspec: dict, hint: str, pname: str = "") -> str:
+    """A plausible concrete string for a param, not the word "example".
+
+    `pname` is the parameter's KEY in the manifest. The manifest specs
+    carry no `name` field of their own, so without the key the
+    name-based lookup cannot match anything -- which is how
+    `display_name` was still resolving to the generic "operator".
+    """
+    name = (pname or pspec.get("name") or pspec.get("id") or "").lower()
+
+    # Parameter-name conventions that appear across the conductor domains.
+    by_name = {
+        "slug": "the-last-post",
+        "project": "bone-orchard",
+        "domain": "history",
+        "scene": "scene-4",
+        "idea": "A courier carries letters between the living and the dead.",
+        "module": "blackfin",
+        "repo": "~/aleph",
+        "title": "The Last Post",
+        "file": "notes.md",
+        "input": "old_scene.bin",
+        "output": "new_scene.bin",
+        # aleph's add_operator: display_name and component have no "e.g."
+        # in their descriptions, but their meaning is unambiguous.
+        "display_name": "SMOOTH",
+        "component": "op_smooth",
+    }
+    for key, value in by_name.items():
+        if key in name:
+            return value
+
+    # The manifest DESCRIPTION usually carries the domain's own example:
+    #   "Enum id e.g. eOpFoo"      -> eOpFoo
+    #   "Module directory (e.g. dacs)" -> dacs
+    #   "Project slug (e.g. quarry)"   -> quarry
+    #   "Component base name op_foo"   -> op_foo  (no "e.g." needed)
+    # Using it keeps the generated value consistent with the domain the
+    # action belongs to, instead of a generic stand-in.
+    desc = pspec.get("description") or ""
+    m = re.search(r"e\.g\.\s*([A-Za-z0-9_.\-]+)", desc)
+    if m:
+        candidate = m.group(1).rstrip(".,;)")
+        if candidate and candidate.lower() not in ("example", "value"):
+            return candidate
+
+    # A description that ends with a concrete example and no "e.g.":
+    #   "Component base name op_foo"  -> op_foo
+    m = re.search(r"\b([a-z][a-z0-9]*_[a-z0-9_]+)\s*$", desc)
+    if m and m.group(1) not in ("story_idea",):
+        return m.group(1)
+
+    # story-idea's scaffold_project takes its title and slug FROM
+    # capture_idea. When the goal names a project, use it for both rather
+    # than a generic placeholder.
+    if name in ("title", "slug") and hint:
+        m = re.search(r"for\s+(?:the\s+)?([A-Z][\w'’]*(?:\s+[A-Z][\w'’]*)*)", hint)
+        if m:
+            phrase = m.group(1).strip()
+            return phrase if name == "title" else phrase.lower().replace(" ", "-")
+        m = re.search(r"\b([a-z][\w-]*\s+story)\b", hint)
+        if m:
+            return m.group(1) if name == "title" else m.group(1).replace(" ", "-")
+
+    # Otherwise derive a slug from the goal text, so the value is at least
+    # tied to the example it belongs to.
+    if hint:
+        words = [w for w in "".join(c if c.isalnum() else " " for c in hint).split() if len(w) > 3]
+        if words:
+            return "-".join(words[:2]).lower()
+    return "sample-value"
+
+
+def _param_values_for_action(action: dict, hint: str = "") -> dict:
+    """Required params with plausible values, plus defaults for optional ones."""
+    params = {}
+    for pname, pspec in action.get("params", {}).items():
+        if pspec.get("required"):
+            params[pname] = _dummy_param_value(pspec, hint, pname)
+        elif "default" in pspec:
+            params[pname] = pspec["default"]
+    return params
 
 
 def _action_goal_phrases(action: dict, domain_name: str) -> list[str]:
@@ -128,14 +234,9 @@ def generic_domain_examples(domain_id: str, manifest: dict) -> list[dict]:
         aid = action["id"]
         if aid in ("done", "help"):
             continue
-        params = {}
-        for pname, pspec in action.get("params", {}).items():
-            if pspec.get("required"):
-                params[pname] = _dummy_param_value(pspec)
-            elif "default" in pspec:
-                params[pname] = pspec["default"]
-
         for goal in _action_goal_phrases(action, manifest.get("domain", domain_id)):
+            # The hint makes the placeholder concrete AND goal-specific.
+            params = _param_values_for_action(action, goal)
             examples.append(make_example(
                 domain_id,
                 goal,
@@ -150,12 +251,7 @@ def generic_domain_examples(domain_id: str, manifest: dict) -> list[dict]:
         aid = action["id"]
         if aid in ("done", "help"):
             continue
-        params = {}
-        for pname, pspec in action.get("params", {}).items():
-            if pspec.get("required"):
-                params[pname] = _dummy_param_value(pspec)
-            elif "default" in pspec:
-                params[pname] = pspec["default"]
+        params = _param_values_for_action(action, aid)
         history = [{
             "step": 1,
             "action": aid,
@@ -181,12 +277,7 @@ def generic_domain_examples(domain_id: str, manifest: dict) -> list[dict]:
         aid = action["id"]
         if aid in ("done", "help"):
             continue
-        params = {}
-        for pname, pspec in action.get("params", {}).items():
-            if pspec.get("required"):
-                params[pname] = _dummy_param_value(pspec)
-            elif "default" in pspec:
-                params[pname] = pspec["default"]
+        params = _param_values_for_action(action, aid)
         if not action.get("gates"):
             continue
         history = [{

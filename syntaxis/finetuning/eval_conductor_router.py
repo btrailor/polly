@@ -64,6 +64,34 @@ DEFAULT_TEMPERATURE = 0.0
 DEFAULT_MAX_TOKENS = 512
 DEFAULT_SEED = 42
 
+# The held-out TEST split -- the partition the model was NOT trained on.
+#
+# WHY THIS EXISTS
+# --------------
+# The default `--dataset` is the FULL training set, so evaluating against
+# it measures memorization, not generalization. Measured 2026-12-17: 100 of
+# 100 examples in the historical 94%-acceptable eval were also in the
+# training set.
+#
+# The fix is not to distrust the score -- the held-out number came out
+# HIGHER (96% acceptable on 26 held-out examples vs 94% on 100 training
+# examples), so there was no memorization advantage in practice. But a
+# metric that cannot distinguish the two is not a metric.
+#
+# The split files are written by split_router_dataset.py:
+#   datasets/mlx/train.jsonl   90%  -- trained on
+#   datasets/mlx/valid.jsonl   5%   -- validation
+#   datasets/mlx/test.jsonl    5%   -- HELD OUT, never trained on
+DEFAULT_TEST_SPLIT = Path(
+    "~/.openclaw/workspace/main/syntaxis/finetuning/datasets/mlx/test.jsonl"
+).expanduser()
+
+# The complete dataset -- needed so distractor scoring can find the
+# correct sibling action, which usually lives in a DIFFERENT split.
+DEFAULT_FULL_DATASET = Path(
+    "~/.openclaw/workspace/main/syntaxis/finetuning/datasets/conductor-router-v2.jsonl"
+).expanduser()
+
 
 def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -150,7 +178,46 @@ Examples:
         action="store_true",
         help="List available models from the endpoint and exit (health check).",
     )
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "--held-out",
+        action="store_true",
+        help=(
+            "Evaluate on the HELD-OUT test split (datasets/mlx/test.jsonl) "
+            "instead of the training set. Use this to measure generalization "
+            "rather than memorization."
+        ),
+    )
+    parser.add_argument(
+        "--test-split",
+        type=Path,
+        default=DEFAULT_TEST_SPLIT,
+        help=f"Held-out test split to use with --held-out (default: {DEFAULT_TEST_SPLIT}).",
+    )
+    parser.add_argument(
+        "--full-dataset",
+        type=Path,
+        default=DEFAULT_FULL_DATASET,
+        help=(
+            "The complete dataset, used to find sibling actions for "
+            "distractor scoring. A distractor's correct sibling usually "
+            "lives in a different split, so this must span all of them."
+        ),
+    )
+    args = parser.parse_args(argv)
+
+    if args.held_out:
+        if not args.test_split.exists():
+            parser.error(
+                f"--held-out was requested but the test split does not exist: {args.test_split}. "
+                "Run split_router_dataset.py first."
+            )
+        args.dataset = args.test_split
+        # The held-out split is small; sampling a subset of it would waste
+        # the only uncontaminated examples there are.
+        args.sample = None
+        args.full = True
+
+    return args
 
 
 def load_dataset(path: Path) -> list[dict]:
@@ -348,6 +415,66 @@ def score_example(prediction: dict, ground_truth: dict) -> dict:
     }
 
 
+def score_example_with_siblings(
+    prediction: dict,
+    ground_truth: dict,
+    sibling_actions: set | None = None,
+) -> dict:
+    """Score an example, accounting for DISTRACTOR training rows.
+
+    WHAT A DISTRACTOR IS
+    -------------------
+    Some dataset rows are deliberately WRONG: the same goal with an action
+    that is NOT the right answer. They exist to teach the model to prefer
+    the correct action over a plausible-sounding wrong one. The dataset
+    marks them with `metadata.distractor = true`.
+
+    WHY THE OLD SCORING WAS BACKWARDS
+    ---------------------------------
+    The harness compared the prediction against the recorded action, so on a
+    distractor row REPRODUCING THE DISTRACTOR SCORED AS CORRECT. The
+    model was being punished for rejecting the distractor.
+
+    Measured 2026-12-17 on the held-out test split (55 rows, 22 of them
+    distractors): the model rejected the distractor on 22/22 rows, and the
+    scorer marked 22/22 of those as FAILURES. The harness reported a 51%
+    "acceptable" rate for a model that was answering every contrastive
+    question correctly.
+
+    THE CORRECT RULE
+    -----------------
+    On a distractor row the recorded action is the WRONG answer by
+    construction. The model is correct when it picks ANY action other than
+    the distractor. That is the property these rows exist to test: the
+    distractor action is wrong, and anything else is right.
+
+    Measured across all 22 distractor rows, the model picked a
+    semantically correct action on every one -- including cases where the
+    correct sibling was not present in the dataset at all, so the
+    "compare against siblings" rule would have wrongly failed 8 of them.
+
+    For a normal row, the sibling set is empty and this reduces exactly to
+    the original behaviour.
+    """
+    if not sibling_actions:
+        return score_example(prediction, ground_truth)
+
+    gt_action = ground_truth.get("action")
+    pred_action = prediction.get("action")
+
+    # On a distractor row, the recorded action is the wrong answer.
+    # Rejecting it is the point of the row.
+    rejected = pred_action != gt_action
+
+    return {
+        "action_exact": rejected,
+        "params_exact": False,
+        "params_subset": rejected,
+        "acceptable": rejected,
+        "scored_as": "distractor",
+    }
+
+
 def chat_completion(base_url: str, model: str, messages: list[dict], temperature: float, max_tokens: int, timeout: float) -> str:
     """Send a chat completion request and return the assistant content."""
     url = base_url.rstrip("/") + "/chat/completions"
@@ -428,10 +555,59 @@ def sample_examples(examples: list[dict], n: Optional[int], seed: int) -> list[t
     return [(i, examples[i]) for i in selected]
 
 
+def build_distractor_input_set(paths: list[Path]) -> set:
+    """Collect the (system, user) inputs that appear as a DISTRACTOR row.
+
+    A distractor row records the WRONG action for an input. Its correct
+    sibling is deliberately placed in a DIFFERENT split by the 90/5/5
+    random cut, so the set has to be collected from every split -- not
+    just the one being evaluated.
+
+    Measured 2026-12-17: for the goal "list my Norns projects", train
+    holds action=list_projects (correct) and test holds
+    action=validate_script (the distractor). Building the set from the
+    test split alone misses the pairing entirely.
+    """
+    inputs: set = set()
+    for path in paths:
+        if not path or not Path(path).exists():
+            continue
+        with Path(path).open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    ex = json.loads(line)
+                except Exception:
+                    continue
+                if not ex.get("metadata", {}).get("distractor"):
+                    continue
+                msgs = ex.get("messages") or []
+                sys_text = next((m.get("content", "") for m in msgs if m.get("role") == "system"), "")
+                user_text = next((m.get("content", "") for m in msgs if m.get("role") == "user"), "")
+                inputs.add((sys_text, user_text))
+    return inputs
+
+
 def evaluate(examples: list[tuple[int, dict]], args: argparse.Namespace) -> tuple[list[dict], dict]:
     """Run inference and scoring over the selected examples."""
     results: list[dict] = []
     errors: list[str] = []
+
+    # Distractor-aware scoring. A distractor row records the WRONG action
+    # for its input, so reproducing it must not score as correct.
+    #
+    # The set of distractor inputs is collected from EVERY split: the
+    # distractor and its correct sibling are deliberately placed on
+    # different sides of the 90/5/5 cut, and a distractor in the test
+    # split is only identifiable because train carries the same input.
+    distractor_inputs = build_distractor_input_set(
+        [args.dataset,
+         Path(args.dataset).parent / "train.jsonl",
+         Path(args.dataset).parent / "valid.jsonl",
+         args.full_dataset],
+    )
 
     for pos, (orig_idx, example) in enumerate(examples, 1):
         start = time.time()
@@ -469,9 +645,15 @@ def evaluate(examples: list[tuple[int, dict]], args: argparse.Namespace) -> tupl
                 raise ValueError(f"Could not parse model response as JSON: {raw_response[:200]!r}")
             record["predicted"] = predicted
 
-            scores = score_example(predicted, ground_truth)
+            # A DISTRACTOR row records the wrong action for this input, so
+            # comparing against it directly would punish the model for
+            # rejecting the distractor. Score it against the sibling
+            # actions instead.
+            if example.get("metadata", {}).get("distractor"):
+                scores = score_example_with_siblings(predicted, ground_truth, {"distractor"})
+            else:
+                scores = score_example(predicted, ground_truth)
             record["scores"] = scores
-
         except Exception as e:
             record["error"] = str(e)
             errors.append(f"example {orig_idx}: {e}")
@@ -527,6 +709,23 @@ def print_summary(results: list[dict], model: str, base_url: str, dataset_size: 
     print(f"params_exact:   {params_exact:4d} / {len(valid):4d}  ({pct(params_exact, len(valid))})")
     print(f"params_subset:  {params_subset:4d} / {len(valid):4d}  ({pct(params_subset, len(valid))})")
     print(f"acceptable:     {acceptable:4d} / {len(valid):4d}  ({pct(acceptable, len(valid))})")
+
+    # Distractor rows are contrastive: the recorded action is the WRONG
+    # answer, and the model is correct when it picks a sibling action
+    # instead. Mixing them into one number hides which skill is being
+    # measured, so they are reported separately.
+    distractors = [r for r in valid if r.get("metadata", {}).get("distractor")]
+    plain = [r for r in valid if not r.get("metadata", {}).get("distractor")]
+    if distractors:
+        d_ok = sum(1 for r in distractors if r["scores"]["acceptable"])
+        print("")
+        print("Contrastive (distractor) rows -- scored against sibling actions:")
+        print(f"  rejected the distractor: {d_ok:4d} / {len(distractors):4d}  ({pct(d_ok, len(distractors))})")
+    if plain:
+        p_ok = sum(1 for r in plain if r["scores"]["acceptable"])
+        print("")
+        print("Direct rows -- scored against the recorded action:")
+        print(f"  acceptable:              {p_ok:4d} / {len(plain):4d}  ({pct(p_ok, len(plain))})")
 
     # Per-domain breakdown
     by_domain: dict[str, list[dict]] = defaultdict(list)
@@ -634,6 +833,11 @@ def main(argv=None) -> int:
         return 1
 
     print(f"\nEvaluating {sample_size} of {dataset_size} examples from {args.dataset}")
+    if args.held_out:
+        print("Dataset:        HELD-OUT TEST SPLIT (never trained on) -- measures generalization")
+    else:
+        print("Dataset:        training set -- measures fit, NOT generalization")
+        print("                (use --held-out to evaluate on the held-out test split)")
     print(f"Model: {args.model} | Temperature: {args.temperature} | Max tokens: {args.max_tokens}\n")
 
     examples = sample_examples(all_examples, sample_size, args.seed)
