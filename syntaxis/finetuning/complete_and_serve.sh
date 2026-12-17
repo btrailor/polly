@@ -17,8 +17,8 @@ PYTHON="/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python"
 LOG_DIR="/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/logs"
 NOTE="/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/notes/train-conductor-router-v1-results.md"
 MODEL_DIR="/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/models/conductor-router-v1"
-ADAPTER="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter"
-GGUF="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf"
+ADAPTER="${NAS_ROOT}/models/syntaxis/conductor-router-v1/adapter"
+GGUF="${NAS_ROOT}/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf"
 PLIST="/Users/brettgershon/Library/LaunchAgents/ai.unsloth.studio.conductor-router.plist"
 TRAIN_LOG="$(ls -t ${LOG_DIR}/mlx-lora-*.log | head -1)"
 
@@ -94,12 +94,12 @@ cat > "$NOTE" <<EOF
 ## Status
 - Training completed: $(date)
 - Framework: mlx_lm.lora (Mac-native Apple Silicon path)
-- Base model: /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base (Unsloth/Qwen3-8B bfloat16)
-- Adapter path: /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter
-- Exported GGUF: /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf
+- Base model: ${NAS_ROOT}/models/syntaxis/conductor-router-v1/base (Unsloth/Qwen3-8B bfloat16)
+- Adapter path: ${NAS_ROOT}/models/syntaxis/conductor-router-v1/adapter
+- Exported GGUF: ${NAS_ROOT}/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf
 
 ## Dataset
-- File: /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets/conductor-router-v1.jsonl
+- File: ${NAS_ROOT}/models/syntaxis/conductor-router-v1/datasets/conductor-router-v1.jsonl
 - Train/valid/test split: 465 / 26 / 26
 - Epochs: 3
 - Max sequence length: 4096

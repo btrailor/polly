@@ -11,7 +11,7 @@
 # The script never starts a long training run without --yes or --dry-run.
 #
 # Artifacts are written to the canonical NAS location:
-#   /Volumes/polly-workspace/models/syntaxis/conductor-router-<version>/
+#   ${NAS_ROOT}/models/syntaxis/conductor-router-<version>/
 # The active GGUF copy is also mirrored to the internal SSD cache for serving
 # resilience.
 set -euo pipefail
@@ -21,9 +21,23 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 FINETUNING_DIR="${FINETUNING_DIR:-/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning}"
 PYTHON="${PYTHON:-/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python}"
-V1_BASE="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base"
-V1_CONFIG="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/config/mlx_lora_config.yaml"
-V1_MODELFILE="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama/Modelfile"
+
+# Resolve the NAS root.
+#
+# /Volumes is root-owned on this machine, so a non-root process cannot create
+# the mount point there. The share lives at $HOME/mnt/polly-workspace, which
+# is the convention the rest of the toolchain uses. NAS_ROOT overrides both.
+if [[ -n "${NAS_ROOT:-}" ]]; then
+    :
+elif [[ -d /Volumes/polly-workspace ]]; then
+    NAS_ROOT="/Volumes/polly-workspace"
+else
+    NAS_ROOT="$HOME/mnt/polly-workspace"
+fi
+
+V1_BASE="${NAS_ROOT}/models/syntaxis/conductor-router-v1/base"
+V1_CONFIG="${NAS_ROOT}/models/syntaxis/conductor-router-v1/config/mlx_lora_config.yaml"
+V1_MODELFILE="${NAS_ROOT}/models/syntaxis/conductor-router-v1/ollama/Modelfile"
 CONVERT_SCRIPT="${FINETUNING_DIR}/tools/convert_hf_to_gguf.py"
 SPLIT_SCRIPT="${FINETUNING_DIR}/split_router_dataset.py"
 WRITE_CONFIG_SCRIPT="${FINETUNING_DIR}/write_mlx_config.py"
@@ -115,7 +129,7 @@ parse_acceptable_score() {
 # ---------------------------------------------------------------------------
 parse_args "$@"
 
-OUTPUT_BASE="/Volumes/polly-workspace/models/syntaxis/conductor-router-${VERSION}"
+OUTPUT_BASE="${NAS_ROOT}/models/syntaxis/conductor-router-${VERSION}"
 LOG_DIR="${FINETUNING_DIR}/logs"
 mkdir -p "$LOG_DIR"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)

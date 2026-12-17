@@ -2,7 +2,7 @@
 """
 
 # Canonical NAS artifact tree:
-#   base/ : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base
+#   base/ : /Users/brettgershon/mnt/polly-workspace/models/syntaxis/conductor-router-v1/base
 
 Convert the local cached unsloth/Qwen3-8B-GGUF Q4_K_M checkpoint into
 bfloat16 safetensors on external storage so mlx_lm.lora can train it
@@ -28,7 +28,7 @@ BASE_GGUF_DIR = Path(
     "snapshots/a6adef130ffb23ddaf1a62fec9dced968c9bc482"
 ).expanduser()
 GGUF_FILE = "Qwen3-8B-Q4_K_M.gguf"
-OUTPUT_DIR = Path("/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base")
+OUTPUT_DIR = Path("/Users/brettgershon/mnt/polly-workspace/models/syntaxis/conductor-router-v1/base")
 MAX_SEQ_LENGTH = 4096
 
 

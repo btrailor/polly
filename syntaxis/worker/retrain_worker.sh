@@ -22,14 +22,39 @@ set -euo pipefail
 WORKER_DIR="${WORKER_DIR:-/Users/brettgershon/.openclaw/workspace/main/syntaxis/worker}"
 PYTHON="${PYTHON:-/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python}"
 
-# Resolve NAS root: canonical path is /Volumes/polly-workspace.
-# If it is not mounted, the script fails early so we never silently write to a stale path.
-if [[ ! -d /Volumes/polly-workspace ]]; then
-    echo "ERROR: NAS canonical path /Volumes/polly-workspace is not mounted" >&2
-    echo "Please reconnect the polly-workspace SMB share and retry." >&2
+# Resolve NAS root.
+#
+# The canonical location is /Volumes/polly-workspace, but /Volumes is
+# root-owned on this machine, so a non-root process cannot create that
+# mount point. The share is mounted at $HOME/mnt/polly-workspace instead
+# (the same convention scripts/vault-frontmatter.py uses).
+#
+# NAS_ROOT overrides both. It is resolved in this order:
+#
+#   1. $NAS_ROOT, if set
+#   2. /Volumes/polly-workspace, if it exists
+#   3. $HOME/mnt/polly-workspace
+#
+# If none of them is present the script fails early, so it never silently
+# writes to a stale or empty path.
+if [[ -n "${NAS_ROOT:-}" ]]; then
+    :
+elif [[ -d /Volumes/polly-workspace ]]; then
+    NAS_ROOT="/Volumes/polly-workspace"
+elif [[ -d "$HOME/mnt/polly-workspace" ]]; then
+    NAS_ROOT="$HOME/mnt/polly-workspace"
+else
+    echo "ERROR: NAS polly-workspace share is not mounted." >&2
+    echo "Tried: \$NAS_ROOT, /Volumes/polly-workspace, \$HOME/mnt/polly-workspace" >&2
+    echo "Reconnect the SMB share (Mount Watchdog will do this) and retry." >&2
     exit 1
 fi
-NAS_ROOT="/Volumes/polly-workspace"
+
+if [[ ! -d "$NAS_ROOT/models" ]]; then
+    echo "ERROR: NAS root found at $NAS_ROOT but it has no models/ directory." >&2
+    echo "This is probably the wrong mount point. Set NAS_ROOT explicitly." >&2
+    exit 1
+fi
 
 V1_BASE="${NAS_ROOT}/models/syntaxis/syntaxis-worker-v1/base"
 V1_CONFIG="${WORKER_DIR}/config/mlx_lora_config.yaml"

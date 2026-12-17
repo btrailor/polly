@@ -5,9 +5,22 @@
 
 set -euo pipefail
 
+# Resolve the NAS root.
+#
+# /Volumes is root-owned on this machine, so a non-root process cannot create
+# the mount point there. The share lives at $HOME/mnt/polly-workspace, which
+# is the convention the rest of the toolchain uses. NAS_ROOT overrides both.
+if [[ -n "${NAS_ROOT:-}" ]]; then
+    :
+elif [[ -d /Volumes/polly-workspace ]]; then
+    NAS_ROOT="/Volumes/polly-workspace"
+else
+    NAS_ROOT="$HOME/mnt/polly-workspace"
+fi
+
 PORT=8889
 HOST=127.0.0.1
-MODEL=/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused
+MODEL=${NAS_ROOT}/models/syntaxis/conductor-router-v1/fused
 PYTHON=/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python
 LOG_DIR=/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/logs
 STDOUT_LOG="${LOG_DIR}/conductor-router-server-${PORT}-stdout.log"

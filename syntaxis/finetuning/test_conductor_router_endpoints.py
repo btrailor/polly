@@ -9,7 +9,7 @@ import urllib.request
 
 MLX_URL = "http://127.0.0.1:8889/v1/chat/completions"
 OLLAMA_URL = "http://127.0.0.1:11434/v1/chat/completions"
-MLX_MODEL = "/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused"
+MLX_MODEL = "/Users/brettgershon/mnt/polly-workspace/models/syntaxis/conductor-router-v1/fused"
 OLLAMA_MODEL = "conductor-router-v1"
 
 SYSTEM_PROMPT = """You are an orchestration agent. You orchestrate a multi-step pipeline by selecting actions from a fixed action menu.
@@ -31,7 +31,7 @@ The Loom creative writing pipeline. Generate scenes, validate story continuity, 
   "projects": [
     {
       "slug": "foldback",
-      "path": "/Volumes/polly-workspace/vault/Projects/The Loom/Stories/Fold Back",
+      "path": "/Users/brettgershon/mnt/polly-workspace/vault/Projects/The Loom/Stories/Fold Back",
       "scene_count": 4,
       "drafted": 4,
       "final": 1,

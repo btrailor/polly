@@ -176,7 +176,20 @@ def _files_to_download(repo_id: str, dest_dir: Path) -> list[str]:
 
 
 def main() -> int:
-    dest_dir = Path("/Volumes/polly-workspace/models/syntaxis/syntaxis-worker-v1/base")
+    # Resolve the NAS root the same way retrain_worker.sh does, so the two
+    # scripts can never disagree about where the artifacts live.
+    #
+    # /Volumes is root-owned on this machine and a non-root process cannot
+    # create the mount point there, so the share actually lives at
+    # $HOME/mnt/polly-workspace. NAS_ROOT overrides both.
+    nas_root = os.environ.get("NAS_ROOT")
+    if not nas_root:
+        if Path("/Volumes/polly-workspace").is_dir():
+            nas_root = "/Volumes/polly-workspace"
+        else:
+            nas_root = str(Path.home() / "mnt" / "polly-workspace")
+
+    dest_dir = Path(nas_root) / "models" / "syntaxis" / "syntaxis-worker-v1" / "base"
     dest_dir.mkdir(parents=True, exist_ok=True)
     if not os.environ.get("HF_TOKEN") and not os.environ.get("HUGGINGFACE_HUB_TOKEN"):
         print(
