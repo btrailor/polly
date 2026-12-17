@@ -272,3 +272,36 @@ Verified by loading it and generating: "The capital of France is" ->
 Note the HF safetensors cache (`models--unsloth--Qwen3-8B`) is also empty —
 only `config.json` and `tokenizer_config.json` remain. The GGUF is the only
 surviving source, so it must not be cleaned up.
+
+## v2 retrain — eval corrected mid-run (2026-12-17)
+
+The retrain script's step 9 evaluated on the TRAINING set. The promotion
+gate compares that score against a 90% threshold, so it has to measure
+generalization instead. Fixed in `retrain_router.sh` (commit 8e362f5):
+the eval now passes `--held-out --test-split --full-dataset`.
+
+**The running v2 process did NOT pick up that change.** zsh reads a script
+incrementally by byte offset, and `EVAL_CMD` is a plain array assignment
+executed at script load -- so the running shell holds the OLD command
+regardless of the edit. Verified by experiment: a script edited mid-run
+neither re-reads earlier lines nor executes inserted ones, and a later-line
+edit is not picked up either.
+
+**Why this is not a problem:** the promotion marker
+(`promotion-ready.json`) is written but **read by nothing**. There is no
+automation that promotes a model on the strength of that score; promotion
+is a human decision. The recorded score will be the training-set number,
+so it must be re-measured on the held-out split before acting on it.
+
+Correct measurement command for v2 (once the model exists):
+
+```bash
+python3 eval_conductor_router.py --held-out \
+  --test-split ~/mnt/polly-workspace/models/syntaxis/conductor-router-v2/datasets/mlx/test.jsonl \
+  --full-dataset datasets/conductor-router-v2.jsonl \
+  --base-url http://127.0.0.1:11434/v1 \
+  --model conductor-router-v2:latest
+```
+
+**Lesson:** a long-running script cannot be safely corrected in place.
+Fix the script AND re-run the affected step separately.
