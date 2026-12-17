@@ -217,7 +217,22 @@ EVAL_CMD=(
     --dataset "$DATASET"
     --base-url http://127.0.0.1:11434/v1
     --model "conductor-router-${VERSION}:latest"
-    --sample 100
+    # Evaluate on the HELD-OUT test split, not the training set.
+    #
+    # The promotion gate below compares this score against a threshold, so
+    # the number has to measure generalization. The old command evaluated
+    # the training set, which measured fit.
+    #
+    # Measured 2026-12-17: on the v1 model, the training-set eval reported
+    # 94% acceptable with 100 of 100 examples also in the training data.
+    # The same model on the held-out split reported 91% -- and the
+    # contrastive rows, scored correctly, 22/22.
+    #
+    # The held-out split lives beside the dataset the pipeline writes:
+    #   $NAS_ROOT/models/syntaxis/conductor-router-<version>/datasets/mlx/
+    --held-out
+    --test-split "$MLX_DATA_DIR/test.jsonl"
+    --full-dataset "$DATASET"
 )
 
 CACHE_GGUF_CMD=(
