@@ -3,7 +3,7 @@
   "scripts_dir": "/Users/brettgershon/.openclaw/workspace/projects/the-loom/scripts",
   "loom_index_db": "/Users/brettgershon/.openclaw/workspace/projects/the-loom/index/loom-rag.db",
   "incisive_script": "/Users/brettgershon/.openclaw/workspace/projects/the-loom/scripts/incisive.py",
-  "syntaxis_packs_dir": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs",
+  "syntaxis_packs_dir": "/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs",
   "craft_lessons_file": "/Users/brettgershon/.openclaw/workspace/projects/the-loom/craft-lessons.md",
   "generation_url": "http://localhost:11434/v1/chat/completions",
   "generation_model": "qwen2.5-coder:32b",

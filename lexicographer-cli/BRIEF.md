@@ -49,12 +49,12 @@ Captured 2026-11-03 21:37 EST. Source: `main/memory/2026-11-03-lexicographer-cli
 
 | Need | Existing substrate | Path | Verification |
 |---|---|---|---|
-| Flow execution (script vs infer steps) | `flow_runner.py` — 42 KB, tested | `projects/syntaxis/conductor/flow_runner.py` | exists; `--flow`, `--dry-run`, `--tier`, `--param`, `--allow-cloud` flags |
+| Flow execution (script vs infer steps) | `flow_runner.py` — 42 KB, tested | `main/syntaxis/conductor/flow_runner.py` | exists; `--flow`, `--dry-run`, `--tier`, `--param`, `--allow-cloud` flags |
 | Tier contract | `ModelTier = 'light' \| 'medium' \| 'heavy' \| 'none' \| 'cloud'` | `polly-router/src/types.ts:57` | verified by read |
-| Tier → model resolution + local budgets | tier contract §2d, resolution order §3 | `projects/syntaxis/specs/router-tier-contract.md` | verified by read |
+| Tier → model resolution + local budgets | tier contract §2d, resolution order §3 | `main/syntaxis/specs/router-tier-contract.md` | verified by read |
 | Per-step local-first enforcement | `metadata.localOnly` — strips cloud chain per-request | router tier contract §4 | verified by read |
 | Absolute local mode | `modes.json` → `syntaxis` mode, `flags.absolute: true` | `polly-router/modes.json` | verified by read |
-| Learn-over-time loop | extraction → validation → correction → fold-back; `fold_back.py` with 4 modes | `projects/syntaxis/scripts/fold_back.py` | exists |
+| Learn-over-time loop | extraction → validation → correction → fold-back; `fold_back.py` with 4 modes | `main/syntaxis/scripts/fold_back.py` | exists |
 | Confidence + recurrence tracking | lexicon inbox format | `workspace-the-lexicographer/PROCEDURES.md` | verified by read |
 | Directory enforcement | policy + **report-only** linter | `workspace/WORKSPACE_POLICY.md`, `scripts/workspace-linter.sh` | verified by read |
 | Agent workspace type standard | 7 required files (SOUL/IDENTITY/DOMAIN/TOOLS/PROCEDURES/STATE/AGENTS), registry with hardening score | `workspace/REGISTRY.md` | verified by read |
@@ -120,7 +120,7 @@ what a workspace of type X may contain. The CLI's R7 needs a typed hierarchy.
    `main/memory/local-first-policy.md` — never route pipeline work to a cloud
    model; cloud is a fallback of last resort, never a default.
 2. **Do not duplicate Syntaxis.** If a capability exists in
-   `projects/syntaxis/`, the CLI consumes it. The CLI's job is the *product
+   `main/syntaxis/`, the CLI consumes it. The CLI's job is the *product
    layer*: onboarding, templates, policy, directory enforcement, rendering,
    and the conversation surface.
 3. **Do not fork the tier contract.** `router-tier-contract.md` is the shared
