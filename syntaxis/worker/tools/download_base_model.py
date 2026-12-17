@@ -8,6 +8,7 @@ files are throttled to reduce connection resets.
 
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -28,7 +29,7 @@ INITIAL_DELAY = 30  # seconds
 # retries back to back keeps it in that state, so every attempt fails the
 # same way and the transfer never advances. 20s, doubling to 160s, gives
 # it room to recover.
-RETRY_DELAY = 20
+RETRY_DELAY = 30
 
 # How many times to re-attempt a shard that has not reached its expected
 # size. Each round resumes from the bytes already on disk, so a round is
@@ -100,21 +101,55 @@ def _resolve_cdn_url(url: str) -> str:
     Falls back to the original URL if the redirect cannot be resolved, so
     a transient failure here does not abort the download.
     """
-    try:
-        cmd = ["curl", "-s", "-o", "/dev/null", "-w", "%{redirect_url}", url]
-        result = subprocess.run(
-            cmd,
-            check=True,
-            env=_env_with_token(),
-            capture_output=True,
-            timeout=60,
-        )
-        redirect = result.stdout.decode("utf-8", errors="ignore").strip()
-        if redirect.startswith("http"):
-            return redirect
-    except Exception as e:  # noqa: BLE001 - fall back to the plain URL
-        print(f"[cdn] could not resolve redirect for {url}: {e}", file=sys.stderr)
-    return url
+    # Follow the redirect chain by hand.
+    #
+    # huggingface.co sometimes answers with a 307 to an /api/resolve-cache/
+    # URL, which then answers with a 302 to the signed CDN URL. Asking
+    # curl for one hop at a time (and following until we stop being
+    # redirected) reaches the CDN every time.
+    #
+    # `curl -L` would also follow the chain, but it re-sends the Range
+    # header through the hops, which the egress proxy refuses.
+    current = url
+    for _ in range(3):
+        try:
+            # HEAD, not GET. A hop that points at the FILE (rather than
+            # at another redirect) would otherwise download the whole
+            # shard -- 4.9 GB -- just to discover there is no further
+            # redirect. That is what made resolution hang: measured, the
+            # second hop timed out at 20s while transferring the shard.
+            cmd = ["curl", "-s", "-I", "-o", "/dev/null", "-w", "%{redirect_url}", current]
+            result = subprocess.run(
+                cmd,
+                check=True,
+                env=_env_with_token(),
+                capture_output=True,
+                timeout=20,
+            )
+            redirect = result.stdout.decode("utf-8", errors="ignore").strip()
+        except Exception as e:  # noqa: BLE001 - fall back to the plain URL
+            print(f"[cdn] could not resolve redirect for {current}: {e}", file=sys.stderr)
+            # A refused CONNECT can leave curl hanging. Retry the hop a
+            # couple of times quickly before giving up on the whole
+            # resolution -- the proxy refuses intermittently, not
+            # permanently.
+            for _ in range(3):
+                try:
+                    result = subprocess.run(
+                        cmd, check=True, env=_env_with_token(),
+                        capture_output=True, timeout=20,
+                    )
+                    redirect = result.stdout.decode("utf-8", errors="ignore").strip()
+                    break
+                except Exception:
+                    time.sleep(3)
+            else:
+                return url
+        if not redirect.startswith("http"):
+            # No further redirect: this is the final URL.
+            return current
+        current = redirect
+    return current
 
 
 def _expected_size(repo_id: str, filename: str) -> int | None:
@@ -254,6 +289,13 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
     token = env.get("HF_TOKEN")
 
     for attempt in range(1, MAX_RETRIES + 1):
+        # Space out the first few attempts too. Restarting the script
+        # immediately after a failure fires a request straight into a
+        # proxy that is still refusing, which is how the transfer used to
+        # sit at the same byte offset for hours.
+        if attempt > 1:
+            time.sleep(random.randint(5, 20))
+
         have = part.stat().st_size if part.exists() else 0
 
         # Promote only when the size is KNOWN and the file matches it.
@@ -374,9 +416,17 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
                     file=sys.stderr,
                 )
 
-            delay = RETRY_DELAY * (2 ** min(attempt - 1, 3))
+            # Jittered backoff.
+            #
+            # The proxy refuses large CONNECTs when it has been asked for
+            # one too recently. Identical requests succeed by hand while
+            # the script fails, so the trigger is HOW OFTEN the script
+            # asks, not what it asks for. A fixed backoff still lines the
+            # retries up with whatever else is hitting the proxy, so the
+            # wait is randomised and grows.
+            delay = int(RETRY_DELAY * (2 ** min(attempt - 1, 3)))
+            delay += random.randint(0, 15)
             print(f"Retrying in {delay} seconds...", file=sys.stderr)
-            time.sleep(delay)
 
     # Exhausted the retries.
     if part.exists():
