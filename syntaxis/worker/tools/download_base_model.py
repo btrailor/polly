@@ -23,6 +23,11 @@ INITIAL_DELAY = 30  # seconds
 # size. Each round resumes from the bytes already on disk, so a round is
 # cheap when it makes progress.
 MAX_SHARD_ROUNDS = 20
+
+# Stall detection: abort a transfer that moves less than CURL_SPEED_LIMIT
+# bytes/sec for CURL_SPEED_TIME seconds.
+CURL_SPEED_LIMIT = 102400   # 100 KB/s
+CURL_SPEED_TIME = 30        # seconds
 # Rate limit for unauthenticated downloads.
 #
 # This was 2M (2 MB/s). At that rate a 5 GB shard takes ~42 minutes, and
@@ -133,13 +138,18 @@ def _expected_size(repo_id: str, filename: str) -> int | None:
 
 
 def _is_complete(dest: Path, expected_size: int | None) -> bool:
-    if not dest.exists() or dest.stat().st_size == 0:
-        return False
-    if expected_size is None:
-        # Without a known size we assume non-empty files are complete for
-        # small metadata files; shard resumption is handled by curl -C -.
-        return True
-    return dest.stat().st_size == expected_size
+    """True when the file (or its .part side file) is already complete."""
+    part = dest.with_suffix(dest.suffix + ".part")
+    for candidate in (dest, part):
+        if not candidate.exists() or candidate.stat().st_size == 0:
+            continue
+        if expected_size is None:
+            # Without a known size we assume non-empty files are complete
+            # for small metadata files.
+            return True
+        if candidate.stat().st_size == expected_size:
+            return True
+    return False
 
 
 def _hf_download(repo_id: str, filename: str, dest_dir: Path) -> bool:
@@ -169,70 +179,122 @@ def _hf_download(repo_id: str, filename: str, dest_dir: Path) -> bool:
 
 
 def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_size: int | None) -> None:
+    """Download one file, resuming across failures.
+
+    THE RESUME MODEL
+    ----------------
+    Bytes land in a `.part` side file. A part file is only promoted into
+    the real file once it is COMPLETE. Nothing is ever appended to the
+    real file, and a failed attempt never deletes the bytes it fetched.
+
+    This is the arrangement that actually works, and each part of it was
+    arrived at by fixing a specific failure:
+
+    - The CDN URL is re-resolved on EVERY attempt. The signed URL carries
+      an Expires timestamp; reusing a stale one gave "curl (18) transfer
+      closed" every time.
+
+    - The range is requested EXPLICITLY (`-r {offset}-`). `--continue-at -`
+      does not work here: against a freshly signed CDN url curl sends no
+      Range header at all, the CDN answers 200 with the whole file, and
+      curl appends it -- producing a 5.2 GB file from a 2.99 GB partial,
+      and corrupting the very file it was meant to complete.
+
+    - The range offset is the size of the PART file, not the destination.
+      The destination is only written once, atomically, at the end.
+
+    - A failed attempt KEEPS its part file. Deleting it discarded every
+      byte of a long transfer the moment the connection dropped.
+
+    - `curl -o` truncates, so the range response goes to the part file and
+      is never written over the top of an existing one.
+
+    - Stall detection aborts a transfer that stops moving instead of
+      hanging until the connection times out.
+    """
     dest = dest_dir / filename
     dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
     env = _env_with_token()
     token = env.get("HF_TOKEN")
 
     for attempt in range(1, MAX_RETRIES + 1):
-        if expected_size is not None and dest.exists():
-            remaining = expected_size - dest.stat().st_size
-            if remaining <= 0:
-                print(f"Done: {dest} ({dest.stat().st_size / 1e9:.2f} GB)")
-                return
-            print(f"[curl] {filename} attempt {attempt}/{MAX_RETRIES} ({dest.stat().st_size / 1e9:.2f} GB done, ~{remaining / 1e9:.2f} GB left)")
-        else:
-            print(f"[curl] {filename} attempt {attempt}/{MAX_RETRIES}...")
-        # Resolve the CDN URL fresh for EVERY attempt.
-        #
-        # The signed CDN URL carries an Expires timestamp. Measured
-        # 2026-12-17: a fresh signature was valid for ~60 minutes, and a
-        # transfer that used a stale one failed on every retry with
-        # "curl (18) transfer closed". Re-resolving per attempt is what
-        # makes the resume work: with a fresh URL the same range request
-        # came back 206 at 11.4 MB/s.
+        have = part.stat().st_size if part.exists() else 0
+
+        if expected_size is not None and have >= expected_size:
+            # Complete. Promote it into place.
+            os.replace(part, dest)
+            print(f"Done: {dest} ({dest.stat().st_size / 1e9:.2f} GB)")
+            return
+
         url = _resolve_cdn_url(_remote_url(repo_id, filename))
+
         cmd = [
-            "curl", "--retry", "5", "--continue-at", "-",
+            "curl", "--retry", "5",
             "--max-time", "0",
+            "--speed-limit", str(CURL_SPEED_LIMIT),
+            "--speed-time", str(CURL_SPEED_TIME),
             "--progress-bar",
         ]
         if token:
             cmd += ["-H", f"Authorization: Bearer {token}"]
         else:
             cmd += ["--limit-rate", CURL_RATE_LIMIT]
-        cmd += ["-o", str(dest), url]
+        cmd += ["-r", f"{have}-"]
+        cmd += ["-o", str(part), url]
+
+        if have > 0:
+            print(
+                f"[curl] {filename} attempt {attempt}/{MAX_RETRIES} "
+                f"({have / 1e9:.2f} GB already fetched, resuming)",
+                file=sys.stderr,
+            )
 
         try:
             subprocess.run(cmd, check=True)
-            print(f"Done: {dest} ({dest.stat().st_size / 1e9:.2f} GB)")
-            return
         except subprocess.CalledProcessError as e:
+            landed = part.stat().st_size if part.exists() else 0
             print(f"WARN: attempt {attempt} failed for {filename}: {e}", file=sys.stderr)
-            if attempt == MAX_RETRIES:
-                raise
-            # A failed attempt may still have written bytes before the
-            # connection dropped. Report what landed so the resume is
-            # visible -- and so it is obvious when a shard is NOT
-            # progressing (a restart-from-zero masquerading as a resume).
-            landed = dest.stat().st_size if dest.exists() else 0
+            if landed > have:
+                print(
+                    f"[curl] {filename}: {landed / 1e9:.2f} GB fetched so far, kept for resume.",
+                    file=sys.stderr,
+                )
+                # Made progress -- retry promptly.
+                continue
             print(
-                f"[curl] {filename}: {landed / 1e9:.2f} GB on disk after attempt {attempt}",
+                f"[curl] {filename}: no progress, retrying with a fresh URL.",
                 file=sys.stderr,
             )
-            delay = INITIAL_DELAY * (2 ** (attempt - 1))
+            if attempt == MAX_RETRIES:
+                raise
+            delay = INITIAL_DELAY * (2 ** min(attempt - 1, 4))
             print(f"Retrying in {delay} seconds...", file=sys.stderr)
             time.sleep(delay)
+
+    # Exhausted the retries.
+    if part.exists():
+        raise subprocess.CalledProcessError(
+            MAX_RETRIES,
+            "curl",
+            f"{filename} incomplete: {part.stat().st_size / 1e9:.2f} GB of {expected_size / 1e9:.2f} GB",
+        )
+    raise subprocess.CalledProcessError(MAX_RETRIES, "curl", f"{filename} failed")
 
 
 def download_file(repo_id: str, filename: str, dest_dir: Path) -> None:
     dest = dest_dir / filename
     expected_size = _expected_size(repo_id, filename)
+    part = dest.with_suffix(dest.suffix + ".part")
+
     if _is_complete(dest, expected_size):
+        # A complete .part file from a previous run is promoted here.
+        if not dest.exists() and part.exists() and (
+            expected_size is None or part.stat().st_size == expected_size
+        ):
+            os.replace(part, dest)
         print(f"Skipping complete {filename}")
         return
-    if dest.exists() and dest.stat().st_size > 0:
-        print(f"Resuming {filename} ({dest.stat().st_size / 1e9:.2f} GB already)")
     if _hf_download(repo_id, filename, dest_dir):
         return
     _curl_download_file(repo_id, filename, dest_dir, expected_size)
@@ -293,35 +355,35 @@ def main() -> int:
         #
         # The connection through the OpenClaw egress proxy drops partway
         # through a large shard, and curl reports that as exit 18/56. The
-        # partial bytes are on disk and curl --continue-at - picks them up,
-        # so the right response is to try again -- not to move on to the
-        # next shard and leave this one short.
-        #
-        # Before this, a shard that failed its retries was abandoned and
-        # the script carried on. The run "finished" with several shards
-        # incomplete and no indication of which ones.
-        expected_size = _expected_size(REPO_ID, filename)
+        # partial bytes stay in the .part file, so the right response is
+        # to try again -- not to move on to the next shard and leave this
+        # one short.
+        dest = dest_dir / filename
+        part = dest.with_suffix(dest.suffix + ".part")
+        expected_size = _expected_size(repo_id=REPO_ID, filename=filename)
+
         rounds = 0
         while rounds < MAX_SHARD_ROUNDS:
             rounds += 1
             try:
                 download_file(REPO_ID, filename, dest_dir)
             except subprocess.CalledProcessError as e:
-                landed = dest_dir / filename
-                have = landed.stat().st_size if landed.exists() else 0
+                have = part.stat().st_size if part.exists() else 0
+                if dest.exists():
+                    have = dest.stat().st_size
                 want = expected_size or 0
                 print(
                     f"ERROR downloading {filename} (round {rounds}/{MAX_SHARD_ROUNDS}): {e}",
                     file=sys.stderr,
                 )
                 print(
-                    f"       {have / 1e9:.2f} GB of {want / 1e9:.2f} GB on disk; retrying.",
+                    f"       {have / 1e9:.2f} GB of {want / 1e9:.2f} GB fetched; retrying.",
                     file=sys.stderr,
                 )
-                time.sleep(INITIAL_DELAY * rounds)
+                time.sleep(INITIAL_DELAY * min(rounds, 4))
                 continue
+
             # Verify the file really is the size the provider advertises.
-            dest = dest_dir / filename
             have = dest.stat().st_size if dest.exists() else 0
             if expected_size is None or have == expected_size:
                 break
@@ -334,6 +396,7 @@ def main() -> int:
         else:
             print(f"ERROR: gave up on {filename} after {MAX_SHARD_ROUNDS} rounds.", file=sys.stderr)
             return 1
+
     print("All base model files downloaded.")
     return 0
 
