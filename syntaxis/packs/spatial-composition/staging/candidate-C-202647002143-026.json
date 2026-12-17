@@ -1,0 +1,27 @@
+{
+  "id": "C-202647002143-026",
+  "name": "Woven Line",
+  "description": "Blended: Radial Expansion + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "divergent-fan"
+    ],
+    "seed": 3951613781,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "radial-expansion",
+    "divergent-fan"
+  ],
+  "score": 0.7543148728363508,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

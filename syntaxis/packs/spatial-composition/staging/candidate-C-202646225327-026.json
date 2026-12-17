@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-026",
+  "name": "Radial Inset",
+  "description": "Blended: Tension Line + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "convergent-stream"
+    ],
+    "seed": 1707889667,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "convergent-stream"
+  ],
+  "score": 0.8199399565418906,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

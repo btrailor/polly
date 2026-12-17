@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-022",
+  "name": "Shifted Triangulation",
+  "description": "Blended: Triangulation + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "margin-breakout"
+    ],
+    "seed": 573873809,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "margin-breakout"
+  ],
+  "score": 0.6634414778206366,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

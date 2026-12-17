@@ -1,0 +1,27 @@
+{
+  "id": "C-001-008",
+  "name": "Rhythmic Fan",
+  "description": "Blended: Modular Grid + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "radial-expansion"
+    ],
+    "seed": 699889172,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "modular-grid",
+    "radial-expansion"
+  ],
+  "score": 0.8543009675502627,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-016",
+  "name": "Modular Triangulation",
+  "description": "Blended: Layered Overlay + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "modular-grid"
+    ],
+    "seed": 3909832012,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "layered-overlay",
+    "modular-grid"
+  ],
+  "score": 0.842709020556484,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

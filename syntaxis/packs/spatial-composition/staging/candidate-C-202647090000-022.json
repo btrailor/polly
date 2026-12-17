@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-022",
+  "name": "Diagonal Field",
+  "description": "Blended: Divergent Fan + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "asymmetric-balance"
+    ],
+    "seed": 4227531694,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "asymmetric-balance"
+  ],
+  "score": 0.6514796158820695,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

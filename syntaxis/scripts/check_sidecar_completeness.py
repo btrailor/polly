@@ -1,80 +1,138 @@
+#!/usr/bin/env python3
 """Does the rules.json sidecar capture EVERY rule the pack states?
 
-The A/B runner extracts 38 DO NOT rules from the injected text. The
-sidecar lists 36. That gap of 2 is either a sidecar defect or a
-difference in what the two extractors mean by "rule".
+The sidecar lists the pack's DO NOT rules. This compares that list
+against the rules extracted from the INJECTED pack text -- the text the
+model actually sees -- so the coverage denominator is right. A coverage
+number computed over a subset is not a coverage number.
 
-This compares the two extractions directly, so the coverage denominator
-is right. A coverage number computed over a subset is not a coverage
-number.
+WHY BOTH SIDES USE THE CANONICAL EXTRACTOR
+------------------------------------------
+
+The first version of this script compared the sidecar against a
+boundary-blind regex, `re.search(r'DO NOT\\s+(.+)', line, re.I)`, applied
+to each line of the injected text. That regex matches "DO NOT" ANYWHERE
+in a line, including mid-sentence prose.
+
+MEASURED 2026-11-05 (aleph-bees): the regex counted 44 rules where the
+sidecar had 43. The phantom 44th was this sentence from the pack's own
+prose:
+
+    The Aleph firmware is built inside a single Docker image called
+    `aleph-builder`. It already contains both the AVR32 and Blackfin
+    toolchains, so you do not build or pull a separate toolchain image.
+
+"so you do not build or pull" is not a rule. It is a fact about the
+build image. The regex promoted it to a rule because the word appeared.
+
+That is the same class of error as the keyword-scoring failure the
+sidecar exists to prevent: a matcher that cannot tell a RULE from a
+sentence that CONTAINS A PROHIBITION. The canonical extractor
+(`build_rules_sidecar.find_rules`) requires the prohibition to START a
+clause, and it joins wrapped lines so a rule is the whole block.
+
+So both sides of this comparison now use the canonical extractor: once
+over the pattern files (which is how the sidecar was built) and once
+over the injected text (which is what the model sees). If the two
+disagree, the injection or the sidecar is defective -- and the
+difference is reported by rule TEXT, not by a score.
+
+Usage:
+    python3 scripts/check_sidecar_completeness.py [--pack NAME]
 """
+import argparse
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
-PACK = SYN / 'packs' / 'creative-prose'
+sys.path.insert(0, str(SYN / 'scripts'))
+from pack_resolver import resolve_pack  # noqa: E402
+from build_rules_sidecar import find_rules  # noqa: E402
 
-# The runner's own extractor (case-insensitive).
+_ap = argparse.ArgumentParser(description=__doc__)
+_ap.add_argument('--pack', default='creative-prose',
+                 help='pack name or path (default: creative-prose)')
+_args = _ap.parse_args()
+
+PACK = resolve_pack(_args.pack)
+if not PACK.is_dir():
+    print(f'ERROR: no such pack: {PACK}', file=sys.stderr)
+    sys.exit(2)
+
+
+def norm(s):
+    """Canonical form for comparing two rule texts.
+
+    Whitespace is the only thing that legitimately differs between the
+    rule as it appears in the pattern body and the rule as it appears in
+    the injected text (line wrapping).
+    """
+    return re.sub(r'\s+', ' ', s).strip().lower()
+
+
+# The injected text: what the model actually sees.
+import subprocess  # noqa: E402
+
 out = subprocess.run(
     ['node', '-e',
      "const {SyntaxisRuntime}=require(process.argv[1]);"
      "process.stdout.write(new SyntaxisRuntime(process.argv[2]).load().inject());",
      str(SYN / 'runtime' / 'js' / 'syntaxis-runtime'), str(PACK)],
     capture_output=True, text=True, timeout=120)
+if out.returncode != 0:
+    print(f'ERROR: injection failed:\n{out.stderr}', file=sys.stderr)
+    sys.exit(2)
 injected = out.stdout
 
-runner_rules = []
-for line in injected.split('\n'):
-    m = re.search(r'DO NOT\s+(.+)', line, re.I)
-    if m:
-        runner_rules.append(line.strip().lstrip('-* '))
+injected_rules = find_rules(injected)
+
+# The pattern bodies: where the sidecar was built from.
+body_rules = []
+for f in sorted((PACK / 'patterns').glob('*.json')):
+    if f.name.endswith('.bak'):
+        continue
+    body = json.loads(f.read_text()).get('body', '')
+    body_rules.extend(find_rules(body))
 
 sidecar = json.loads((PACK / 'rules.json').read_text())
-sidecar_texts = [r['text'] for r in sidecar['rules']]
+sidecar_rules = sidecar['rules']
+sidecar_texts = [r['text'] for r in sidecar_rules]
 
-print(f'  runner extractor: {len(runner_rules)} rules')
-print(f'  sidecar:         {len(sidecar_texts)} rules')
+print(f'  pack:                        {PACK.name}')
+print(f'  canonical extractor, bodies: {len(body_rules)} rules')
+print(f'  canonical extractor, injected:{len(injected_rules):>3} rules')
+print(f'  sidecar:                     {len(sidecar_texts)} rules')
 print()
 
-# Which runner rules are missing from the sidecar?
-def norm(s):
-    return re.sub(r'\s+', ' ', s).strip().lower()
+sidecar_norm = {norm(t): t for t in sidecar_texts}
+body_norm = {norm(t): t for t in body_rules}
+injected_norm = {norm(t): t for t in injected_rules}
 
-sidecar_norm = {norm(t) for t in sidecar_texts}
 
-missing = []
-for r in runner_rules:
-    rn = norm(r)
-    # The sidecar's text is the JOINED rule, which may be longer than the
-    # single line. Match on a prefix.
-    if not any(sn.startswith(rn[:50]) or rn.startswith(sn[:50]) for sn in sidecar_norm):
-        missing.append(r)
+def report(label, source_norm, other_norm):
+    missing = [t for n, t in source_norm.items() if n not in other_norm]
+    print(f'  {label}: {len(missing)}')
+    for t in missing:
+        print(f'    {t[:110]}')
+    print()
+    return missing
 
-print(f'  in the runner extraction but NOT in the sidecar: {len(missing)}')
-for r in missing:
-    print(f'    {r[:110]}')
-print()
 
-# Which sidecar rules are NOT in the runner's list? (the sidecar joins
-# wrapped lines, so it may have FEWER line-entries -- that is expected)
-print('  sidecar rules whose first line is not in the runner list (expected: the joined ones):')
-sidecar_norm_runner = {norm(r) for r in runner_rules}
-extra = 0
-for t in sidecar_texts:
-    if norm(t) not in sidecar_norm_runner:
-        first = norm(t)[:50]
-        if not any(rn.startswith(first) for rn in sidecar_norm_runner):
-            extra += 1
-            print(f'    {t[:100]}')
-print(f'    -> {extra} genuinely absent from the runner extraction')
-print()
+missing_from_sidecar = report(
+    'in the INJECTED text but NOT in the sidecar', injected_norm, sidecar_norm)
+missing_from_injected = report(
+    'in the SIDECAR but NOT in the injected text', sidecar_norm, injected_norm)
+missing_from_sidecar_vs_bodies = report(
+    'in the pattern BODIES but NOT in the sidecar', body_norm, sidecar_norm)
 
-# Are there rules in the pattern BODIES that neither extractor catches?
-print('  DO NOT / Do not occurrences in the raw pattern bodies:')
-from pathlib import Path as P
+# Are there rules in the pattern BODIES that the extractor catches and
+# the sidecar misses? That is a sidecar defect. Reported above.
+# Are there prohibitions in the bodies that are NOT rules at all -- the
+# prose sentences the boundary-blind regex used to count? Listing the
+# count shows the gap between "occurrences of the word" and "rules".
+print('  prohibition-word occurrences in the raw pattern bodies:')
 for f in sorted((PACK / 'patterns').glob('*.json')):
     if f.name.endswith('.bak'):
         continue
@@ -83,4 +141,16 @@ for f in sorted((PACK / 'patterns').glob('*.json')):
     mixed = len(re.findall(r'(?<![A-Za-z])Do not\b', b))
     lower = len(re.findall(r'(?<![A-Za-z])do not\b', b))
     if upper or mixed or lower:
-        print(f'    {f.name:<26} "DO NOT" x{upper:<3} "Do not" x{mixed:<3} "do not" x{lower}')
+        total = upper + mixed + lower
+        ruled = len(find_rules(b))
+        print(f'    {f.name:<32} "DO NOT" x{upper:<3} "Do not" x{mixed:<3} '
+              f'"do not" x{lower:<3} -> {ruled} actual rule(s)')
+
+print()
+ok = not (missing_from_sidecar or missing_from_injected
+          or missing_from_sidecar_vs_bodies)
+if ok:
+    print('  PASS: the sidecar and the injected text state the same rules.')
+else:
+    print('  FAIL: the sidecar and the injected text disagree.')
+sys.exit(0 if ok else 1)

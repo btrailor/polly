@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-004",
+  "name": "Orbital Void",
+  "description": "Blended: Margin Breakout + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "rhythmic-stripes"
+    ],
+    "seed": 695964441,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7087976886451302,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.754Z"
+}

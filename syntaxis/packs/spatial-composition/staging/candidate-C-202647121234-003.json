@@ -1,0 +1,28 @@
+{
+  "id": "C-202647121234-003",
+  "name": "Woven Triangulation",
+  "description": "Blended: Nested Inset + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "C-033-002"
+    ],
+    "seed": 1335782396,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "C-033-002"
+  ],
+  "score": 0.7374227635208311,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-005",
+  "name": "Diagonal Sequence",
+  "description": "Blended: Fragmented Void + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "tension-line"
+    ],
+    "seed": 466394191,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "tension-line"
+  ],
+  "score": 0.734187194093826,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

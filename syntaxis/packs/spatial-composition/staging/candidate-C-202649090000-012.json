@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-012",
+  "name": "Diagonal Grid",
+  "description": "Blended: Radial Expansion + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "rhythmic-stripes"
+    ],
+    "seed": 1243443703,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7367440526333257,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

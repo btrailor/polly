@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-021",
+  "name": "Cellular Composition",
+  "description": "Blended: Rhythmic Stripes + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "nested-inset"
+    ],
+    "seed": 483724881,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "nested-inset"
+  ],
+  "score": 0.6795625498028998,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

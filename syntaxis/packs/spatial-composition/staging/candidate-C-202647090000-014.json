@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-014",
+  "name": "Stacked Expansion",
+  "description": "Blended: Fragmented Void + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "margin-breakout"
+    ],
+    "seed": 2943411481,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "margin-breakout"
+  ],
+  "score": 0.8257912322560568,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

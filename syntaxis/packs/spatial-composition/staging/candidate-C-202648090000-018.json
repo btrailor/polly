@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-018",
+  "name": "Layered Mass",
+  "description": "Blended: Layered Overlay + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "tension-line"
+    ],
+    "seed": 2465931153,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "tension-line"
+  ],
+  "score": 0.8203889460983577,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

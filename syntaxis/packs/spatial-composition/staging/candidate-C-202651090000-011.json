@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-011",
+  "name": "Marginal Study",
+  "description": "Blended: Layered Overlay + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "triangulation"
+    ],
+    "seed": 2641334800,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "triangulation"
+  ],
+  "score": 0.767110149469624,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

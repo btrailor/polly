@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-026",
+  "name": "Divergent Expansion",
+  "description": "Blended: Nested Inset + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "tension-line"
+    ],
+    "seed": 3331845381,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "tension-line"
+  ],
+  "score": 0.7560407144774156,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

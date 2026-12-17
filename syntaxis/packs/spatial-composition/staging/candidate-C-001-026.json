@@ -1,0 +1,26 @@
+{
+  "id": "C-001-026",
+  "name": "Radial Inset",
+  "description": "Blended: Tension Line + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "layered-overlay"
+    ],
+    "seed": 1441953738,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "layered-overlay"
+  ],
+  "score": 0.7358018270217291,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.666Z"
+}

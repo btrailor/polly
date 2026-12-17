@@ -1,0 +1,28 @@
+{
+  "id": "C-202647121234-012",
+  "name": "Divergent Fan",
+  "description": "Blended: Divergent Fan + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-033-002"
+    ],
+    "seed": 1008166876,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-033-002"
+  ],
+  "score": 0.6880643042813875,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

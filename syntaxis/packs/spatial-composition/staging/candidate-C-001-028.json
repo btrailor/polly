@@ -1,0 +1,29 @@
+{
+  "id": "C-001-028",
+  "name": "Modular Breakout",
+  "description": "Blended: Diagonal Composition + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "C-202644-021"
+    ],
+    "seed": 2615740170,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "C-202644-021"
+  ],
+  "score": 0.7025000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.666Z"
+}

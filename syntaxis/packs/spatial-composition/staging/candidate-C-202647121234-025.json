@@ -1,0 +1,26 @@
+{
+  "id": "C-202647121234-025",
+  "name": "Diagonal Stream",
+  "description": "Blended: Dominant Void + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "modular-grid"
+    ],
+    "seed": 3848626766,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "modular-grid"
+  ],
+  "score": 0.852094031924471,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

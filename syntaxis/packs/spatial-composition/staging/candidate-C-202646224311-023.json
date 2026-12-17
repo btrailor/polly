@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-023",
+  "name": "Fragmented Grid",
+  "description": "Blended: Tension Line + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "convergent-stream"
+    ],
+    "seed": 2334515936,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "convergent-stream"
+  ],
+  "score": 0.8199399565418906,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

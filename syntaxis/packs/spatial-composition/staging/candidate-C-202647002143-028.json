@@ -1,0 +1,28 @@
+{
+  "id": "C-202647002143-028",
+  "name": "Broken Triangulation",
+  "description": "Blended: Triangulation + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202645-008"
+    ],
+    "seed": 3733044589,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202645-008"
+  ],
+  "score": 0.6700101856316297,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.748Z"
+}

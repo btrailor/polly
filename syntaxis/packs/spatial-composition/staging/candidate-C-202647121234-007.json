@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-007",
+  "name": "Stacked Line",
+  "description": "Blended: Tension Line + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "rhythmic-stripes"
+    ],
+    "seed": 3441632298,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "rhythmic-stripes"
+  ],
+  "score": 0.6734626141781849,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

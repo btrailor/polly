@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-010",
+  "name": "Balance Field",
+  "description": "Blended: Asymmetric Balance + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "modular-grid"
+    ],
+    "seed": 86348753,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "modular-grid"
+  ],
+  "score": 0.7925,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.500Z"
+}

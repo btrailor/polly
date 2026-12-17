@@ -1,0 +1,28 @@
+{
+  "id": "C-202646234915-004",
+  "name": "Diagonal Stripes",
+  "description": "Blended: Dominant Void + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "C-202644-021"
+    ],
+    "seed": 2844614241,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "C-202644-021"
+  ],
+  "score": 0.7880855929651865,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.640Z"
+}

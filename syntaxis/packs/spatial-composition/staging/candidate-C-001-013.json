@@ -1,0 +1,28 @@
+{
+  "id": "C-001-013",
+  "name": "Fan Expansion",
+  "description": "Blended: Divergent Fan + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-033-002"
+    ],
+    "seed": 2878944324,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-033-002"
+  ],
+  "score": 0.6880643042813875,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

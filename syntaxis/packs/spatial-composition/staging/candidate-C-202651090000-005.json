@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-005",
+  "name": "Asymmetric Study",
+  "description": "Blended: Dominant Void + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "modular-grid"
+    ],
+    "seed": 2303487704,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "modular-grid"
+  ],
+  "score": 0.852094031924471,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

@@ -1,0 +1,248 @@
+# Conductor Router v1 — Training Results
+
+## Post-recovery diagnosis & fix (2026-12-15)
+
+### Problem
+The restored Ollama model (`conductor-router-v1:latest`) scored poorly on the
+smoke eval and produced generic narrative text instead of the trained JSON
+action-selection format.
+
+Initial smoke test (`--sample 10`):
+- Parse/errors: 2 / 10 (20 %)
+- action_exact: 25 % (2/8)
+- params_subset: 25 % (2/8)
+- acceptable: 25 % (2/8)
+
+### Hypotheses investigated
+
+1. **LoRA adapter not merged into the fused model**
+   - Fused model weight map has 399 tensors and no adapter/lora keys, which is
+     expected after a successful fuse (adapter weights are merged into the base
+     projection tensors).
+   - The fused model is Qwen3-8B bfloat16, 36 layers, vocab 151936.
+   - **Conclusion:** The adapter *is* merged.
+
+2. **MLX native server behaves differently**
+   - Ran the same `eval_conductor_router.py --sample 10` against the MLX server
+     at `http://127.0.0.1:8889/v1` (loads the fused model directly).
+   - **MLX result: 100 % acceptable (10/10), 0 parse errors.**
+   - This proves the fused/GGUF model weights are correct; the problem is
+     Ollama-side formatting.
+
+3. **Chat-template / prompt format mismatch**
+   - `ollama show conductor-router-v1:latest --template` returned `{{ .Prompt }}`.
+   - The Modelfile did **not** define a `TEMPLATE`, so Ollama fell back to a raw
+     single-prompt template. Because of that fallback, the system message from
+     the eval harness (which contains the full action menu, state map, and JSON
+     instructions) was **dropped**, leaving only the bare user message. The model
+     therefore responded with generic narrative.
+   - The Modelfile also contained a conflicting `SYSTEM` instruction about
+     returning a "JSON tool call" instead of the trained `{action, params,
+     reasoning}` object.
+
+4. **GGUF conversion lost something**
+   - `convert_local_fused_q8_0.log` shows a clean Q8_0 export: 399 tensors,
+     expected shapes, no unsupported ops. The MLX 100 % result confirms the
+     GGUF is intact.
+   - **Conclusion:** Not a conversion issue.
+
+5. **Eval harness scoring bugs**
+   - `eval_conductor_router.py` extracts the system + user messages exactly as
+     the training examples are formatted and uses the same `messages` structure.
+   - JSON extraction tolerates markdown fences, truncation, and trailing prose.
+   - **Conclusion:** No harness scoring bug; the harness correctly reflected the
+     model’s narrative outputs.
+
+### Root cause
+**Missing Ollama chat template in the Modelfile.** Ollama failed to load the
+GGUF-embedded Qwen3 chat template and fell back to `{{ .Prompt }}`, stripping the
+system prompt and causing the model to ignore the constrained action menu.
+
+### Fix applied
+Updated the Ollama Modelfile to include an explicit `TEMPLATE` that mirrors the
+Qwen3 chat format used during training:
+
+- `system` messages → `<|im_start|>system\n{content}<|im_end|>\n`
+- `user` messages → `<|im_start|>user\n{content}<|im_end|>\n`
+- `assistant` messages → `<|im_start|>assistant\n{content}<|im_end|>\n`
+- generation prompt → `<|im_start|>assistant\n`
+
+The misleading `SYSTEM` line was removed, and the `stop` tokens for
+`<|im_end|>` and `</tool_call>` were kept.
+
+Files updated:
+- Canonical: `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama/Modelfile`
+- Local-SSD copy: `~/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1/Modelfile`
+
+After the change the Ollama model was recreated with:
+```bash
+ollama create conductor-router-v1:latest -f \
+  /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama/Modelfile
+```
+
+### Validation
+
+**Ollama — sample 10 smoke test (fixed)**
+- Parse/errors: 0 / 10 (0 %)
+- action_exact: 100 % (10/10)
+- params_exact: 100 % (10/10)
+- params_subset: 100 % (10/10)
+- acceptable: 100 % (10/10)
+
+**Ollama — sample 100 (fixed)**
+- Parse/errors: 0 / 100 (0 %)
+- action_exact: 94 % (94/100)
+- params_exact: 95 % (95/100)
+- params_subset: 99 % (99/100)
+- acceptable: 94 % (94/100)
+
+The remaining 6 % of misses are minor param/action mismatches on ambiguous
+examples, not generic narrative or parse failures.
+
+### Take-away
+Always include an explicit `TEMPLATE` in the Modelfile for Ollama-served
+fine-tunes, and verify with `ollama show <model> --template`. Do not rely on
+Ollama to auto-extract the chat template from a custom-converted GGUF.
+
+---
+
+## Reorganization (2026-12-15)
+All durable model artifacts were moved to the canonical NAS location:
+- Fused model: `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused/`
+- GGUF (Q8_0): `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf`
+- Ollama Modelfile: `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama/Modelfile`
+- Training config: `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/config/mlx_lora_config.yaml`
+- Dataset: `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets/conductor-router-v1.jsonl`
+- Eval harness: `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/eval/eval_conductor_router.py`
+
+The active GGUF remains cached on the internal SSD at
+`~/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1-q8_0.gguf`
+for serving resilience. The Ollama model `conductor-router-v1:latest` was rebuilt
+from the canonical Modelfile.
+
+## Status
+- **Training completed:** 2026-12-14
+- **Framework:** `mlx_lm.lora` (Mac-native Apple Silicon path)
+- **Base model:** `unsloth/Qwen3-8B` bfloat16 (`/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base`)
+- **Adapter path:** `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter/` *(reserved for recovered or retrained adapter)*
+- **Fused model path:** `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused/`
+- **Exported GGUF:** `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf` (8.7 GB, Q8_0)
+
+## Dataset
+- **File:** `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets/conductor-router-v1.jsonl` (canonical); local copy at `~/.openclaw/workspace/projects/syntaxis/finetuning/datasets/conductor-router-v1.jsonl`
+- **Generator:** `~/.openclaw/workspace/projects/syntaxis/finetuning/generate_conductor_router_dataset.py`
+- **Total examples:** 517 (495 positive SFT, 22 distractor/eval)
+- **Per-domain positive examples:**
+  - loom: 300
+  - story-idea: 117
+  - aleph: 57
+  - norns: 21
+- **Train/valid/test split:** 465 / 26 / 26
+- **Epochs:** 3
+- **Max sequence length:** 4096
+
+## Hyperparameters
+- **Method:** LoRA (MLX `mlx_lm.lora`)
+- **LoRA rank:** 16
+- **LoRA alpha:** 16
+- **LoRA scale:** 1.0
+- **Target layers:** all linear projection layers (`num_layers: -1`)
+- **Optimizer:** adamw
+- **Learning rate:** 2.0e-4
+- **Batch size:** 1
+- **Grad checkpoint:** true
+- **Mask prompt:** true
+
+## Metrics
+- **Final validation loss:** 0.035
+- **Final training loss:** 0.001
+- **Test loss:** 0.040
+- **Test perplexity:** 1.040
+
+## Export blockers solved
+- `mlx_lm fuse --export-gguf` failed because Qwen3 is not supported for GGUF conversion by `mlx_lm`.
+- Workaround: fused adapter + base with `mlx_lm fuse`, then used `llama.cpp` `convert_hf_to_gguf.py` to produce a Q8_0 GGUF.
+
+## Serving
+
+### Ollama (recommended, verified)
+- **Model name:** `conductor-router-v1:latest`
+- **Endpoint:** `http://127.0.0.1:11434/v1/chat/completions`
+- **Test result:** Correctly selected `generate_scene` action with valid JSON.
+
+### MLX native server (fallback)
+- **LaunchAgent label:** `ai.unsloth.studio.conductor-router`
+- **Plist:** `~/Library/LaunchAgents/ai.unsloth.studio.conductor-router.plist`
+- **Endpoint:** `http://127.0.0.1:8889/v1/chat/completions`
+- **Health check:** `http://127.0.0.1:8889/health` returns `{"status": "ok"}`
+- **Status:** loaded and running under launchd
+
+## OpenClaw provider snippet
+```json
+{
+  "provider": "ollama-conductor-router",
+  "type": "openai-compatible",
+  "baseUrl": "http://127.0.0.1:11434/v1",
+  "models": ["conductor-router-v1:latest"]
+}
+```
+
+## Artifacts
+- **Canonical model dir:** `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/`
+- **Local model dir:** `~/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1/`
+- **Training log:** `~/.openclaw/workspace/projects/syntaxis/finetuning/logs/mlx-lora-20261214-114401.log`
+- **Conversion log:** `~/.openclaw/workspace/projects/syntaxis/finetuning/logs/convert_hf_to_gguf-q8_0-v2.log`
+- **Results note:** this file
+
+## Local-model recovery (2026-12-14)
+- **Reason:** `/Volumes/media/syntaxis-conductor-router` became unavailable, so the real
+  fine-tuned weights had to be rebuilt from the local fused-model fallback.
+- **Local fused model:** `~/.openclaw/workspace-code-architect/fused_model/` (now copied to `/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused/`)
+  - Qwen3-8B, bfloat16, 36 layers, vocab 151936
+  - 4 safetensors shards, ~15 GB total
+  - Created 2026-12-14 14:38; reorganized to canonical NAS on 2026-12-15
+- **Conversion:** `llama.cpp` `convert_hf_to_gguf.py` (Unsloth Studio Python venv)
+  - Command:
+    ```bash
+    cd ~/.openclaw/workspace/projects/syntaxis/finetuning/tools
+    /Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python convert_hf_to_gguf.py \
+      --outfile ~/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1-q8_0.gguf \
+      --outtype q8_0 \
+      ~/.openclaw/workspace-code-architect/fused_model/
+    ```
+  - Output: `~/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1-q8_0.gguf`
+  - Size: 8.7 GB (decimal) / 8.1 GiB
+  - Log: `~/.openclaw/workspace/projects/syntaxis/finetuning/logs/convert_local_fused_q8_0.log`
+- **Ollama model:** `conductor-router-v1:latest`
+  - Modelfile: `~/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1/Modelfile`
+  - Created 2026-12-14 23:01, size 8.7 GB, digest `5c27f1f5224d`
+  - Endpoint: `http://127.0.0.1:11434/v1/chat/completions`
+  - Simple API test returned a completion successfully.
+- **Eval smoke test (10 examples):**
+  - Command: `python3 eval_conductor_router.py --sample 10 --max-tokens 512`
+  - Endpoint: `http://127.0.0.1:11434/v1`
+  - Parse/errors: 2 / 10 (20%)
+  - Scored: 8 / 10
+  - **action_exact: 25.0%** (2/8)
+  - **params_exact: 25.0%** (2/8)
+  - **params_subset: 25.0%** (2/8)
+  - **acceptable: 25.0%** (2/8)
+  - Note: The restored model currently produces generic narrative text on many
+    prompts rather than the trained JSON action selection. This suggests the local
+    fused fallback may not carry the full LoRA adapter weights, or the chat template
+    / prompt format needs alignment. The 10-sample smoke test is too small for a
+    reliable quality judgement; a full eval and prompt-format review are recommended.
+
+## Follow-ups
+- [ ] Add OpenClaw provider config for `conductor-router-v1`.
+- [ ] Wire Polly router to use this model for Syntaxis Conductor action selection.
+- [ ] Evaluate against real conductor execution traces once available.
+- [ ] Consider training a larger router on Qwen4-35B-A3B for complex multi-hop decisions.
+- [x] Investigate why the restored local fused model underperforms the original
+      `/Volumes/media` export on the eval smoke test (prompt format / adapter
+      completeness / Ollama chat-template interaction).
+      **Resolved 2026-12-15:** adapter is present in the fused model; the issue
+      was a missing Ollama `TEMPLATE` in the Modelfile, which dropped the system
+      prompt and caused narrative output.
+- [ ] Quantize GGUF to Q4_K_M for lower memory usage if Q8_0 is too heavy.
+- [ ] Run a full 517-example eval and capture the final score.

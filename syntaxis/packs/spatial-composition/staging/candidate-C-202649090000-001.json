@@ -1,0 +1,26 @@
+{
+  "id": "C-202649090000-001",
+  "name": "Cellular Division",
+  "description": "Blended: Triangulation + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "dominant-void"
+    ],
+    "seed": 2381705028,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "dominant-void"
+  ],
+  "score": 0.7091648906386325,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.559Z"
+}

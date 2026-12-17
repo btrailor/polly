@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-030",
+  "name": "Modular Field",
+  "description": "Blended: Asymmetric Study + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "asymmetric-balance"
+    ],
+    "seed": 2539337087,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "asymmetric-balance"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

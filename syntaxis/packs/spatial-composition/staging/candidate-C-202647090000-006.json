@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-006",
+  "name": "Line Void",
+  "description": "Blended: Tension Line + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-202645-008"
+    ],
+    "seed": 87446976,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "C-202645-008"
+  ],
+  "score": 0.6770924541947927,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-016",
+  "name": "Layered Field",
+  "description": "Blended: Diagonal Composition + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "asymmetric-balance"
+    ],
+    "seed": 682329520,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "asymmetric-balance"
+  ],
+  "score": 0.7372931859731598,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

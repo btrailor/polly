@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-021",
+  "name": "Stacked Asymmetry",
+  "description": "Blended: Columnar Division + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "tension-line"
+    ],
+    "seed": 3976655,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "columnar-division",
+    "tension-line"
+  ],
+  "score": 0.7344992486338797,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

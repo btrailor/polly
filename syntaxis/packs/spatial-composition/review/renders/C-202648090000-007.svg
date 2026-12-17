@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="safe-area-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fafafa"/>
+  <rect width="800" height="600" fill="url(#safe-area-grid)"/>
+  <rect x="56" y="48" width="688" height="500" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">Diagonal Breakout</text>
+  <text x="400" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b7280">Score: 0.784 · Parents: C-033-002 + nested-inset · Seed: 3364559646</text>
+  <rect x="56" y="48" width="688" height="500" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.38"/>
+  <text x="60" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">field</text>
+  <rect x="291" y="75" width="426" height="403" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.65"/>
+  <text x="295" y="87" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">mass</text>
+  <rect x="97" y="196" width="134" height="242" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.51"/>
+  <text x="101" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">column</text>
+  <rect x="531" y="69" width="99" height="99" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.59"/>
+  <text x="535" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">stream-node</text>
+  <rect x="194" y="273" width="413" height="30" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.47"/>
+  <text x="198" y="285" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">bridge</text>
+  <rect x="445" y="157" width="82" height="82" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.51"/>
+  <text x="449" y="169" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">stream-node</text>
+  <rect x="108" y="86" width="585" height="425" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.46"/>
+  <text x="112" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">inset</text>
+  <rect x="140" y="115" width="514" height="373" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.57"/>
+  <text x="144" y="127" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">inset</text>
+  <rect x="189" y="149" width="428" height="311" fill="rgba(156, 163, 175, 0.08)" stroke="#9ca3af" stroke-width="1.5" opacity="0.54"/>
+  <text x="193" y="161" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#4b5563" opacity="0.7">inset</text>
+  <rect x="242" y="184" width="338" height="246" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.48"/>
+  <text x="246" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">inset</text>
+  <rect x="434" y="286" width="57" height="57" fill="rgba(168, 85, 247, 0.25)" stroke="#9333ea" stroke-width="1.5" opacity="0.59"/>
+  <text x="438" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5b21b6" opacity="0.7">stream-node</text>
+  <rect x="345" y="430" width="56" height="56" fill="rgba(234, 179, 8, 0.15)" stroke="#ca8a04" stroke-width="1.5" opacity="0.52"/>
+  <text x="349" y="442" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#713f12" opacity="0.7">stream-node</text>
+  <rect x="308" y="369" width="184" height="137" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="1.5" opacity="0.75"/>
+  <text x="312" y="381" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e3a5f" opacity="0.7">focal</text>
+  <text x="744" y="584" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9ca3af">13 zones</text>
+</svg>

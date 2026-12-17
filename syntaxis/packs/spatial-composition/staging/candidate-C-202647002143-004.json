@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-004",
+  "name": "Radial Overlay",
+  "description": "Blended: Asymmetric Balance + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "dominant-void"
+    ],
+    "seed": 3247285812,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "dominant-void"
+  ],
+  "score": 0.7860007994871645,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.746Z"
+}

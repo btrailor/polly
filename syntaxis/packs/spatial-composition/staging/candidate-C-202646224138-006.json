@@ -1,0 +1,28 @@
+{
+  "id": "C-202646224138-006",
+  "name": "Rhythmic Stream",
+  "description": "Blended: Layered Overlay + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "C-033-002"
+    ],
+    "seed": 1733950153,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "C-033-002"
+  ],
+  "score": 0.8202484624954891,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.926Z"
+}

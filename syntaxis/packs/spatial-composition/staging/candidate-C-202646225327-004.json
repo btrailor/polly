@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-004",
+  "name": "Stacked Line",
+  "description": "Blended: Convergent Stream + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-033-002"
+    ],
+    "seed": 1533848529,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-033-002"
+  ],
+  "score": 0.6563539411543752,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

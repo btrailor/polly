@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-005",
+  "name": "Radial Division",
+  "description": "Blended: Nested Inset + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "columnar-division"
+    ],
+    "seed": 4150621412,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "columnar-division"
+  ],
+  "score": 0.7832918738438357,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.500Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-019",
+  "name": "Shifted Triangulation",
+  "description": "Blended: Layered Overlay + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "radial-expansion"
+    ],
+    "seed": 510277363,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "radial-expansion"
+  ],
+  "score": 0.8033820389990012,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

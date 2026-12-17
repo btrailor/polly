@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-009",
+  "name": "Radial Margin",
+  "description": "Blended: Margin Breakout + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "columnar-division"
+    ],
+    "seed": 2948917687,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "columnar-division"
+  ],
+  "score": 0.7549062031831175,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

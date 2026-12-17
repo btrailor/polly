@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-005",
+  "name": "Mirrored Stripes",
+  "description": "Blended: Modular Grid + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "nested-inset"
+    ],
+    "seed": 1495301709,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "modular-grid",
+    "nested-inset"
+  ],
+  "score": 0.7775677509969994,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

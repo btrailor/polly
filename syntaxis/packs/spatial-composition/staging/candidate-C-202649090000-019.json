@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-019",
+  "name": "Woven Void",
+  "description": "Blended: Tension Line + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-202644-021"
+    ],
+    "seed": 3493492655,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "C-202644-021"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

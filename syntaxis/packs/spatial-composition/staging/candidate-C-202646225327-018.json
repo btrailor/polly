@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-018",
+  "name": "Radial Dominant",
+  "description": "Blended: Layered Overlay + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "dominant-void"
+    ],
+    "seed": 4060019408,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016",
+    "035"
+  ],
+  "parents": [
+    "layered-overlay",
+    "dominant-void"
+  ],
+  "score": 0.8091462198506452,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-001-014",
+  "name": "Layered Fan",
+  "description": "Blended: Dominant Void + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "columnar-division"
+    ],
+    "seed": 757829758,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "columnar-division"
+  ],
+  "score": 0.766232710876713,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

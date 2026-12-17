@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-015",
+  "name": "Woven Division",
+  "description": "Blended: Asymmetric Balance + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "layered-overlay"
+    ],
+    "seed": 2117866,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "layered-overlay"
+  ],
+  "score": 0.7671390564634781,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

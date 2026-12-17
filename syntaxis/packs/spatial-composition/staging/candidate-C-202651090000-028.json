@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-028",
+  "name": "Study Triangulation",
+  "description": "Blended: Nested Inset + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "C-202644-021"
+    ],
+    "seed": 986732520,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "nested-inset",
+    "C-202644-021"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

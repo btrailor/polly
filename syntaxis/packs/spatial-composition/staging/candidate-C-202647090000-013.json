@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-013",
+  "name": "Diagonal Breakout",
+  "description": "Blended: Layered Overlay + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "convergent-stream"
+    ],
+    "seed": 1510687227,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "layered-overlay",
+    "convergent-stream"
+  ],
+  "score": 0.7511894086220554,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

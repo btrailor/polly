@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-021",
+  "name": "Nested Sequence",
+  "description": "Blended: Diagonal Composition + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "C-202645-002"
+    ],
+    "seed": 1777418758,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031"
+  ],
+  "parents": [
+    "C-202645-008",
+    "C-202645-002"
+  ],
+  "score": 0.7269917721391835,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.561Z"
+}

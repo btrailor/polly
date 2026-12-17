@@ -1,0 +1,28 @@
+{
+  "id": "C-202646224138-024",
+  "name": "Voided Diagonal",
+  "description": "Blended: Radial Expansion + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "C-202645-008"
+    ],
+    "seed": 2080489086,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "007",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "radial-expansion",
+    "C-202645-008"
+  ],
+  "score": 0.7440207428469121,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

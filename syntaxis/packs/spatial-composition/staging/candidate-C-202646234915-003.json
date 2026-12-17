@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-003",
+  "name": "Line Grid",
+  "description": "Blended: Convergent Stream + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "tension-line"
+    ],
+    "seed": 785418712,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "tension-line"
+  ],
+  "score": 0.8514699569069432,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.640Z"
+}

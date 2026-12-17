@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-014",
+  "name": "Asymmetric Overlay",
+  "description": "Blended: Columnar Division + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "C-202644-021"
+    ],
+    "seed": 485626260,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "columnar-division",
+    "C-202644-021"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

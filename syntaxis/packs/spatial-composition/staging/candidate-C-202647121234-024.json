@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-024",
+  "name": "Tension Grid",
+  "description": "Blended: Asymmetric Study + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "radial-expansion"
+    ],
+    "seed": 820070608,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "023",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-202644-021",
+    "radial-expansion"
+  ],
+  "score": 0.8188704547239456,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

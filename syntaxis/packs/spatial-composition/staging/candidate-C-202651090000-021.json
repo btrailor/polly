@@ -1,0 +1,28 @@
+{
+  "id": "C-202651090000-021",
+  "name": "Nested Void",
+  "description": "Blended: Divergent Fan + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "C-202645-002"
+    ],
+    "seed": 2859339874,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "C-202645-002"
+  ],
+  "score": 0.6884177602444667,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

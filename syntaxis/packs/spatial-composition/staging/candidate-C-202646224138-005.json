@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-005",
+  "name": "Marginal Stripes",
+  "description": "Blended: Rhythmic Stripes + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "C-202644-021"
+    ],
+    "seed": 3796939365,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "C-202644-021"
+  ],
+  "score": 0.7024999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.926Z"
+}

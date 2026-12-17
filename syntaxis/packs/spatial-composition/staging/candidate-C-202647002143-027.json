@@ -1,0 +1,27 @@
+{
+  "id": "C-202647002143-027",
+  "name": "Modular Expansion",
+  "description": "Blended: Modular Grid + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "divergent-fan"
+    ],
+    "seed": 3299432614,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "modular-grid",
+    "divergent-fan"
+  ],
+  "score": 0.7889990341730955,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.748Z"
+}

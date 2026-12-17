@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-002",
+  "name": "Marginal Line",
+  "description": "Blended: Diagonal Composition + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "layered-overlay"
+    ],
+    "seed": 3258037298,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "031"
+  ],
+  "parents": [
+    "C-202645-008",
+    "layered-overlay"
+  ],
+  "score": 0.7214803707573154,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.926Z"
+}

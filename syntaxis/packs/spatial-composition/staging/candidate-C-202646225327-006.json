@@ -1,0 +1,28 @@
+{
+  "id": "C-202646225327-006",
+  "name": "Tension Grid",
+  "description": "Blended: Fragmented Void + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "columnar-division"
+    ],
+    "seed": 1942918837,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "012",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "columnar-division"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

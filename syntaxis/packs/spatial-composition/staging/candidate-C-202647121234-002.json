@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-002",
+  "name": "Rhythmic Drift",
+  "description": "Blended: Asymmetric Balance + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "dominant-void"
+    ],
+    "seed": 2233500661,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "dominant-void"
+  ],
+  "score": 0.7860007994871645,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "C-202651090000-025",
+  "name": "Radial Field",
+  "description": "Blended: Asymmetric Study + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "divergent-fan"
+    ],
+    "seed": 3203000066,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "C-202644-021",
+    "divergent-fan"
+  ],
+  "score": 0.7399999999999999,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

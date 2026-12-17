@@ -37,21 +37,15 @@ const MODEL = getArg('model', 'qwen2.5-coder:32b');
 // on_fail policy is `warn`, so the run continued and the review note
 // step wrote a confident note about a measurement that never happened.
 //
-// The resolution now matches scripts/pack_resolver.py: absolute path,
-// then a path relative to the Syntaxis root, then a bare name under
-// packs/.
+// The resolution now lives in ONE place: scripts/pack_resolver.js, the
+// JS twin of scripts/pack_resolver.py. Both use the same order
+// (absolute path, then a path relative to the Syntaxis root, then a
+// bare name under packs/), so the Python and JS sides cannot drift
+// apart again.
+const { resolvePackArg } = require('./pack_resolver.js');
 const PACK_ARG = getArg('pack', path.join(__dirname, '..', 'packs', 'norns-lua'));
-function resolvePackDir(arg) {
-  if (path.isAbsolute(arg)) return arg;
-  const fromRoot = path.resolve(__dirname, '..', arg);
-  if (fs.existsSync(fromRoot) && fs.statSync(fromRoot).isDirectory()) return fromRoot;
-  const fromPacks = path.resolve(__dirname, '..', 'packs', path.basename(arg));
-  if (fs.existsSync(fromPacks) && fs.statSync(fromPacks).isDirectory()) return fromPacks;
-  // Nothing matched. Return the most likely intended path so the error
-  // names the place it looked.
-  return arg.length > 1 && arg.includes('/') ? fromRoot : fromPacks;
-}
-const PACK_DIR = resolvePackDir(PACK_ARG);
+const PACK_RESOLVED = resolvePackArg(PACK_ARG);
+const PACK_DIR = PACK_RESOLVED.dir;
 const REPORT_PATH = path.resolve(getArg('report', path.join(__dirname, '..', 'reports', 'norns-lua-ab-validation-2026-08-10.md')));
 const OLLAMA_HOST = 'localhost';
 const OLLAMA_PORT = 11434;

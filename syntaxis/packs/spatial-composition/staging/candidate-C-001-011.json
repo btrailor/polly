@@ -1,0 +1,26 @@
+{
+  "id": "C-001-011",
+  "name": "Voided Mass",
+  "description": "Blended: Modular Grid + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "columnar-division"
+    ],
+    "seed": 906310925,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "modular-grid",
+    "columnar-division"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

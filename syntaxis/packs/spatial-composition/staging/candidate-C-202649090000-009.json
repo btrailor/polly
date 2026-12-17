@@ -1,0 +1,28 @@
+{
+  "id": "C-202649090000-009",
+  "name": "Asymmetric Void",
+  "description": "Blended: Fragmented Void + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "modular-grid"
+    ],
+    "seed": 660864331,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "012",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "modular-grid"
+  ],
+  "score": 0.7775,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

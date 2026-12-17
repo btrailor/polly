@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-018",
+  "name": "Convergent Void",
+  "description": "Blended: Asymmetric Study + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "columnar-division"
+    ],
+    "seed": 2513445521,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "C-202644-021",
+    "columnar-division"
+  ],
+  "score": 0.7174999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

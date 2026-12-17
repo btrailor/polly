@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-027",
+  "name": "Marginal Composition",
+  "description": "Blended: Rhythmic Stripes + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "margin-breakout"
+    ],
+    "seed": 1620310673,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "margin-breakout"
+  ],
+  "score": 0.7227449222516875,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

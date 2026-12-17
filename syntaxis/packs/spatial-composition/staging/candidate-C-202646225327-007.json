@@ -1,0 +1,28 @@
+{
+  "id": "C-202646225327-007",
+  "name": "Stacked Inset",
+  "description": "Blended: Convergent Stream + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "C-202645-008"
+    ],
+    "seed": 4074887689,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "convergent-stream",
+    "C-202645-008"
+  ],
+  "score": 0.8040861574855351,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

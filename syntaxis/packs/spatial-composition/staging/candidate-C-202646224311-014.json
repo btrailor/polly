@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-014",
+  "name": "Nested Study",
+  "description": "Blended: Nested Inset + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "layered-overlay"
+    ],
+    "seed": 4102345996,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016"
+  ],
+  "parents": [
+    "nested-inset",
+    "layered-overlay"
+  ],
+  "score": 0.7960820846711633,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

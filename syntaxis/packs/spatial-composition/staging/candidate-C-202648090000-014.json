@@ -1,0 +1,28 @@
+{
+  "id": "C-202648090000-014",
+  "name": "Marginal Inset",
+  "description": "Blended: Fragmented Void + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "layered-overlay"
+    ],
+    "seed": 1223470430,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "layered-overlay"
+  ],
+  "score": 0.7770913765420946,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

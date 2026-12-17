@@ -1,0 +1,27 @@
+{
+  "id": "C-202651090000-020",
+  "name": "Divergent Asymmetry",
+  "description": "Blended: Triangulation + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202645-002"
+    ],
+    "seed": 3521106512,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202645-002"
+  ],
+  "score": 0.7277698059449189,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

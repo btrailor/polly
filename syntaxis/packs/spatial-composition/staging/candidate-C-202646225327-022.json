@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-022",
+  "name": "Orbital Expansion",
+  "description": "Blended: Columnar Division + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "radial-expansion"
+    ],
+    "seed": 2072270742,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "columnar-division",
+    "radial-expansion"
+  ],
+  "score": 0.8166182976074083,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

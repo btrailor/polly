@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224138-016",
+  "name": "Voided Sequence",
+  "description": "Blended: Modular Grid + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "tension-line"
+    ],
+    "seed": 1258201187,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "tension-line"
+  ],
+  "score": 0.7647225229026038,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

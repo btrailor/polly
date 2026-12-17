@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-027",
+  "name": "Woven Stream",
+  "description": "Blended: Divergent Fan + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "modular-grid"
+    ],
+    "seed": 3303520471,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "modular-grid"
+  ],
+  "score": 0.8027525966724065,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

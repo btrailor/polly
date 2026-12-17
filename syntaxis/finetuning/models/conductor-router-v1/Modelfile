@@ -1,0 +1,33 @@
+# Syntaxis Conductor Router v1
+# Fine-tuned Qwen3-8B adapter fused back to base and quantized to Q8_0.
+#
+# This is the local-SSD resilient copy of the Ollama Modelfile. It consumes the
+# local GGUF copy so serving can survive a NAS unmount. The canonical copy lives
+# at /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama/Modelfile.
+#
+# Canonical NAS artifact tree:
+#   base/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base
+#   adapter/   : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter
+#   fused/     : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused
+#   gguf/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf
+#   ollama/    : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama
+#   config/    : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/config
+#   eval/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/eval
+#   datasets/  : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets
+
+FROM /Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1-q8_0.gguf
+
+PARAMETER temperature 0.0
+PARAMETER stop  <|im_end|>
+PARAMETER stop </tool_call>
+
+TEMPLATE """{{- range .Messages }}
+{{- if eq .Role "system" }}<|im_start|>system
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{ end }}
+{{- end }}<|im_start|>assistant
+"""

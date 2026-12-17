@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-010",
+  "name": "Grid Nested",
+  "description": "Blended: Nested Inset + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "modular-grid"
+    ],
+    "seed": 1882577650,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "nested-inset",
+    "modular-grid"
+  ],
+  "score": 0.7397997237171108,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-011",
+  "name": "Broken Stripes",
+  "description": "Blended: Fragmented Void + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "rhythmic-stripes"
+    ],
+    "seed": 1197500068,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7746749291468636,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

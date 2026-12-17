@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-024",
+  "name": "Layered Inset",
+  "description": "Blended: Tension Line + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "layered-overlay"
+    ],
+    "seed": 1214676583,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "layered-overlay"
+  ],
+  "score": 0.7358018270217291,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

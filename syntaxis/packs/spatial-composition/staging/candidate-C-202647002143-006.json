@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-006",
+  "name": "Cellular Field",
+  "description": "Blended: Asymmetric Balance + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "C-202645-002"
+    ],
+    "seed": 2359633099,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "C-202645-002"
+  ],
+  "score": 0.7682797225765587,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.746Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-016",
+  "name": "Tension Line",
+  "description": "Blended: Rhythmic Stripes + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "tension-line"
+    ],
+    "seed": 1560854536,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "tension-line"
+  ],
+  "score": 0.6911889523796505,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

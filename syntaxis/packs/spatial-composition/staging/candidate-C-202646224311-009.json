@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-009",
+  "name": "Stacked Asymmetry",
+  "description": "Blended: Rhythmic Stripes + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "dominant-void"
+    ],
+    "seed": 3837519523,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "dominant-void"
+  ],
+  "score": 0.7886770833335505,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

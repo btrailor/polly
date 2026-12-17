@@ -1,0 +1,28 @@
+{
+  "id": "C-202647090000-015",
+  "name": "Tension Triangulation",
+  "description": "Blended: Diagonal Composition + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "C-202645-002"
+    ],
+    "seed": 3028673328,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "C-202645-002"
+  ],
+  "score": 0.7269917721391835,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

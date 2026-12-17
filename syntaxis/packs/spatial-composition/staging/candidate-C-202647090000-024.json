@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-024",
+  "name": "Cellular Stripes",
+  "description": "Blended: Triangulation + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "tension-line"
+    ],
+    "seed": 2867284433,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "tension-line"
+  ],
+  "score": 0.6833973125952929,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.372Z"
+}

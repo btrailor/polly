@@ -1,0 +1,28 @@
+{
+  "id": "C-001-019",
+  "name": "Diagonal Field",
+  "description": "Blended: Modular Grid + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "C-033-002"
+    ],
+    "seed": 3161961885,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "C-033-002"
+  ],
+  "score": 0.7426130276495845,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

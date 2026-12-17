@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-028",
+  "name": "Rhythmic Breakout",
+  "description": "Blended: Dominant Void + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "nested-inset"
+    ],
+    "seed": 132564092,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "028",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "nested-inset"
+  ],
+  "score": 0.7669071981405268,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

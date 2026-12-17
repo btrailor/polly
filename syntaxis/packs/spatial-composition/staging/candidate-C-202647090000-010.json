@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-010",
+  "name": "Modular Asymmetry",
+  "description": "Blended: Margin Breakout + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "tension-line"
+    ],
+    "seed": 171828590,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "tension-line"
+  ],
+  "score": 0.7080237463837995,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

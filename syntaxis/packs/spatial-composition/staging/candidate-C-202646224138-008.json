@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-008",
+  "name": "Shifted Modular",
+  "description": "Blended: Triangulation + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "modular-grid"
+    ],
+    "seed": 1607307797,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "011",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "modular-grid"
+  ],
+  "score": 0.6804292916948644,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

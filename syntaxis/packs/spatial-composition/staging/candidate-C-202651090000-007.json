@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-007",
+  "name": "Cellular Asymmetry",
+  "description": "Blended: Asymmetric Study + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "modular-grid"
+    ],
+    "seed": 4166694685,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "C-202644-021",
+    "modular-grid"
+  ],
+  "score": 0.6649999999999999,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202648090000-003",
+  "name": "Divergent Lattice",
+  "description": "Blended: Divergent Fan + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "triangulation"
+    ],
+    "seed": 2186891133,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028"
+  ],
+  "parents": [
+    "divergent-fan",
+    "triangulation"
+  ],
+  "score": 0.7965220588235296,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.500Z"
+}

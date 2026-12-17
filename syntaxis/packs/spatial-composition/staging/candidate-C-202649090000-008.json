@@ -1,0 +1,26 @@
+{
+  "id": "C-202649090000-008",
+  "name": "Marginal Overlay",
+  "description": "Blended: Dominant Void + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "rhythmic-stripes"
+    ],
+    "seed": 1185949443,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027"
+  ],
+  "parents": [
+    "dominant-void",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7927155817017592,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

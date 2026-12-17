@@ -1,0 +1,29 @@
+{
+  "id": "C-202651090000-016",
+  "name": "Stacked Composition",
+  "description": "Blended: Diagonal Composition + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "dominant-void"
+    ],
+    "seed": 2482484740,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "C-202645-008",
+    "dominant-void"
+  ],
+  "score": 0.8579184177974469,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.531Z"
+}

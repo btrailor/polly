@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-001",
+  "name": "Stacked Sequence",
+  "description": "Blended: Tension Line + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "modular-grid"
+    ],
+    "seed": 96371505,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027"
+  ],
+  "parents": [
+    "tension-line",
+    "modular-grid"
+  ],
+  "score": 0.7206620373865278,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.857Z"
+}

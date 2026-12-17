@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-027",
+  "name": "Mirrored Overlay",
+  "description": "Blended: Columnar Division + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "layered-overlay"
+    ],
+    "seed": 1767046084,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "016"
+  ],
+  "parents": [
+    "columnar-division",
+    "layered-overlay"
+  ],
+  "score": 0.8268792378012837,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

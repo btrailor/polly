@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-019",
+  "name": "Marginal Triangulation",
+  "description": "Blended: Tension Line + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "nested-inset"
+    ],
+    "seed": 1929664182,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "tension-line",
+    "nested-inset"
+  ],
+  "score": 0.7767325419788706,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

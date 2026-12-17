@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-006",
+  "name": "Shifted Triangulation",
+  "description": "Blended: Radial Expansion + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "rhythmic-stripes"
+    ],
+    "seed": 2494729507,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7367440526333257,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.569Z"
+}

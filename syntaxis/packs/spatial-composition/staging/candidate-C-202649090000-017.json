@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-017",
+  "name": "Stacked Triangulation",
+  "description": "Blended: Triangulation + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "tension-line"
+    ],
+    "seed": 1468103234,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "tension-line"
+  ],
+  "score": 0.6833973125952929,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

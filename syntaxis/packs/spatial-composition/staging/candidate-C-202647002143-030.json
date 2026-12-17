@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-030",
+  "name": "Radial Convergent",
+  "description": "Blended: Convergent Stream + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "modular-grid"
+    ],
+    "seed": 1901167857,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "modular-grid"
+  ],
+  "score": 0.711720968438605,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.748Z"
+}

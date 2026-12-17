@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-016",
+  "name": "Modular Field",
+  "description": "Blended: Modular Grid + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "convergent-stream"
+    ],
+    "seed": 3392994923,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "modular-grid",
+    "convergent-stream"
+  ],
+  "score": 0.8785286669791512,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.755Z"
+}

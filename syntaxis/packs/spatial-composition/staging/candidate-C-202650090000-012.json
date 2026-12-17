@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-012",
+  "name": "Orbital Field",
+  "description": "Blended: Asymmetric Balance + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "C-033-002"
+    ],
+    "seed": 3538076345,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "C-033-002"
+  ],
+  "score": 0.7650674218714124,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

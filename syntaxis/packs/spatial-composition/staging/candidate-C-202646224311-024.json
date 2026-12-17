@@ -1,0 +1,26 @@
+{
+  "id": "C-202646224311-024",
+  "name": "Rhythmic Lattice",
+  "description": "Blended: Divergent Fan + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "layered-overlay"
+    ],
+    "seed": 1830804085,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "016",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "layered-overlay"
+  ],
+  "score": 0.6978326632241011,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

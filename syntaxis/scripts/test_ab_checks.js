@@ -13,11 +13,25 @@
  * violations; Run B (bare) had exactly ONE. These tests assert the checker
  * reproduces that verdict unattended.
  *
+ * THE FIXTURES ARE REPOSITORY-LOCAL.
+ *
+ * They used to be read from ~/Downloads/norns-lexicon-setup/validation-results,
+ * which made this suite depend on a path outside the repository: on a machine
+ * that did not have it, the suite printed [SKIP] and PASSED. A ground truth
+ * that can go missing is not a ground truth -- a missing reference has to be
+ * a FAILURE, or the suite reports success while measuring nothing.
+ *
+ * The fixtures now live at scripts/fixtures/norns-lua/. Their provenance is
+ * recorded in scripts/fixtures/norns-lua/README.md. They are NOT claimed to be
+ * byte-identical to the ~/Downloads originals: the originals could not be
+ * hashed (the read hung and was killed), so only the copies' own hashes are
+ * asserted, and the fixtures are independently verifiable by running the
+ * checker against them.
+ *
  * Run: node scripts/test_ab_checks.js
  */
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const { runCheck, scopeMap, stripFunction } = require('./ab_check_runner');
 
@@ -30,15 +44,23 @@ function check(name, condition, detail = '') {
 
 console.log('=== GROUND TRUTH: the checker reproduces the 2026-08-10 manual audit ===');
 {
-  const REF = path.join(os.homedir(),
-    'Downloads/norns-lexicon-setup/validation-results');
-  const runA = path.join(REF, 'runA.lua');
-  const runB = path.join(REF, 'runB.lua');
+  const FIXTURES = path.join(__dirname, 'fixtures', 'norns-lua');
+  const runA = path.join(FIXTURES, 'runA.lua');
+  const runB = path.join(FIXTURES, 'runB.lua');
   const PACK = path.join(__dirname, '..', 'packs', 'norns-lua');
 
-  if (!fs.existsSync(runA) || !fs.existsSync(runB)) {
-    console.log('  [SKIP] reference outputs not present');
-  } else {
+  // A MISSING FIXTURE IS A FAILURE, NOT A SKIP.
+  //
+  // The old suite read the reference from ~/Downloads and skipped the block
+  // when it was absent, so the suite passed on a machine with no ground truth
+  // at all. The ground truth is the whole point of this file: without it,
+  // nothing below is being checked.
+  check('the run A fixture is present', fs.existsSync(runA),
+    `expected ${runA} — the repository-local fixture is missing`);
+  check('the run B fixture is present', fs.existsSync(runB),
+    `expected ${runB} — the repository-local fixture is missing`);
+
+  if (fs.existsSync(runA) && fs.existsSync(runB)) {
     const cfg = JSON.parse(fs.readFileSync(path.join(PACK, 'validation.json'), 'utf8'));
     const run = (file) => {
       const text = fs.readFileSync(file, 'utf8');

@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-009",
+  "name": "Cellular Breakout",
+  "description": "Blended: Diagonal Composition + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "divergent-fan"
+    ],
+    "seed": 1522289214,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "divergent-fan"
+  ],
+  "score": 0.6599755869628003,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

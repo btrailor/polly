@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-014",
+  "name": "Balance Composition",
+  "description": "Blended: Divergent Fan + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "asymmetric-balance"
+    ],
+    "seed": 171050053,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "divergent-fan",
+    "asymmetric-balance"
+  ],
+  "score": 0.6514796158820695,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

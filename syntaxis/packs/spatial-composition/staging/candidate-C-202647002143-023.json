@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-023",
+  "name": "Rhythmic Void",
+  "description": "Blended: Convergent Stream + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "radial-expansion"
+    ],
+    "seed": 2142214474,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "radial-expansion"
+  ],
+  "score": 0.8105761544935598,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

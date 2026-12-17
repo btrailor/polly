@@ -1,0 +1,28 @@
+{
+  "id": "C-202646224138-010",
+  "name": "Tension Composition",
+  "description": "Blended: Asymmetric Study + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "C-202645-002"
+    ],
+    "seed": 2863297803,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "C-202645-002"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

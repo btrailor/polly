@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-009",
+  "name": "Marginal Grid",
+  "description": "Blended: Tension Line + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "radial-expansion"
+    ],
+    "seed": 1959303057,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "radial-expansion"
+  ],
+  "score": 0.8392913557738669,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202647090000-025",
+  "name": "Modular Void",
+  "description": "Blended: Radial Expansion + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "C-202645-002"
+    ],
+    "seed": 2128290243,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "radial-expansion",
+    "C-202645-002"
+  ],
+  "score": 0.7333730974478165,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.372Z"
+}

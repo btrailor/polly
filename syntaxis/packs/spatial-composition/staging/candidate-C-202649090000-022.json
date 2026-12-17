@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-022",
+  "name": "Nested Fan",
+  "description": "Blended: Rhythmic Stripes + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "divergent-fan"
+    ],
+    "seed": 3798331066,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "divergent-fan"
+  ],
+  "score": 0.6695412415392843,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.561Z"
+}

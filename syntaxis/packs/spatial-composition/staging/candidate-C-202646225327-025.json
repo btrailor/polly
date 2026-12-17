@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-025",
+  "name": "Balance Fan",
+  "description": "Blended: Asymmetric Balance + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "radial-expansion"
+    ],
+    "seed": 2237071535,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "radial-expansion"
+  ],
+  "score": 0.69084716546975,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

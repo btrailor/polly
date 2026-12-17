@@ -1,0 +1,29 @@
+{
+  "id": "C-202647002143-012",
+  "name": "Convergent Stream",
+  "description": "Blended: Modular Grid + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "C-202645-008"
+    ],
+    "seed": 1293764735,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "C-202645-008"
+  ],
+  "score": 0.7451641966007714,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

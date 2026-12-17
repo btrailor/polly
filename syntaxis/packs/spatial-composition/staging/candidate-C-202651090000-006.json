@@ -1,0 +1,29 @@
+{
+  "id": "C-202651090000-006",
+  "name": "Diagonal Division",
+  "description": "Blended: Layered Overlay + Asymmetric Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "C-033-002"
+    ],
+    "seed": 1738816015,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "layered-overlay",
+    "C-033-002"
+  ],
+  "score": 0.8202484624954891,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

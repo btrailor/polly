@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-023",
+  "name": "Woven Fan",
+  "description": "Blended: Layered Overlay + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "C-202645-002"
+    ],
+    "seed": 3636691198,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "016"
+  ],
+  "parents": [
+    "layered-overlay",
+    "C-202645-002"
+  ],
+  "score": 0.873499931165084,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

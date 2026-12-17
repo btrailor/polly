@@ -1,0 +1,45 @@
+# MLX LoRA training configuration for Syntaxis Conductor Router
+#
+# Canonical NAS artifact tree:
+#   base/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base
+#   adapter/   : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter
+#   fused/     : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused
+#   gguf/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf
+#   ollama/    : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/ollama
+#   config/    : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/config
+#   eval/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/eval
+#   datasets/  : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets
+model: /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base
+train: true
+fine_tune_type: lora
+optimizer: adamw
+optimizer_config:
+  adamw: {}
+data: /Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/datasets/mlx
+seed: 3407
+num_layers: -1
+batch_size: 1
+iters: 1395
+val_batches: -1
+learning_rate: 2.0e-4
+steps_per_report: 10
+steps_per_eval: 100
+resume_adapter_file: null
+adapter_path: /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter
+save_every: 465
+test: true
+test_batches: -1
+max_seq_length: 4096
+config: null
+grad_checkpoint: true
+grad_accumulation_steps: 1
+clear_cache_threshold: 0
+lr_schedule: null
+lora_parameters:
+  rank: 16
+  dropout: 0.0
+  scale: 1.0
+mask_prompt: true
+report_to: null
+project_name: syntaxis-conductor-router
+trust_remote_code: false

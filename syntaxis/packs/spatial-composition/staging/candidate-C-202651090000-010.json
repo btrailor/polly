@@ -1,0 +1,28 @@
+{
+  "id": "C-202651090000-010",
+  "name": "Asymmetric Diagonal",
+  "description": "Blended: Modular Grid + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "C-202645-008"
+    ],
+    "seed": 283948350,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "027",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "C-202645-008"
+  ],
+  "score": 0.7451641966007714,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

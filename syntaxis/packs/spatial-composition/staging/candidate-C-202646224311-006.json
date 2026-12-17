@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-006",
+  "name": "Modular Stream",
+  "description": "Blended: Triangulation + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "C-202645-002"
+    ],
+    "seed": 713878425,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "C-202645-002"
+  ],
+  "score": 0.7277698059449189,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.754Z"
+}

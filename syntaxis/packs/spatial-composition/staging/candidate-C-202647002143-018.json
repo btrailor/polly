@@ -1,0 +1,28 @@
+{
+  "id": "C-202647002143-018",
+  "name": "Layered Breakout",
+  "description": "Blended: Asymmetric Study + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "divergent-fan"
+    ],
+    "seed": 1797731010,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027",
+    "031"
+  ],
+  "parents": [
+    "C-202644-021",
+    "divergent-fan"
+  ],
+  "score": 0.7399999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

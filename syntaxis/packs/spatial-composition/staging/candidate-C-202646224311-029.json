@@ -1,0 +1,29 @@
+{
+  "id": "C-202646224311-029",
+  "name": "Marginal Overlay",
+  "description": "Blended: Diagonal Composition + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "triangulation"
+    ],
+    "seed": 2091735230,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "011",
+    "028",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "triangulation"
+  ],
+  "score": 0.688830531951976,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

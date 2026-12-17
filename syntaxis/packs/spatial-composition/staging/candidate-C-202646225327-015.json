@@ -1,0 +1,29 @@
+{
+  "id": "C-202646225327-015",
+  "name": "Voided Division",
+  "description": "Blended: Asymmetric Stripes + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "dominant-void"
+    ],
+    "seed": 4230656541,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "027",
+    "028",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "C-033-002",
+    "dominant-void"
+  ],
+  "score": 0.8324298950612736,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

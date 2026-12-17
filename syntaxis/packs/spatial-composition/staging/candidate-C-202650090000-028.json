@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-028",
+  "name": "Study Lattice",
+  "description": "Blended: Asymmetric Study + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "layered-overlay"
+    ],
+    "seed": 469027512,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "016",
+    "027"
+  ],
+  "parents": [
+    "C-202644-021",
+    "layered-overlay"
+  ],
+  "score": 0.7999999999999999,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

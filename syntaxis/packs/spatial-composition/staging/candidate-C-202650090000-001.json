@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-001",
+  "name": "Shifted Overlay",
+  "description": "Blended: Asymmetric Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "convergent-stream"
+    ],
+    "seed": 2164340487,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "C-033-002",
+    "convergent-stream"
+  ],
+  "score": 0.6641940463275474,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

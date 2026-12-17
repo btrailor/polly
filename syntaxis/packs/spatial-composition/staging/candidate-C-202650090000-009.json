@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-009",
+  "name": "Mirrored Asymmetry",
+  "description": "Blended: Triangulation + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "layered-overlay"
+    ],
+    "seed": 1626430558,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "layered-overlay"
+  ],
+  "score": 0.7177283556045368,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

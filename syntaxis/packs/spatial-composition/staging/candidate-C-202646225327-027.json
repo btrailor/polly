@@ -1,0 +1,27 @@
+{
+  "id": "C-202646225327-027",
+  "name": "Voided Sequence",
+  "description": "Blended: Tension Line + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "nested-inset"
+    ],
+    "seed": 1686449181,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "nested-inset"
+  ],
+  "score": 0.7767325419788706,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

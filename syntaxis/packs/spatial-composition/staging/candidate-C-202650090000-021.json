@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-021",
+  "name": "Voided Study",
+  "description": "Blended: Margin Breakout + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "nested-inset"
+    ],
+    "seed": 2974939993,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "nested-inset"
+  ],
+  "score": 0.7122653588433325,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.632Z"
+}

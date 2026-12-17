@@ -1,0 +1,27 @@
+{
+  "id": "C-202649090000-027",
+  "name": "Modular Composition",
+  "description": "Blended: Radial Expansion + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "C-202645-002"
+    ],
+    "seed": 3144194485,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "radial-expansion",
+    "C-202645-002"
+  ],
+  "score": 0.7333730974478165,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.561Z"
+}

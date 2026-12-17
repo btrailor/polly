@@ -1,0 +1,27 @@
+{
+  "id": "C-202650090000-004",
+  "name": "Cellular Stream",
+  "description": "Blended: Dominant Void + Divergent Fan.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "divergent-fan"
+    ],
+    "seed": 1082170056,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "031",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "divergent-fan"
+  ],
+  "score": 0.7788292007120471,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

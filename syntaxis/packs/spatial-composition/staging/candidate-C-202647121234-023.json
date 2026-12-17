@@ -1,0 +1,28 @@
+{
+  "id": "C-202647121234-023",
+  "name": "Radial Asymmetric",
+  "description": "Blended: Asymmetric Study + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "margin-breakout"
+    ],
+    "seed": 1799722840,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202644-021",
+    "margin-breakout"
+  ],
+  "score": 0.7625000000000001,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

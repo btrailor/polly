@@ -1,0 +1,26 @@
+{
+  "id": "C-202647002143-011",
+  "name": "Expansion Fan",
+  "description": "Blended: Radial Expansion + Modular Grid.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "modular-grid"
+    ],
+    "seed": 856801117,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "modular-grid"
+  ],
+  "score": 0.8011366644277774,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-012",
+  "name": "Nested Breakout",
+  "description": "Blended: Asymmetric Balance + Columnar Division.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "columnar-division"
+    ],
+    "seed": 4088689182,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "columnar-division"
+  ],
+  "score": 0.7614482078999633,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.858Z"
+}

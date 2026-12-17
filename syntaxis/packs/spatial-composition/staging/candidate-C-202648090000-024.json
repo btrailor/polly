@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-024",
+  "name": "Void Overlay",
+  "description": "Blended: Fragmented Void + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "triangulation"
+    ],
+    "seed": 1250947700,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "triangulation"
+  ],
+  "score": 0.7271049255306631,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

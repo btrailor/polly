@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-009",
+  "name": "Woven Expansion",
+  "description": "Blended: Tension Line + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-202645-008"
+    ],
+    "seed": 3759786987,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "C-202645-008"
+  ],
+  "score": 0.6770924541947927,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.530Z"
+}

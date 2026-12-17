@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-007",
+  "name": "Asymmetric Triangulation",
+  "description": "Blended: Asymmetric Balance + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "triangulation"
+    ],
+    "seed": 2086935934,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "triangulation"
+  ],
+  "score": 0.6617256991321119,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.370Z"
+}

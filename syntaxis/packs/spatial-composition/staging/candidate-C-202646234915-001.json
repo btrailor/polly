@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-001",
+  "name": "Voided Expansion",
+  "description": "Blended: Divergent Fan + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "divergent-fan",
+      "radial-expansion"
+    ],
+    "seed": 2014461768,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "006",
+    "007",
+    "028",
+    "031"
+  ],
+  "parents": [
+    "divergent-fan",
+    "radial-expansion"
+  ],
+  "score": 0.7433153729934113,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.640Z"
+}

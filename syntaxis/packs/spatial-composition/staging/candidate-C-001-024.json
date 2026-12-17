@@ -1,0 +1,27 @@
+{
+  "id": "C-001-024",
+  "name": "Voided Lattice",
+  "description": "Blended: Modular Grid + Asymmetric Balance.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "asymmetric-balance"
+    ],
+    "seed": 2104084064,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "modular-grid",
+    "asymmetric-balance"
+  ],
+  "score": 0.8372731693825701,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.665Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-025",
+  "name": "Modular Margin",
+  "description": "Blended: Nested Inset + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "nested-inset",
+      "margin-breakout"
+    ],
+    "seed": 703915319,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "nested-inset",
+    "margin-breakout"
+  ],
+  "score": 0.7182792899690614,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

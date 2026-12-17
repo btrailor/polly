@@ -1,0 +1,26 @@
+{
+  "id": "C-202646234915-010",
+  "name": "Voided Asymmetry",
+  "description": "Blended: Asymmetric Study + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "convergent-stream"
+    ],
+    "seed": 3002192862,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "028"
+  ],
+  "parents": [
+    "C-202644-021",
+    "convergent-stream"
+  ],
+  "score": 0.7475,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}

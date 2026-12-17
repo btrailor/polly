@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-001",
+  "name": "Line Void",
+  "description": "Blended: Dominant Void + Tension Line.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "dominant-void",
+      "tension-line"
+    ],
+    "seed": 2107986330,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034",
+    "035"
+  ],
+  "parents": [
+    "dominant-void",
+    "tension-line"
+  ],
+  "score": 0.7256789478158492,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.500Z"
+}

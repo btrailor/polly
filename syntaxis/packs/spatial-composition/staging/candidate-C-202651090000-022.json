@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-022",
+  "name": "Divergent Void",
+  "description": "Blended: Fragmented Void + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "nested-inset"
+    ],
+    "seed": 2017219790,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "012",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "nested-inset"
+  ],
+  "score": 0.7509529965607804,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "C-202646224138-015",
+  "name": "Layered Inset",
+  "description": "Blended: Diagonal Composition + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "nested-inset"
+    ],
+    "seed": 1872788275,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "nested-inset"
+  ],
+  "score": 0.7354537325790973,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

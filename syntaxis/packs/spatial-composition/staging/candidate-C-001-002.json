@@ -1,0 +1,26 @@
+{
+  "id": "C-001-002",
+  "name": "Diagonal Overlay",
+  "description": "Blended: Margin Breakout + Diagonal Composition.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "margin-breakout",
+      "C-202645-008"
+    ],
+    "seed": 4196217124,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "034"
+  ],
+  "parents": [
+    "margin-breakout",
+    "C-202645-008"
+  ],
+  "score": 0.7131399469623916,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.664Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-018",
+  "name": "Fragmented Asymmetry",
+  "description": "Blended: Tension Line + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "tension-line",
+      "C-202644-021"
+    ],
+    "seed": 837088120,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "tension-line",
+    "C-202644-021"
+  ],
+  "score": 0.7249999999999999,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.570Z"
+}

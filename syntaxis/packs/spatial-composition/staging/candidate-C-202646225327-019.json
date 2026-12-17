@@ -1,0 +1,26 @@
+{
+  "id": "C-202646225327-019",
+  "name": "Voided Study",
+  "description": "Blended: Asymmetric Study + Rhythmic Stripes.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202644-021",
+      "rhythmic-stripes"
+    ],
+    "seed": 2304335656,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "023",
+    "027"
+  ],
+  "parents": [
+    "C-202644-021",
+    "rhythmic-stripes"
+  ],
+  "score": 0.7175,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:53:27.859Z"
+}

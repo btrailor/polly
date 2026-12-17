@@ -1,0 +1,29 @@
+{
+  "id": "C-202646224311-021",
+  "name": "Void Asymmetry",
+  "description": "Blended: Fragmented Void + Asymmetric Study.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "C-202644-021"
+    ],
+    "seed": 1997320363,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "003",
+    "012",
+    "023",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "C-202644-021"
+  ],
+  "score": 0.755,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

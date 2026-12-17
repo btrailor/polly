@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-024",
+  "name": "Triangulation Grid",
+  "description": "Blended: Triangulation + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "nested-inset"
+    ],
+    "seed": 2599724297,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "triangulation",
+    "nested-inset"
+  ],
+  "score": 0.7962595591685583,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

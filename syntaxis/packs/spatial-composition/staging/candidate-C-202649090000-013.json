@@ -1,0 +1,26 @@
+{
+  "id": "C-202649090000-013",
+  "name": "Layered Asymmetry",
+  "description": "Blended: Rhythmic Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "convergent-stream"
+    ],
+    "seed": 3242186329,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "convergent-stream"
+  ],
+  "score": 0.787466474189528,
+  "approved": false,
+  "stagedAt": "2026-11-30T14:00:00.560Z"
+}

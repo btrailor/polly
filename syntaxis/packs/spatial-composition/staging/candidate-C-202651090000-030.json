@@ -1,0 +1,26 @@
+{
+  "id": "C-202651090000-030",
+  "name": "Convergent Stream",
+  "description": "Blended: Asymmetric Stripes + Convergent Stream.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "convergent-stream"
+    ],
+    "seed": 1834566460,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "convergent-stream"
+  ],
+  "score": 0.6641940463275474,
+  "approved": false,
+  "stagedAt": "2026-12-14T14:00:00.532Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "C-202647002143-024",
+  "name": "Cellular Composition",
+  "description": "Blended: Triangulation + Margin Breakout.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "triangulation",
+      "margin-breakout"
+    ],
+    "seed": 1588545279,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "011",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "triangulation",
+    "margin-breakout"
+  ],
+  "score": 0.6634414778206366,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:21:43.747Z"
+}

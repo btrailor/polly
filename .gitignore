@@ -114,6 +114,15 @@ cron-log.md
 # machine-local log into the history.
 syntaxis/state/
 
+# The lexicographer scan flow writes its own last-scan timestamp beside
+# the flows it runs. It is runtime state, not source: the scan resumes
+# from it, so a committed copy would be overwritten on the next run and
+# would only ever mislead. The sibling flow state files
+# (.fold-back-state.json, .lexicographer-growth-state.json, ...) are
+# ignored the same way.
+syntaxis/conductor/flows/.*-state.json
+syntaxis/conductor/flows/.*-timestamp.json
+
 # ── Generated fold-back proposals ─────────────────────
 # The Fold-Back Wire rewrites this file every 4 hours from the
 # current inbox. It is a rolling output, not source: committing it
@@ -121,3 +130,35 @@ syntaxis/state/
 # history. The DURABLE half of the fold-back -- the triage script,
 # the proposal writer, the flow spec and the test -- is tracked.
 syntaxis/reports/fold-back-proposal.md
+
+# ── Fine-tune model artifacts ─────────────────────────────────
+# The fine-tune pipeline keeps its source (scripts, configs, datasets,
+# notes) in git, but the model binaries are build outputs.
+#
+# The GGUF is 8.3 GB: GitHub rejects blobs over 100 MB, and the
+# canonical copy belongs on the NAS under
+# /Volumes/polly-workspace/models/syntaxis/. This local-SSD copy is a
+# serving cache so Ollama survives a NAS unmount.
+#
+# Losing the local cache is recoverable: rebuild from the NAS artifact
+# tree, or retrain from the tracked dataset. The provenance of the
+# ignored copy is recorded in
+# syntaxis/finetuning/models/conductor-router-v1/PROVENANCE.md
+syntaxis/finetuning/models/*.gguf
+syntaxis/finetuning/models/**/*.safetensors
+syntaxis/finetuning/models/**/*.bin
+syntaxis/worker/models/*.gguf
+
+# ── Fine-tune caches ─────────────────────────────────────────
+# Compiled caches and checkpoints are regenerable.
+syntaxis/finetuning/unsloth_compiled_cache/
+syntaxis/finetuning/models/**/checkpoints/
+syntaxis/finetuning/models/**/adapter/
+syntaxis/finetuning/models/**/fused/
+
+# ── Accidental literal variable directories ───────────────────
+# flow_runner.py exports SYNTAXIS_ROOT for the shell, but a command
+# that quoted the variable before expansion wrote a literal
+# "${SYNTAXIS_ROOT}" directory into the tree on 2026-12-09. Nothing
+# reads it; ignore it so it cannot be committed by accident.
+syntaxis/\${SYNTAXIS_ROOT}/

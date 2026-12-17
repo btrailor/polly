@@ -1,0 +1,27 @@
+{
+  "id": "C-001-029",
+  "name": "Modular Sequence",
+  "description": "Blended: Rhythmic Stripes + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "rhythmic-stripes",
+      "C-202645-002"
+    ],
+    "seed": 949942256,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "034"
+  ],
+  "parents": [
+    "rhythmic-stripes",
+    "C-202645-002"
+  ],
+  "score": 0.7675095366527759,
+  "approved": false,
+  "stagedAt": "2026-11-16T05:20:07.666Z"
+}

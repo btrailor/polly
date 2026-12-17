@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-030",
+  "name": "Asymmetric Fan",
+  "description": "Blended: Radial Expansion + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "radial-expansion",
+      "C-202645-002"
+    ],
+    "seed": 2515598434,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "012",
+    "028"
+  ],
+  "parents": [
+    "radial-expansion",
+    "C-202645-002"
+  ],
+  "score": 0.7333730974478165,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

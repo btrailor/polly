@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224311-026",
+  "name": "Shifted Triangulation",
+  "description": "Blended: Fragmented Void + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-002",
+      "layered-overlay"
+    ],
+    "seed": 3010062897,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "016",
+    "034"
+  ],
+  "parents": [
+    "C-202645-002",
+    "layered-overlay"
+  ],
+  "score": 0.7770913765420946,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:43:11.756Z"
+}

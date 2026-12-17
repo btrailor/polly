@@ -1,0 +1,28 @@
+{
+  "id": "C-202646224138-019",
+  "name": "Marginal Line",
+  "description": "Blended: Diagonal Composition + Fragmented Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-202645-008",
+      "C-202645-002"
+    ],
+    "seed": 760648654,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "007",
+    "012",
+    "031",
+    "034"
+  ],
+  "parents": [
+    "C-202645-008",
+    "C-202645-002"
+  ],
+  "score": 0.7269917721391835,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.927Z"
+}

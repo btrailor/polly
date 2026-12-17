@@ -1,0 +1,26 @@
+{
+  "id": "C-202650090000-002",
+  "name": "Nested Lattice",
+  "description": "Blended: Convergent Stream + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "convergent-stream",
+      "nested-inset"
+    ],
+    "seed": 1800927044,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "012",
+    "027",
+    "028"
+  ],
+  "parents": [
+    "convergent-stream",
+    "nested-inset"
+  ],
+  "score": 0.8113403485092359,
+  "approved": false,
+  "stagedAt": "2026-12-07T14:00:00.631Z"
+}

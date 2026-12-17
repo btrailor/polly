@@ -1,0 +1,26 @@
+{
+  "id": "C-202647090000-018",
+  "name": "Woven Expansion",
+  "description": "Blended: Columnar Division + Layered Overlay.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "columnar-division",
+      "layered-overlay"
+    ],
+    "seed": 3643927939,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "007",
+    "016"
+  ],
+  "parents": [
+    "columnar-division",
+    "layered-overlay"
+  ],
+  "score": 0.8268792378012837,
+  "approved": false,
+  "stagedAt": "2026-11-16T14:00:00.371Z"
+}

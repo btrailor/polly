@@ -1,0 +1,27 @@
+{
+  "id": "C-202648090000-022",
+  "name": "Asymmetric Breakout",
+  "description": "Blended: Asymmetric Stripes + Triangulation.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "C-033-002",
+      "triangulation"
+    ],
+    "seed": 804924667,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "011",
+    "027",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "C-033-002",
+    "triangulation"
+  ],
+  "score": 0.7070933093831796,
+  "approved": false,
+  "stagedAt": "2026-11-23T14:00:00.501Z"
+}

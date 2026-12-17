@@ -1,0 +1,27 @@
+{
+  "id": "C-202646224138-007",
+  "name": "Orbital Line",
+  "description": "Blended: Modular Grid + Dominant Void.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "modular-grid",
+      "dominant-void"
+    ],
+    "seed": 3312526084,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "002",
+    "012",
+    "027",
+    "035"
+  ],
+  "parents": [
+    "modular-grid",
+    "dominant-void"
+  ],
+  "score": 0.8074257508577266,
+  "approved": false,
+  "stagedAt": "2026-11-16T03:41:38.926Z"
+}

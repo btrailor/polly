@@ -1,0 +1,27 @@
+{
+  "id": "C-202647121234-029",
+  "name": "Broken Fan",
+  "description": "Blended: Asymmetric Balance + Radial Expansion.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "asymmetric-balance",
+      "radial-expansion"
+    ],
+    "seed": 4265775926,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "003",
+    "006",
+    "028",
+    "034"
+  ],
+  "parents": [
+    "asymmetric-balance",
+    "radial-expansion"
+  ],
+  "score": 0.69084716546975,
+  "approved": false,
+  "stagedAt": "2026-11-16T06:07:34.571Z"
+}

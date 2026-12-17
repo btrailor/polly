@@ -1,0 +1,27 @@
+{
+  "id": "C-202646234915-023",
+  "name": "Marginal Study",
+  "description": "Blended: Layered Overlay + Nested Inset.",
+  "type": "derived",
+  "derivation": {
+    "parents": [
+      "layered-overlay",
+      "nested-inset"
+    ],
+    "seed": 2222474745,
+    "mode": "pairwise-interleave"
+  },
+  "techniqueIds": [
+    "007",
+    "012",
+    "016",
+    "028"
+  ],
+  "parents": [
+    "layered-overlay",
+    "nested-inset"
+  ],
+  "score": 0.763800720064124,
+  "approved": false,
+  "stagedAt": "2026-11-16T04:49:15.641Z"
+}
