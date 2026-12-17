@@ -18,7 +18,7 @@ de-quantized to 16-bit at load and kept frozen; only LoRA adapters are trained.
 #   eval/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/eval
 #   datasets/  : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets
 # Local working cache:
-#   project_root : ~/.openclaw/workspace/projects/syntaxis/finetuning
+#   project_root : ~/.openclaw/workspace/main/syntaxis/finetuning
 
 import os
 import sys
@@ -63,7 +63,7 @@ def setup_logging(log_file: Path) -> None:
 
 def main() -> None:
     timestamp = time.strftime("%Y%m%d-%H%M%S")
-    project_root = Path("~/.openclaw/workspace/projects/syntaxis/finetuning").expanduser()
+    project_root = Path("~/.openclaw/workspace/main/syntaxis/finetuning").expanduser()
     canonical_model_root = Path("/Volumes/polly-workspace/models/syntaxis/conductor-router-v1")
     canonical_model_root.mkdir(parents=True, exist_ok=True)
     dataset_path = canonical_model_root / "datasets" / "conductor-router-v1.jsonl"

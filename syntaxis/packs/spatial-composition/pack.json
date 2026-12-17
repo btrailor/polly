@@ -15,7 +15,7 @@
     "checksumAlgorithm": "sha256"
   },
   "distribution": {
-    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition/",
+    "canonical": "~/.openclaw/workspace/main/syntaxis/packs/spatial-composition/",
     "installedCopies": [],
     "registry": "https://github.com/openclaw/syntaxis-packs"
   },

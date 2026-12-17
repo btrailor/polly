@@ -44,7 +44,7 @@ import sqlite3
 from pathlib import Path
 
 DB = '/Users/brettgershon/.openclaw/agents/creative-prose-specialist/agent/openclaw-agent.sqlite'
-OUT = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/reports/specialist-outputs'
+OUT = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/reports/specialist-outputs'
            '/scene-return-2026-11-03.txt')
 
 prose = OUT.read_text().strip()

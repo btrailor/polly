@@ -123,7 +123,7 @@ function main() {
     process.exit(1);
   }
   const triage = JSON.parse(fs.readFileSync(args.triage, 'utf8'));
-  const packDir = args.pack || path.join('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs', triage.pack);
+  const packDir = args.pack || path.join('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs', triage.pack);
 
   const sections = loadSections(packDir);
   const rules = fs.existsSync(path.join(packDir, 'rules.json'))

@@ -99,7 +99,7 @@ function buildManifest(opts, sections) {
       growthMechanism: 'extraction-from-failures',
     },
     distribution: {
-      canonical: `~/.openclaw/workspace/projects/syntaxis/packs/${opts.packId}/`,
+      canonical: `~/.openclaw/workspace/main/syntaxis/packs/${opts.packId}/`,
       installedCopies: [],
       registry: 'https://github.com/openclaw/syntaxis-packs',
     },

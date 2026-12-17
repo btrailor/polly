@@ -28,7 +28,7 @@ from pathlib import Path
 # Reuse the pack's own runtime so the blend is reconstructed exactly the way
 # the runtime reconstructs it on load.
 RUNTIME = os.path.expanduser(
-    "~/.openclaw/workspace/projects/syntaxis/runtime/js/syntaxis-runtime.js"
+    "~/.openclaw/workspace/main/syntaxis/runtime/js/syntaxis-runtime.js"
 )
 
 

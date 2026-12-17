@@ -3,7 +3,7 @@
   "description": "Scan gateway sessions for extractable patterns and write candidates to cross-agent inbox",
   "tier": "light",
   "localOnly": true,
-  "workspace": "~/.openclaw/workspace/projects/syntaxis",
+  "workspace": "~/.openclaw/workspace/main/syntaxis",
   "steps": [
     {
       "id": "find_sessions",

@@ -12,7 +12,7 @@
 const { execFileSync } = require('child_process');
 const path = require('path');
 
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 const PY = '/usr/bin/python3';
 
 let PASS = 0;

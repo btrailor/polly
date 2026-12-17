@@ -2,7 +2,7 @@
   "syntaxisVersion": "3.1.0-draft",
   "description": "The Lexicographer's own review pipeline, expressed as a Syntaxis flow: run a pack's A/B validation with the length control and the pack's declared checks, then write the human-facing verdict. The A/B runner is 84% pack-agnostic; what was left pack-shaped was the prompts, the system message, and the report template -- and those moved into the pack's validation.json on 2026-11-03. This flow adds the part that is NOT pack-shaped: choosing which pack to review, running the A/B, and turning its report into a note a human can act on. Inference is used exactly once, for that note, on tier light, with localOnly -- the measurement itself is deterministic.",
   "domain": null,
-  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "workspace": "/Users/brettgershon/.openclaw/workspace/main/syntaxis",
   "defaultTier": "light",
   "budgetHint": {
     "maxContextTokens": 32768,
@@ -14,7 +14,7 @@
       "id": "select_pack",
       "kind": "script",
       "description": "Resolve which pack to review and record the pre-run state: the pack's rule count, its check count, and its rule-coverage. Fails loudly if the pack's validation config is missing -- a review of a pack that cannot be measured is not a review.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/review_select_pack.py --pack \"${SYNTAXIS_PARAM_PACK}\" --report \"${SYNTAXIS_PARAM_REPORT}\"",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/review_select_pack.py --pack \"${SYNTAXIS_PARAM_PACK}\" --report \"${SYNTAXIS_PARAM_REPORT}\"",
       "params": {
         "pack": "${params.pack}",
         "report": "${params.report}"
@@ -32,7 +32,7 @@
       "id": "measure_coverage",
       "kind": "script",
       "description": "Report the pack's rule coverage: which DO NOT rules have a mechanical check and which are human-auditable. Coverage is a lookup through the pack's rules.json sidecar, not an inference from prose.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/build_rules_sidecar.py --pack \"${SYNTAXIS_PARAM_PACK}\" --report",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/build_rules_sidecar.py --pack \"${SYNTAXIS_PARAM_PACK}\" --report",
       "params": {
         "pack": "${params.pack}"
       },
@@ -49,7 +49,7 @@
       "id": "run_ab",
       "kind": "script",
       "description": "Run the A/B: the same prompts with and without the pack injected, identical seed and temperature, both arms held to the same output length by the pack's per-prompt caps. The runner refuses to run if the pack does not fit the context -- a silent truncation measures a partial pack without saying so.",
-      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/run-ab-validation.js --pack \"${SYNTAXIS_PARAM_PACK}\" --report \"${SYNTAXIS_PARAM_REPORT}\" --num-ctx 32768 --timeout-ms 900000",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/run-ab-validation.js --pack \"${SYNTAXIS_PARAM_PACK}\" --report \"${SYNTAXIS_PARAM_REPORT}\" --num-ctx 32768 --timeout-ms 900000",
       "params": {
         "pack": "${params.pack}",
         "report": "${params.report}"
@@ -67,7 +67,7 @@
       "id": "read_verdict",
       "kind": "script",
       "description": "Extract the verdict from the A/B report: violations per 100 sentences for both arms, the length control that was applied, whether the run was complete, and the sample size. Emits JSON so the infer step reasons over numbers rather than prose.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/review_read_verdict.py --report \"${SYNTAXIS_PARAM_REPORT}\"",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/review_read_verdict.py --report \"${SYNTAXIS_PARAM_REPORT}\"",
       "params": {
         "report": "${params.report}"
       },

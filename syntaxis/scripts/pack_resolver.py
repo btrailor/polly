@@ -33,7 +33,7 @@ Usage:
 
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 
 # The directory packs actually live in, relative to the Syntaxis root.
 PACKS_DIR = SYN / 'packs'

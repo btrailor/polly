@@ -44,7 +44,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_LOG =
-  '/Users/brettgershon/.openclaw/workspace/projects/syntaxis/state/prose-observations.jsonl';
+  '/Users/brettgershon/.openclaw/workspace/main/syntaxis/state/prose-observations.jsonl';
 const DEFAULT_INBOX =
   '/Users/brettgershon/.openclaw/workspace-creative-prose/lexicon-inbox.md';
 

@@ -15,7 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 const { SyntaxisRuntime } = require(path.join(ROOT, 'runtime/js/syntaxis-runtime.js'));
 
 const injected = new SyntaxisRuntime(path.join(ROOT, 'packs/creative-prose')).load().inject();

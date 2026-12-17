@@ -32,7 +32,7 @@ Environment variables:
   CONDUCTOR_ROUTER_MODEL      default: conductor-router-v1:latest
 
 The harness writes one JSONL record per example to:
-  ~/.openclaw/workspace/projects/syntaxis/finetuning/eval/conductor-router-v1-eval-<timestamp>.jsonl
+  ~/.openclaw/workspace/main/syntaxis/finetuning/eval/conductor-router-v1-eval-<timestamp>.jsonl
 """
 
 import argparse
@@ -55,8 +55,8 @@ try:
 except Exception:
     HAS_REQUESTS = False
 
-DEFAULT_DATASET = Path("~/.openclaw/workspace/projects/syntaxis/finetuning/datasets/conductor-router-v1.jsonl").expanduser()
-DEFAULT_OUTPUT_DIR = Path("~/.openclaw/workspace/projects/syntaxis/finetuning/eval").expanduser()
+DEFAULT_DATASET = Path("~/.openclaw/workspace/main/syntaxis/finetuning/datasets/conductor-router-v1.jsonl").expanduser()
+DEFAULT_OUTPUT_DIR = Path("~/.openclaw/workspace/main/syntaxis/finetuning/eval").expanduser()
 DEFAULT_BASE_URL = os.environ.get("CONDUCTOR_ROUTER_BASE_URL", "http://127.0.0.1:11434/v1")
 DEFAULT_MODEL = os.environ.get("CONDUCTOR_ROUTER_MODEL", "conductor-router-v1:latest")
 DEFAULT_SAMPLE_SIZE = 100

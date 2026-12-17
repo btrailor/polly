@@ -2,7 +2,7 @@
   "syntaxisVersion": "3.1.0-draft",
   "description": "The Lexicographer's own repertoire-growth pipeline, expressed as a Syntaxis flow. Six deterministic script steps do the work; one tier:light infer step writes the human-facing review note. Every model call runs local-first through Polly Router.",
   "domain": null,
-  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "workspace": "/Users/brettgershon/.openclaw/workspace/main/syntaxis",
   "defaultTier": "light",
   "budgetHint": {
     "maxContextTokens": 8192,
@@ -14,7 +14,7 @@
       "id": "inventory",
       "kind": "script",
       "description": "Record the pre-run state of every pack and the staging queue, so the review note can state what actually changed.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/growth_inventory.py --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/growth_inventory.py --pack /Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
       "params": {},
       "gates": [
         "exit_zero"
@@ -29,7 +29,7 @@
       "id": "stage_candidates",
       "kind": "script",
       "description": "Generate candidates deterministically and stage the ones above the promotion threshold.",
-      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/stage-and-review.js --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition --count 30 --seed \"${SYNTAXIS_PARAM_SEED}\" --review-dir /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition/review",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/stage-and-review.js --pack /Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition --count 30 --seed \"${SYNTAXIS_PARAM_SEED}\" --review-dir /Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition/review",
       "params": {
         "seed": "${params.seed}"
       },
@@ -46,7 +46,7 @@
       "id": "render_gallery",
       "kind": "script",
       "description": "Render the staged candidates and their parents so the reviewer can judge them by eye.",
-      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/render-staged-svgs.js --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/render-staged-svgs.js --pack /Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
       "params": {},
       "gates": [
         "exit_zero"
@@ -61,7 +61,7 @@
       "id": "build_queue",
       "kind": "script",
       "description": "Rebuild the consolidated review queue from the review artifacts, so the queue can never go stale.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/build-review-queue.py --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/build-review-queue.py --pack /Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
       "params": {},
       "gates": [
         "exit_zero"
@@ -76,7 +76,7 @@
       "id": "summarise_candidates",
       "kind": "script",
       "description": "Reduce the staged candidates to the compact, model-facing facts a reviewer needs: id, name, score, parents, crowding, and where the render is.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/growth_candidate_summary.py --pack /Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/growth_candidate_summary.py --pack /Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
       "params": {},
       "gates": [
         "exit_zero"
@@ -113,9 +113,9 @@
       "id": "write_triage",
       "kind": "script",
       "description": "Write the model's triage note into the review artifact a human actually opens. Without this the triage is computed and then buried in a state file nobody reads.",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/growth_write_triage.py --pack \"${SYNTAXIS_PARAM_PACK}\" --seed \"${SYNTAXIS_PARAM_SEED}\" --summary \"${SYNTAXIS_PARAM_SUMMARY}\" --watching \"${SYNTAXIS_PARAM_WATCHING}\" --first \"${SYNTAXIS_PARAM_FIRST}\"",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/growth_write_triage.py --pack \"${SYNTAXIS_PARAM_PACK}\" --seed \"${SYNTAXIS_PARAM_SEED}\" --summary \"${SYNTAXIS_PARAM_SUMMARY}\" --watching \"${SYNTAXIS_PARAM_WATCHING}\" --first \"${SYNTAXIS_PARAM_FIRST}\"",
       "params": {
-        "pack": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+        "pack": "/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
         "seed": "${params.seed}",
         "summary": "${steps.review_note.summary}",
         "watching": "${steps.review_note.worthWatching}",

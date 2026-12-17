@@ -14,9 +14,9 @@ echo "[$(date)] complete_and_serve.sh is deprecated. Use the LaunchAgent instead
 exit 0
 
 PYTHON="/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python"
-LOG_DIR="/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/logs"
-NOTE="/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/notes/train-conductor-router-v1-results.md"
-MODEL_DIR="/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1"
+LOG_DIR="/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/logs"
+NOTE="/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/notes/train-conductor-router-v1-results.md"
+MODEL_DIR="/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/models/conductor-router-v1"
 ADAPTER="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/adapter"
 GGUF="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/gguf/conductor-router-v1-q8_0.gguf"
 PLIST="/Users/brettgershon/Library/LaunchAgents/ai.unsloth.studio.conductor-router.plist"
@@ -47,7 +47,7 @@ LAST_TRAIN=$(grep -E '^[[:space:]]*[0-9]+[[:space:]]+[0-9.]+' "$TRAIN_LOG" | tai
 
 # Export adapter -> GGUF
 echo "[$(date)] Fusing adapter and exporting GGUF..."
-"$PYTHON" "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/export_adapter_to_gguf.py"
+"$PYTHON" "/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/export_adapter_to_gguf.py"
 
 if [[ ! -f "$GGUF" ]]; then
     echo "[$(date)] ERROR: GGUF export failed; $GGUF not found." | tee -a "$WATCH_LOG"

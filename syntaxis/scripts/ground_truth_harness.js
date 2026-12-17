@@ -431,7 +431,7 @@ function gitRepoPath(relPath) {
  * ls-files, never the meaning of its pathspec.
  *
  * (MEASURED 2026-11-06: the syntaxis repo is nested at
- * workspace/projects/syntaxis, so the repo-root-relative path is
+ * workspace/main/syntaxis, so the repo-root-relative path is
  * "syntaxis/packs/...". Running `git ls-files --full-name --
  * syntaxis/packs/...` FROM INSIDE syntaxis returned NOTHING, because
  * that path does not exist relative to the cwd -- so the recovery

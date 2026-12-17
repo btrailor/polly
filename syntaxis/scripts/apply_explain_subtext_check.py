@@ -51,7 +51,7 @@ import json
 import re
 from pathlib import Path
 
-PACK = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose')
+PACK = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose')
 
 ABSTRACT = (r'sign|symbol|omen|message|meaning|significance|implication|'
             r'disruption|metaphor|lesson|point|theme|irony')
@@ -104,7 +104,7 @@ print(f'  rules covered now: {len(covered)} of {len(rules["rules"])} '
       f'({100 * len(covered) / len(rules["rules"]):.1f}%)')
 
 # The check must fire on the specialist's output.
-OUT = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/reports/specialist-outputs'
+OUT = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/reports/specialist-outputs'
            '/scene-return-2026-11-03.txt')
 prose = OUT.read_text()
 hits = [s.strip() for s in re.split(r'(?<=[.!?])\s+', prose)

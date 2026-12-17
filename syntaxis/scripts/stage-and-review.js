@@ -14,7 +14,7 @@ function expandHome(p) {
 function parseArgs() {
   const args = process.argv.slice(2);
   const opts = {
-    pack: '~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition',
+    pack: '~/.openclaw/workspace/main/syntaxis/packs/spatial-composition',
     count: 20,
     seed: 1,
     threshold: null,

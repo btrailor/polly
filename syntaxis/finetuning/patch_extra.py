@@ -2,7 +2,7 @@
 """Patch generate_conductor_router_dataset.py with an extra_examples() batch."""
 from pathlib import Path
 
-gen = Path("~/.openclaw/workspace/projects/syntaxis/finetuning/generate_conductor_router_dataset.py").expanduser()
+gen = Path("~/.openclaw/workspace/main/syntaxis/finetuning/generate_conductor_router_dataset.py").expanduser()
 text = gen.read_text()
 
 insert = '''# ---------------------------------------------------------------------------

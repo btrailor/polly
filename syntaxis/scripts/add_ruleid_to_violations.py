@@ -18,7 +18,7 @@ reads the old shape breaks.
 import re
 from pathlib import Path
 
-p = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/ab_check_runner.js')
+p = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/ab_check_runner.js')
 s = p.read_text()
 
 # Every violation object is built as {rule: ..., evidence: ...}. Add

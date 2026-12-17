@@ -16,7 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 
 const corpus = JSON.parse(fs.readFileSync('/tmp/corpus.json', 'utf8'));
 const cfg = JSON.parse(

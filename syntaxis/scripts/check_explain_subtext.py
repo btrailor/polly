@@ -41,7 +41,7 @@ import sqlite3
 from pathlib import Path
 
 DB = '/Users/brettgershon/.openclaw/agents/creative-prose-specialist/agent/openclaw-agent.sqlite'
-OUT = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/reports/specialist-outputs'
+OUT = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/reports/specialist-outputs'
            '/scene-return-2026-11-03.txt')
 
 # The abstractions that LABEL a detail instead of showing it.
@@ -108,7 +108,7 @@ for h in hits:
 print()
 
 # --- the A/B baseline: does it fire on the 26 outputs? ---
-REPORT = SYNREPORT = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/reports'
+REPORT = SYNREPORT = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/reports'
                           '/creative-prose-ab-validation-2026-11-03-fullctx.md')
 text = REPORT.read_text()
 secs = re.split(r'^## Prompt \d+: ', text, flags=re.M)[1:]

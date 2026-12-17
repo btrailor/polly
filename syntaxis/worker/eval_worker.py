@@ -45,7 +45,7 @@ except Exception:
 
 DEFAULT_BASE_URL = os.environ.get("SYNTAXIS_WORKER_BASE_URL", "http://127.0.0.1:11434/v1")
 DEFAULT_MODEL = os.environ.get("SYNTAXIS_WORKER_MODEL", "syntaxis-worker-v1:latest")
-DEFAULT_OUTPUT_DIR = Path("~/.openclaw/workspace/projects/syntaxis/worker/datasets/eval").expanduser()
+DEFAULT_OUTPUT_DIR = Path("~/.openclaw/workspace/main/syntaxis/worker/datasets/eval").expanduser()
 DEFAULT_SAMPLE_SIZE = 20
 DEFAULT_TEMPERATURE = 0.0
 DEFAULT_MAX_TOKENS = 2048

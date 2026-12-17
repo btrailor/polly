@@ -46,7 +46,7 @@ import re
 import sys
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 sys.path.insert(0, str(SYN / 'scripts'))
 from pack_resolver import resolve_pack  # noqa: E402
 from build_rules_sidecar import find_rules  # noqa: E402

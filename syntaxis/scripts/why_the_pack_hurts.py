@@ -26,7 +26,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 PACK = SYN / 'packs' / 'creative-prose'
 
 cfg = json.loads((PACK / 'validation.json').read_text())

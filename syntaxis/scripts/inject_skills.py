@@ -41,7 +41,7 @@ import re
 import sys
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 
 BEGIN = '<!-- BEGIN {name} -->'
 END = '<!-- END {name} -->'

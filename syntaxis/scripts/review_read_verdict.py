@@ -163,7 +163,7 @@ def main():
 
     path = Path(args.report)
     if not path.is_absolute():
-        path = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis') / path
+        path = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis') / path
     if not path.exists():
         print(f'ERROR: report not found: {path}', file=sys.stderr)
         return 1

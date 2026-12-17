@@ -22,7 +22,7 @@ function expandHome(p) {
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const opts = { pack: '~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition', width: 800, height: 600, seed: 1 };
+  const opts = { pack: '~/.openclaw/workspace/main/syntaxis/packs/spatial-composition', width: 800, height: 600, seed: 1 };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--pack') opts.pack = args[++i];
     else if (args[i] === '--width') opts.width = parseInt(args[++i], 10);

@@ -51,7 +51,7 @@ import json
 import shutil
 from pathlib import Path
 
-PACK = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose')
+PACK = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose')
 BACKUP = Path('/tmp/creative-prose-pre-rename')
 
 RENAMES = {

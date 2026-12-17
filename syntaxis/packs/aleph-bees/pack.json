@@ -16,7 +16,7 @@
     "growthMechanism": "extraction-from-failures"
   },
   "distribution": {
-    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/aleph-bees/",
+    "canonical": "~/.openclaw/workspace/main/syntaxis/packs/aleph-bees/",
     "installedCopies": [],
     "registry": "https://github.com/openclaw/syntaxis-packs"
   },

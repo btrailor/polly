@@ -4,7 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 R = SYN / 'reports'
 PACK = SYN / 'packs' / 'creative-prose'
 RUNNER = SYN / 'scripts' / 'ab_check_runner.js'

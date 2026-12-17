@@ -17,7 +17,7 @@ let syntaxis = null;
 try {
   const { SyntaxisRuntime } = require(path.join(
     process.env.HOME || process.env.USERPROFILE,
-    '.openclaw/workspace/projects/syntaxis/runtime/js/syntaxis-runtime'
+    '.openclaw/workspace/main/syntaxis/runtime/js/syntaxis-runtime'
   ));
   syntaxis = new SyntaxisRuntime(config.syntaxis.packDir);
   syntaxis.load();

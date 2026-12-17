@@ -22,7 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 PACK = SYN / 'packs' / 'creative-prose'
 RUNNER = SYN / 'scripts' / 'run-ab-validation.js'
 

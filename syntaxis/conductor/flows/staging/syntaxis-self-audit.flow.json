@@ -2,7 +2,7 @@
   "syntaxisVersion": "3.1.0-draft",
   "description": "Run a target project through a Syntaxis integration analysis: codemap, hooks, pack inventory, confidence, then a summarised report.",
   "domain": null,
-  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "workspace": "/Users/brettgershon/.openclaw/workspace/main/syntaxis",
   "defaultTier": "light",
   "budgetHint": {
     "maxContextTokens": 8192,
@@ -14,7 +14,7 @@
       "id": "inventory_packs",
       "kind": "script",
       "description": "List every Syntaxis pack with its type and entry count.",
-      "command": "/usr/bin/python3 -c \"import json,glob,os; out=[]; [out.append({'pack':os.path.basename(os.path.dirname(p)),'type':json.load(open(p)).get('type'),'entries':len(json.load(open(p)).get('entries',[]))}) for p in sorted(glob.glob('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/*/pack.json'))]; print(json.dumps(out))\"",
+      "command": "/usr/bin/python3 -c \"import json,glob,os; out=[]; [out.append({'pack':os.path.basename(os.path.dirname(p)),'type':json.load(open(p)).get('type'),'entries':len(json.load(open(p)).get('entries',[]))}) for p in sorted(glob.glob('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/*/pack.json'))]; print(json.dumps(out))\"",
       "params": {},
       "gates": [
         "exit_zero"
@@ -59,7 +59,7 @@
       "id": "inventory_domains",
       "kind": "script",
       "description": "List the conductor domains and their action counts.",
-      "command": "/usr/bin/python3 -c \"import json,glob,os; out=[]; [out.append({'domain':os.path.basename(os.path.dirname(m)),'actions':len(json.load(open(m)).get('actions',[]))}) for m in sorted(glob.glob('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/conductor/domains/*/manifest.json'))]; print(json.dumps(out))\"",
+      "command": "/usr/bin/python3 -c \"import json,glob,os; out=[]; [out.append({'domain':os.path.basename(os.path.dirname(m)),'actions':len(json.load(open(m)).get('actions',[]))}) for m in sorted(glob.glob('/Users/brettgershon/.openclaw/workspace/main/syntaxis/conductor/domains/*/manifest.json'))]; print(json.dumps(out))\"",
       "params": {},
       "gates": [
         "exit_zero"
@@ -74,7 +74,7 @@
       "id": "census_costs",
       "kind": "script",
       "description": "Census the inference cost of every conductor action (the flow-vs-cost axis split).",
-      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/projects/syntaxis/conductor/census_costs.py",
+      "command": "/usr/bin/python3 /Users/brettgershon/.openclaw/workspace/main/syntaxis/conductor/census_costs.py",
       "params": {},
       "gates": [
         "exit_zero"

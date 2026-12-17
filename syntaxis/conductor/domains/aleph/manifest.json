@@ -43,7 +43,7 @@
           "description": "Object manifest produced by collect_objects.py"
         }
       },
-      "execute": "bash ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/capture_build.sh --source-dir {{repo}} --out-dir {{build_dir}} --label bees",
+      "execute": "bash ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/capture_build.sh --source-dir {{repo}} --out-dir {{build_dir}} --label bees",
       "gates": [
         "c-compile",
         "c-link"
@@ -81,7 +81,7 @@
           "description": "Build kind, for the compile gate"
         }
       },
-      "execute": "bash ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/build_module.sh --source-dir {{repo}} --out-dir {{build_dir}} --module {{module}}",
+      "execute": "bash ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/build_module.sh --source-dir {{repo}} --out-dir {{build_dir}} --module {{module}}",
       "gates": [
         "module-compile"
       ],
@@ -103,7 +103,7 @@
           "description": "Aleph source tree"
         }
       },
-      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/describe_focus.py --repo {{repo}}",
+      "execute": "python3 ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/describe_focus.py --repo {{repo}}",
       "gates": [
         "exit_zero"
       ],
@@ -129,7 +129,7 @@
           "description": "Aleph source tree"
         }
       },
-      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/list_operators.py --repo {{repo}}",
+      "execute": "python3 ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/list_operators.py --repo {{repo}}",
       "gates": [
         "valid_json_output"
       ],
@@ -161,7 +161,7 @@
           "description": "Output scene file (0.8.x format)"
         }
       },
-      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/scene_convert.py --repo {{repo}} --input {{input}} --output {{output}}",
+      "execute": "python3 ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/scene_convert.py --repo {{repo}} --input {{input}} --output {{output}}",
       "gates": [
         "exit_zero"
       ],
@@ -199,7 +199,7 @@
           "description": "Object manifest the obj-diff gate compares against the baseline"
         }
       },
-      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/collect_objects.py --build-root {{build_dir}}/tree --out {{build_dir}}/objects.json",
+      "execute": "python3 ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/collect_objects.py --build-root {{build_dir}}/tree --out {{build_dir}}/objects.json",
       "gates": [
         "obj-diff"
       ],
@@ -239,7 +239,7 @@
           "default": false
         }
       },
-      "execute": "python3 ~/.openclaw/workspace/projects/syntaxis/conductor/domains/aleph/helpers/add_operator.py --repo {{repo}} --enum {{enum_id}} --name {{display_name}} --source {{component}} --dry-run {{dry_run}}",
+      "execute": "python3 ~/.openclaw/workspace/main/syntaxis/conductor/domains/aleph/helpers/add_operator.py --repo {{repo}} --enum {{enum_id}} --name {{display_name}} --source {{component}} --dry-run {{dry_run}}",
       "gates": [
         "valid_json_output"
       ],

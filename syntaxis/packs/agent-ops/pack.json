@@ -16,7 +16,7 @@
     "growthMechanism": "extraction-from-cross-agent-scan"
   },
   "distribution": {
-    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/agent-ops/",
+    "canonical": "~/.openclaw/workspace/main/syntaxis/packs/agent-ops/",
     "installedCopies": [],
     "registry": "local"
   },

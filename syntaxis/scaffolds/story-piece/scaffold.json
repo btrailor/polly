@@ -57,7 +57,7 @@
     "packs": [
       {
         "packId": "creative-prose",
-        "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/creative-prose",
+        "packDir": "~/.openclaw/workspace/main/syntaxis/packs/creative-prose",
         "entries": [
           "narrative-voice",
           "scene-construction",

@@ -23,7 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 
 const cfg = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'packs/creative-prose/validation.json'), 'utf8'));

@@ -37,7 +37,7 @@ import json
 import re
 from pathlib import Path
 
-PACK = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose')
+PACK = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose')
 
 EMOTIONS = (
     'anxious|anxiety|nervous|nervousness|sad|sadness|happy|happiness|'

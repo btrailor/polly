@@ -40,7 +40,7 @@
     "packs": [
       {
         "packId": "norns-lua",
-        "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/norns-lua",
+        "packDir": "~/.openclaw/workspace/main/syntaxis/packs/norns-lua",
         "entries": ["norns-script-lifecycle", "norns-params", "norns-engine-interface", "norns-screen", "norns-clock"],
         "injectMode": "all"
       }

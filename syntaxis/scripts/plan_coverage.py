@@ -25,7 +25,7 @@ import json
 import re
 from pathlib import Path
 
-PACK = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose')
+PACK = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose')
 cfg = json.loads((PACK / 'validation.json').read_text())
 rules = json.loads((PACK / 'rules.json').read_text())['rules']
 checked = {c['ruleId'] for c in cfg['checks'] if c.get('ruleId')}

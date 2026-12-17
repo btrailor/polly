@@ -32,7 +32,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SYN = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis')
+SYN = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis')
 PACK = SYN / 'packs' / 'creative-prose'
 REPORT = SYN / 'reports' / 'creative-prose-ab-validation-2026-11-03-fullctx.md'
 

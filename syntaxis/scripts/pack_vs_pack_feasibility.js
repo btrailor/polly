@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 const REPO = '/Users/brettgershon/.openclaw/workspace/projects';
 const { SyntaxisRuntime } = require(path.join(ROOT, 'runtime/js/syntaxis-runtime.js'));
 

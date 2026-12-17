@@ -1562,7 +1562,7 @@ class Conductor:
         self.is_router = is_router
         self.enable_traces = enable_traces
         self.trace_dir = trace_dir or Path(
-            "~/.openclaw/workspace/projects/syntaxis/finetuning/datasets/real-traces"
+            "~/.openclaw/workspace/main/syntaxis/finetuning/datasets/real-traces"
         ).expanduser()
         self._trace_path: Optional[Path] = None
         if self.enable_traces:
@@ -1586,7 +1586,7 @@ class Conductor:
         """Append a single-step trace record for router-model runs.
 
         Traces live in
-        ~/.openclaw/workspace/projects/syntaxis/finetuning/datasets/real-traces/
+        ~/.openclaw/workspace/main/syntaxis/finetuning/datasets/real-traces/
         and are the raw material for the next retraining round.
         """
         if not self.enable_traces or not self._trace_path:

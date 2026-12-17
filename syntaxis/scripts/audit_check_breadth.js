@@ -23,7 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 
 const ruleId = process.argv[2];
 if (!ruleId) {

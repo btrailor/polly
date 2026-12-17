@@ -18,8 +18,8 @@ set -uo pipefail
 
 REGISTRY="$HOME/.openclaw/codemaps/registry.json"
 CACHE_DIR="$HOME/.openclaw/codemaps"
-CODEMAP_SH="$HOME/.openclaw/workspace/projects/syntaxis/codemap/codemap.sh"
-CODEMAP_DIFF_SH="$HOME/.openclaw/workspace/projects/syntaxis/codemap/codemap-diff.sh"
+CODEMAP_SH="$HOME/.openclaw/workspace/main/syntaxis/codemap/codemap.sh"
+CODEMAP_DIFF_SH="$HOME/.openclaw/workspace/main/syntaxis/codemap/codemap-diff.sh"
 SECTIONS_CLI=""
 
 # When --sections is passed on CLI, use a suffixed cache file so partial

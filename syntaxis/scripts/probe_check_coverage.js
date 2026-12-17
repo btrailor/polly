@@ -11,7 +11,7 @@
 const path = require('path');
 const fs = require('fs');
 
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 const PACK = process.argv[2] || 'creative-prose';
 
 const cfg = JSON.parse(

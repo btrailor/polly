@@ -19,7 +19,7 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # Defaults
 # ---------------------------------------------------------------------------
-WORKER_DIR="${WORKER_DIR:-/Users/brettgershon/.openclaw/workspace/projects/syntaxis/worker}"
+WORKER_DIR="${WORKER_DIR:-/Users/brettgershon/.openclaw/workspace/main/syntaxis/worker}"
 PYTHON="${PYTHON:-/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python}"
 
 # Resolve NAS root: canonical path is /Volumes/polly-workspace.
@@ -35,7 +35,7 @@ V1_BASE="${NAS_ROOT}/models/syntaxis/syntaxis-worker-v1/base"
 V1_CONFIG="${WORKER_DIR}/config/mlx_lora_config.yaml"
 V1_MODELFILE="${NAS_ROOT}/models/syntaxis/syntaxis-worker-v1/ollama/Modelfile"
 # Re-use the proven llama.cpp convert script from the conductor-router project.
-CONVERT_SCRIPT="${CONVERT_SCRIPT:-/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/tools/convert_hf_to_gguf.py}"
+CONVERT_SCRIPT="${CONVERT_SCRIPT:-/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/tools/convert_hf_to_gguf.py}"
 SPLIT_SCRIPT="${WORKER_DIR}/tools/split_worker_dataset.py"
 WRITE_CONFIG_SCRIPT="${WORKER_DIR}/tools/write_mlx_worker_config.py"
 WRITE_MODELFILE_SCRIPT="${WORKER_DIR}/tools/write_worker_modelfile.py"

@@ -36,7 +36,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_PACK = Path.home() / ".openclaw/workspace/projects/syntaxis/packs/spatial-composition"
+DEFAULT_PACK = Path.home() / ".openclaw/workspace/main/syntaxis/packs/spatial-composition"
 
 # A review entry looks like:
 #   ### Some Name (`C-033-002`)

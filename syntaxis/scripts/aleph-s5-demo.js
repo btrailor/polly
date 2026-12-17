@@ -69,7 +69,7 @@ const path = require('path');
 const os = require('os');
 const { execFileSync, spawnSync } = require('child_process');
 
-const SYNTAXIS = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const SYNTAXIS = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 const ALEPH = '/Users/brettgershon/aleph';
 const DOMAIN = path.join(SYNTAXIS, 'conductor/domains/aleph');
 const OLLAMA = 'http://localhost:11434/api/chat';

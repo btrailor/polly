@@ -2,7 +2,7 @@
   "syntaxisVersion": "3.1.0-draft",
   "description": "The fold-back half of the correction loop: take the corrections that arrived through the delivery wire, triage them against the pack, and write a proposal for what should change. The flow NEVER edits a pack -- a person promotes the proposal. This is procedure \u00a75 (fold back corrections) and \u00a77 (auto-extract) expressed as a flow, so the loop can run unattended.",
   "domain": null,
-  "workspace": "/Users/brettgershon/.openclaw/workspace/projects/syntaxis",
+  "workspace": "/Users/brettgershon/.openclaw/workspace/main/syntaxis",
   "defaultTier": "light",
   "budgetHint": {
     "maxContextTokens": 16384,
@@ -14,7 +14,7 @@
       "id": "triage_corrections",
       "kind": "script",
       "description": "Triage the corrections in the specialist's inbox against this pack. Decides mechanically: eligibility (recurrence), whether the pack ALREADY states the rule (a detection gap), and whether the pack's own guidance or examples show the pattern it would forbid (a pack conflict). Writes a triage JSON.",
-      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/triage_fold_back.js --pack {{pack}} --inbox {{inbox}} --min-recurrence {{min_recurrence}} --out {{triage}}",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/triage_fold_back.js --pack {{pack}} --inbox {{inbox}} --min-recurrence {{min_recurrence}} --out {{triage}}",
       "params": {
         "pack": "${params.pack}",
         "inbox": "${params.inbox}",
@@ -34,7 +34,7 @@
       "id": "write_proposal",
       "kind": "script",
       "description": "Turn the triage into a human-facing proposal: what rule would be added, which existing rule needs a check, which correction is a pack conflict, with the evidence for each. Nothing in the pack is changed by this step.",
-      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/write_fold_back_proposal.js --pack {{pack}} --triage {{triage}} --out {{proposal}}",
+      "command": "/opt/homebrew/bin/node /Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/write_fold_back_proposal.js --pack {{pack}} --triage {{triage}} --out {{proposal}}",
       "params": {
         "pack": "${params.pack}",
         "triage": "${params.triage}",

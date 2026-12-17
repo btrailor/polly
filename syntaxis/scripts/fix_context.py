@@ -33,7 +33,7 @@ number that looks like a measurement and is not.
 """
 from pathlib import Path
 
-p = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/scripts/run-ab-validation.js')
+p = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/scripts/run-ab-validation.js')
 s = p.read_text()
 
 # 1. num_ctx as a flag.

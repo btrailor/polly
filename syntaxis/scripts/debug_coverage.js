@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const SYN = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const SYN = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 const PACK_DIR = path.join(SYN, 'packs', 'creative-prose');
 const { SyntaxisRuntime } = require(path.join(SYN, 'runtime', 'js', 'syntaxis-runtime'));
 const injected = new SyntaxisRuntime(PACK_DIR).load().inject();

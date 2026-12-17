@@ -16,7 +16,7 @@
     "growthMechanism": "extraction-from-failures"
   },
   "distribution": {
-    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/norns-lua/",
+    "canonical": "~/.openclaw/workspace/main/syntaxis/packs/norns-lua/",
     "installedCopies": [],
     "registry": "https://github.com/openclaw/syntaxis-packs"
   },

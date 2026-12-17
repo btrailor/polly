@@ -31,7 +31,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const ROOT = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis';
+const ROOT = '/Users/brettgershon/.openclaw/workspace/main/syntaxis';
 
 const { runCheck } = require(path.join(ROOT, 'scripts/ab_check_runner.js'));
 const cfg = JSON.parse(

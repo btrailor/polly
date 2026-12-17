@@ -15,7 +15,7 @@ Each example is formatted as a Unsloth-style chat completion:
   assistant -> {"action": ..., "params": ..., "reasoning": ...}
 
 The dataset is grounded in the real domain manifests under
-~/.openclaw/workspace/projects/syntaxis/conductor/domains/ so that the
+~/.openclaw/workspace/main/syntaxis/conductor/domains/ so that the
 action IDs, parameter schemas, gates, and state-map shapes are exactly what
 the live Conductor uses.
 """
@@ -30,9 +30,9 @@ from typing import Any, Callable
 
 random.seed(42)
 
-CONDUCTOR_DIR = Path("~/.openclaw/workspace/projects/syntaxis/conductor").expanduser()
+CONDUCTOR_DIR = Path("~/.openclaw/workspace/main/syntaxis/conductor").expanduser()
 DOMAINS_DIR = CONDUCTOR_DIR / "domains"
-OUT_DIR = Path("~/.openclaw/workspace/projects/syntaxis/finetuning/datasets").expanduser()
+OUT_DIR = Path("~/.openclaw/workspace/main/syntaxis/finetuning/datasets").expanduser()
 OUT_PATH = OUT_DIR / "conductor-router-v1.jsonl"
 OUT_PATH_V2 = OUT_DIR / "conductor-router-v2.jsonl"
 

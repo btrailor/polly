@@ -3,7 +3,7 @@
 # CPU training job survives the invoking shell.
 set -euo pipefail
 
-PROJECT="$HOME/.openclaw/workspace/projects/syntaxis/finetuning"
+PROJECT="$HOME/.openclaw/workspace/main/syntaxis/finetuning"
 VENV="$HOME/.unsloth/studio/unsloth_studio"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 LOGFILE="$PROJECT/logs/train-conductor-router-${TIMESTAMP}.log"

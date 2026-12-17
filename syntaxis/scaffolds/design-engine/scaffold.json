@@ -71,7 +71,7 @@
     "packs": [
       {
         "packId": "spatial-composition",
-        "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+        "packDir": "~/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
         "entries": [],
         "injectMode": "all"
       }

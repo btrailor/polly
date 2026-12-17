@@ -16,7 +16,7 @@
     "growthMechanism": "extraction-from-corpus"
   },
   "distribution": {
-    "canonical": "~/.openclaw/workspace/projects/syntaxis/packs/creative-prose/",
+    "canonical": "~/.openclaw/workspace/main/syntaxis/packs/creative-prose/",
     "installedCopies": [],
     "registry": "local"
   },

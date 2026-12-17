@@ -19,7 +19,7 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # Defaults
 # ---------------------------------------------------------------------------
-FINETUNING_DIR="${FINETUNING_DIR:-/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning}"
+FINETUNING_DIR="${FINETUNING_DIR:-/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning}"
 PYTHON="${PYTHON:-/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python}"
 V1_BASE="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/base"
 V1_CONFIG="/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/config/mlx_lora_config.yaml"

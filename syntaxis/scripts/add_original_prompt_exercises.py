@@ -15,7 +15,7 @@ import json
 import re
 from pathlib import Path
 
-PACK = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose')
+PACK = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose')
 
 # Which rules each original prompt targets, described by a TEXT FRAGMENT
 # of the rule rather than by an id.

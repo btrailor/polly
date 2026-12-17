@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-p = Path('/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose/validation.json')
+p = Path('/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose/validation.json')
 cfg = json.loads(p.read_text())
 
 # Each prompt declares a target word count in its own text. The cap is

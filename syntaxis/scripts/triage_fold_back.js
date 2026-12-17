@@ -40,7 +40,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DEFAULT_PACK = '/Users/brettgershon/.openclaw/workspace/projects/syntaxis/packs/creative-prose';
+const DEFAULT_PACK = '/Users/brettgershon/.openclaw/workspace/main/syntaxis/packs/creative-prose';
 
 function parseArgs(argv) {
   const out = { dryRun: false, pack: DEFAULT_PACK };
@@ -250,7 +250,7 @@ function main() {
   // The pack's injected text is what the model sees, so it is what a
   // correction has to be checked against.
   const { SyntaxisRuntime } = require(path.join(
-    '/Users/brettgershon/.openclaw/workspace/projects/syntaxis', 'runtime/js/syntaxis-runtime.js'));
+    '/Users/brettgershon/.openclaw/workspace/main/syntaxis', 'runtime/js/syntaxis-runtime.js'));
   let packText = '';
   try {
     packText = new SyntaxisRuntime(args.pack).load().inject();

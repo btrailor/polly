@@ -9,7 +9,7 @@ PORT = 8889
 HOST = "127.0.0.1"
 MODEL = "/Volumes/polly-workspace/models/syntaxis/conductor-router-v1/fused"
 PYTHON = "/Users/brettgershon/.unsloth/studio/unsloth_studio/bin/python"
-LOG_DIR = "/Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/logs"
+LOG_DIR = "/Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/logs"
 STDOUT_LOG = f"{LOG_DIR}/conductor-router-server-{PORT}-stdout.log"
 STDERR_LOG = f"{LOG_DIR}/conductor-router-server-{PORT}-stderr.log"
 

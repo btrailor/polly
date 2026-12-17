@@ -13,7 +13,7 @@
     "dir": "./textures"
   },
   "syntaxis": {
-    "packDir": "~/.openclaw/workspace/projects/syntaxis/packs/spatial-composition",
+    "packDir": "~/.openclaw/workspace/main/syntaxis/packs/spatial-composition",
     "autoInject": true
   }
 }

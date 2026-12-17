@@ -64,7 +64,7 @@
           "description": "Story form: novel, novella, short-story, or collection."
         }
       },
-      "execute": "cd ~/.openclaw/workspace/projects/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/scaffold_project.py --title \"{{title}}\" --slug \"{{slug}}\" --form \"{{form}}\"",
+      "execute": "cd ~/.openclaw/workspace/main/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/scaffold_project.py --title \"{{title}}\" --slug \"{{slug}}\" --form \"{{form}}\"",
       "gates": [
         "project_dir_exists",
         "world_bible_skeleton"
@@ -148,7 +148,7 @@
         "existing ideas"
       ],
       "params": {},
-      "execute": "cd ~/.openclaw/workspace/projects/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/list_ideas.py",
+      "execute": "cd ~/.openclaw/workspace/main/syntaxis/conductor/domains/story-idea && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 helpers/list_ideas.py",
       "gates": [
         "exit_zero"
       ],

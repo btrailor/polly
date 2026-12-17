@@ -22,7 +22,7 @@
  * increment the recurrence count on the existing entry rather than duplicating.
  * The recurrence summary table at the bottom of the inbox is regenerated after each run.
  *
- * Signal spec: projects/syntaxis/reports/auto-extraction-signals.md
+ * Signal spec: main/syntaxis/reports/auto-extraction-signals.md
  */
 
 const fs = require('fs');
