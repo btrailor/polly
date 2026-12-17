@@ -16,7 +16,10 @@ import time
 from pathlib import Path
 
 REPO_ID = "unsloth/Qwen4-35B-A3B-MLX-4bit"
-MAX_RETRIES = 10
+# Attempts per shard. The connection through the egress proxy is refused
+# intermittently (407), and each refusal now costs one attempt because
+# curl's internal --retry was removed -- so this is set generously.
+MAX_RETRIES = 40
 INITIAL_DELAY = 30  # seconds
 
 # Pause between download attempts.
@@ -134,14 +137,38 @@ def _expected_size(repo_id: str, filename: str) -> int | None:
     token = env.get("HF_TOKEN")
     if token:
         cmd += ["-H", f"Authorization: Bearer {token}"]
-    try:
-        result = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    # Retry the HEAD a few times. A single refusal from the egress proxy
+    # must not leave the size unknown -- that is what allowed a truncated
+    # shard to be promoted.
+    result = None
+    for _ in range(5):
+        try:
+            result = subprocess.run(cmd, check=True, capture_output=True, text=True)
+            break
+        except Exception:
+            time.sleep(5)
+
+    if result is not None:
         for line in result.stdout.splitlines():
             if line.lower().startswith("content-length:"):
                 size_str = line.split(":", 1)[1].strip()
-                return int(size_str)
-    except Exception:
-        return None
+                size = int(size_str)
+                # GUARD: the redirect body is ~1.1 KB. If the CDN could
+                # not be resolved, the HEAD lands on the 302 and reports
+                # THAT length -- which would make every file "complete"
+                # the moment it exceeded 1108 bytes, and promote a
+                # truncated shard.
+                #
+                # Measured 2026-12-17: a shard was promoted at
+                # 1,266,131,778 bytes when the real size is
+                # 5,203,052,688, because the size check had been handed
+                # the redirect body length.
+                #
+                # Anything this small is not a model shard, so treat it as
+                # "size unknown" rather than as a real size.
+                if size < 4096:
+                    return None
+                return size
     return None
 
 
@@ -229,16 +256,40 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
     for attempt in range(1, MAX_RETRIES + 1):
         have = part.stat().st_size if part.exists() else 0
 
+        # Promote only when the size is KNOWN and the file matches it.
+        #
+        # When expected_size is None the size could not be determined, so
+        # there is no way to tell a complete file from a truncated one.
+        # Promoting in that case is how a 1.2 GB shard was published as
+        # if it were the full 4.9 GB one. Fail closed: keep fetching and
+        # let the caller's own check decide.
         if expected_size is not None and have >= expected_size:
-            # Complete. Promote it into place.
             os.replace(part, dest)
             print(f"Done: {dest} ({dest.stat().st_size / 1e9:.2f} GB)")
             return
 
+        if expected_size is None:
+            print(
+                f"[curl] {filename}: size unknown; cannot verify completion.",
+                file=sys.stderr,
+            )
+
         url = _resolve_cdn_url(_remote_url(repo_id, filename))
 
         cmd = [
-            "curl", "--retry", "5",
+            # NO `--retry` here on purpose.
+            #
+            # curl's internal retry fires IMMEDIATELY with no delay, so a
+            # refused CONNECT (407) is retried several times in a row
+            # before curl gives up. That keeps the proxy in its
+            # rate-limited state for the whole attempt and is why the
+            # outer loop saw "no progress" while an identical manual
+            # request succeeded immediately.
+            #
+            # All retrying is done by the outer loop, which waits
+            # RETRY_DELAY between attempts and re-resolves the signed URL
+            # each time.
+            "curl",
             "--max-time", "0",
             "--speed-limit", str(CURL_SPEED_LIMIT),
             "--speed-time", str(CURL_SPEED_TIME),
