@@ -15,7 +15,7 @@
 #   eval/      : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/eval
 #   datasets/  : /Volumes/polly-workspace/models/syntaxis/conductor-router-v1/datasets
 
-FROM /Users/brettgershon/.openclaw/workspace/projects/syntaxis/finetuning/models/conductor-router-v1-q8_0.gguf
+FROM /Users/brettgershon/.openclaw/workspace/main/syntaxis/finetuning/models/conductor-router-v1-q8_0.gguf
 
 PARAMETER temperature 0.0
 PARAMETER stop  <|im_end|>
