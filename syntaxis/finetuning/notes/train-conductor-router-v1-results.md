@@ -246,3 +246,29 @@ from the canonical Modelfile.
       prompt and caused narrative output.
 - [ ] Quantize GGUF to Q4_K_M for lower memory usage if Q8_0 is too heavy.
 - [ ] Run a full 517-example eval and capture the final score.
+
+## Base model restored (2026-12-17)
+
+`conductor-router-v1/base/` and `adapter/` were found **empty**. The retrain
+plan's step 2 (`cp -R base/ base/`) would have copied an empty directory and
+the training run would have failed at load time — with no obvious error
+until it was already hours in.
+
+The base was rebuilt from the GGUF that the original conversion used:
+
+```
+convert_gguf_to_safetensors.py
+  source: ~/.cache/huggingface/hub/models--unsloth--Qwen3-8B-GGUF/
+          snapshots/a6adef13.../Qwen3-8B-Q4_K_M.gguf
+  output: ~/mnt/polly-workspace/models/syntaxis/conductor-router-v1/base/
+```
+
+Result: 15 GB, `model.safetensors` 16.4 GB, Qwen3ForCausalLM, 8.19B params,
+36 layers — matching the fused v1 model exactly.
+
+Verified by loading it and generating: "The capital of France is" ->
+"Paris. The capital of Italy is Rome. The capital of"
+
+Note the HF safetensors cache (`models--unsloth--Qwen3-8B`) is also empty —
+only `config.json` and `tokenizer_config.json` remain. The GGUF is the only
+surviving source, so it must not be cleaned up.
