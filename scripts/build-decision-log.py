@@ -305,10 +305,21 @@ def summarise(rows):
     tiers = collections.Counter(r["confidence_tier"] for r in rows if r["confidence_tier"])
     scores = sorted(r["confidence_score"] for r in rows if r["confidence_score"] is not None)
 
+    def pct(n):
+        """Percentage of `total`, safe when there are no rows.
+
+        The sidecar runs every 15 minutes. Most of those windows contain
+        no new rows at all -- the router may be idle, or the window may
+        fall entirely between two traffic bursts. Dividing by a zero
+        total raised ZeroDivisionError and exited 1, which made the cron
+        report an error on every quiet window.
+        """
+        return (n / total * 100) if total else 0.0
+
     print(f"\n=== decision log: {total} rows ===")
-    print(f"  with a confidence score : {scored} ({scored/total*100:.0f}%)")
-    print(f"  quality KNOWN           : {known} ({known/total*100:.0f}%)  <- not no-content")
-    print(f"  no-content (unscored)  : {no_content} ({no_content/total*100:.0f}%)")
+    print(f"  with a confidence score : {scored} ({pct(scored):.0f}%)")
+    print(f"  quality KNOWN           : {known} ({pct(known):.0f}%)  <- not no-content")
+    print(f"  no-content (unscored)  : {no_content} ({pct(no_content):.0f}%)")
     if scores:
         n = len(scores)
         print(f"  score distribution      : min={scores[0]:.2f} median={scores[n//2]:.2f} "
