@@ -336,5 +336,159 @@
 - sonnon | ⬜ | apple-sync
 - lunch | ⬜ | apple-sync
 
+### 2026-11-05 (Wednesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-06 (Thursday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-07 (Friday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | — (off day) | apple-sync
+- lunch | — | apple-sync
+
+### 2026-11-08 (Saturday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | — | apple-sync
+
+### 2026-11-09 (Sunday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-10 (Monday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-11 (Tuesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | — (off day) | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-12 (Wednesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-13 (Thursday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-14 (Friday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | — (off day) | apple-sync
+- lunch | — | apple-sync
+
+### 2026-11-15 (Saturday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | — | apple-sync
+
+### 2026-11-16 (Sunday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-17 (Monday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-18 (Tuesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | — (off day) | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-19 (Wednesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-20 (Thursday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-21 (Friday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | — (off day) | apple-sync
+- lunch | — | apple-sync
+
+### 2026-11-22 (Saturday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | — | apple-sync
+
+### 2026-11-23 (Sunday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-24 (Monday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-25 (Tuesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | — (off day) | apple-sync
+- lunch | ⬜ | apple-sync
+
+### 2026-11-26 (Wednesday)
+- kenpo | ⬜ | apple-sync
+- prayer | ⬜ | apple-sync
+- reading | ⬜ | apple-sync
+- sonnon | ⬜ | apple-sync
+- lunch | ⬜ | apple-sync
+
 <!-- Sync script: projects/organize-everything/sync_habits.sh -->
 <!-- Cron: habit-sync at 7:30am daily -->

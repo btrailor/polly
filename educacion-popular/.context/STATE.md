@@ -18,7 +18,33 @@ English, technique by technique, from page images/pastes supplied by Brett.
   Keep in Mind When Using the Techniques, Types of Techniques).
 - **Published:** 95 notes in `03-Scrolls`, linked from
   `Popular Education Theory Corpus.md`.
-- **Last updated:** 2026-11-19
+- **Last updated:** 2026-11-22
+
+## Vault delivery (2026-11-22)
+
+Publishing to the vault is not the same as the note reaching Brett's other
+devices. The vault syncs to phone/iPad through **LiveSync -> CouchDB**
+(`obsidiannotes` db at `couchdb.clarencebojangles.dev`), and that replicator
+had stalled — every publish since was stranded in the local sync DB.
+
+Checks that must pass before a technique note is considered delivered:
+1. On disk in `/Volumes/polly-workspace/vault/03-Scrolls/`.
+2. In Obsidian's live index (`vault.getFiles()` + `metadataCache.getFileCache`).
+3. Linked from `Popular Education Theory Corpus.md` and the section hub.
+4. `local.getDBEntry(path)` exists and `entry.size` equals the on-disk size.
+5. The `f:<hash>` doc is in the remote CouchDB with a matching `_rev`, and
+   its content chunks (`entry.children`) each return 200.
+
+Steps 4-5 are the ones that fail silently. A note can be perfect on disk and
+still never reach a phone.
+
+A second, separate path exists: the iCloud Drive copy at
+`~/Library/Mobile Documents/com~apple~CloudDocs/Documents/`. Its `03-scrolls/`
+is still an empty scaffold. Which path a given device reads was never
+confirmed with Brett — **open question**, and it decides whether the vault
+needs a second publication target.
+
+Diagnosis procedure: skill `obsidian-livesync-stall-diagnosis`.
 
 ## Edition decision (confirmed by Brett, 2026-11-19)
 **Translate faithfully** — no smoothing, no modernization, no adaptation.

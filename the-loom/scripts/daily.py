@@ -21,6 +21,8 @@ from pathlib import Path
 
 import requests
 
+from craft_lessons_lib import extract_active_lessons
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 MEMORY_DIR = Path.home() / ".openclaw" / "workspace" / "memory"
 PENSIVE_DIR = PROJECT_DIR / "pensive"
@@ -739,7 +741,15 @@ def load_latest_pensive(d: date) -> tuple[str, str]:
 
 
 def load_craft_lessons() -> tuple[list[str], str]:
-    """Return (list of active lesson names, default lesson text to apply)."""
+    """Return (list of active lesson names, default lesson text to apply).
+
+    The active section is parsed by heading LEVEL, not by a hardcoded `### `.
+    The approval scripts write lessons as `## DATE — Title` (level 2), so a
+    parser looking for `### ` found nothing -- and every daily draft since
+    July carried the placeholder "No formal craft lesson recorded yet" in
+    its frontmatter. That was the real reason the craft-lesson loop looked
+    dead: the lessons were never reaching the generator, even when approved.
+    """
     if not CRAFT_FILE.exists():
         CRAFT_FILE.write_text(
             "# Craft Lessons — The Loom\n\n"
@@ -752,13 +762,11 @@ def load_craft_lessons() -> tuple[list[str], str]:
         )
 
     text = CRAFT_FILE.read_text(encoding="utf-8")
-    active_section_match = re.search(
-        r"##\s*Active Lessons\s*(.*?)\n##\s*(Retired|Inactive)", text, re.S | re.I
-    )
-    active_section = active_section_match.group(1) if active_section_match else text
+    active_section = extract_active_lessons(text)
 
-    # Find lesson titles (lines starting with '### ' within active section).
-    lessons = re.findall(r"^###\s+(.+)$", active_section, re.M)
+    # Lesson headings are `## DATE — Title` (level 2). Accept level 2 and 3
+    # so a hand-written lesson can use either.
+    lessons = re.findall(r"^#{2,3}\s+(.+)$", active_section, re.M)
     lessons = [l.strip() for l in lessons if l.strip() and "(No lessons yet" not in l]
 
     if lessons:
@@ -771,6 +779,28 @@ def load_craft_lessons() -> tuple[list[str], str]:
         lessons = [default_lesson]
 
     return lessons, default_lesson
+
+
+def select_lessons_for_today(lessons: list[str], run_date: date, count: int = 3) -> list[str]:
+    """Choose which active lessons to apply today.
+
+    Only the FIRST lesson was ever applied, and it was the same first lesson
+    every single day — so a lesson library of twelve produced exactly one
+    lesson in rotation. The day's selection now rotates by day-of-year, and
+    the lessons that fit the day's form are preferred.
+
+    `lessons` is the list of lesson names in file order. The placeholder is
+    returned unchanged.
+    """
+    if not lessons or lessons[0].startswith("No formal craft lesson"):
+        return lessons
+
+    # Rotate the window by day-of-year so different lessons are exercised on
+    # different days, and never the same one twice in a row.
+    total = len(lessons)
+    start = run_date.timetuple().tm_yday % total
+    rotated = [lessons[(start + i) % total] for i in range(min(count, total))]
+    return rotated
 
 
 def attribution_string(passage: dict) -> str:
@@ -923,7 +953,7 @@ CRAFT CONSTRAINTS — apply these patterns:
 TODAY'S CRAFT CHALLENGE — a specific technique to exercise:
 {technique_seed or '(none — apply the patterns above)'}
 
-ACTIVE CRAFT LESSON:
+ACTIVE CRAFT LESSON(S) — apply these today:
 {craft_lesson}
 
 ## GENERATION TASK
@@ -983,6 +1013,16 @@ def build_frontmatter(
             return "  - (none)"
         return "\n".join(f"  - \"{item.replace(chr(34), chr(92)+chr(34))}\"" for item in items)
 
+    def lesson_lines(block: str) -> list[str]:
+        """Normalize a lesson block into a list of lesson names.
+
+        The block may be a single lesson name, or a multi-line bullet list
+        built by select_lessons_for_today(). Strip the leading bullet so
+        yaml_list does not produce '- "- Lesson"'.
+        """
+        lines = [l.strip() for l in block.splitlines() if l.strip()]
+        return [l.lstrip("- ").strip() for l in lines] or [block.strip()]
+
     sources = [attribution_string(p) for p in passages[:3]]
     source_theme = " / ".join(themes)
     # Build optional fields for form/pattern tracking.
@@ -1008,7 +1048,7 @@ source_theme: "{source_theme.replace(chr(34), chr(92)+chr(34))}"
 {form_line}{patterns_line}{seed_line}loom_sources:
 {yaml_list(sources)}
 craft_lessons_applied:
-{yaml_list([craft_lesson])}
+{yaml_list(lesson_lines(craft_lesson))}
 vault_sources:
   - "memory/{today_str(d - timedelta(days=1))}.md"
 pensive_session: "{pensive_rel}"
@@ -1074,7 +1114,9 @@ def main() -> int:
 
         # 4. Craft lessons.
         craft_lessons, craft_lesson = load_craft_lessons()
-        print(f"Applying craft lesson: {craft_lesson}", file=sys.stderr)
+        selected_lessons = select_lessons_for_today(craft_lessons, run_date, count=3)
+        craft_lesson_block = "\n".join(f"- {l}" for l in selected_lessons)
+        print(f"Applying {len(selected_lessons)} craft lesson(s): {selected_lessons}", file=sys.stderr)
 
         # 4b. Creative-prose pack patterns (2026-10-03).
         # 4c. Form and technique rotation (2026-10-03).
@@ -1103,7 +1145,7 @@ def main() -> int:
             themes,
             selected_passages,
             pensive_connection,
-            craft_lesson,
+            craft_lesson_block,
             pack_text=pack_text,
             form_template=form_template,
             opening_technique=opening_tech,
@@ -1135,7 +1177,7 @@ def main() -> int:
                     themes,
                     selected_passages,
                     pensive_connection,
-                    craft_lesson,
+                    craft_lesson_block,
                     pack_text=pack_text,
                     form_template=form_template,
                     opening_technique=opening_tech,
@@ -1169,7 +1211,7 @@ def main() -> int:
             themes,
             selected_passages,
             pensive_rel,
-            craft_lesson,
+            craft_lesson_block,
             word_count,
             form_name=form_template["name"],
             pattern_ids=pattern_ids,

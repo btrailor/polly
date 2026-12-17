@@ -7,6 +7,7 @@ Idempotent: skips books that already have meta.json with extraction_date.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -22,7 +23,8 @@ from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 
-NAS = "Brett.Gershon@192.168.1.199"
+from nas import ssh_target as _nas_ssh_target
+NAS = _nas_ssh_target()
 NAS_LIBRARY = "/volume2/documents/icloud-drive/Drive/Calibre Library/Main Library"
 NAS_INBOX = "/volume2/documents/icloud-drive/Drive/Add to Calibre"
 LOCAL_INDEX = Path(__file__).resolve().parent.parent / "index"
@@ -104,7 +106,15 @@ def list_books_from_calibre():
 
 
 def list_books_from_inbox():
-    """Return list of dicts for loose files in the Add to Calibre inbox."""
+    """Return list of dicts for loose files in the Add to Calibre inbox.
+
+    Two inbox files whose names differ only in letter case (e.g. "Toxic-And" vs
+    "Toxic-and") map to the same stem, and macOS APFS is case-INsensitive, so
+    their extraction directories collided and one book was silently masked
+    (found 2026-12-01: the PDF edition of "Never Enough" was shadowed by the
+    EPUB edition). We disambiguate colliding stems with a short hash of the
+    full, case-preserved filename.
+    """
     raw = ssh_command(f'find "{NAS_INBOX}" -type f \\( -iname "*.epub" -o -iname "*.pdf" \\)')
     books = []
     for line in raw.strip().splitlines():
@@ -123,6 +133,88 @@ def list_books_from_inbox():
                 "epub_name": stem if fmt == "epub" else "",
                 "pdf_name": stem if fmt == "pdf" else "",
                 "source_library": "inbox",
+            }
+        )
+
+    # Disambiguate case-insensitive stem collisions (see docstring above).
+    #
+    # We only rename a colliding book when its own extraction directory does
+    # not already exist under the plain id. That keeps an already-extracted
+    # book on its original id (no re-index, no duplicate chunks) while giving
+    # the previously-masked sibling a distinct directory of its own.
+    #
+    # The check must be CASE-SENSITIVE: macOS APFS is case-insensitive, so
+    # Path.exists() reports True for the "Toxic-and" sibling too. We compare
+    # against the real on-disk directory names instead.
+    try:
+        on_disk = set(os.listdir(LOCAL_EXTRACTED))
+    except OSError:
+        on_disk = set()
+
+    by_stem = {}
+    for book in books:
+        by_stem.setdefault(book["book_id"].lower(), []).append(book)
+    for group in by_stem.values():
+        if len(group) < 2:
+            continue
+        for book in group:
+            if book["book_id"] in on_disk:
+                # Already extracted under this exact id — leave it alone.
+                continue
+            digest = hashlib.sha1(book["path"].encode("utf-8")).hexdigest()[:8]
+            book["book_id"] = f"{book['book_id']}~{digest}"
+            book["title"] = f"{book['title']} ({digest})"
+            print(
+                f"[dedup] case-insensitive filename collision; "
+                f"assigned id {book['book_id']}"
+            )
+    return books
+
+
+def list_staged_loose_books() -> list[dict]:
+    """Return books staged by import_loose_books.py --stage.
+
+    Staged books live in index/extracted/<book_id>/ with a meta.json written
+    by the importer, and the ebook file sitting next to it as book.<ext>.
+    They are already on local disk, so unlike the Calibre and inbox books
+    they must NOT be fetched over SSH.
+    """
+    books = []
+    try:
+        entries = sorted(os.listdir(LOCAL_EXTRACTED))
+    except OSError:
+        return books
+    for entry in entries:
+        if not entry.startswith("loose_"):
+            continue
+        book_dir = LOCAL_EXTRACTED / entry
+        meta_path = book_dir / "meta.json"
+        if not meta_path.exists():
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if meta.get("extraction_date"):
+            continue  # already extracted
+        # Find the staged ebook file.
+        local_file = None
+        for candidate in sorted(book_dir.glob("book.*")):
+            if candidate.suffix.lower() in (".epub", ".pdf"):
+                local_file = candidate
+                break
+        if local_file is None:
+            continue
+        books.append(
+            {
+                "book_id": entry,
+                "title": meta.get("title", entry),
+                "author": meta.get("author", "Unknown"),
+                "path": str(local_file),
+                "formats": [local_file.suffix.lower().lstrip(".").upper()],
+                "epub_name": "",
+                "pdf_name": "",
+                "source_library": "local",
             }
         )
     return books
@@ -284,6 +376,8 @@ def remote_file_path(book: dict) -> tuple[str, str]:
     """Return (remote_path, format) for the book file to extract."""
     if book["source_library"] == "inbox":
         return book["path"], book["formats"][0]
+    if book["source_library"] == "local":
+        return book["path"], book["formats"][0]
     if "EPUB" in book["formats"]:
         name = book["epub_name"] or "book"
         return f'{NAS_LIBRARY}/{book["path"]}/{name}.epub', "EPUB"
@@ -314,7 +408,10 @@ def extract_book(book: dict, dry_run: bool = False) -> dict:
 
     with tempfile.TemporaryDirectory() as tmp:
         local_file = Path(tmp) / f"book.{fmt.lower()}"
-        copy_book_from_nas(remote_path, local_file)
+        if book["source_library"] == "local":
+            shutil.copyfile(remote_path, local_file)
+        else:
+            copy_book_from_nas(remote_path, local_file)
         warnings = []
         try:
             if fmt.upper() == "EPUB":
@@ -367,7 +464,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="List books that would be processed")
     args = parser.parse_args()
 
-    books = list_books_from_calibre() + list_books_from_inbox()
+    books = list_books_from_calibre() + list_books_from_inbox() + list_staged_loose_books()
     print(f"Found {len(books)} books")
 
     if args.limit:

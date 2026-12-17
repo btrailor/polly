@@ -31,9 +31,25 @@ CRON_LOG = INDEX_DIR / "cron-log.md"
 
 OLLAMA_EMBED_URL = "http://localhost:11434/api/embeddings"  # Ollama native embed endpoint (2026-09-07)
 OLLAMA_GEN_URL = "http://localhost:4211/v1/chat/completions"  # Muse Glimmer 30B llama-server (2026-09-07)
+OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"  # Ollama native chat (2026-11-15)
 EMBED_MODEL = "nomic-embed-text"
 EMBED_DIM = 768
 GEN_MODEL = "muse-glimmer-30b"
+
+# Theme extraction runs once per jump, on every jump, for the whole session.
+# Muse Glimmer is a reasoning model: it emits reasoning_content before the
+# answer, and that overhead dominated the call. Measured 2026-11-15 on the
+# live server: 37s, 110s and >120s for the same trivial "list 3 themes" prompt
+# (the runs of 2026-11-09/10/11 died on "read timeout=90" twenty times).
+#
+# The same prompt through the local qwen3:8b takes ~7s and returns the same
+# JSON array. Theme extraction is a classification task, not a reasoning task,
+# so the small model is the right tool for it. Muse Glimmer stays on the
+# bridge note, which is the part that actually benefits from reasoning.
+#
+# Set PENSIVE_THEME_MODEL="" to force Muse Glimmer back onto this path.
+THEME_MODEL = os.environ.get("PENSIVE_THEME_MODEL", "qwen3:8b-ctx40k")
+THEME_TIMEOUT = int(os.environ.get("PENSIVE_THEME_TIMEOUT", "45"))
 
 DEFAULT_JUMPS = 20
 DEFAULT_WORD_CAP = 6000
@@ -197,6 +213,31 @@ def ollama_generate(prompt: str, model: str = GEN_MODEL, timeout: int = 120, max
     return choices[0]["message"]["content"].strip()
 
 
+def fast_generate(prompt: str, model: str = THEME_MODEL, timeout: int = THEME_TIMEOUT) -> str:
+    """Call Ollama's native chat endpoint with thinking disabled.
+
+    Used for the high-frequency, low-complexity calls (theme extraction).
+    Returns the assistant's content text.
+    """
+    resp = requests.post(
+        OLLAMA_CHAT_URL,
+        json={
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "stream": False,
+            "think": False,
+        },
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    message = data.get("message") or {}
+    content = (message.get("content") or "").strip()
+    if not content:
+        raise RuntimeError(f"Ollama chat response missing message.content: {str(data)[:200]}")
+    return content
+
+
 def extract_themes(passage_text: str) -> list[str]:
     """Use a lightweight local LLM to extract 3-5 themes as a JSON-like list."""
     prompt = (
@@ -206,7 +247,10 @@ def extract_themes(passage_text: str) -> list[str]:
         "Themes:"
     )
     try:
-        raw = ollama_generate(prompt, timeout=90)
+        if THEME_MODEL:
+            raw = fast_generate(prompt)
+        else:
+            raw = ollama_generate(prompt, timeout=90)
     except Exception as e:
         print(f"[warning] theme extraction failed: {e}", file=sys.stderr)
         return []
@@ -220,8 +264,15 @@ def extract_themes(passage_text: str) -> list[str]:
         except json.JSONDecodeError:
             pass
     # Fallback: split by commas or newlines.
+    #
+    # The `.lower("", x)` here was a typo: str.lower() takes no arguments, so
+    # this raised "str.lower() takes no arguments (2 given)" whenever the
+    # model replied with something that was not a JSON array. The path is
+    # only reached when the JSON parse fails, so it hid until a jump
+    # produced non-array output. It made the whole pensive session die at
+    # the first such jump (Loom Pensive Session cron, 2026-12-15).
     items = re.split(r"[,\n]", raw)
-    themes = [re.sub(r'^[-\d.\s"\']+', "", x).strip().lower("", x) for x in items]
+    themes = [re.sub(r'^[-\d.\s"\']+', "", x).strip().lower() for x in items]
     themes = [t for t in themes if t and len(t) > 2][:5]
     return themes
 

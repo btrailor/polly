@@ -127,6 +127,21 @@ DEFAULT_QUERIES_PER_RUN = 4
 DEFAULT_PER_QUERY = 5
 DEFAULT_MAX_CANDIDATES = 6
 
+# Size of the ranked result pool fetched per query.
+#
+# The old scheme used an OFFSET into the result list, and that had a fatal
+# property: run_incisive() fell back to `results[:top_k]` whenever the offset
+# ran past the end of the list. Every chunk in that fallback had already been
+# mined, so the caller skipped all of them, mined_for_query never grew, the
+# offset never advanced, and the query was permanently dead -- producing
+# "no new candidates" on every run, forever.
+#
+# A POOL has no such ceiling: we fetch the top N ranked results, skip the ones
+# already mined, and the pool GROWS as the query gets mined, so each run
+# reaches deeper into the ranking.
+POOL_BASE = 40
+POOL_MAX = 250
+
 # Rephrased queries for fiction mode: find *demonstrations* of technique,
 # not passages *about* technique. Same 56 territories, phrased to match scenes
 # and passages in novels/poetry rather than craft manuals.
@@ -364,11 +379,12 @@ def load_existing_chunk_ids() -> set[str]:
     return chunk_ids
 
 
-def run_incisive(query: str, top_k: int = 5, offset: int = 0) -> list[dict]:
+def _deprecated_run_incisive_offset(query: str, top_k: int = 5, offset: int = 0) -> list[dict]:
     """Call incisive.py --json and return parsed results.
 
-    When offset > 0, we request top_k + offset results and return the slice
-    [offset : offset + top_k] to explore different passages across runs.
+    DEPRECATED: superseded by run_incisive_pool(). The offset scheme here
+    could not advance past the end of the result list, which is what starved
+    the gleaner. Kept only for reference; nothing calls it.
     """
     fetch_k = top_k + offset
     cmd = [
@@ -405,6 +421,44 @@ def run_incisive(query: str, top_k: int = 5, offset: int = 0) -> list[dict]:
     if offset > 0 and len(results) > offset:
         return results[offset : offset + top_k]
     return results[:top_k]
+
+
+def run_incisive_pool(query: str, top_k: int = POOL_BASE) -> list[dict]:
+    """Fetch the top `top_k` ranked results for a query, with no offset slicing.
+
+    Replaces the offset scheme, which could not advance past the end of the
+    result list and therefore froze on the same top results forever.
+    """
+    cmd = [
+        PYTHON,
+        str(INCISIVE),
+        query,
+        "--json",
+        "--top-k",
+        str(top_k),
+        "--excerpt",
+        "700",
+    ]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except subprocess.TimeoutExpired as e:
+        raise GleanError(f"incisive.py timed out for query: {query}") from e
+    except Exception as e:
+        raise GleanError(f"Failed to run incisive.py: {e}") from e
+
+    if result.returncode != 0:
+        raise GleanError(
+            f"incisive.py failed for query '{query}': {result.stderr[:500]}"
+        )
+
+    try:
+        data = json.loads(result.stdout)
+    except json.JSONDecodeError as e:
+        raise GleanError(
+            f"Could not parse incisive.py JSON output: {e}\nOutput: {result.stdout[:500]}"
+        )
+
+    return data if isinstance(data, list) else []
 
 
 def rank_passages(passages: list[dict]) -> list[dict]:
@@ -581,6 +635,22 @@ Your response:"""
         "extracted_from_query": query,
         "extracted_date": date.today().isoformat(),
     }
+
+
+def partition_by_book_ids(passages: list[dict], allowed_ids: set[str]) -> tuple[list[dict], list[dict]]:
+    """Split passages into (kept, dropped) by book_id.
+
+    Returns both lists so the caller can record the dropped chunks as mined.
+    """
+    if not allowed_ids:
+        return passages, []
+    kept, dropped = [], []
+    for p in passages:
+        if str(p.get("book_id", "")) in allowed_ids:
+            kept.append(p)
+        else:
+            dropped.append(p)
+    return kept, dropped
 
 
 def filter_by_book_ids(passages: list[dict], allowed_ids: set[str]) -> list[dict]:
@@ -776,24 +846,35 @@ def main() -> int:
         for query in queries:
             print(f"[glean] query: {query}", file=sys.stderr)
 
-            # Determine offset: rotate through results based on how many times
-            # this query has been mined before, so each run explores new passages.
+            # Fetch a ranked POOL, not an offset slice. The pool grows as the
+            # query is mined (mined_for_query grows -> pool_size grows), so
+            # each run reaches deeper into the ranking instead of re-reading
+            # the same top results forever.
             mined_for_query = get_mined_chunks(mined_history, query)
-            offset = len(mined_for_query)
+            pool_size = min(POOL_MAX, POOL_BASE + len(mined_for_query))
 
             try:
-                results = run_incisive(query, top_k=args.per_query, offset=offset)
+                results = run_incisive_pool(query, top_k=pool_size)
             except GleanError as e:
                 print(f"[warning] {e}", file=sys.stderr)
                 continue
 
             # Post-filter by book classification if mode requires it.
+            #
+            # The filtered-out chunks must ALSO be recorded as mined. If they
+            # are not, the pool for this query never grows past the same
+            # handful of in-corpus hits: the query is mined to exhaustion on
+            # its first run and is then dead forever. That is exactly what the
+            # daily "no new candidates" log showed for every fiction query.
             if allowed_ids is not None:
-                before = len(results)
-                results = filter_by_book_ids(results, allowed_ids)
-                filtered = before - len(results)
-                if filtered:
-                    print(f"[filter] removed {filtered} results outside {args.mode} corpus", file=sys.stderr)
+                kept, dropped = partition_by_book_ids(results, allowed_ids)
+                if dropped:
+                    print(f"[filter] removed {len(dropped)} results outside {args.mode} corpus", file=sys.stderr)
+                for p in dropped:
+                    cid = p.get("chunk_id")
+                    if cid:
+                        record_mined_chunk(mined_history, query, cid)
+                results = kept
 
             ranked = rank_passages(results)
             for passage in ranked:

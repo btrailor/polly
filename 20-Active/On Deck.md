@@ -2,7 +2,7 @@
 
 > **Manually curated** — projects not actively worked this month but kept in sight.
 > **Promote to active**: create `projects/<name>/.context/STATE.md` with `status: active`.
-> **Last updated**: 2026-10-03 11:45 EDT
+> **Last updated**: 2026-12-16 12:45 EDT
 
 ## What Goes Here
 

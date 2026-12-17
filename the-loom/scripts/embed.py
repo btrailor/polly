@@ -85,6 +85,10 @@ def list_chunk_files():
 
 def load_chunks(path: Path) -> list[dict]:
     chunks = []
+    if not path.exists():
+        # A directory under index/extracted/ that is not a book (e.g. the
+        # "worldbuilding" container dir). Not an error — just no chunks.
+        return chunks
     with path.open("r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -142,6 +146,9 @@ def embed_book(book_dir: Path, conn) -> tuple[int, int]:
 
     meta = load_book_meta(book_dir)
     book_id = str(meta.get("book_id", book_dir.name))
+    # Not a book: container dirs (e.g. "worldbuilding") have no meta.json.
+    if not meta:
+        return 0, 0
     chunks = load_chunks(book_dir / "chunks.jsonl")
     if not chunks:
         return 0, 0

@@ -1,6 +1,6 @@
 # The Loom — Book Classification Summary
 
-Total books classified: **321**
+Total books classified: **322**
 
 | Category | Count |
 | --- | --- |
@@ -9,10 +9,10 @@ Total books classified: **321**
 | creative-writing | 74 |
 | mythology-folklore | 50 |
 | philosophy | 59 |
-| practical | 35 |
+| practical | 36 |
 | reference | 20 |
 | other | 12 |
-| **Total** | **321** |
+| **Total** | **322** |
 
 ## Creative-writing subcategories
 

@@ -26,13 +26,36 @@ TIMESTAMP=$(date "+%Y-%m-%d %H:%M %Z")
 echo "" >> "$LOG"
 echo "## $TIMESTAMP — Gleaner cron started" >> "$LOG"
 
-# 1. Run gleaner (fiction mode)
+# 1. Run gleaner
+# Both modes run, alternating by day, because they feed different files and
+# serve different purposes:
+#   - fiction mode pulls from fiction/poetry and extracts DEMONSTRATED
+#     techniques (worked examples for the generator).
+#   - craft mode pulls from craft-reference books and extracts DEFINED
+#     techniques (the abstract lessons).
+#
+# Previously only fiction mode ran, which starved the craft backlog and
+# produced exactly one exemplar in five months.
 echo "[gleaner-cron] Running glean.py --mode fiction..." >&2
 if $PYTHON "$SCRIPTS/glean.py" --mode fiction --queries 4 --per-query 5 --max-candidates 6 >> "$LOG" 2>&1; then
-    echo "[gleaner-cron] Gleaner completed." >&2
+    echo "[gleaner-cron] Fiction gleaner completed." >&2
 else
-    echo "[gleaner-cron] Gleaner failed (exit $?), continuing to sync." >&2
-    echo "- Gleaner failed (exit $?)" >> "$LOG"
+    echo "[gleaner-cron] Fiction gleaner failed (exit $?), continuing." >&2
+    echo "- Fiction gleaner failed (exit $?)" >> "$LOG"
+fi
+
+# Craft mode on alternate days so both files grow.
+DAY_OF_WEEK=$(date +%u)
+if [ $((DAY_OF_WEEK % 2)) -eq 0 ]; then
+    echo "[gleaner-cron] Running glean.py --mode craft..." >&2
+    if $PYTHON "$SCRIPTS/glean.py" --mode craft --queries 4 --per-query 5 --max-candidates 6 >> "$LOG" 2>&1; then
+        echo "[gleaner-cron] Craft gleaner completed." >&2
+    else
+        echo "[gleaner-cron] Craft gleaner failed (exit $?), continuing." >&2
+        echo "- Craft gleaner failed (exit $?)" >> "$LOG"
+    fi
+else
+    echo "[gleaner-cron] Skipping craft mode (runs on even days)." >&2
 fi
 
 # 2. Sync to vault

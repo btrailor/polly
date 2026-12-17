@@ -41,6 +41,11 @@ import requests
 
 from loom_config import find_project as _find_project, check_vault_mount, load_config, get_stories_base
 from dup_check import check_for_duplication, check_intra_scene_repetition
+from craft_lessons_lib import (
+    format_lesson_for_prompt,
+    load_lessons_from_file,
+    parse_lessons,
+)
 
 # Paths
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -264,14 +269,44 @@ def load_pack_patterns(pattern_ids: list[str]) -> str:
     return "\n\n---\n\n".join(parts)
 
 
-def load_craft_lessons() -> str:
-    """Load active craft lessons from the Loom's craft-lessons.md."""
-    if not CRAFT_FILE.exists():
+def load_fiction_exemplars(max_lessons: int = 3) -> str:
+    """Load active fiction exemplars — techniques demonstrated in real passages.
+
+    These are worked examples, not rules. A rule tells the model what to do;
+    an exemplar shows it. Passing a couple of real sentences from real books
+    gives the model something to imitate, which the abstract lessons cannot.
+    """
+    path = Path(__file__).resolve().parent.parent / "fiction-exemplars.md"
+    lessons = load_lessons_from_file(path)
+    if not lessons:
         return ""
-    text = CRAFT_FILE.read_text(encoding="utf-8")
-    # Extract active lessons section
-    m = re.search(r"## Active Lessons\s*(.*?)(?=\n## |$)", text, re.S)
-    return m.group(1).strip() if m else ""
+    blocks = []
+    for lesson in lessons[:max_lessons]:
+        lines = [f"### {lesson['date']} — {lesson['title']}"]
+        if lesson.get("passage"):
+            lines.append(f"**Example**: {lesson['passage']}")
+        if lesson.get("lesson"):
+            lines.append(f"**Why it works**: {lesson['lesson']}")
+        if lesson.get("application"):
+            lines.append(f"**Apply it when**: {lesson['application']}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
+
+def load_craft_lessons() -> str:
+    """Load active craft lessons from the Loom's craft-lessons.md.
+
+    This used to cut the Active Lessons section at the first `\n## `, which is
+    the first LESSON heading -- so it always loaded an empty string and scene
+    generation ran with no craft lessons at all. It now parses the section
+    properly and renders each lesson as a compact block.
+
+    Returns the rendered lesson blocks, or a short note if none are active.
+    """
+    lessons = load_lessons_from_file(CRAFT_FILE)
+    if not lessons:
+        return "(No active craft lessons yet.)"
+    return "\n\n".join(format_lesson_for_prompt(l) for l in lessons)
 
 
 def select_pack_patterns(scene: dict, story_state: dict) -> list[str]:
@@ -426,6 +461,7 @@ def build_generation_prompt(
     target_words: int,
     world_bible_context: str = "",
     opening_technique: str | None = None,
+    fiction_exemplars: str = "",
 ) -> str:
     """Assemble the full generation prompt for Muse Glimmer.
 
@@ -474,6 +510,8 @@ def build_generation_prompt(
     # Format craft lessons (short)
     lessons_block = craft_lessons[:1500] if craft_lessons else "(No active craft lessons yet.)"
 
+    exemplars_block = fiction_exemplars if fiction_exemplars else "(No fiction exemplars yet.)"
+
     scene_title = scene.get("title", "Scene " + str(scene["scene_num"]))
 
     prompt = f"""You are a creative writer drafting a scene for a longer work.
@@ -497,6 +535,14 @@ def build_generation_prompt(
 ## ACTIVE CRAFT LESSONS
 
 {lessons_block}
+
+## WORKED EXAMPLES — techniques demonstrated in real prose
+
+These are real passages from books in the corpus, chosen because they demonstrate
+a technique in action. Use them as models for HOW to execute a technique, not as
+content to copy or mention.
+
+{exemplars_block}
 
 ## GENERATION TASK
 
@@ -926,6 +972,8 @@ def main():
         # 4. Load craft lessons and world bible context
         print("[4/7] Loading craft lessons...", file=sys.stderr)
         craft_lessons = load_craft_lessons()
+        fiction_exemplars = load_fiction_exemplars()
+        print(f"  Loaded {len(craft_lessons)} chars of lessons, {len(fiction_exemplars)} chars of exemplars", file=sys.stderr)
         print("[4/7] Loading world bible context...", file=sys.stderr)
         world_bible_ctx = load_world_bible_context(story_state, scene)
         if world_bible_ctx:
@@ -942,6 +990,7 @@ def main():
         prompt = build_generation_prompt(
             story_context, scene, corpus_passages, pack_text, craft_lessons, args.words, world_bible_ctx,
             opening_technique=opening_technique,
+            fiction_exemplars=fiction_exemplars,
         )
         scene_text, gen_meta = generate_scene(
             prompt, max_tokens=args.max_tokens, model=args.model

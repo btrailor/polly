@@ -53,12 +53,17 @@ _CFG = load_config()
 # LLM endpoint for synthesis — Ollama direct (more reliable for long-form generation)
 # Polly-Router (4200) sometimes routes to reasoning models that consume tokens without
 # producing output. For tarot synthesis we want a chat model that returns content directly.
-# Default: Ollama qwen2.5-coder:32b (local, reliable, good at nuanced text)
+#
+# 2026-11-15: the default model was `qwen2.5-coder:32b`, which is NOT installed
+# on this machine — `ollama list` has only qwen3:8b-ctx40k, qwen3-coder:30b-ctx131k
+# and nomic-embed-text. Every tarot draw failed synthesis with a 404 and wrote a
+# draw file containing only the card positions. Default is now
+# qwen3-coder:30b-ctx131k, which is installed and produces the full synthesis.
 GEN_URL = os.environ.get(
     "TAROT_GEN_URL",
     "http://localhost:11434/v1/chat/completions",
 )
-GEN_MODEL = os.environ.get("TAROT_GEN_MODEL", "qwen2.5-coder:32b")
+GEN_MODEL = os.environ.get("TAROT_GEN_MODEL", "qwen3-coder:30b-ctx131k")
 
 # Story-tracker
 STORY_TRACKER = SCRIPTS_DIR / "story-tracker.py"

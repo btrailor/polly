@@ -1,13 +1,121 @@
 # Polly / OpenClaw — Runtime State
 
 Project: polly  
-Updated: 2026-07-14 19:00 EDT  
+Updated: 2026-12-12 15:30 EDT  
 Source of truth for the Workboard card `Polly / OpenClaw` (`ea34d598-3018-4f6e-959f-e6fb3fe2a86a`).  
 Parent research card `Recursive Research Portfolio — Polly Architecture & Progressive Autonomy` is done.
 
 ---
 
 ## Active Implementation
+
+### 2026-12-12 — I8 Surface coverage + colibri 400 fix (DONE, COMMITTED, LIVE)
+
+**Status:** Committed on `fix/local-tool-surface-pass-through` and LIVE (router restarted 23:14 EST).
+
+**Commits:**
+- `fd5bf66` Add agentic tool-use detection to routing (pre-existing work, committed first so the split is clean)
+- `dc45f8f` Fix LOCAL tool stripping and colibri system-message 400 (this work)
+
+**Live verification after restart (router PID 11967):**
+- `contract-translation` now logs `removedTools: 0` (was `removedTools: 4` before the fix)
+- `local-dispatch-body` shows `"toolNames":["progress_card","update_plan"]` — the exact set that was
+  being stripped. Before the fix, `progress_card` survived 0 of 17,767 local dispatches.
+- colibri (port 8000) now completes requests successfully: `complete {"provider":"llamacpp/qwen3.6-colibri",...,"ms":222474}`
+  with confidence 1.0. Zero 400s post-restart (was 400 "System message must be at the beginning" on every
+  vault-carrying request).
+- `surface-coverage-violation`: 0 occurrences. `tool-call-unknown`: 0 occurrences.
+
+**Root cause 1 — LOCAL tool stripping:** `DEFAULT_LOCAL_SURFACE` was a static 9-tool allowlist applied on
+the LOCAL dispatch path. OpenClaw already computes the correct per-agent tool set and sends it in the
+request body; the router applied a second, divergent allowlist and silently deleted tools. Measured over
+~17.7k local dispatches: `progress_card` offered 2,380 times, survived 0; `workboard_create` offered 1,986,
+survived 0. The model was never at fault.
+
+**Root cause 2 — colibri 400:** the router appended a SECOND system message carrying vault context.
+Colibri accepts exactly one system message and requires it first: one-and-first -> 200; two -> 400;
+not-first -> 400. Invisible while the model download was broken, since the endpoint was down.
+
+**Changes:**
+- `src/router.ts` — `translateForLocal()` passes the caller's tool list through unchanged; `enforceI8()` called from it.
+- `src/surfaceCoverage.ts` (new) — invariant I8: every non-denied caller tool must survive to the dispatched body.
+  Enforced in `translateForLocal()`; violations log `surface-coverage-violation`.
+- `src/toolCallValidation.ts` (new) — compares returned `tool_calls` against the DISPATCHED surface
+  (`entry.requestBody.tools`); strips unexecutable calls, logs `tool-call-unknown`.
+- `src/injector.ts` — `injectVaultContextMerged()` merges vault context into the request's FIRST system
+  message instead of adding a second. Separate function because the router-honesty invariant says the router
+  must not modify existing messages; `injectVaultContext` keeps its append-only behavior for existing callers.
+- `src/server.ts` — local path validates/strips unexecutable tool calls; escalates when nothing executable remains.
+
+**Test result:** `npm test` -> 46 suites passed, 481 tests passed (baseline 43/444).
+New: `tests/surfaceCoverage.test.ts`, `tests/toolCallValidation.test.ts`, `tests/injectVaultContextMerged.test.ts`.
+Updated (legitimate expectation change, not weakened): `tests/contractTranslationReachesModel.test.ts` and
+`tests/protocolToolPreservation.test.ts` now assert pass-through instead of the old stripping contract.
+
+**Also:** `~/.openclaw/workspace/skills/polly-router-codemap/SKILL.md` updated — the repo's pre-commit hook
+enforces codemap freshness (file list + ±20% line counts) and blocked the commit until it was synced.
+
+**Remaining known issue (NOT fixed):** the local `reliability` accounting still records a local attempt as a
+SUCCESS when the model returns HTTP 200 with a wrong or unusable tool call. `recordReliability` only runs on
+HTTP error or low confidence. This is why `polly-metrics.jsonl` shows a 100% local success rate. The new
+tool-call validation strips unexecutable calls but does not yet reclassify the attempt as a failure.
+Worth a follow-up so the guard can see this class of defect.
+
+---
+
+### 2026-12-12 — Colibri 400 fixed: merge vault context instead of appending (IN PROGRESS, on branch)
+
+**Status:** Implemented and verified end-to-end against the live colibri server. NOT committed; router service still runs pre-fix code.
+
+**Root cause:** the router's `injectVaultContext` APPENDED a second system message carrying vault context. The colibri engine accepts exactly ONE system message and requires it to be first:
+- one system message, first -> 200 OK
+- two system messages -> 400 `"System message must be at the beginning."` (`param: messages.1.role`)
+- system message not first -> 400, same error
+
+So every router request carrying vault context was rejected by colibri with a 400. This was invisible while the model download was broken (the endpoint was down, so nobody saw the 400 instead of ECONNREFUSED).
+
+**Change:** `src/injector.ts` gains `injectVaultContextMerged(body, chunks)`, which merges the vault block into the request's FIRST system message instead of adding a second one. `src/router.ts` now calls it.
+
+**Why merge rather than append:** appending is what broke colibri. Merging produces the same prompt for every backend and satisfies every backend's constraint, rather than special-casing one provider in the injection path. The original system content is preserved verbatim as a prefix, so agent identity still leads the message.
+
+**Why a separate function:** the router-honesty invariant says the router must not modify existing messages. `injectVaultContextMerged` DOES modify the first system message, so it is deliberately a separate function rather than a change to `injectVaultContext`, which keeps its append-only behavior for existing callers/tests.
+
+**Test result:** `npm test` -> 46 suites passed, 481 tests passed. New suite: `tests/injectVaultContextMerged.test.ts` (12 tests: exactly one system message, message count unchanged, original content preserved as prefix, all chunks included, system message first, user/assistant messages untouched, tools untouched, no-system-message case, system-not-first case).
+
+**Live verification against colibri (port 8000):**
+- old two-system shape -> 400 (error reproduced)
+- merged shape -> 200 OK, answers "Rolling updates"
+- via the REAL `buildChain` path: `target: LOCAL`, chain `['llamacpp/qwen3.6-colibri', 'copilot']`, dispatched roles `system,user`, system count 1, vault context present in prompt, dispatched tools `progress_card,update_plan`, STATUS 200.
+
+**Next concrete actions:**
+1. Review the diff, then commit the branch (not done — left uncommitted for Brett).
+2. Restart the router service to make both fixes live. NOT done: the running service was deliberately left untouched.
+3. Confirm in the live log that `progress_card` appears in `local-dispatch-body` tool lists, and that colibri no longer 400s.
+
+---
+
+### 2026-12-12 — Colibri qwen36-35b endpoint repaired (DONE)
+
+**Status:** Working. `com.brett.colibri-qwen36` serves `qwen3.6-colibri` on 127.0.0.1:8000.
+
+**Root cause:** the model download was incomplete — 41 of 47 weight shards missing
+(23.0 GB absent), so the engine exited with `missing model.embed_tokens.weight` and
+the launchd job respawned in a crash loop (19,092 runs, last exit code 1). The router
+logged 7,882 `ECONNREFUSED 127.0.0.1:8000` errors and paid the wasted attempt on every
+agentic request.
+
+**Fix:** resumed the download. Python's `urllib` was rejected by the egress proxy
+intermittently (407 Proxy Authentication Required); `curl` succeeded at ~100 MB/s, so
+the download ran through curl with size verification against `.colibri-download.json`.
+All 47 shards now present (23.0 GB). Service restarted via `launchctl kickstart` and
+verified: `/v1/models` lists `qwen3.6-colibri`, and a completion returns `OK`.
+
+**Scripts added:** `projects/colibri/c/resume_qwen36_curl.sh` (curl-based, parallel=2 —
+4 concurrent connections break the proxy), `resume_qwen36_download.py` (urllib variant).
+
+**Note:** macOS ships bash 3.2, which has no `mapfile`; the script uses a while-read loop.
+
+---
 
 ### 2026-07-14 — Mode resolver wired into polly-router pipeline
 

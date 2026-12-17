@@ -2,24 +2,23 @@
 
 > **Auto-generated** from .context/STATE.md files.
 > **Do not edit manually** — run `node scripts/update-active-projects.js` or wait for cron.
-> **Last updated**: 2026-10-03 11:45 EDT
+> **Last updated**: 2026-12-16 12:45 EDT
 
-## 🔥 Currently Active (0)
+## 🔥 Currently Active (1)
 
-_No projects currently active. Time to pick something up or start something new._
+### ⚡ The Loom
 
-## 🛑 Stalled (2)
+- **Status**: 🔥 active
+- **Last worked**: 2026-12-12 (4 days ago)
+- **Description**: Project State: The Loom
+- **Next action**: Area 6: Build `riff.py` — daily story generation pipeline
+- **State file**: [`the-loom/.context/STATE.md`](/Users/brettgershon/.openclaw/workspace/projects/the-loom/.context/STATE.md)
+
+## 🛑 Stalled (1)
 
 _These projects haven't seen work in 8–90 days. Consider reviving or parking them._
 
-- **The Underlight** — last worked 2026-08-08 (56d). No blocker recorded.
-- **Output Engines** — last worked 2026-08-02 (62d). No blocker recorded.
-
-## ⏳ On Deck (from state files) (1)
-
-_Projects with `status: on-deck` in their .context/STATE.md. They'll appear here until activated._
-
-- **The Loom** — review by not set
+- **Factory** — last worked 2026-10-27 (50d). No blocker recorded.
 
 ---
 

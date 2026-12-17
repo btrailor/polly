@@ -486,7 +486,7 @@ WORLDBUILDING
 - **Lesson**: This approach allows the reader to engage deeply with the characters while still providing valuable insight, creating a balance between immersion and interpretation.
 - **Application**: Use this technique when you want to give readers a nuanced understanding of characters without overwhelming them with overt analysis.
 - **Extracted from query**: point of view shifts and limited omniscience
-- **Status**: pending
+- **Status**: auto-rejected
 ### 2026-10-11 — Limited Omniscience with Multiple Viewpoints
 
 - **Source**: Writing Fiction / Workshop, Gotham Writers' / Writing Fiction: The Practical Guide From New York’s Acclaimed Writing School
@@ -495,7 +495,7 @@ WORLDBUILDING
 - **Lesson**: This technique allows for a deeper exploration of different perspectives, enriching the narrative and providing a more nuanced understanding of the story's events and characters.
 - **Application**: Use this technique when you want to explore multiple characters' thoughts and experiences to create a richer, more complex narrative.
 - **Extracted from query**: point of view shifts and limited omniscience
-- **Status**: pending
+- **Status**: auto-rejected
 ### 2026-10-18 — Show, don't tell through gesture
 
 - **Source**: Writer's Guide to Character Traits (2nd edition) / Edelstein, Linda / tmp5DB7
@@ -513,4 +513,22 @@ WORLDBUILDING
 - **Lesson**: This demonstrates how body language can contradict spoken words, adding depth and authenticity to a character's emotional state.
 - **Application**: Use this technique when you want to convey a character's true feelings or intentions through non-verbal cues, especially when they differ from their words.
 - **Extracted from query**: body language and physical tells in fiction
+- **Status**: auto-rejected
+### 2026-11-08 — Show, don't tell through gesture
+
+- **Source**: The Story Grid: What Good Editors Know / Coyne, Shawn / The Story Grid
+- **Chunk**: `181_000081`
+- **Passage**: "He sticks out his leg and tells her, "Put your foot here." She does. He ties her shoelace very tightly and says, "Go get 'em, Katie.""
+- **Lesson**: This action reveals Redford's thoughtful and considerate nature without explicitly stating it.
+- **Application**: Use this technique when you want to reveal a character's personality or traits through subtle actions rather than direct dialogue or narration.
+- **Extracted from query**: character revealed through small actions
+- **Status**: auto-rejected
+### 2026-11-15 — Worldbuilding through Casual Detail
+
+- **Source**: On Writing and Worldbuilding: Volume I / Hickson, Timothy / HOW I PLAN A NOVEL
+- **Chunk**: `186_000075`
+- **Passage**: "For example, if your magic system relies on you killing orphans and using their souls, then how does society run its orphanages?"
+- **Lesson**: This approach immerses readers in a world by subtly weaving realistic and relatable elements into the narrative, enhancing suspension of belief.
+- **Application**: Use this technique when you want to deepen the reader's understanding and acceptance of your fictional world without resorting to direct exposition.
+- **Extracted from query**: worldbuilding through casual detail not exposition
 - **Status**: auto-rejected

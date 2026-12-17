@@ -3,8 +3,18 @@
 ## Snapshot
 - **Status**: active
 - **Momentum**: medium
-- **Last worked**: 2026-07-13
+- **Last worked**: 2026-12-06
 - **Audit date**: 2026-06-25
+
+## Changes made 2026-12-06
+
+1. **Staff page (`src/about/leadership.md`)**
+   - Added Marissa Jadrich-Ortiz, Worship Director, with bio and photo (`src/images/MARISSASTAFF.jpg`).
+   - Updated staff section intro from "two musicians" to "three staff members."
+   - Bio used verbatim as provided by Brett.
+
+2. **Build**
+   - Ran `npm run build` successfully; `_site/` regenerated including `_site/images/MARISSASTAFF.jpg`.
 
 ## Changes made 2026-07-21
 
