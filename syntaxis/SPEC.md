@@ -722,6 +722,8 @@ README.md                  # human-readable description (optional but recommende
 | `norns-script` | monome norns Lua | Single-file Lua script with correct lifecycle, params, engine, screen, and clock structure. |
 | `design-engine` | Generative design | Design engine project with spatial composition pack integration. |
 | `nodejs-generic` | Node.js | Generic Node.js project with linting, type checking, and formatting hooks. |
+| `story-piece` | Creative writing | Standalone story or poem template with a `.story-state.md` draft tracker. |
+| `aleph-module` | Aleph / Blackfin DSP | Parameterised Blackfin module directory: `Makefile`, `module_custom.h`, `params.h`, `params.c`, `version.mk`, `{{MODULE_NAME}}.c`, `{{MODULE_NAME}}.lds`. `MODULE_NAME` is constrained by the pattern `^[A-Za-z_][A-Za-z0-9_]*$` because it is substituted into C type names and the runtime module name string. |
 
 ### 7.8 Relationship to packs
 
@@ -746,7 +748,36 @@ A scaffold declares which packs it is pre-wired for, but the packs are loaded in
 | `SCAFFOLD_MANIFEST_INVALID` | `scaffold.json` fails schema validation. |
 | `SCAFFOLD_FILE_MISSING` | A declared source file does not exist in the scaffold directory. |
 | `SCAFFOLD_VARIABLE_MISSING` | A required variable was not provided and has no default. |
+| `SCAFFOLD_VARIABLE_INVALID` | A resolved variable value does not match its declared `pattern`. |
+| `SCAFFOLD_PATH_ESCAPE` | A resolved source or target path escapes its own directory. |
 | `SCAFFOLD_INSTANTIATE_FAILED` | File copy or post-instantiate command failed. |
+
+### 7.9.1 Path containment and shell safety
+
+Scaffold instantiation treats variable values as untrusted input.
+
+- **Path containment.** Every resolved source path must stay inside the
+  scaffold directory, and every resolved target path must stay inside the
+  instantiation directory. A value that escapes (for example `../../escape.c`)
+  throws `SCAFFOLD_PATH_ESCAPE`. This holds whether the escape comes from a
+  `target` path or from a substituted `source` path.
+- **Variable patterns.** A variable may declare a `pattern` (a JavaScript
+  regular expression). A resolved value that does not match throws
+  `SCAFFOLD_VARIABLE_INVALID`. An unparseable `pattern` in the manifest
+  throws `SCAFFOLD_MANIFEST_INVALID`. Patterns are the right tool for values
+  that become identifiers, filenames, or C type names — for example
+  `^[A-Za-z_][A-Za-z0-9_]*$` for a module name.
+- **Shell interpolation.** `postInstantiate` commands run through a shell, so
+  interpolated values are escaped rather than pasted raw. Inside a
+  single-quoted span, embedded apostrophes are escaped as `'\''`; inside a
+  double-quoted span, backslash, double quote, dollar, and backtick are
+  backslash-escaped; an unquoted placeholder is wrapped in single quotes.
+  A value that tries to close the quote and append a second command does not
+  execute the second command.
+
+These three controls are independent. A pattern rejects the value outright; the
+shell escaping is what keeps a value that legitimately contains an apostrophe
+(from a title, a name) usable.
 
 ## 8. Context budgets
 
@@ -1280,6 +1311,8 @@ All runtime methods throw `SyntaxisError` with `code` values:
 | `SCAFFOLD_MANIFEST_INVALID` | `scaffold.json` fails schema validation. |
 | `SCAFFOLD_FILE_MISSING` | A declared source file does not exist. |
 | `SCAFFOLD_VARIABLE_MISSING` | A required variable was not provided. |
+| `SCAFFOLD_VARIABLE_INVALID` | A resolved variable value failed its declared pattern. |
+| `SCAFFOLD_PATH_ESCAPE` | A resolved source or target path escapes its own directory. |
 | `SCAFFOLD_INSTANTIATE_FAILED` | File copy or post-instantiate command failed. |
 
 ## 11. Tool integration matrix

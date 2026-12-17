@@ -123,7 +123,7 @@ README.md                  # human-readable description (optional but recommende
 - `syntaxisVersion` — version of the Syntaxis framework this scaffold conforms to.
 - `scaffoldId` — stable kebab-case identifier, unique among all scaffolds.
 - `version` — semver for the scaffold contents.
-- `variables` — list of variables that can be substituted in file templates and the `target` path. Each variable has a `name`, `description`, `default`, and `required` flag. Variables are replaced using `{{VAR_NAME}}` syntax.
+- `variables` — list of variables that can be substituted in file templates and the `target` path. Each variable has a `name`, `description`, `default`, and `required` flag. Variables are replaced using `{{VAR_NAME}}` syntax. An optional `pattern` (a JavaScript regular expression) constrains the resolved value.
 - `files` — ordered list of file mappings. Each has:
   - `source` — path within the scaffold directory to the template file.
   - `target` — relative path in the target project directory. May contain `{{VAR}}` placeholders.
@@ -139,6 +139,32 @@ Variables are substituted using `{{VAR_NAME}}` syntax in:
 - `postInstantiate` commands.
 
 Unresolved variables (not provided and no default) cause an error if `required: true`, or fall back to the default value.
+
+### 3.4 Untrusted variable values
+
+Variable values are untrusted input. Instantiation applies three independent
+controls.
+
+**Path containment.** A resolved `source` path must stay inside the scaffold
+directory; a resolved `target` path must stay inside the instantiation
+directory. Either escaping throws `SCAFFOLD_PATH_ESCAPE`.
+
+**Variable patterns.** If a variable declares a `pattern`, a resolved value
+that does not match throws `SCAFFOLD_VARIABLE_INVALID`. A `pattern` that is
+not a valid regular expression throws `SCAFFOLD_MANIFEST_INVALID`. Use a
+pattern for any value that becomes an identifier, filename, or type name — for
+example `^[A-Za-z_][A-Za-z0-9_]*$`.
+
+**Shell escaping.** `postInstantiate` commands run through a shell, so
+interpolated values are escaped rather than pasted raw. Inside a single-quoted
+span, an embedded apostrophe becomes `'\''`; inside a double-quoted span,
+backslash, double quote, dollar, and backtick are backslash-escaped; an
+unquoted placeholder is wrapped in single quotes. A value that tries to close
+the quote and append a second command does not execute that second command.
+
+The pattern and the shell escaping solve different problems. A pattern rejects
+a value outright; shell escaping is what keeps a legitimate value containing
+an apostrophe — a title, a person's name — usable.
 
 ## 4. Integration declarations
 
@@ -233,7 +259,8 @@ scaffolds.instantiate('norns-script', '/target/project/dir', {
   ENGINE_NAME: 'SoftCut'
 });
 // Copies all files, substitutes variables, runs postInstantiate commands.
-// Returns { files: [...], commands: [...] }
+// Returns { files: [...], commands: [...], hooks: {...} }
+// See §3.4 for how untrusted variable values are handled.
 ```
 
 ### 5.4 Getting integration declarations
@@ -253,6 +280,8 @@ Scaffold-specific error codes (added to `SyntaxisError`):
 | `SCAFFOLD_MANIFEST_INVALID` | `scaffold.json` fails schema validation. |
 | `SCAFFOLD_FILE_MISSING` | A declared source file does not exist in the scaffold directory. |
 | `SCAFFOLD_VARIABLE_MISSING` | A required variable was not provided and has no default. |
+| `SCAFFOLD_VARIABLE_INVALID` | A resolved variable value failed its declared `pattern`. |
+| `SCAFFOLD_PATH_ESCAPE` | A resolved source or target path escapes its own directory. |
 | `SCAFFOLD_INSTANTIATE_FAILED` | File copy or post-instantiate command failed. |
 
 ## 6. Relationship to packs

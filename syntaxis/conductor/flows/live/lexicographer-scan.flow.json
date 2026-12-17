@@ -3,6 +3,7 @@
   "description": "Scan gateway sessions for extractable patterns and write candidates to cross-agent inbox",
   "tier": "light",
   "localOnly": true,
+  "workspace": "~/.openclaw/workspace/projects/syntaxis",
   "steps": [
     {
       "id": "find_sessions",
@@ -13,9 +14,9 @@
         "since_file": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-timestamp.json",
         "limit": "40"
       },
-      "emits": [
-        "candidate_sessions"
-      ]
+      "emits": {
+        "candidate_sessions": "stdout"
+      }
     },
     {
       "id": "search_signals",
@@ -25,9 +26,9 @@
         "sessions_file": "${steps.find_sessions.candidate_sessions}",
         "max_sessions": "8"
       },
-      "emits": [
-        "scored_sessions"
-      ],
+      "emits": {
+        "scored_sessions": "stdout"
+      },
       "timeout": 300
     },
     {
@@ -39,18 +40,18 @@
         "max_chars_per_session": "4000",
         "max_total_chars": "24000"
       },
-      "emits": [
-        "excerpts"
-      ]
+      "emits": {
+        "excerpts": "stdout"
+      }
     },
     {
       "id": "extract_candidates",
       "kind": "infer",
       "tier": "light",
       "prompt": "You are the Lexicographer. You are given excerpts from recent agent sessions on an OpenClaw gateway. Your job is to identify extractable patterns \u2014 recurring coding failures, tool-protocol mistakes, shell missteps, prose issues \u2014 and output structured candidates for the cross-agent inbox.\n\nFor each finding, output a JSON object with these fields:\n- skill_area: what domain this belongs to\n- what_was_wrong: the failure pattern (one sentence)\n- what_is_right: the correct approach (one sentence)\n- confidence: low | medium | high\n- evidence: session key and brief context\n- pack_fit: which existing pack this maps to, or \"new pack needed\"\n\nOnly report patterns you can cite from the excerpts. Do not invent failures. If a session has no failures, do not manufacture candidates.\n\nOutput a JSON array of candidate objects. If no candidates are found, output an empty array.\n\n## Excerpts\n\n${steps.read_excerpts.excerpts}",
-      "emits": [
-        "candidates"
-      ]
+      "emits": {
+        "candidates": "stdout"
+      }
     },
     {
       "id": "write_inbox",
@@ -61,9 +62,9 @@
         "inbox_path": "/Users/brettgershon/.openclaw/workspace-the-lexicographer/cross-agent-inbox.md",
         "scan_state_path": "${SYNTAXIS_ROOT}/conductor/flows/.lexicographer-scan-timestamp.json"
       },
-      "emits": [
-        "inbox_summary"
-      ]
+      "emits": {
+        "inbox_summary": "stdout"
+      }
     }
   ],
   "on_fail": "warn"
