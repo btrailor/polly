@@ -241,7 +241,17 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
         else:
             cmd += ["--limit-rate", CURL_RATE_LIMIT]
         cmd += ["-r", f"{have}-"]
-        cmd += ["-o", str(part), url]
+
+        # Write to a FRESH attempt file each time.
+        #
+        # `curl -o` truncates, so a retry that writes to the same path
+        # wipes the bytes the previous attempt had fetched -- which is
+        # exactly the "no progress" loop this file is meant to avoid.
+        # Each attempt therefore gets its own file, and on failure the
+        # bytes it DID fetch are folded into the part file before the
+        # next attempt starts.
+        attempt_part = part.with_suffix(part.suffix + f".try{attempt}")
+        cmd += ["-o", str(attempt_part), url]
 
         if have > 0:
             print(
@@ -252,7 +262,29 @@ def _curl_download_file(repo_id: str, filename: str, dest_dir: Path, expected_si
 
         try:
             subprocess.run(cmd, check=True)
+            # The attempt file holds bytes starting at the range offset.
+            # Append it to the part file.
+            if attempt_part.exists():
+                with open(part, "ab") as out, open(attempt_part, "rb") as fh:
+                    while True:
+                        chunk = fh.read(16 * 1024 * 1024)
+                        if not chunk:
+                            break
+                        out.write(chunk)
+                attempt_part.unlink(missing_ok=True)
         except subprocess.CalledProcessError as e:
+            # Fold whatever this attempt fetched into the part file, so
+            # the bytes survive even though curl aborted mid-transfer.
+            fetched = attempt_part.stat().st_size if attempt_part.exists() else 0
+            if fetched > 0:
+                with open(part, "ab") as out, open(attempt_part, "rb") as fh:
+                    while True:
+                        chunk = fh.read(16 * 1024 * 1024)
+                        if not chunk:
+                            break
+                        out.write(chunk)
+            attempt_part.unlink(missing_ok=True)
+
             landed = part.stat().st_size if part.exists() else 0
             print(f"WARN: attempt {attempt} failed for {filename}: {e}", file=sys.stderr)
             if landed > have:
