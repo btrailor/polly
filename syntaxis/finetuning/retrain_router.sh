@@ -121,7 +121,26 @@ log() {
 # Parse the "acceptable" score from eval_conductor_router.py stdout.
 parse_acceptable_score() {
     local eval_output="$1"
-    echo "$eval_output" | grep -E "acceptable\s+[:=]" | head -1 | sed -E 's/.*acceptable[^0-9]*([0-9]+(\.[0-9]+)?).*/\1/'
+    # NOTE: the pattern must use [[:space:]] and NOT \s.
+    #
+    # macOS ships BSD grep, where \s is not a valid ERE escape -- it
+    # silently matches nothing. The eval output has always been
+    # "acceptable:     54 /   55  (98.2%)", so this pattern worked in
+    # every manual test but returned nothing inside the script.
+    #
+    # Combined with `set -euo pipefail`, a grep that matches nothing
+    # fails the whole command substitution, and the function returned a
+    # non-zero status. That is the SECOND way the pipeline could die
+    # silently at the promotion gate.
+    #
+    # Verified on this machine:
+    #   grep -E "acceptable\s+[:=]"          -> NO MATCH
+    #   grep -E "acceptable[[:space:]]*[:=]" -> MATCH
+    echo "$eval_output" \
+        | grep -E "acceptable[[:space:]]*[:=]" \
+        | head -1 \
+        | sed -E 's/.*acceptable[^0-9]*([0-9]+(\.[0-9]+)?).*/\1/' \
+        || true
 }
 
 # ---------------------------------------------------------------------------
@@ -339,10 +358,38 @@ log "Step 8/10: Create Ollama model"
 "${CREATE_OLLAMA_CMD[@]}"
 
 log "Step 9/10: Run eval harness"
-EVAL_OUTPUT=$("${EVAL_CMD[@]}" 2>&1)
+
+# Capture the output AND the exit status, without letting a non-zero
+# status kill the script.
+#
+# Measured 2026-12-17: the v2 run completed steps 1-8 and then STOPPED
+# at step 9 with no error message at all. The cause:
+#
+#   EVAL_OUTPUT=$("${EVAL_CMD[@]}" 2>&1)
+#
+# Under `set -euo pipefail`, a command substitution that exits non-zero
+# aborts the script IMMEDIATELY -- and because the output was captured
+# into a variable, the error text went into the variable instead of the
+# log. So the step vanished with nothing to diagnose it.
+#
+# The eval harness exits 1 when every example errored, which is exactly
+# what happens when the model was just created and is not yet loadable
+# (the first inference has to page 8 GB in from the NAS).
+#
+# Fix: capture the output with `|| true` so the status is recorded rather
+# than fatal, log the output, and log the status explicitly. A failed
+# eval is a real problem -- but it must be REPORTED, not silent.
+
+EVAL_OUTPUT=$("${EVAL_CMD[@]}" 2>&1) && EVAL_STATUS=0 || EVAL_STATUS=$?
 echo "$EVAL_OUTPUT"
+log "Eval harness exit status: ${EVAL_STATUS}"
+if [[ "$EVAL_STATUS" -ne 0 ]]; then
+    log "WARNING: the eval harness exited ${EVAL_STATUS}. The model may not have been loadable"
+    log "         when the eval ran (a freshly created Ollama model pages in from the NAS on"
+    log "         first use). The score below may be absent or unreliable."
+fi
 ACCEPTABLE=$(parse_acceptable_score "$EVAL_OUTPUT")
-log "Acceptable score: ${ACCEPTABLE}%"
+log "Acceptable score: ${ACCEPTABLE:-unavailable}%"
 
 log "Step 10/10: Cache GGUF on internal SSD"
 "${CACHE_GGUF_CMD[@]}"
