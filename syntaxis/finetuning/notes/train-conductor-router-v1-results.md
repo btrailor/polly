@@ -431,3 +431,32 @@ dataset is now clean in three ways at once:
   2. one consistent param shape per action
   3. contrastive rows scored against sibling actions, not the recorded
      (wrong) action
+
+## v2 PROMOTED TO LIVE (2026-12-18)
+
+`ai.unsloth.studio.conductor-router.plist` now serves v2:
+
+```
+mlx_lm server --model .../conductor-router-v2/fused --host 127.0.0.1 --port 8889
+```
+
+Rollback: the previous plist is saved beside it as
+`ai.unsloth.studio.conductor-router.plist.bak-before-v2-20261218-082504`,
+pointing at v1's fused model, which is still intact on the NAS.
+
+**Verified end-to-end**, not just that the server started:
+
+- `GET :8889/v1/models` reports the v2 fused path.
+- A real conductor dry-run (`--domain loom --goal "review story state"`)
+  completes without error.
+- A direct model call in the conductor's prompt format returns a valid,
+  parseable action: `review_state` with `{"project": "quarry"}`.
+
+**One trap worth recording:** the conductor passes `--model` verbatim as
+the model id, and an mlx_lm server keys on the EXACT path it was started
+with. Passing "conductor-router-v2" gets a 401/404 that reads like an
+auth failure. The same trap existed for v1.
+
+`conductor/conductor.py` now lists the endpoint's available models on an
+HTTP error and says the server accepts only the exact model path, so the
+next person to hit it is not sent debugging the server.
