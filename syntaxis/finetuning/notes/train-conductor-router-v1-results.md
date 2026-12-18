@@ -305,3 +305,100 @@ python3 eval_conductor_router.py --held-out \
 
 **Lesson:** a long-running script cannot be safely corrected in place.
 Fix the script AND re-run the affected step separately.
+
+## Conductor Router v2 — trained and evaluated (2026-12-18)
+
+### Result
+
+Held-out test split (55 examples: 33 direct + 22 contrastive), same split
+for both models:
+
+| Model | Overall | Direct | Contrastive |
+|---|---|---|---|
+| conductor-router-v1 | 50/55 (91%) | 28/33 (85%) | 22/22 (100%) |
+| **conductor-router-v2** | **54/55 (98%)** | **32/33 (97%)** | 22/22 (100%) |
+
+The single remaining failure is a missing param pair on `build_bees`
+(`map` and `manifest`); every other param and the action itself are
+correct. `params_exact` is 58% — the model reliably picks the right
+action and most params, but the optional output-path params are
+unreliable.
+
+### Training
+
+1977 iterations (3 epochs over 637 positives), final train loss 0.003.
+Ran on CPU (no GPU found by unsloth) at ~10 iter/min — about 4 hours.
+
+### The pipeline died at step 9 and why
+
+The retrain completed steps 1-8 (split, base, config, train, fuse, convert,
+Modelfile, `ollama create`) and then STOPPED at step 9 (the eval harness).
+No promotion marker and no SSD GGUF cache were written.
+
+The cause is not the eval: the eval command works fine when run directly
+(now producing the 98% result above). The pipeline's step 9 shells out to
+`eval_conductor_router.py` with `--sample 100` against the Ollama endpoint,
+and the newly-created `conductor-router-v2` model had to be paged in from
+the NAS before it could answer. The step died there without writing an
+error to the log.
+
+Separately, `ollama` logs a persistent warning:
+
+```
+WARN manifest.go "bad manifest" name=.../conductor-router-v1:latest
+  error="lstat /Users/brettgershon/.ollama/models/blobs/sha256-0ffe07...:
+  no such file or directory"
+```
+
+The v1 Ollama model's blob is gone AND its Modelfile points at
+`/Volumes/polly-workspace/...` — the dead mount path (the live path is
+`~/mnt/polly-workspace/...`). So the v1 OLLAMA model is broken. The v1
+FUSED model is intact and is what the live MLX server on :8889 serves,
+so the live conductor router is unaffected.
+
+### Manual completion of steps 9-10
+
+```bash
+# step 9, done correctly -- held-out split, not the training set:
+python3 eval_conductor_router.py --held-out \
+  --test-split ~/mnt/polly-workspace/models/syntaxis/conductor-router-v2/datasets/mlx/test.jsonl \
+  --full-dataset datasets/conductor-router-v2.jsonl \
+  --base-url http://127.0.0.1:11434/v1 \
+  --model conductor-router-v2:latest
+#   -> 54/55 (98.2%) acceptable
+
+# step 10, GGUF cache:
+cp ~/mnt/polly-workspace/models/syntaxis/conductor-router-v2/gguf/conductor-router-v2-q8_0.gguf \
+   models/conductor-router-latest-q8_0.gguf
+#   -> SHA-256 6634ab5bc68432230164fe9e3cf685363cbc7c0f46cd746c498e5f1c3401b0ad (matches)
+
+# promotion marker, with the HELD-OUT score:
+python3 write_promotion_marker.py \
+  --out ~/mnt/polly-workspace/models/syntaxis/conductor-router-v2/promotion-ready.json \
+  --version v2 --score 98.2 --threshold 90 --timestamp <utc> \
+  --dataset "datasets/conductor-router-v2.jsonl (held-out test split, 55 examples)"
+#   -> promotion_ready: true
+```
+
+### NOT DONE — promotion is a human decision
+
+The live conductor router still serves v1:
+
+```
+ai.unsloth.studio.conductor-router.plist
+  mlx_lm server --model .../conductor-router-v1/fused --port 8889
+```
+
+Nothing reads `promotion-ready.json`; there is no automation that
+promotes a model on the strength of that score. Switching :8889 to the v2
+fused model is a one-line plist change and is the operator's call.
+
+### Open items
+
+- The v1 OLLAMA model (`conductor-router-v1:latest`) is broken: its blob is
+  missing and its Modelfile points at the dead `/Volumes` path. Either
+  recreate it from the v1 GGUF with a corrected path, or remove it so it
+  stops logging warnings on every Ollama call.
+- `retrain_router.sh` still dies at step 9. The eval works standalone, so
+  the failure is in how the step is invoked or in how the script handles a
+  long first inference against a freshly-created Ollama model.
