@@ -402,3 +402,32 @@ fused model is a one-line plist change and is the operator's call.
 - `retrain_router.sh` still dies at step 9. The eval works standalone, so
   the failure is in how the step is invoked or in how the script handles a
   long first inference against a freshly-created Ollama model.
+
+### The single remaining v2 failure — a dataset defect, fixed (2026-12-18)
+
+The one held-out failure was `build_bees` missing two params:
+
+```
+gt =  {"repo", "build_dir", "kind", "map", "manifest"}
+got =  {"repo", "build_dir", "kind"}
+```
+
+Root cause: the dataset had 34 `build_bees` examples but only 5 carried
+`map` and `manifest`. The generic manifest-grounded builder includes every
+optional param that has a default; the dedicated aleph generator
+hardcoded only three. The model learned the majority shape.
+
+**The dataset is now consistent** (all 30 `build_bees` rows carry the same
+five params), and the generator gained a guard that exits 1 on any
+action with more than one param shape. The guard was verified by
+reintroducing the inconsistency and confirming it fires.
+
+**This is a dataset fix, not a training fix.** The v2 model at 98% was
+trained on the inconsistent data and will keep omitting those params. A
+v3 would pick it up — and should be the next training run, since the
+dataset is now clean in three ways at once:
+
+  1. no "example" placeholders in any target
+  2. one consistent param shape per action
+  3. contrastive rows scored against sibling actions, not the recorded
+     (wrong) action
