@@ -460,3 +460,53 @@ auth failure. The same trap existed for v1.
 `conductor/conductor.py` now lists the endpoint's available models on an
 HTTP error and says the server accepts only the exact model path, so the
 next person to hit it is not sent debugging the server.
+
+## Step 9 fixed — the silent death (2026-12-18)
+
+Two independent defects, both silent.
+
+**1. A non-zero eval status aborted the script.**
+
+```zsh
+EVAL_OUTPUT=$("${EVAL_CMD[@]}" 2>&1)
+```
+
+Under `set -euo pipefail`, a command substitution that exits non-zero
+aborts the script immediately — and because the output was captured into
+a variable, the error text went into the *variable* rather than the log.
+The step simply vanished.
+
+The eval harness exits 1 when every example errored, which is exactly
+what happens when the model was just created and is not yet loadable:
+the first inference pages 8 GB in from the NAS.
+
+Now the status is captured and logged, and a failed eval is reported
+rather than fatal.
+
+**2. The score was never parsed, because `\s` is not valid in BSD grep.**
+
+```zsh
+grep -E "acceptable\s+[:=]"   # -> NO MATCH on macOS
+```
+
+macOS ships BSD grep, where `\s` is not an ERE escape. It matches
+nothing, silently. The pattern was hand-tested in a shell where it
+happened to work and never matched inside the script. Now
+`[[:space:]]` is used.
+
+This one matters independently: even if the eval had succeeded, the
+promotion gate would have compared an EMPTY score.
+
+**Step 9 was the only silent step.** The other nine run their command
+directly, so a failure shows the command's own stderr and stops with a
+non-zero exit. Verified by experiment.
+
+**Regression tests:** `tests/test_retrain_step9.sh` — 7 tests that
+exercise the REAL functions from `retrain_router.sh` rather than a
+copy, so they cannot drift from what ships. Reverting both bugs makes
+4 of the 7 fail; the fixed script passes all 7.
+
+The pattern test reads the pattern OUT OF THE SCRIPT instead of
+hard-coding it, so it fails if the script regresses to `\s`. It skips
+comments, because the file documents the broken `\s` pattern in a
+comment and grep would match that first.
