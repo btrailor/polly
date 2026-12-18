@@ -20,6 +20,7 @@ action IDs, parameter schemas, gates, and state-map shapes are exactly what
 the live Conductor uses.
 """
 
+import collections
 import json
 import random
 import re
@@ -912,7 +913,7 @@ def aleph_examples() -> list[dict]:
                 "build the BEES firmware",
                 state,
                 "build_bees",
-                {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees"},
+                {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees", "map": "{{build_dir}}/artifacts/aleph-bees.map", "manifest": "{{build_dir}}/objects.json"},
                 "Goal is to build the BEES AVR32 app; build_bees is the dedicated build action.",
             ))
             exs.append(make_example(
@@ -920,7 +921,7 @@ def aleph_examples() -> list[dict]:
                 f"compile BEES from {repo}",
                 state,
                 "build_bees",
-                {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees"},
+                {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees", "map": "{{build_dir}}/artifacts/aleph-bees.map", "manifest": "{{build_dir}}/objects.json"},
                 f"'compile BEES' maps to build_bees with repo {repo}.",
             ))
 
@@ -965,7 +966,7 @@ def aleph_examples() -> list[dict]:
             "did only op.c and op_foo.c change in the BEES build objects",
             state,
             "check_obj_diff",
-            {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "expect_changed": "apps/bees/src/op.c,apps/bees/src/ops/op_foo.c"},
+            {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "expect_changed": "apps/bees/src/op.c,apps/bees/src/ops/op_foo.c", "manifest": "{{build_dir}}/objects.json"},
             "Goal wants a scoped object diff against the baseline; check_obj_diff reports per-object hash changes.",
         ))
 
@@ -1017,7 +1018,7 @@ def aleph_examples() -> list[dict]:
         history = [{
             "step": 1,
             "action": "build_bees",
-            "params": {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees"},
+            "params": {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees", "map": "{{build_dir}}/artifacts/aleph-bees.map", "manifest": "{{build_dir}}/objects.json"},
             "exit_code": 0,
             "stdout": "Build report written to /tmp/aleph-build/bees",
             "stderr": "",
@@ -1040,7 +1041,7 @@ def aleph_examples() -> list[dict]:
         history = [{
             "step": 1,
             "action": "build_bees",
-            "params": {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees"},
+            "params": {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees", "map": "{{build_dir}}/artifacts/aleph-bees.map", "manifest": "{{build_dir}}/objects.json"},
             "exit_code": 0,
             "stdout": "",
             "stderr": "link budget exceeded by 2048 bytes",
@@ -1054,7 +1055,7 @@ def aleph_examples() -> list[dict]:
             "build the BEES firmware",
             state,
             "build_bees",
-            {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees"},
+            {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees", "map": "{{build_dir}}/artifacts/aleph-bees.map", "manifest": "{{build_dir}}/objects.json"},
             "The link gate failed due to budget; retry the build after the reported issue is addressed.",
             step=2,
             history=history,
@@ -1596,7 +1597,7 @@ def extra_examples() -> list[dict]:
                     goal,
                     state,
                     "build_bees",
-                    {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees"},
+                    {"repo": repo, "build_dir": "/tmp/aleph-build/bees", "kind": "bees", "map": "{{build_dir}}/artifacts/aleph-bees.map", "manifest": "{{build_dir}}/objects.json"},
                     f"{note} maps to build_bees.",
                 ))
 
@@ -2269,6 +2270,51 @@ def main() -> int:
         for i, line in enumerate(f, 1):
             json.loads(line)
     print("JSONL validation: all lines parse as JSON")
+
+    # Validate that every action has ONE consistent param shape.
+    #
+    # The dedicated generators and the generic manifest-grounded generator
+    # both emit examples for the same action. When they disagree about
+    # which params to include, the model learns an inconsistent shape and
+    # its predictions score as wrong for no reason the goal explains.
+    #
+    # Measured 2026-12-18: 34 build_bees examples, but only 5 carried
+    # the `map` and `manifest` params. The conductor-router-v2 model
+    # therefore learned to omit them, and the single held-out failure was
+    # exactly that -- a correct action with two params missing.
+    #
+    # The rule: for a given (domain, action), every non-distractor example
+    # must carry the same set of param KEYS.
+    shapes: dict[tuple[str, str], set] = collections.defaultdict(set)
+    with OUT_PATH_V2.open("r", encoding="utf-8") as f:
+        for line in f:
+            ex = json.loads(line)
+            if ex.get("metadata", {}).get("distractor"):
+                continue
+            meta = ex.get("metadata", {})
+            action = meta.get("selected_action")
+            if not action:
+                continue
+            try:
+                assistant = next(m for m in ex["messages"] if m["role"] == "assistant")
+                params = json.loads(assistant["content"]).get("params") or {}
+            except Exception:
+                continue
+            shapes[(meta.get("domain", "?"), action)].add(tuple(sorted(params)))
+
+    inconsistent = {k: v for k, v in shapes.items() if len(v) > 1}
+    if inconsistent:
+        print("")
+        print("ERROR: inconsistent param shapes for the same action:")
+        for (dom, action), variants in sorted(inconsistent.items()):
+            print(f"  {dom}/{action}:")
+            for variant in sorted(variants):
+                print(f"    {list(variant)}")
+        print("")
+        print("The model cannot learn a consistent target when the same action")
+        print("has different params in different examples. Fix the generators.")
+        return 1
+    print("Param-shape validation: every action has one consistent shape")
     return 0
 
 
