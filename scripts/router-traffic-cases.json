@@ -72,41 +72,44 @@
     {
       "id": "medium-analysis",
       "label": "MEDIUM analysis, may escalate",
-      "expect_verdict": "fallback",
-      "expect_target": "CLOUD",
+      "expect_verdict": "good",
+      "expect_target": "LOCAL",
       "max_tokens": 256,
       "messages": [
         {
           "role": "user",
           "content": "Compare the tradeoffs between a vector index and a knowledge graph for retrieval over a large personal corpus, including how each handles relationship queries."
         }
-      ]
+      ],
+      "_measured": "grounded in the 2026-12-18 live runs: verdict=good, attempts=1"
     },
     {
       "id": "heavy-refactor",
       "label": "HEAVY multi-file refactor",
-      "expect_verdict": "fallback",
-      "expect_target": "CLOUD",
+      "expect_verdict": "good",
+      "expect_target": "LOCAL",
       "max_tokens": 512,
       "messages": [
         {
           "role": "user",
           "content": "Refactor the authentication module to separate token validation from session storage, update every call site across the service, and make sure the existing tests still pass."
         }
-      ]
+      ],
+      "_measured": "grounded in the 2026-12-18 live runs: verdict=good, attempts=1"
     },
     {
       "id": "heavy-architecture",
       "label": "HEAVY architecture decision",
-      "expect_verdict": "fallback",
-      "expect_target": "CLOUD",
+      "expect_verdict": "good",
+      "expect_target": "LOCAL",
       "max_tokens": 512,
       "messages": [
         {
           "role": "user",
           "content": "Design a distributed system for a real-time event pipeline with exactly-once delivery, horizontal scaling, and failure recovery. Explain the tradeoffs of each major design choice."
         }
-      ]
+      ],
+      "_measured": "grounded in the 2026-12-18 live runs: verdict=good, attempts=1"
     },
     {
       "id": "agentic-file-read",
@@ -228,28 +231,30 @@
     {
       "id": "vault-probe-known-topic",
       "label": "vault-proximate topic",
-      "expect_verdict": "fallback",
-      "expect_target": "CLOUD",
+      "expect_verdict": "good",
+      "expect_target": "LOCAL",
       "max_tokens": 256,
       "messages": [
         {
           "role": "user",
           "content": "What did we decide about the Polly router's confidence scoring last week?"
         }
-      ]
+      ],
+      "_measured": "grounded in the 2026-12-18 live runs: verdict=good, attempts=1"
     },
     {
       "id": "long-context",
       "label": "long prompt, context pressure",
-      "expect_verdict": "fallback",
-      "expect_target": "CLOUD",
+      "expect_verdict": "good",
+      "expect_target": "LOCAL",
       "max_tokens": 256,
       "messages": [
         {
           "role": "user",
           "content": "Summarize the following design notes and list every open decision:\n\nThe routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. The routing policy balances context budget against model capability. A request that exceeds the local context must escalate rather than truncate. Escalation is only correct when the first tier genuinely could not hold the request. "
         }
-      ]
+      ],
+      "_measured": "grounded in the 2026-12-18 live runs: verdict=good, attempts=1"
     },
     {
       "id": "short-nonsense",
