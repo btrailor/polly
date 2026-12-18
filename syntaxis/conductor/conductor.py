@@ -1235,6 +1235,32 @@ class ModelInterface:
         self.timeout = timeout
         self.messages: list[dict] = []
 
+    def _list_available_models(self) -> list[str]:
+        """Return the model ids the endpoint is actually serving.
+
+        Used to make a wrong-model-name error self-explaining. A server
+        started with `mlx_lm server --model <path>` keys on that EXACT
+        path, so a short alias like "conductor-router-v2" is rejected with
+        a 401 that reads like an auth failure.
+        """
+        import urllib.request
+        import urllib.error
+
+        base = self.url.rstrip("/")
+        if base.endswith("/v1"):
+            base = base[:-3]
+        try:
+            with urllib.request.urlopen(f"{base}/v1/models", timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            return []
+        out = []
+        for m in data.get("data", []) or []:
+            mid = m.get("id")
+            if mid:
+                out.append(mid)
+        return out
+
     def chat(self, system_prompt: str, user_message: str) -> str:
         """Send a chat completion request and return the model's response text.
 
@@ -1276,6 +1302,29 @@ class ModelInterface:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 body = resp.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            # A wrong model name is the most common mistake here, and the
+            # server's own error is unhelpful: mlx_lm answers 401 for an
+            # unknown model, which reads like an auth problem rather than
+            # "that model is not loaded".
+            #
+            # Measured 2026-12-18: after promoting conductor-router-v2, a
+            # caller passing "conductor-router-v2" got "HTTP Error 404:
+            # Not Found" with no hint that the MLX server keys on the FULL
+            # model path. It is the same trap v1 had.
+            #
+            # So on an HTTP error, ask the endpoint which models it has and
+            # include them in the message.
+            available = self._list_available_models()
+            hint = ""
+            if available:
+                hint = ("\n  available models:\n" + "".join(f"    {m}\n" for m in available))
+            raise ConductorError(
+                "MODEL_UNREACHABLE",
+                f"Model request failed at {url}: HTTP {e.code} {e.reason}.{hint}"
+                f"  (an mlx_lm server accepts ONLY the exact model path it was"
+                f" started with)",
+            )
         except urllib.error.URLError as e:
             raise ConductorError(
                 "MODEL_UNREACHABLE",
