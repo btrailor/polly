@@ -52,3 +52,39 @@ Audit result at retirement time:
 git fetch origin archive/projects-checkout-2026-12-20
 git log archive/projects-checkout-2026-12-20
 ```
+
+---
+
+## The retired Polly iOS line (2026-12-20)
+
+The `development` branch was the Polly iOS app line. That product no longer exists.
+
+**PRs #1 and #2** (both opened 2026-04-01 by Copilot, both drafts, both targeting
+`development`, both with `dirty` merge state and no review comments) proposed three
+spec documents — `GESTURE_LAYER.md`, `AGENT_BUILDER.md`, `WARD.md` — at the repo root.
+
+**That work was already done properly.** Two later commits on `development` integrated
+the same specs into a structured `openspec/` tree:
+
+- `3fd4be2` openspec: incorporate Gesture Layer, Agent Builder, Ward specs
+- `cb0c63d` openspec: incorporate GESTURE_LAYER (full) + WEB_FETCH_SKILL
+
+`development:openspec/GESTURE_LAYER.md` says so explicitly: *"All spec actions
+incorporated into openspec."* PR #2 was a re-do of PR #1 (opened two minutes later,
+branch named "…-again").
+
+Both PRs were closed as superseded. Their content survives in `openspec/`.
+
+### Branch layout after the cleanup
+
+| Branch | What it is |
+|---|---|
+| `main` | **canonical** — the active workspace |
+| `archive/ios-specs-2026-12-20` | the old `development` branch, preserved: 140 `polly-ios/` files, 118 root-level markdown specs, and the whole `openspec/` tree. **These 118 specs exist nowhere else** — `main/` has none of them. |
+| `archive/pre-ios-rewrite` | the pre-iOS line |
+| `archive/projects-checkout-2026-12-20` | the retired `workspace/projects/` clone's 181-commit history |
+| `master` | superseded by `main` |
+
+`development` itself is still on the remote as a duplicate of
+`archive/ios-specs-2026-12-20`. It can be deleted whenever you like — the archive
+branch is the same commit (`b884040`) under a clearer name.
