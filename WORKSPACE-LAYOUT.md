@@ -73,7 +73,18 @@ the same specs into a structured `openspec/` tree:
 incorporated into openspec."* PR #2 was a re-do of PR #1 (opened two minutes later,
 branch named "…-again").
 
-Both PRs were closed as superseded. Their content survives in `openspec/`.
+Both PRs were closed as superseded. Their content survives in two places:
+
+- **`openspec/`** — the *integrated* form, on `archive/ios-specs-2026-12-20`. This is
+  the successor; the specs were rewritten into per-phase task lists.
+- **`archive/pr-drafts/`** — the PRs' *own* draft form, on `archive/pr-specs-2026-12-20`.
+  The PRs were never merged, so this content lived only in the PR branches. Recovered
+  from `refs/pull/1/head` and `refs/pull/2/head`, which survive on the remote even
+  after the branches are deleted.
+
+Kept because the drafts are the original root-level narrative the openspec task-lists
+were derived from, and because PR #2 contains `gestures.tsx`, which has no equivalent
+anywhere else.
 
 ### Branch layout after the cleanup
 
@@ -81,6 +92,7 @@ Both PRs were closed as superseded. Their content survives in `openspec/`.
 |---|---|
 | `main` | **canonical** — the active workspace |
 | `archive/ios-specs-2026-12-20` | the old `development` branch, preserved: 140 `polly-ios/` files, 118 root-level markdown specs, and the whole `openspec/` tree. **These 118 specs exist nowhere else** — `main/` has none of them. |
+| `archive/pr-specs-2026-12-20` | the *contents* of the two closed PRs, recovered from `refs/pull/{1,2}/head` (which survive branch deletion). Under `archive/pr-drafts/`. Includes `polly-ios/app/(main)/gestures.tsx` — the only occurrence of that file anywhere. |
 | `archive/pre-ios-rewrite` | the pre-iOS line |
 | `archive/projects-checkout-2026-12-20` | the retired `workspace/projects/` clone's 181-commit history |
 | `master` | superseded by `main` |
