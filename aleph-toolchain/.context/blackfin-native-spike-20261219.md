@@ -332,6 +332,39 @@ Blackfin-backend bug, not a GCC 16 regression.
 **Verified:** with this patch, `cc1` compiles the empty-ISR reproducer and the real
 `bfin_lib/src/isr.c` cleanly.
 
+### 4.1a A third lead: the ADI vendor GCC source tree
+
+While hunting the ADI 2014R1-RC2 *source* package (see §4.1b), a different and better artifact
+turned up: **`deanm1278/blackfin-plus-gnu`** — "a fork of the now unsupported ADI GNU Toolchain
+for Blackfin", containing **ADI's own merged source trees**:
+
+```
+blackfin-plus-gnu/
+├── gcc/          ADI GCC fork — BASE-VER 8.0.0, gcc/config/bfin/ (20 files),
+│                 and gcc/newlib/ with libc/machine/bfin/ (setjmp.S, longjmp.S)
+├── binutils-gdb/ ADI binutils-gdb fork — bfd/elf32-bfin.c
+├── uClibc/       ADI uClibc headers
+├── include/      ADI headers
+└── buildscript/  build.sh (builds binutils → gcc → newlib → uClibc)
+```
+
+This is the closest thing to the ADI toolchain source that survives publicly, and it is the
+**missing runtime** for a native Blackfin toolchain: it contains a **Blackfin newlib** that
+upstream newlib 1.16.0 does not provide well.
+
+**Confirmed the same ICE exists there:** GCC 8's `gcc/final.c` has the identical
+`gcc_assert (!in_sequence_p ());` in `leaf_function_p()` — so the bug is a long-standing
+Blackfin-backend issue, spanning at least GCC 8 → 16. The same one-hunk fix applies.
+
+### 4.1b ADI 2014R1-RC2 source package — not on SourceForge
+
+The ADI README for 2014R1 documents a `src` platform ("Source Code"), but the folder is
+**empty on SourceForge** (verified: the folder listing returns no files, and every plausible
+filename — `blackfin-toolchain-src-2014R1-RC2.src.tar.bz2`, `blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.src.tar.bz2`,
+etc. — returns 404). Only `2009R1/src/blackfin-jtag-tools-09r1-10.src.tar.bz2` survives, which is
+the jtag tools, not the compiler. So the exact 2014R1-RC2 source is **not** recoverable from
+SourceForge.
+
 ### 4.2 All Aleph Blackfin sources compile
 
 With the patched compiler, **22 of 22** sources compile:
