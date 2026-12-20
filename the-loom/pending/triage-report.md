@@ -1,13 +1,13 @@
 # Loom Triage Report
 
-_Generated: 2026-11-01 06:00 EST_
+_Generated: 2026-12-20 06:00 EST_
 
 ## Summary
 
 - **Active lessons**: 0
-- **Craft candidates pending**: 51
+- **Craft candidates pending**: 53
 - **Fiction exemplars pending**: 0
-- **Auto-rejected duplicates**: 3
+- **Auto-rejected duplicates**: 5
 - **Needs your review**: 48
 
 ## Auto-rejected (clear duplicates)
@@ -20,6 +20,8 @@ They will be marked as rejected unless --dry-run was used.
 | 2026-09-29 | Silence as Narrative Tool and Tension | Duplicate of pending entry: 'Silence as Narrative Tool and T |
 | 2026-09-30 | Silence as Narrative Tool and Tension | Duplicate of pending entry: 'Silence as Narrative Tool and T |
 | 2026-10-18 | Show, don't tell through gesture | Duplicate of pending entry: 'Show, don't tell through gestur |
+| 2026-10-18 | Show, don't tell through gesture | Duplicate of pending entry: 'Show, don't tell through gestur |
+| 2026-11-08 | Show, don't tell through gesture | Duplicate of pending entry: 'Show, don't tell through gestur |
 
 ## Craft candidates — grouped for review
 

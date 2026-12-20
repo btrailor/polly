@@ -2,18 +2,17 @@
 
 > **Auto-generated** from .context/STATE.md files.
 > **Do not edit manually** — run `node scripts/update-active-projects.js` or wait for cron.
-> **Last updated**: 2026-10-03 11:45 EDT
+> **Last updated**: 2026-12-20 12:45 EDT
 
 ## 🔥 Currently Active (0)
 
 _No projects currently active. Time to pick something up or start something new._
 
-## 🛑 Stalled (2)
+## 🛑 Stalled (1)
 
 _These projects haven't seen work in 8–90 days. Consider reviving or parking them._
 
-- **The Underlight** — last worked 2026-08-08 (56d). No blocker recorded.
-- **Output Engines** — last worked 2026-08-02 (62d). No blocker recorded.
+- **Factory** — last worked 2026-10-27 (54d). No blocker recorded.
 
 ## ⏳ On Deck (from state files) (1)
 
