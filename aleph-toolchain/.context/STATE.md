@@ -435,7 +435,15 @@ $ cmp aleph-bees.bin <reference>/aleph-bees.bin  -> IDENTICAL
 ```
 
 **This is the headline result: a native arm64 macOS AVR32 toolchain reproduces the Docker
-reference firmware byte-for-byte.** Port script:
+reference firmware byte-for-byte.**
+
+**Runtime dependency to know about when adopting:** unlike the reference Linux build (which links
+GMP/MPFR/MPC statically), the native build links Homebrew's **GMP and MPFR dynamically** —
+`libgmp.10.dylib` and `libmpfr.6.dylib` via Homebrew's stable `opt/` paths. MPC is not linked
+(GCC 4.4.7 does not use it). Routine `brew upgrade`s keep those sonames, so the toolchain keeps
+working; a *major* soname change would break it. Relink statically if a hermetic toolchain is wanted.
+
+Port script:
 `/Users/brettgershon/aleph-toolchain-spike/build-avr32-toolchain-343820.sh`.
 A clean rebuild inside `aleph-builder` also yields `008854dc…`, confirming the reference itself
 is reproducible.

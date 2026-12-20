@@ -294,6 +294,27 @@ $ cmp aleph-bees.bin  <reference>/aleph-bees.bin   -> IDENTICAL
 **This is the headline result: a native arm64 macOS AVR32 toolchain reproduces the Docker
 reference firmware byte-for-byte.** See §7 for the macOS-specific fixes the port required.
 
+**Runtime dependency (matters for adoption).** The natively-built toolchain is *not* fully static —
+unlike the reference Linux build, which links GMP/MPFR/MPC statically. On this host:
+
+```
+$ otool -L avr32-tools-343820/libexec/gcc/avr32/4.4.7/cc1
+    /usr/lib/libiconv.2.dylib
+    /opt/homebrew/opt/mpfr/lib/libmpfr.6.dylib
+    /opt/homebrew/opt/gmp/lib/libgmp.10.dylib
+    /usr/lib/libSystem.B.dylib
+```
+
+- `libmpc` is **not** linked — GCC 4.4.7 does not use MPC.
+- GMP and MPFR resolve through Homebrew's stable `opt/` symlinks, and the **sonames**
+  (`libgmp.10.dylib`, `libmpfr.6.dylib`) are what is recorded in the binary, not the Cellar
+  version. A routine `brew upgrade` that bumps GMP 6.3 → 6.4 or MPFR 4.2 → 4.3 keeps those sonames,
+  so the toolchain keeps working. A *major* soname change would break it.
+- The `jsnyder`-flavor build (`avr32-tools-src`) has the same property.
+- **If a hermetic toolchain is wanted**, relink against static GMP/MPFR (or vendor them), as the
+  `lmorrisonnautel` Debian recipe does (`make_static -all-static`). That is a packaging decision,
+  not a blocker: the current toolchain runs and produces byte-identical firmware.
+
 ### 5.3 The 21-byte delta — root cause (fully isolated)
 
 The naive port produced a firmware that differs from the reference by **21 bytes** across
