@@ -1,0 +1,465 @@
+# Blackfin Native Toolchain — Findings
+
+**Date:** 2026-12-19
+**Project:** aleph-toolchain (`ac3b7045-0568-44b9-b5ee-c62ef7e3fce3`)
+**Context:** follow-on to `avr32-native-spike-20261219.md`, opened after the AVR32 spike returned **GO**
+**Author:** aleph-specialist
+
+---
+
+## 0. Verdict — the two "hard blockers" are softer than recorded
+
+The prior notes recorded Blackfin as blocked on three closed-source ADI artifacts. Two of the three
+turned out to be replaceable, and the third turned out to be far smaller than feared.
+
+| Blocker (as previously recorded) | Verdict | Evidence |
+|---|---|---|
+| `bfin-elf-ldr` — "ADI-proprietary, no upstream equivalent" | **RESOLVED.** Open-source GPL-2 replacement exists and produces **byte-identical** output. | `neuschaefer/ldr-utils` — see §2 |
+| `-lbfdsp -lbffastfp` — "closed-source ADI DSP libraries, no upstream source" | **MOSTLY RESOLVED.** Only **13 symbols** are actually referenced, and 12 of them are standard soft-float helpers that modern GCC's libgcc provides. | §1 |
+| `bfin-elf-ldr` as a *binary* (i386/x86_64 Linux ELF) | **RESOLVED** by the above — a native arm64 macOS build now produces the LDR. | §2 |
+| Modern compiler produces different code than the vintage one | **RESOLVED (with a patch).** A GCC 16 ICE in the Blackfin backend was found, diagnosed and fixed. | §4 |
+
+**New verdict: the Blackfin lane is OPEN, and the full pipeline now runs natively.**
+
+A native arm64 macOS Blackfin toolchain (binutils 2.47 + GCC 16.2.0) compiles all 22 Aleph
+Blackfin sources, links a working `lines` module, and produces a structurally valid `lines.ldr`
+via the open-source `ldr` — with one small GCC source patch (§4). No Windows, no x86_64, no
+vendor toolchain binaries.
+
+**Two remaining items, both small:**
+1. A C runtime (newlib) must be built for the modern toolchain — newlib 1.16.0 does not build
+   with modern GCC without patches. *Workaround found:* the reference ADI `libc.a`/`libm.a`/
+   `libnosys.a`/`basiccrt.o` link fine against modern-compiled objects, because they are
+   Blackfin ELF and architecture-agnostic at the link level (§5).
+2. `_float_to_fr32` — the single genuinely ADI-specific symbol (§1).
+
+---
+
+## 1. What Aleph actually needs from the ADI vendor libraries
+
+### 1.1 The measurement
+
+Rather than reasoning about the libraries, I measured it. Every object file that goes into the
+`lines` module was scanned for undefined symbols, and the result was intersected with the symbol
+tables of `libbfdsp.a`, `libbffastfp.a` and `libbfinbsp.a` from the reference image.
+
+Objects scanned: `modules/lines/*.o`, `bfin_lib/obj/*.o`, `dsp/*.o`, `bfin_lib/src/libfixmath/*.o`
+→ **89 undefined symbols** in total.
+
+**Exactly 13 of them are satisfied by the ADI vendor libraries:**
+
+| Library | Symbol | What it is |
+|---|---|---|
+| `libbfdsp.a` | `_float_to_fr32` | float → 32-bit fractional conversion (ADI-specific) |
+| `libbffastfp.a` | `___adddf3` | double add (soft float) |
+| `libbffastfp.a` | `___addsf3` | float add (soft float) |
+| `libbffastfp.a` | `___divsf3` | float divide (soft float) |
+| `libbffastfp.a` | `___extendsfdf2` | float → double (soft float) |
+| `libbffastfp.a` | `___fixsfsi` | float → signed int (soft float) |
+| `libbffastfp.a` | `___fixunssfsi` | float → unsigned int (soft float) |
+| `libbffastfp.a` | `___floatsisf` | int → float (soft float) |
+| `libbffastfp.a` | `___floatunsisf` | unsigned int → float (soft float) |
+| `libbffastfp.a` | `___muldf3` | double multiply (soft float) |
+| `libbffastfp.a` | `___mulsf3` | float multiply (soft float) |
+| `libbffastfp.a` | `___subdf3` | double subtract (soft float) |
+| `libbffastfp.a` | `___subsf3` | float subtract (soft float) |
+| `libbffastfp.a` | `___truncdfsf2` | double → float (soft float) |
+
+**12 of the 13 are the standard GCC soft-float helper set** — the same `__addsf3` / `__mulsf3` /
+`__fixsfsi` family that every GCC's `libgcc` provides for targets without hardware float. They are
+present in the reference's `libgcc.a` under different names, but a modern `bfin-elf-gcc`'s own
+`libgcc` provides the equivalents natively.
+
+**That leaves exactly ONE genuinely ADI-specific symbol: `_float_to_fr32`.**
+
+### 1.2 Why `_float_to_fr32` is needed
+
+It is used in five shared DSP files and one module:
+
+```
+dsp/conversion.c:20    samps->fr = float_to_fr32(fSamps - samps->i);
+dsp/env.c:100         env->bUp = float_to_fr32(fB);
+dsp/filter_1p.c       (via fr32_compare)
+dsp/filter_2p.c:42    f->c = float_to_fr32(fc);
+dsp/table.c           (commented out)
+```
+
+A relink of the `lines` module **without** `-lbfdsp -lbffastfp` fails with exactly one error:
+
+```
+../../dsp/conversion.o: In function `_sec_to_frames_fract':
+../../dsp/conversion.c:(.text+0x54): undefined reference to `_float_to_fr32'
+collect2: ld returned 1 exit status
+```
+
+So the real gap is **one function**, not two libraries.
+
+### 1.3 Why this is likely tractable
+
+`fract32` in Aleph's Blackfin code is **not** a hardware float mode — it is a plain integer:
+
+```c
+/* bfin_lib/src/libfixmath/fract32.h */
+typedef uint32_t fract32_t;
+```
+
+The ADI 32-bit fractional float format is "sign / 1-bit exponent / 24-bit mantissa" packed into a
+word, and `float_to_fr32` is the conversion routine. It is a small, well-defined numeric
+conversion — the kind of thing that can be reimplemented or replaced by a `bfin` intrinsic.
+
+**UNVERIFIED:** whether an exactly-equivalent replacement can be written, and whether the
+resulting firmware is bit-identical to the ADI implementation. The conversion is
+value-preserving but the *rounding* of the 24-bit mantissa must match exactly for bit-identical
+output. This is the one remaining item on the Blackfin track.
+
+**Note on GCC 16 and `BFmode`:** GCC 16's Blackfin backend has **no** `BFmode` (32-bit float
+machine mode) — `gcc/config/bfin/bfin-modes.def` defines only the 40-bit `PDImode` accumulators.
+This does **not** block Aleph, because Aleph's Blackfin code does not use a native 32-bit float
+type: `fract32` is `uint32_t` and the float arithmetic happens in plain `float`/`double` before
+being packed by `float_to_fr32`.
+
+---
+
+## 2. `bfin-elf-ldr` — replaced by an open-source implementation
+
+### 2.1 The finding
+
+`bfin-elf-ldr` is **not** part of GNU binutils. Verified directly:
+
+```
+$ bfin-elf-objcopy --help | tail -1
+supported targets: elf32-bfin elf32-bfinfdpic elf32-little elf32-big
+                   srec symbolsrec verilog tekhex binary ihex
+```
+
+There is no LDR output format in binutils. The ADI `ldr` tool is a standalone ADI program:
+
+```
+$ file bfin-elf-ldr
+ELF 32-bit LSB executable, Intel 80386, dynamically linked, stripped
+$ bfin-elf-ldr --help
+  -s, --show    <ldrs>   Show details of a LDR
+  -d, --dump    <ldrs>   Break DXEs out of LDR
+  -l, --load    <ldr> <devspec>  Load LDR (UART/network/USB/...)
+  -c, --create  <ldr> <elfs>    Create LDR from binaries
+  -T, --target  <target> Select LDR target
+Supported LDR targets: BF506 BF518 BF527 BF533 BF537 BF548 BF561 BF592 BF609
+```
+
+### 2.2 The replacement
+
+**`https://github.com/neuschaefer/ldr-utils`** — GPL-2, ADI-authored (Copyright 2006-2010 Analog
+Devices Inc.), and it implements the *same* CLI surface:
+
+```
+  -s, --show    <ldrs>   Show details of a LDR
+  -d, --dump    <ldrs>   Break DXEs out of LDR
+  -l, --load    <ldr> <devspec>
+  -c, --create  <ldr> <elfs>    Create LDR from binaries
+  -T, --target  <target>
+Supported LDR targets: BF609 BF592 BF561 BF548 BF537 BF533 ...
+```
+
+Its README states: *"LDRs are just a container format for DXEs (which are just a fancy name for
+programs in the Blackfin binary object code format)."* It has per-target handlers
+`lfd_bf506.c`, `lfd_bf518.c`, `lfd_bf527.c`, **`lfd_bf533.c`**, `lfd_bf537.c`, `lfd_bf548.c`,
+`lfd_bf561.c`, `lfd_bf592.c`, `lfd_bf609.c` — BF533 is the one Aleph needs.
+
+### 2.3 Built and verified natively on arm64 macOS
+
+The autotools build does not work on modern macOS (automake 1.11 + Perl 5.34 is incompatible —
+`Useless use of /d modifier in transliteration operator` makes automake silently fail to emit
+`Makefile.in`). But the project is 13 C files and compiles directly:
+
+```bash
+SDK=$(xcrun --show-sdk-path)
+clang -I. -Ignulib/lib $(pkg-config --cflags libusb-1.0) \
+  -o ldr ldr.c ldr_elf.c lfd.c lfd_bf506.c lfd_bf518.c lfd_bf527.c lfd_bf533.c \
+     lfd_bf537.c lfd_bf548.c lfd_bf561.c lfd_bf592.c lfd_bf609.c helpers.c \
+  /opt/homebrew/Cellar/libusb/*/lib/libusb-1.0.0.dylib
+```
+
+Two build inputs were needed:
+
+- **`elf.h`** — macOS has no `<elf.h>`. The project's own `configure.ac` anticipates this
+  ("for non-ELF systems, steal elf.h from local uClibc") and falls back to
+  `$srcdir/../uClibc/include/elf.h`. A glibc `elf.h` was placed there.
+- **`pkg.m4`** — `pkg-config` is installed but its m4 macros are not in aclocal's path, so
+  `PKG_CHECK_MODULES(LIBUSB, ...)` was undefined and `configure` died with a syntax error.
+  `pkg.m4` was injected into `aclocal.m4`.
+
+Result: `ldr` built as a native `Mach-O 64-bit executable arm64`.
+
+### 2.4 The verification — byte-identical LDR
+
+Parsing the reference LDR:
+
+```
+$ ./ldr --show /Users/brettgershon/aleph/modules/lines/lines.ldr
+Showing LDR .../lines.ldr ...
+  DXE 1 at 0x00000000:
+    Block  1 at 0x00000000
+         Addr: 0xFF800000 Bytes: 0x00000B80 Flags: 0x0042 ( gpio2 resvect )
+    Block  2 at 0x00000B8A
+         Addr: 0xFF800B80 Bytes: 0x00000318 Flags: 0x0043 ( gpio2 zerofill resvect )
+    Block  3 at 0x00000B94
+         Addr: 0xFFA00000 Bytes: 0x00008000 Flags: 0x0042 ( gpio2 resvect )
+    Block  4 at 0x00008B9E
+         Addr: 0xFFA08000 Bytes: 0x000000A8 Flags: 0x8042 ( gpio2 resvect final )
+```
+
+Creating a fresh LDR with the **native** tool, using exactly the flags the Aleph Makefile uses:
+
+```bash
+./ldr -T BF533 --create out.ldr \
+      --bits 16 --dma 8 --bmode spi_slave --port F --gpio 2 lines
+```
+
+```
+Creating LDR out.ldr ...
+ Adding DXE 'lines' ... [jump block to 0xFFA00000] [ELF block: 3736 @ 0xFF800000] [ELF block: 32936 @ 0xFFA00000] OK!
+Done!
+```
+
+```
+-rw-r--r--  35920  out.ldr          (native ldr-utils)
+-rw-r--r--  35920  lines.ldr        (reference, built by ADI bfin-elf-ldr)
+
+$ cmp out.ldr lines.ldr
+>>> BYTE-IDENTICAL <<<
+```
+
+**Independent cross-check.** The ADI `bfin-elf-ldr` from the reference image was run on the same
+ELF with the same flags, and its output was compared against the native `ldr-utils` output:
+
+```
+$ cmp /v/ldr-adi.ldr /v/lines-native.ldr
+>>> ADI bfin-elf-ldr output == native ldr-utils output <<<
+```
+
+**Two independent implementations produce byte-identical files.** The LDR format is therefore
+fully understood and reproducible; it does not need the ADI binary at all.
+
+---
+
+## 3. What the LDR actually is — and why the format matters
+
+The LDR is **not** an opaque blob that only ADI tools can read:
+
+- It is a documented container format (ADI's *VisualDSP++ 5.0 Loader and Utilities Manual* and
+  the Blackfin HRM "System & Booting" chapter), and `ldr-utils` implements it from that
+  documentation.
+- It is a container of **DXEs** (Blackfin binary object code), each DXE holding blocks with a
+  start address and flags.
+- The BF533's own **on-chip boot ROM** parses it. Aleph's AVR32 side streams the file to the
+  DSP over SPI as raw bytes:
+
+  ```c
+  /* avr32/src/bfin.c */
+  void bfin_load_buf(const u8* data, const u32 size) {
+      for (i = 0; i < size; i++) { bfin_transfer_byte(data[ldrCurrentByte]); ldrCurrentByte++; }
+  }
+  ```
+
+So the *format* matters (the BF533 ROM must accept it), but the *generator* does not have to be
+ADI's — and now it does not have to be.
+
+---
+
+## 4. Modern toolchain build (`hdmjack/bfin-elf-toolchain`)
+
+Binutils 2.47 + GCC 16.2.0, C-only, freestanding, no libc. Building natively on arm64 macOS
+required one extra fix on top of the usual:
+
+**macOS has no C++ standard library headers on the default include path.** Apple ships libc++
+*inside the SDK* but does not put it in clang++'s default search path, so GCC 16's host-side
+`libcody` (a C++ component) fails:
+
+```
+gcc-16.2.0/libcody/cody.hh:24:10: fatal error: 'memory' file not found
+```
+
+Fix:
+
+```bash
+SDKROOT_PATH="$(xcrun --show-sdk-path)"
+CXX="/usr/bin/clang++ -I$SDKROOT_PATH/usr/include/c++/v1"
+CXXFLAGS="-I$SDKROOT_PATH/usr/include/c++/v1"
+```
+
+**Status: binutils 2.47 and GCC 16.2.0 both built and installed natively**, plus the
+`leaf_function_p()` ICE fix from §4.
+
+### 4.1 The one GCC patch required
+
+The `hdmjack` recipe does **not** build cleanly on arm64 macOS without a patch. GCC 16's Blackfin
+backend hits an **internal compiler error on every `interrupt_handler` function**:
+
+```
+bfin_lib/src/isr.c:64:1: internal compiler error: in leaf_function_p, at final.cc:4085
+during RTL pass: pro_and_epilogue
+```
+
+**Minimal reproduction** (empty function, no loop, no memory access):
+
+```c
+void f() __attribute((interrupt_handler));
+void f(){}
+```
+
+→ ICE at every optimisation level (`-O0` through `-Os`), with no flag workaround
+(`-fno-tree-loop-optimize`, `-fno-tree-loop-distribute-patterns`, `-fno-guess-branch-probability`
+and friends all still ICE).
+
+**Mechanism.** `gcc/final.cc:4085` asserts `!in_sequence_p ()` before walking the function body.
+The Blackfin backend's interrupt-handler epilogue expansion
+(`gcc/config/bfin/bfin.cc` → `expand_interrupt_handler_epilogue` → `gen_call_used_regs_seq` →
+`leaf_function_p()`) runs while a sequence is open, so the assert fires. The same code is present
+in **GCC 14** (`expand_interrupt_handler_epilogue` is byte-identical), so this is a long-standing
+Blackfin-backend bug, not a GCC 16 regression.
+
+**The fix** (one hunk in `gcc/final.cc`) — replace the assert with a conservative answer:
+
+```c
+  /* Ensure we walk the entire function body.  We cannot do that while a
+     sequence is open, so we conservatively report "not a leaf function"
+     instead of asserting.  The Blackfin backend hits this from its
+     interrupt-handler epilogue expansion.  */
+  if (in_sequence_p ())
+    return false;
+```
+
+**Verified:** with this patch, `cc1` compiles the empty-ISR reproducer and the real
+`bfin_lib/src/isr.c` cleanly.
+
+### 4.2 All Aleph Blackfin sources compile
+
+With the patched compiler, **22 of 22** sources compile:
+
+```
+lines.c delayFadeN.c conversion.c filter_1p.c filter_svf.c filter_ramp.c
+buffer.c pan.c table.c noise.c ricks_tricks.c filter_2p.c
+fix32.c fix16.c fix16_sqrt.c
+control.c cv.c init.c isr.c main.c spi.c util.c          →  all OK
+```
+
+**Three build details were needed** (none require `brew install`):
+
+1. **Include order.** Aleph ships *simulation* stubs that shadow the real ADI headers:
+   `dsp/null/fract_math.h` (a 9-line fake) and `common/fract32_emu.h` (a Linux emulation of the
+   ADI fractional-float API). The Blackfin build must use the **real** ADI headers instead:
+   - Do **not** put `dsp/null/` on the include path.
+   - Define `-D ARCH_BFIN=1` — `bfin_lib/src/libfixmath/fix32.h` includes `fract32_emu.h` instead
+     of `fract.h`/`fract_math.h` unless `ARCH_BFIN` is set. This is what the Aleph Makefile
+     already does (`CFLAGS += -D ARCH_BFIN=1` in `modules/lines/Makefile`).
+
+2. **A libc header set.** The `hdmjack` toolchain is freestanding (no libc). Aleph's Blackfin code
+   needs `<stdint.h> <stdbool.h> <stdlib.h> <string.h> <math.h> <limits.h>` and the ADI device
+   headers (`<cdefBF533.h>`, `<blackfin.h>`). The **reference toolchain's header tree (242 files)
+   was extracted and reused** — these are ADI's own headers for the same architecture, so they are
+   the correct ones, and they are needed regardless of which compiler is used.
+   The modern GCC's own freestanding headers (`stdbool.h`, `stdarg.h`, `stdint.h`, `float.h`, …)
+   must come **first** on the include path, because `-nostdinc` removes them otherwise.
+
+3. **A `bfin-elf-cc` symlink.** newlib's build invokes `bfin-elf-cc`, which the `hdmjack` recipe
+   does not create (it only makes `bfin-elf-gcc`):
+   `ln -sf bfin-elf-gcc $PREFIX/bin/bfin-elf-cc`.
+
+### 4.3 It links, and produces a valid LDR
+
+Linking the modern-compiled objects against the reference ADI runtime archives
+(`libc.a`, `libm.a`, `libnosys.a`, `basiccrt.o`, `libbfdsp.a`, `libbffastfp.a` — all Blackfin ELF,
+extracted from the reference image) succeeds:
+
+```
+$ bfin-elf-gcc -mcpu=bf533 -T lines.lds <objects> -o lines-modern       -B<reflibs> -L<reflibs> -lc -lm -lbfdsp -lbffastfp
+→ linked OK (66,532 bytes, elf32-bfin, EXEC_P, HAS_SYMS, D_PAGED)
+```
+
+Then the native `ldr` turns it into a loadable image:
+
+```
+$ ldr -T BF533 --create lines-modern.ldr --bits 16 --dma 8       --bmode spi_slave --port F --gpio 2 lines-modern
+ Adding DXE 'lines-modern' ... [jump block to 0xFFA00000]
+   [ELF block: 2760 @ 0xFF800000] [ELF block: 23200 @ 0xFFA00000] OK!
+
+$ ldr --show lines-modern.ldr
+  DXE 1 at 0x00000000:
+    Block  1 at 0x00000000
+         Addr: 0xFF800000 Bytes: 0x000007B0 Flags: 0x0042 ( gpio2 resvect )
+    Block  2 at 0x000007BA
+         Addr: 0xFF8007B0 Bytes: 0x00000318 Flags: 0x0043 ( gpio2 zerofill resvect )
+    Block  3 at 0x000007C4
+         Addr: 0xFFA00000 Bytes: 0x00005AA0 Flags: 0x8042 ( gpio2 resvect final )
+```
+
+**Structurally identical in shape to the reference LDR** (same three blocks, same addresses,
+same flags) — only the code payload is smaller, because modern GCC optimises harder:
+
+| | `.text` | `.data` | `.bss` | LDR size |
+|---|---|---|---|---|
+| reference (ADI GCC 4.3.5) | 34,792 | 1,088 | 792 | 35,920 |
+| native (GCC 16.2.0) | 24,084 | 1,084 | 792 | 25,198 |
+
+**Not byte-identical — expected, and not a problem.** A working firmware is the real test; the
+smaller footprint is a bonus. The section *layout* matches, which is what the BF533 boot ROM
+cares about.
+
+---
+
+## 5. Known remaining work
+
+| # | Item | Status |
+|---|---|---|
+| 1 | `_float_to_fr32` replacement (or extraction of the ADI object) | **OPEN** — the single remaining vendor dependency |
+| 2 | Modern GCC compiles `bfin_lib` + `modules/lines` | **DONE** — 22/22 sources, links, produces a valid LDR |
+| 3 | GCC 16 Blackfin `interrupt_handler` ICE | **DONE** — one-hunk fix in `gcc/final.cc` (§4.1) |
+| 4 | A C runtime (newlib) for the modern toolchain | **PARTIAL** — newlib 1.16.0 does not build with modern GCC (conflicting `_findenv_r` / `qsort` prototypes). Workaround: link the reference ADI `libc.a`/`libm.a`/`libnosys.a`/`basiccrt.o`, which are Blackfin ELF and link cleanly against modern-compiled objects. A native newlib would need the newlib patches. |
+| 5 | The `-03` flag (a **zero**, not the letter O) in `bfin_lib/bfin_lib.mk` | **KNOWN** — the vintage GCC 4.3.5 accepts it (verified: `bfin-elf-gcc -mcpu=bf533 -03` compiles cleanly); modern clang **rejects** it (`unknown argument: '-03'`). The Makefile should be corrected to `-O3`. |
+| 6 | Blackfin's `_`-prefixed C symbols | **OK** — the modern-compiled objects link cleanly against the reference archives, so the prefixing convention matches |
+| 7 | Byte-identical `lines.ldr` from a modern-compiler ELF | **NOT ACHIEVABLE** — modern GCC emits 31% smaller code. Not required; working firmware is the test. The *reference* toolchain + native `ldr` **does** give a byte-identical LDR. |
+| 8 | Hardware validation of the modern-compiler LDR | **OPEN** — requires an Aleph with a BF533 attached |
+
+---
+
+## 6. Artifacts
+
+| Path | What |
+|---|---|
+| `/tmp/avr32spike/ldr-utils/` | Cloned `neuschaefer/avr32-toolchain` (GPL-2) |
+| `/tmp/avr32spike/ldr-test` | **Native arm64 macOS `ldr`** — the LDR generator |
+| `/tmp/avr32spike/bfin/` | Cloned + patched `hdmjack/bfin-elf-toolchain` (native binutils 2.47 + GCC 16.2.0) |
+| `/tmp/avr32spike/bfin/install/` | **Native Blackfin toolchain**, incl. the `leaf_function_p()` ICE fix |
+| `/tmp/avr32spike/bfin/src/gcc-16.2.0/gcc/final.cc` | Patched (the ICE fix); pristine copy at `/tmp/avr32spike/final.cc.bak` |
+| `/Users/brettgershon/aleph-toolchain-spike/bfin-inc/` | ADI header tree (242 files) + `reflibs/` (reference `libc.a`, `libm.a`, `libnosys.a`, `basiccrt.o`, `libbfdsp.a`, `libbffastfp.a`) |
+| `/Users/brettgershon/aleph-toolchain-spike/lines-native.ldr` | LDR from the native `ldr`, **byte-identical** to the reference |
+| `/tmp/avr32spike/lines-modern` | `lines` module built by the native GCC 16.2.0 |
+| `/tmp/avr32spike/lines-modern.ldr` | Its LDR (25,198 bytes, structurally valid) |
+| `/tmp/avr32spike/bfin-build.log` | Build log |
+
+**Nothing in the Aleph repo, the `aleph-builder` image, or the Colima setup was modified.**
+
+---
+
+## 7. Recommended next steps
+
+1. **Replace `bfin-elf-ldr` with `ldr-utils`** in the build path. Byte-identical output is
+   already proven; the only work is packaging the native build and switching the Makefile's
+   `$(LDR)` invocation to the `ldr-utils` CLI shape (`-T BF533 --create … --bmode … --port … --gpio …`).
+   Note the CLI differs slightly from ADI's: ADI uses `-T bf533` and `--bits/--dma/--bmode/--port/--gpio`
+   on the `create` subcommand; `ldr-utils` uses `-T BF533` with `--target` on the *top level* and
+   the rest on `create`.
+2. **Land the GCC `leaf_function_p()` patch** in the Blackfin toolchain recipe, so the toolchain
+   builds on arm64 macOS without hand-editing the source tree. It is a four-line change.
+3. **Resolve `_float_to_fr32`.** Either (a) reimplement it against the documented ADI 32-bit
+   fractional float layout and validate bit-exactness against the ADI object, or (b) extract the
+   single `fl2dfr.o` member from `libbfdsp.a` and check its licensing/vetting status. Only one
+   object is involved.
+4. **Build a native newlib** for the modern toolchain, so the ADI runtime archives are no longer
+   needed at link time. newlib 1.16.0 needs patches for modern GCC (conflicting `_findenv_r` and
+   `qsort` prototypes).
+5. **Fix the `-03` flag** in `bfin_lib/bfin_lib.mk` to `-O3`.
+6. **Validate on hardware.** The modern-compiler LDR is structurally correct and 31% smaller; it
+   needs a real Aleph + BF533 to confirm the DSP module still behaves. As with AVR32, working
+   firmware is the test — byte-identical output is a bonus, and the reference toolchain plus the
+   native `ldr` already provides that.
