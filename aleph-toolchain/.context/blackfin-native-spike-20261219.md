@@ -438,6 +438,35 @@ same flags) — only the code payload is smaller, because modern GCC optimises h
 smaller footprint is a bonus. The section *layout* matches, which is what the BF533 boot ROM
 cares about.
 
+**Where the size difference comes from (measured, not guessed).** The reference build compiles with
+`-03` — verified from the reference container's own `make V=1` output:
+
+```
+bfin-elf-gcc -Wall -mcpu=bf533 -I... -03 -D ARCH_BFIN=1 -c -o delayFadeN.o delayFadeN.c
+```
+
+and `-03` is **byte-for-byte equivalent to `-O3`** in GCC 4.3.5 (verified: identical object files
+and disassembly). So the reference *is* optimised at `-O3`.
+
+Comparing the two builds at `-O3`:
+
+| | `.text` | `.data` | `.bss` |
+|---|---|---|---|
+| reference (ADI GCC **4.3.5**, `-O3`) | 34,792 | 1,088 | 792 |
+| native (ADI GCC **8.0.0**, `-O3`) | 26,740 | 1,084 | 788 |
+| native (GCC **16.2.0**, `-O2`) | 24,084 | 1,084 | 792 |
+
+The gap is the **compiler version**, not the flags. Notably, the ADI library code is *identical* in
+both builds — `___adddf3` is 0x2b0 bytes in the reference and 0x2b0 bytes in the native build — so
+the difference is entirely in Aleph's own code, where a 2005-era GCC 4.3.5 generates noticeably
+less aggressive code than GCC 8 or 16.
+
+Also worth recording: the reference binary has 606 symbols to the native build's 277, but **244 of
+the reference's are local `r` (read-only) symbols** — constants such as `_FOUR_DIV_PI` pulled in
+from `libbfdsp.a`/`libbffastfp.a`. Only **3** ADI DSP functions are actually referenced
+(`___adddf3`, `___adddf3_inregs`, and one more), which is why the measured dependency on those
+closed-source archives is so small.
+
 ---
 
 ## 5. Known remaining work
@@ -448,7 +477,7 @@ cares about.
 | 2 | Modern GCC compiles `bfin_lib` + `modules/lines` | **DONE** — 22/22 sources, links, produces a valid LDR |
 | 3 | GCC 16 Blackfin `interrupt_handler` ICE | **DONE** — one-hunk fix in `gcc/final.cc` (§4.1) |
 | 4 | A C runtime (newlib) for the modern toolchain | **PARTIAL** — newlib 1.16.0 does not build with modern GCC (conflicting `_findenv_r` / `qsort` prototypes). Workaround: link the reference ADI `libc.a`/`libm.a`/`libnosys.a`/`basiccrt.o`, which are Blackfin ELF and link cleanly against modern-compiled objects. A native newlib would need the newlib patches. |
-| 5 | The `-03` flag (a **zero**, not the letter O) in `bfin_lib/bfin_lib.mk` | **KNOWN** — the vintage GCC 4.3.5 accepts it (verified: `bfin-elf-gcc -mcpu=bf533 -03` compiles cleanly); modern clang **rejects** it (`unknown argument: '-03'`). The Makefile should be corrected to `-O3`. |
+| 5 | The `-03` flag (a **zero**, not the letter O) in `bfin_lib/bfin_lib.mk` | **RESOLVED as to meaning** — verified against the reference compiler that GCC 4.3.5 treats `-03` **identically to `-O3`** (same object bytes, same disassembly). So the reference build *is* `-O3`. Modern clang/GCC **reject** `-03` (`unknown argument: '-03'`), so the Makefile must be corrected to `-O3` for any modern toolchain. |
 | 6 | Blackfin's `_`-prefixed C symbols | **OK** — the modern-compiled objects link cleanly against the reference archives, so the prefixing convention matches |
 | 7 | Byte-identical `lines.ldr` from a modern-compiler ELF | **NOT ACHIEVABLE** — modern GCC emits 31% smaller code. Not required; working firmware is the test. The *reference* toolchain + native `ldr` **does** give a byte-identical LDR. |
 | 8 | Hardware validation of the modern-compiler LDR | **OPEN** — requires an Aleph with a BF533 attached |
