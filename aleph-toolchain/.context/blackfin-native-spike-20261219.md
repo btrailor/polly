@@ -464,6 +464,7 @@ cares about.
 | `/tmp/avr32spike/bfin/` | Cloned + patched `hdmjack/bfin-elf-toolchain` (native binutils 2.47 + GCC 16.2.0) |
 | `/tmp/avr32spike/bfin/install/` | **Native Blackfin toolchain**, incl. the `leaf_function_p()` ICE fix |
 | `/tmp/avr32spike/bfin/src/gcc-16.2.0/gcc/final.cc` | Patched (the ICE fix); pristine copy at `/tmp/avr32spike/final.cc.bak` |
+| `/tmp/avr32spike/bfinplus/` | Cloned **`deanm1278/blackfin-plus-gnu`** — ADI's own GCC 8.0.0 + binutils-gdb + newlib + uClibc source trees |
 | `/Users/brettgershon/aleph-toolchain-spike/bfin-inc/` | ADI header tree (242 files) + `reflibs/` (reference `libc.a`, `libm.a`, `libnosys.a`, `basiccrt.o`, `libbfdsp.a`, `libbffastfp.a`) |
 | `/Users/brettgershon/aleph-toolchain-spike/lines-native.ldr` | LDR from the native `ldr`, **byte-identical** to the reference |
 | `/tmp/avr32spike/lines-modern` | `lines` module built by the native GCC 16.2.0 |
