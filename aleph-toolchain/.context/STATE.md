@@ -612,6 +612,40 @@ The residual ≤1 LSB disagreement is because **Aleph's two host models disagree
 `qemu-system-blackfin` is not installed and not yet approved). The host-side decode validates the
 algorithm, not the exact instruction semantics of `ASHIFT … (S)`.
 
+### UPDATE 2026-12-20 (later) — BIT-IDENTICAL PROVEN EXHAUSTIVELY
+
+The reimplementation is now proven **byte-identical to ADI's `_float_to_fr32` across every one of
+the 4,278,190,082 non-NaN IEEE-754 bit patterns** (all 2³² patterns; 16,777,214 NaN payloads
+excluded as non-numeric). **0 mismatches.**
+
+**Oracle:** QEMU has no Blackfin target in *any* version (upstream removed `bfin_evb` in QEMU 6.0;
+measured Homebrew 11.2 and Debian 5.2 — both absent; Homebrew does not build linux-user targets).
+The oracle came from the recovered ADI tree itself: `blackfin-plus-gnu` ships a complete
+Blackfin instruction-set simulator at `binutils-gdb/sim/bfin/`, **built natively on arm64 macOS**.
+
+**Proof method:** an instruction-level model of the vendor binary was built from the disassembly
+of `fl2dfr.o` plus ADI's own simulator semantics for each instruction (EXTRACT field layout,
+saturating ASHIFT, signed/unsigned compares, ABS saturation), then compared against the C
+reimplementation over the entire input space. Two encodings were confirmed byte-for-byte by
+assembling both variants with the recovered ADI assembler:
+
+- `R0 = R3 << 0x1f` → `82 c6 fb 80` — matches the vendor binary; the `(S)` form is
+  `82 c6 fb 40`, so the vendor uses a **plain logical** shift, not a saturating one
+- `R0 = EXTRACT (R0, R1.L)` → `0a c6 08 04` — matches the vendor binary
+
+`ABS` saturates (`ABS(0x80000000) == 0x7fffffff`) — that was the last behavioural difference and
+is why the positive saturation path yields `INT_MAX`.
+
+**Consequence: the ADI vendor archives are no longer needed to build Aleph's Blackfin firmware.**
+The module already links with zero ADI archives (`float_to_fr32.c` + native libgcc/newlib).
+
+**Build notes for the simulator** (for anyone repeating): `sim/` needs its own `configure` run;
+`libbfd.a` and `libopcodes.a` must be built first with `MAKEINFO=true` (the `all` targets fail on
+the texinfo `info` target); `sim/bfin/version.c` must be generated via
+`sh gdb/common/create-version.sh gdb bfin-elf bfin-elf version.c`; the link target is `run`.
+
+---
+
 ### Modern toolchain — built natively, with one GCC patch
 
 `hdmjack/bfin-elf-toolchain` (binutils 2.47 + GCC 16.2.0) builds on arm64 macOS after one
@@ -666,7 +700,8 @@ byte-identical LDR.
 2. Swap `bfin-elf-ldr` for `ldr-utils` in the build path (note the CLI differs slightly).
 3. **Replace `_float_to_fr32` with the now-decoded ~10-line implementation** (algorithm in
    `blackfin-native-spike-20261219.md` §1.5) — this is what removes the need to ship the
-   proprietary ADI archives. Optional: `brew install qemu` for bit-identity verification.
+   proprietary ADI archives. **DONE and PROVEN bit-identical** (§1.6): 0 mismatches over all
+   4,278,190,082 non-NaN float bit patterns.
 4. Build a native newlib so the ADI runtime archives are not needed at link time.
 5. Fix the `-03` flag in `bfin_lib/bfin_lib.mk` (a zero, not the letter O).
 6. Validate the modern-compiler LDR on hardware.
