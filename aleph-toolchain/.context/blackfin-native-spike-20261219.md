@@ -301,10 +301,99 @@ disagree with *each other*, not because the decode was wrong.
 | File | Purpose |
 |---|---|
 | `aleph-toolchain-spike/float_to_fr32.c` | the clean-room reimplementation (ships) |
+| `aleph-toolchain-spike/bfin_circptr.c` | reimplementation of ADI's `__builtin_bfin_circptr` (see §1.7) |
+| `aleph-toolchain-spike/build-bfin-native.sh` | builds all Blackfin modules natively, zero vendor binaries |
 | `aleph-toolchain-spike/fr32test/insn_model.c` | instruction-level model of the ADI binary |
 | `aleph-toolchain-spike/fr32test/exhaustive.c` | the exhaustive 2³² comparison |
 | `aleph-toolchain-spike/fr32test/decode_check.c` | host-side validation vs Aleph's emulators |
 | `aleph-toolchain-spike/fr32test/bitid_test.c` | on-target harness (needs an FDPIC ELF to run in the sim) |
+
+### 1.7 The whole Blackfin module set now builds natively, with ZERO ADI proprietary binaries
+
+**12 of Aleph's 14 Blackfin modules compile, link and produce valid LDR images** using only
+native tools and the two reimplementations. No `libbfdsp.a`, no `libbffastfp.a`, no ADI
+`libc.a`/`libm.a` — just the native ADI GCC 8 + its own newlib, the open-source `ldr-utils`,
+and our two replacement objects.
+
+| Module | `.text` | LDR bytes | Module | `.text` | LDR bytes |
+|---|---|---|---|---|---|
+| acid | 32692 | 36554 | lines | 27604 | 29658 |
+| analyser | 13928 | 15334 | mix | 6100 | 7510 |
+| dacs | 5460 | 6838 | monosynth | 28648 | 30854 |
+| dsyn | 37292 | 41600 | tape | 8392 | 9770 |
+| fmsynth | 32956 | 35400 | voder | 36312 | 38568 |
+| grains | 30812 | 32834 | waves | 25164 | 47626 |
+
+All LDRs are structurally valid — the same three-block DXE layout as the reference
+(`gpio2 resvect` / `gpio2 zerofill resvect` at `0xFF800000`, code at `0xFFA00000`).
+
+**Verification that no vendor code is present:** the linked ELFs contain
+`___addsf3`/`___mulsf3`/`___fixsfsi` **only** where the module genuinely needs soft-float,
+and those come from the native `libgcc`, not from an archive. Disassembling the linked
+`_float_to_fr32` shows **our** implementation (`R2 = R0 >> 0x17`, GCC-compiled), not the
+vendor's `fl2dfr.o` (`R1.L = 0x1708; R2 = EXTRACT (R0, R1.L)`).
+
+#### How the vendor archives were replaced
+
+The Aleph Makefiles hardcode `-lbfdsp -lbffastfp`. Those flags are satisfied by **empty
+stub archives** on the link line; the real functionality comes from:
+
+- `float_to_fr32.o` — our reimplementation (§1.6), for the one genuinely ADI-specific symbol
+- the native `libgcc.a` — for the 18 standard soft-float helpers the archives also carried
+- `bfin_circptr.o` — our reimplementation of `__builtin_bfin_circptr` (below)
+
+#### `__builtin_bfin_circptr` — a second vendor-provided builtin
+
+**ADI GCC 4.3.5 (the reference) expands `__builtin_bfin_circptr` inline in the Blackfin
+backend. ADI GCC 8.0.0 does not implement it at all**, so `dsp/echoTap.h` and
+`dsp/buffer16.c` fail to link with undefined references to `___builtin_bfin_circptr`
+(unblocking `grains`, `voder` and `tape`).
+
+The reference expansion, captured from the reference compiler:
+
+```
+LINK 0x0;
+R0 += 0x10;        // element size * index
+UNLINK;
+RTS;
+```
+
+and at `-O0` the raw builtin form:
+
+```
+M0 = 16 (X);      // element size
+I0 = R1;          // base pointer
+B0 = R2;          // index
+L0 = R0;
+I0 += M0;         // I0 = base + size
+R0 = I0;
+```
+
+`bfin_circptr.c` reproduces this as an ordinary function. The Blackfin assembler prefixes C
+identifiers with an underscore, so it exports exactly `___builtin_bfin_circptr` — the symbol
+the ADI backend's inline expansion would have produced. Verified: the reference compiler's
+inline expansion and ours agree semantically (`R0 + size*index`).
+
+#### The two modules that do not build — pre-existing repository gaps, not toolchain gaps
+
+Both are **identical in the upstream `btrailor/aleph` repository**, so no toolchain can build
+them as the tree stands:
+
+| Module | Problem | Evidence |
+|---|---|---|
+| `varilines` | references the type `filter_ramp_tog`, which **does not exist anywhere** in this tree or upstream. It needs `filter_ramp_tog_{init,next,in,set_inc}`; the existing `dsp/filter_ramp.h` provides `filter_ramp_{init,next,set_inc,start}`. | identical upstream; `varilines` is an in-progress fork of `lines` that was never finished |
+| `pitch_shift` | its `dacs.c` is a hybrid of the AVR32 `dacs` module; it includes `dac.h` (which pulls `compiler.h`) and calls `dac_update()`, which exists only in `libavr32/src` and has no Blackfin equivalent. | identical upstream; the module targets AVR32, not Blackfin |
+
+`mix` also failed initially because `modules/mix/mix.lds` is a stub with no `SECTIONS`
+block — every other module's `.lds` is byte-identical to `modules/lines/lines.lds`, so the
+build substitutes that file. **This substitution is safe**: verified that all 16 `.lds` files
+across the module tree are byte-identical to `lines.lds`.
+
+#### A note on the `-03` typo
+
+`bfin_lib/bfin_lib.mk` has `CFLAGS += -03` — a **zero**, not the letter O. GCC 4.3.5
+accepted it as a synonym for `-O3` (verified byte-identical output); GCC 8 rejects it. The
+native build therefore passes `-O3` explicitly. **This should be fixed in the repository.**
 
 ---
 

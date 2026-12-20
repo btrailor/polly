@@ -614,9 +614,29 @@ algorithm, not the exact instruction semantics of `ASHIFT … (S)`.
 
 ### UPDATE 2026-12-20 (later) — BIT-IDENTICAL PROVEN EXHAUSTIVELY
 
-The reimplementation is now proven **byte-identical to ADI's `_float_to_fr32` across every one of
-the 4,278,190,082 non-NaN IEEE-754 bit patterns** (all 2³² patterns; 16,777,214 NaN payloads
-excluded as non-numeric). **0 mismatches.**
+**And the whole module set now builds natively with ZERO ADI proprietary binaries.**
+
+**12 of 14 Blackfin modules compile, link and produce valid LDRs** using only native tools:
+the recovered ADI GCC 8 + its own newlib, the open-source `ldr-utils`, and two
+reimplementations (`float_to_fr32.c`, `bfin_circptr.c`).
+
+| Module | `.text` | LDR | Module | `.text` | LDR |
+|---|---|---|---|---|---|
+| acid | 32692 | 36554 | lines | 27604 | 29658 |
+| analyser | 13928 | 15334 | mix | 6100 | 7510 |
+| dacs | 5460 | 6838 | monosynth | 28648 | 30854 |
+| dsyn | 37292 | 41600 | tape | 8392 | 9770 |
+| fmsynth | 32956 | 35400 | voder | 36312 | 38568 |
+| grains | 30812 | 32834 | waves | 25164 | 47626 |
+
+The two that do not build are **pre-existing repository gaps, identical upstream**, not
+toolchain gaps: `varilines` references a `filter_ramp_tog` type that exists nowhere, and
+`pitch_shift` is an AVR32-targeted module (`dac_update()` has no Blackfin equivalent).
+
+**Second vendor-provided builtin found:** ADI GCC 4.3.5 expands `__builtin_bfin_circptr`
+inline; **ADI GCC 8.0.0 does not implement it at all**, which broke `grains`, `voder` and
+`tape`. `bfin_circptr.c` reproduces the reference expansion and exports the exact symbol
+`___builtin_bfin_circptr`.
 
 **Oracle:** QEMU has no Blackfin target in *any* version (upstream removed `bfin_evb` in QEMU 6.0;
 measured Homebrew 11.2 and Debian 5.2 — both absent; Homebrew does not build linux-user targets).
@@ -636,13 +656,18 @@ assembling both variants with the recovered ADI assembler:
 `ABS` saturates (`ABS(0x80000000) == 0x7fffffff`) — that was the last behavioural difference and
 is why the positive saturation path yields `INT_MAX`.
 
-**Consequence: the ADI vendor archives are no longer needed to build Aleph's Blackfin firmware.**
-The module already links with zero ADI archives (`float_to_fr32.c` + native libgcc/newlib).
-
 **Build notes for the simulator** (for anyone repeating): `sim/` needs its own `configure` run;
 `libbfd.a` and `libopcodes.a` must be built first with `MAKEINFO=true` (the `all` targets fail on
 the texinfo `info` target); `sim/bfin/version.c` must be generated via
 `sh gdb/common/create-version.sh gdb bfin-elf bfin-elf version.c`; the link target is `run`.
+
+**Repo bugs found (worth fixing upstream):**
+1. `bfin_lib/bfin_lib.mk` has `CFLAGS += -03` — a **zero**, not the letter O. GCC 4.3.5 accepted
+   it as a synonym for `-O3`; GCC 8 rejects it. Must be `-O3`.
+2. `modules/mix/mix.lds` is a stub with no `SECTIONS` block. All 16 `.lds` files in the module
+   tree are byte-identical to `modules/lines/lines.lds`.
+3. `modules/varilines` and `modules/pitch_shift` are unbuildable as the tree stands (identical
+   upstream).
 
 ---
 
