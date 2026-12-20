@@ -569,6 +569,49 @@ intersected with the ADI archive symbol tables. **Only 13 symbols** come from `l
 `___fixsfsi`, …) that modern GCC's libgcc provides, plus **one** genuinely ADI-specific symbol:
 `_float_to_fr32`. A relink without the vendor libraries fails with exactly that one error.
 
+**UPDATE 2026-12-20 — measured across the WHOLE Blackfin build, and the algorithm is decoded.**
+
+All 41 compilable Aleph Blackfin sources were compiled with the native ADI GCC 8 toolchain and
+every undefined symbol collected (**153 symbols**), then intersected against the ADI archives and
+against the native `libgcc.a`/`libc.a`/`libm.a`:
+
+- 19 symbols are available from the ADI archives (18 standard soft-float + `_float_to_fr32`)
+- **exactly ONE is not supplied natively: `_float_to_fr32`**
+- `___builtin_bfin_circptr` is a *compiler* builtin (emitted inline), not a library dependency
+
+Proof by link, three ways:
+
+| Link | Result | `.text` | ELF total | LDR |
+|---|---|---|---|---|
+| native libc/libm/libgcc + stub `_float_to_fr32`, **no ADI archives** | **LINKS OK** | 28148 | 112748 | 30502 B |
+| native libc/libm + ADI archives | LINKS OK | 26456 | 64478 | 28774 B |
+| ADI archives only, no native libc/libm | LINKS OK | 26456 | 54819 | 28778 B |
+
+**The algorithm is decoded.** `fl2dfr.o` disassembles to: extract the IEEE-754 float's exponent
+field, extract the mantissa, OR in the implicit leading 1 at bit 23, then a saturating shift by
+`(exponent - 119)` clamped to ≥ -32, then apply the sign. So **`fract32` is 1.31 signed fixed
+point** (`int32_t` scaled by 2^-31, full scale 1.0 == INT_MAX) — *not* the packed
+sign/exponent/mantissa float format previously assumed.
+
+Validated on the host (`fr32test/decode_check.c`, 3,984,382 float vectors) against both of Aleph's
+own host emulators:
+
+| Comparison | Divergence | Max error |
+|---|---|---|
+| decoded ADI algorithm vs `common/fract32_emu.c` | 1.77 % | **1 LSB** |
+| decoded ADI algorithm vs `utils/bfin_sim/fract2float_conv.c` | 3.53 % | **1 LSB** |
+
+This resolves the earlier "67 % divergence" figure — that came from an incorrect bit-field decode.
+The residual ≤1 LSB disagreement is because **Aleph's two host models disagree with each other**.
+
+**What the reimplementation actually buys:** the ADI archives are proprietary VisualDSP++ binaries
+(dated 2014-03-25, no licence file). Replacing this one function removes the need to ship
+`libbfdsp.a`/`libbffastfp.a` at all. The algorithm is ~10 lines and now understood.
+
+**STILL UNVERIFIED:** bit-identity with the ADI binary (needs Blackfin execution — QEMU's
+`qemu-system-blackfin` is not installed and not yet approved). The host-side decode validates the
+algorithm, not the exact instruction semantics of `ASHIFT … (S)`.
+
 ### Modern toolchain — built natively, with one GCC patch
 
 `hdmjack/bfin-elf-toolchain` (binutils 2.47 + GCC 16.2.0) builds on arm64 macOS after one
@@ -609,7 +652,9 @@ byte-identical LDR.
 
 - **Compiler: GO** (native, with one small GCC patch).
 - **`ldr`: GO** (open-source replacement, byte-identical output).
-- **Vendor libraries: mostly GO** — one symbol (`_float_to_fr32`) remains.
+- **Vendor libraries: GO** — measured across the whole build, only `_float_to_fr32` is
+  ADI-specific; the 18 soft-float helpers all exist in the native `libgcc`. The module links
+  with **no ADI archives at all** once that one function is provided.
 - **C runtime: partial** — newlib 1.16.0 does not build with modern GCC; workaround is to link
   the reference ADI `libc.a`/`libm.a`/`libnosys.a`/`basiccrt.o`, which are Blackfin ELF and link
   cleanly against modern-compiled objects.
@@ -619,7 +664,9 @@ byte-identical LDR.
 
 1. Land the `leaf_function_p()` patch in the toolchain recipe.
 2. Swap `bfin-elf-ldr` for `ldr-utils` in the build path (note the CLI differs slightly).
-3. Resolve `_float_to_fr32` — one object; reimplement or extract and vet.
+3. **Replace `_float_to_fr32` with the now-decoded ~10-line implementation** (algorithm in
+   `blackfin-native-spike-20261219.md` §1.5) — this is what removes the need to ship the
+   proprietary ADI archives. Optional: `brew install qemu` for bit-identity verification.
 4. Build a native newlib so the ADI runtime archives are not needed at link time.
 5. Fix the `-03` flag in `bfin_lib/bfin_lib.mk` (a zero, not the letter O).
 6. Validate the modern-compiler LDR on hardware.

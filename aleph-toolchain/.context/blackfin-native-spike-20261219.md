@@ -33,6 +33,27 @@ vendor toolchain binaries.
    Blackfin ELF and architecture-agnostic at the link level (§5).
 2. `_float_to_fr32` — the single genuinely ADI-specific symbol (§1).
 
+### 0.1 UPDATE (2026-12-20) — item 2 is now closed as a *one-line* dependency
+
+The whole Blackfin build was measured, not just the `lines` module: **153 undefined symbols
+across all 41 compilable Aleph Blackfin sources, and exactly ONE is not supplied by the native
+toolchain's own `libgcc.a`/`libc.a`/`libm.a`: `_float_to_fr32`.** Everything else the ADI
+archives contribute is the standard GCC soft-float helper family, which the modern toolchain
+already has. See §1.4.
+
+The function has now been **disassembled and its algorithm decoded** (§1.5): `fract32` is 1.31
+signed fixed point, and the ADI routine rebuilds a float's IEEE-754 exponent and mantissa into
+that form. The decode was validated on the host against both of Aleph's own host emulators over
+~4M float vectors and agrees to **within 1 LSB** (§1.5) — this also explains the earlier
+"67 % divergence" figure, which came from an incorrect bit-field decode.
+
+**What remains genuinely open is not the algorithm but the licensing/provenance question**: the
+ADI archives currently shipped in the reference `aleph-builder` image are ADI VisualDSP++
+proprietary binaries (dated 2014-03-25, no accompanying licence file). Shipping them unchanged
+in a rebuilt toolchain means redistributing proprietary binaries; replacing `_float_to_fr32` with
+a ~10-line reimplementation is what removes the need to ship `libbfdsp.a`/`libbffastfp.a` at all.
+That is the entire substance of the reimplementation decision.
+
 ---
 
 ## 1. What Aleph actually needs from the ADI vendor libraries
@@ -111,6 +132,94 @@ conversion — the kind of thing that can be reimplemented or replaced by a `bfi
 resulting firmware is bit-identical to the ADI implementation. The conversion is
 value-preserving but the *rounding* of the 24-bit mantissa must match exactly for bit-identical
 output. This is the one remaining item on the Blackfin track.
+
+### 1.4 RESOLVED — the dependency is smaller than §1.1 recorded, and the algorithm is now decoded
+
+**Measured across the WHOLE Blackfin build, not just `lines`.** All 41 compilable Aleph Blackfin
+sources (`dsp/*.c`, `bfin_lib/src/*.c`, `bfin_lib/src/libfixmath/*.c`) were compiled with the
+native ADI GCC 8 toolchain and every undefined symbol collected (**153 symbols**), then
+intersected against three provider sets: the ADI archives, and the native
+`libc.a`/`libm.a`/`libgcc.a`.
+
+| Result | Count | Detail |
+|---|---|---|
+| Symbols needed by the whole build | 153 | includes Aleph-internal cross-references |
+| …satisfied by the ADI archives | 19 | 18 soft-float + `_float_to_fr32` |
+| …**NOT** satisfied by native libgcc/libc/libm | **1** | **`_float_to_fr32`** |
+
+**Only `_float_to_fr32` is genuinely ADI-specific.** All 18 others (`___addsf3`, `___mulsf3`,
+`___divsf3`, `___adddf3`, `___muldf3`, `___divdf3`, `___extendsfdf2`, `___truncdfsf2`,
+`___fixsfsi`, `___fixunssfsi`, `___floatsisf`, `___floatunsisf`, `___floatunsidf`, `___divdi3`,
+`___gesf2`, `___subsf3`, `___subdf3`) exist in the native toolchain's own `libgcc.a`. They are
+only *pulled from the ADI archive* when the archive is placed first on the link line, which is
+what the reference Makefile does (`-lbfdsp -lbffastfp`).
+
+`___builtin_bfin_circptr` is a **compiler** builtin (emitted inline by the Blackfin backend), not
+a library symbol — it is not a dependency on any archive.
+
+**Proof by link, three ways** (all with the recovered native ADI GCC 8 + native Blackfin newlib):
+
+| Link | Result | `.text` | ELF total | LDR |
+|---|---|---|---|---|
+| native libc/libm/libgcc + stub `_float_to_fr32`, **no ADI archives** | **LINKS OK** | 28148 | 112748 | 30502 B |
+| native libc/libm + ADI archives | LINKS OK | 26456 | 64478 | 28774 B |
+| ADI archives only, no native libc/libm | LINKS OK | 26456 | 54819 | 28778 B |
+
+The first row is the important one: **the entire module links with no ADI binary whatsoever** once
+`_float_to_fr32` is provided. The 1692-byte `.text` difference is entirely the choice of soft-float
+provider — the native GCC 8 `libgcc` soft-float helpers are *smaller* than ADI's for
+double-precision (`___adddf3` 0x4c vs 0x2b0) but larger for single-precision.
+
+### 1.5 The algorithm is now decoded, and it is *not* what §1.3 assumed
+
+§1.3 recorded the ADI format as "sign / 1-bit exponent / 24-bit mantissa". **That is wrong**, and
+the earlier `float_to_fr32.c` reimplementation was wrong for the same reason.
+
+Disassembly of the real `fl2dfr.o` (`_float_to_fr32`), with the `EXTRACT` field descriptor decoded
+from `opcodes/bfin-dis.c` (`EXTRACT (dst, src1, dregs_lo(src0))` — the *data* register is `src1`,
+the *descriptor* is `src0`'s low register):
+
+```
+R1.L = 0x1708 ; R3 = 0x7f
+R2 = EXTRACT (R0, R1.L)      <- IEEE float exponent field (0x1708 -> bits 23..16)
+CC = R3 <= R2                <- exponent >= 127 ?
+R3.L = 0x17
+R3 = EXTRACT (R0, R3.L)      <- IEEE float mantissa (0x17 -> bits 22..0)
+BITSET (R3, 0x17)           <- OR in the implicit leading 1 at bit 23
+R2 = MAX (R2 - 0x77, -32)   <- shift count, clamped
+R0 = ASHIFT R3 BY R2.L (S)  <- saturating shift
+R0 = |R0| ; RTS
+```
+
+**So the real format is:** `fract32` is **1.31 signed fixed point** (an `int32_t` scaled by
+`2^-31`), full scale `1.0 == INT_MAX`. The conversion extracts the IEEE-754 float's exponent and
+mantissa separately and rebuilds them as a fixed-point integer — it is *not* a packed
+sign/exponent/mantissa float format.
+
+**Validated numerically on the host** (`fr32test/decode_check.c`, 3,984,382 pseudorandom float
+vectors over the whole IEEE-754 space):
+
+| Comparison | Divergence | Max absolute error |
+|---|---|---|
+| decoded ADI algorithm vs Aleph's `common/fract32_emu.c` | **1.77 %** | **1 LSB** |
+| decoded ADI algorithm vs Aleph's `utils/bfin_sim/fract2float_conv.c` | **3.53 %** | **1 LSB** |
+
+This resolves the contradiction recorded earlier (67.2 % divergence): that figure came from the
+**wrong** bit-field decode. With the corrected decode, the ADI algorithm agrees with Aleph's own
+host models to within **1 LSB** — and the residual disagreement is because **Aleph's two host
+models disagree with each other**, not because the decode is wrong.
+
+**Consequence:** an exact reimplementation is achievable, but it will *not* be byte-identical to
+Aleph's host emulator, and byte-identical to the ADI binary requires reproducing the exact
+saturating-shift rounding at the boundary. The practical target is "correct to ≤1 LSB", which is
+far below the audible threshold for a D/A converter at 16-bit effective resolution.
+
+**STILL UNVERIFIED:** that the reimplementation is bit-identical to the ADI binary. That needs
+Blackfin execution (QEMU's `qemu-system-blackfin`, not yet installed and not yet approved). The
+host-side decode above validates the *algorithm*, not the *exact instruction semantics* of
+`ASHIFT … (S)`.
+
+---
 
 **Note on GCC 16 and `BFmode`:** GCC 16's Blackfin backend has **no** `BFmode` (32-bit float
 machine mode) — `gcc/config/bfin/bfin-modes.def` defines only the 40-bit `PDImode` accumulators.
